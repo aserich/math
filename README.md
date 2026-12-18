@@ -1,6 +1,4 @@
-# Mathematics
-
-[ORCID iD · 0009-0002-8430-9285](https://orcid.org/0009-0002-8430-9285)
+# Readme
 
 ## Random-cluster models
 
