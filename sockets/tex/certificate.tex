@@ -1,0 +1,470 @@
+\appendix
+\clearpage
+\section{Formal verification}\label{app:verification}
+The tables distinguish a direct statement (D), a composition of results (C),
+an alternative formal proof (A), a conditional result (H) and a written
+argument (W). Multiple codes refer to the parts specified in the last
+column. In the first table, unqualified names are relative to
+\texttt{Sockets}. The archive README and proof index give the full names and source locations.
+
+\medskip
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}p{.46\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Status & Lean entry points & Scope\\
+\midrule
+\ref{thm:1} & D/A & {\footnotesize\nolinkurl{Statement.Typed.conditional_selection}}, \nolinkurl{Codes.Compare.all_channels}
+ & Finite tables. Ordered ascent for measurable outputs.\\
+\ref{thm:gap} & D & \nolinkurl{Codes.Density.Xor.half_bit}, \nolinkurl{Codes.Density.Xor.six_ports}
+ & Component count and both maxima, also in six-edge coordinates.\\
+\ref{cor:met} & D & \nolinkurl{Codes.MET.protograph}, \nolinkurl{Codes.MET.dither_identity}
+ & Public syndrome, dither and symmetric reduction.\\
+\ref{thm:mi} & D & \nolinkurl{Statement.Typed.information_limit}
+ & Finite outputs, observed matching.\\
+\ref{thm:batch} & C & \nolinkurl{Ready.limit}, \nolinkurl{Sound.capacity}
+ & Batch limit, attainment and left limit.\\
+\ref{thm:gain} & C & \nolinkurl{Selection.Finer.diff_convex}, \nolinkurl{Sound.B_mono}
+ & Convex gain difference and order preservation.\\
+\ref{thm:tangent} & D & \nolinkurl{H_tangent}, \nolinkurl{Sound.F_tangent}
+ & Common direction of comparison.\\
+\ref{thm:ascent} & D & \nolinkurl{Sound.ascend}, \nolinkurl{Sound.maximum}
+ & Comparable update and attainment.\\
+\ref{thm:support} & C & \nolinkurl{backward}, \nolinkurl{forward}
+ & Two specializations of \nolinkurl{fixed_support}.\\
+\ref{thm:sample} & C & \nolinkurl{placement}, \nolinkurl{Block.independent_grid}, \nolinkurl{available_factor}
+ & Sampling unused sockets and controlling dependence.\\
+\ref{thm:var} & D & \nolinkurl{Ready.sample_variance}
+ & Positive socket count, zeros allowed.\\
+\ref{thm:grid} & C & \nolinkurl{fluct_grid}, \nolinkurl{Ready.sample_fluctuation}
+ & Averaged deviation on the disclosure grid.\\
+\ref{thm:panel} & C & \nolinkurl{Ready.panel_bound}, \nolinkurl{Ready.panel_gains}, \nolinkurl{Ready.mean_edge}
+ & Fixed continuous tests and uniform gain estimates.\\
+\ref{thm:moves} & D & \nolinkurl{Ready.balanced}
+ & Two increments from one base.\\
+\ref{thm:lower} & D & \nolinkurl{Ready.lower}
+ & Eventual lower estimate.\\
+\ref{thm:witness} & C & \nolinkurl{penalty_witness}, \nolinkurl{close_capacity}
+ & Summed centering near full occupancy.\\
+\ref{thm:insert} & C & \nolinkurl{Buffers.canonical}, \nolinkurl{Chart.bound}
+ & Representative and collision error.\\
+\ref{thm:change} & C & \nolinkurl{Ready.star_formula}, \nolinkurl{Ready.mean_pay}, \nolinkurl{Ready.mean_test}
+ & Product experiment, gain and mean test.\\
+\ref{thm:stable} & C & \nolinkurl{Ready.stable}, \nolinkurl{Ready.precise}
+ & Continuous test after insertion.\\
+\ref{thm:step} & C & \nolinkurl{Ready.growth}, \nolinkurl{Ready.telescoping}
+ & Size increment and sum.\\
+\ref{thm:typed} & D & \nolinkurl{Profile.Good.recursion}, \nolinkurl{Profile.Good.objective}
+ & Regrouping for every trial.\\
+\ref{thm:conversion} & D & \nolinkurl{Profile.Separated.entropy_value}
+ & Equation~\eqref{eq:49} for all trials with routed means.\\
+\ref{thm:simple} & D/W & \nolinkurl{Codes.Compare.simple_channels}, \nolinkurl{Codes.MET.simple_protograph}
+ & Conditional limits. The explicit $L^2$ conclusion is written.\\
+\ref{thm:profiles} & D/A & \nolinkurl{Profiles.Statement.profiles}, \nolinkurl{Profiles.Population.limit}
+ & Growing size. Lean compares finite graphs for both costs.\\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\clearpage
+\subsection{Applications and proof scope}
+For each application we distinguish the graph limit from additional comparisons.
+
+\smallskip
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}p{.46\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Location & Status & Lean entry points & Scope\\
+\midrule
+Thm.~\ref{thm:1} & D/W & \nolinkurl{Codes.Channel.full_eval}, \nolinkurl{Codes.Compare.all_channels}
+ & Likelihood vectors. Sufficiency for raw reports is written.\\
+Thm.~\ref{thm:gap} & W & Graph-cover comparison & The remark on Vontobel's result is written.\\
+\S\ref{sec:ar4ja} & D & \nolinkurl{Codes.BEC.erasure_formula}, \nolinkurl{Codes.BEC.AR4JA.formula}
+ & Erasure reduction and normalization per transmitted bit.\\
+\S\ref{sec:ar4ja} & A & \nolinkurl{Codes.BEC.AR4JA.bracket}, \nolinkurl{Codes.BEC.AR4JA.limits}
+ & Strict MAP entropy interval and endpoint bounds.\\
+\S\ref{sec:codes}.3 & D & \nolinkurl{Codes.MET.one_pool}, \nolinkurl{Codes.Cosets.pair_gap}
+ & A single law and asymmetric cosets.\\
+\S\ref{sec:parallel} & D/H & \nolinkurl{Codes.Parallel.limit}, \nolinkurl{Codes.Parallel.direct}
+ & Graph limit. Cycle proof assumes the entropy bounds in its final step.\\
+Cor.~\ref{thm:simple} & D/A & {\footnotesize\nolinkurl{Codes.Simple.ParallelPairs.simple_limit}}, \nolinkurl{Codes.Simple.eventually_positive}
+ & Factorial moments and a separate switching bound.\\
+\S\ref{sec:11} & D/H & \nolinkurl{Profiles.Observed.from_counts}, \nolinkurl{Profiles.Observed.rare}
+ & Observed counts. Expected divergence assumes uniform integrability.\\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\medskip\noindent\emph{Experiments.}
+For measurable reports \nolinkurl{Codes.Channel.full} takes the law of
+the Radon--Nikodym likelihood vector under the uniform mixture of the
+input laws. Lean evaluates graph entropy by integrating the entropy
+of the posterior against the predictive density, giving zero weight to
+a zero density. The identification with the original product experiment
+is written (W). At a fixed matching, the product of the individual
+likelihoods is the joint density for each label array by Fubini.
+Bayes' formula then makes the list of likelihood vectors sufficient.
+In Section~\ref{sec:outputs}, Lean compares both fixed-point maxima
+by ordered ascent (\nolinkurl{Codes.Compare.opt_close}). The compactness
+argument for limits of arbitrary grid fixed points is written.
+
+\smallskip\noindent\emph{Centering.}
+For Lemma~\ref{thm:witness}, \nolinkurl{Sockets.Balanced} requires
+$\sum_i\int\Psi_i(\mu,p)\,\mu_i(dp)=0$. Subtract each integral from
+its own test. This gives individual centering and leaves the sum of
+the update expectations unchanged. For Corollary~\ref{thm:simple},
+\nolinkurl{Codes.Simple.arbitrary_swap} and
+\nolinkurl{Sockets.SwapBound.variance} give the same $O(1/n)$ normalized
+variance bound with a different constant.
+
+\smallskip\noindent\emph{Verification record.}
+The Lean kernel, Lean4Lean and Nanoda replayed the same export of
+1552 theorem roots. Lean4Lean checked 54313 declarations including
+dependencies. The only axioms were propositional extensionality
+(\texttt{propext}), classical choice (\texttt{Classical.choice})
+and quotient soundness (\texttt{Quot.sound}).
+\par\smallskip\noindent
+{\small\begin{tabular}{@{}ll@{}}
+Lean~4.36.0 & \nolinkurl{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib & \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+Export SHA-256 & \nolinkurl{b374336e740cb4515bfe7d38a138ca2ba3b96607b895f289b19f36b842886506}
+\end{tabular}\par}
+
+\clearpage
+\subsection{The certified statements}\label{app:signatures}
+The following excerpts include section parameters and omit proofs.
+Lean drops unused parameters. The script \nolinkurl{checks/statements.py}
+compares the excerpts with the indexed sources up to whitespace and
+checks the recorded replay metadata.
+
+\smallskip\noindent\emph{Finite outputs.}
+The maps \texttt{v}, \texttt{w} give owners and \texttt{tag} gives
+pools. The hypothesis \texttt{own} restricts each factor to its inputs.
+At $t=1$, \texttt{posterior} averages entropy in nats per variable
+and \texttt{stationary} tests equality of laws against continuous functions.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Sockets.Statement.Typed.conditional_selection}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Sockets.Statement.Typed.conditional_selection
+\begin{verbatim}
+variable {Q Y A R X : Type} [Fintype Q] [Fintype X] [DecidableEq Y]
+  [Fintype A] [Fintype R] {k d m : ℕ} (p : Fin d → Prob Q)
+  (v : Fin k → Fin d) (w : Fin k → Fin m) (tag : Fin k → Y)
+  (L : Fin d → Obs Q) (W : Fin m → Obs (Fin k → Q)) (t : ℝ) (μ : Fin k → Law Q)
+theorem conditional_selection [Nonempty Q] [NeZero d] (α : Fin d → Prob A)
+    (ρ : Fin m → Prob R)
+    (U : Fin d → A → Q → ℝ) (K : Fin m → R → (Fin k → Q) → ℝ)
+    (hU : ∀ i a x, 0 ≤ U i a x) (hu : ∀ i x, ∑ a, α i a * U i a x = 1)
+    (hK : ∀ r y z, 0 ≤ K r y z) (hk : ∀ r z, ∑ y, ρ r y * K r y z = 1)
+    (own : ∀ r y x z, (∀ j, w j = r → x j = z j) → K r y x = K r y z) :
+    let L := fun i => channel (α i) (U i)
+    let W := fun r => channel (ρ r) (K r)
+    ∃ C : ℝ → ℝ, (∀ t ∈ Set.Icc (0:ℝ) 1, ∃ μ, stationary p v w tag L W t μ ∧
+      uncertainty p v w tag L W t μ = C t ∧
+      ∀ ν, stationary p v w tag L W t ν → uncertainty p v w tag L W t ν ≤ C t) ∧
+      Tendsto C (𝓝[<] 1) (𝓝 (C 1)) ∧ Tendsto (posterior p v tag L W) atTop (𝓝 (C 1))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Sockets.Statement.Typed.random_lift}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Sockets.Statement.Typed.random_lift
+\begin{verbatim}
+variable {Q A R : Type} [Fintype Q] [Fintype A] [Fintype R] [Nonempty A] [Nonempty R]
+  {k d m : ℕ} (p : Fin d → Prob Q) (v : Fin k → Fin d) (w : Fin k → Fin m)
+  (L : Fin d → Obs Q) (W : Fin m → Obs (Fin k → Q))
+theorem random_lift [Nonempty Q] [NeZero d] (U : Fin d → Q → Prob A)
+    (K : Fin m → (Fin k → Q) → Prob R)
+    (own : ∀ i x z, (∀ j, w j = i → x j = z j) → K i x = K i z) :
+    let L := fun i => experiment (U i)
+    let W := fun r => experiment (K r)
+    ∃ μ, stationary p v w id L W 1 μ ∧
+      (∀ ν, stationary p v w id L W 1 ν →
+        uncertainty p v w id L W 1 ν ≤ uncertainty p v w id L W 1 μ) ∧
+      Tendsto (lifted p v L W) atTop (𝓝 (uncertainty p v w id L W 1 μ))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Sockets.Protograph.parity_selection}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Sockets.Protograph.parity_selection
+\begin{verbatim}
+variable {k d m : ℕ} {Y A : Type} [DecidableEq Y] [Fintype A]
+theorem parity_selection [NeZero d] (v : Fin k → Fin d) (w : Fin k → Fin m)
+    (tag : Fin k → Y) (α : Fin d → Prob A) (U : Fin d → A → Bool → ℝ)
+    (hU : ∀ i a x, 0 ≤ U i a x) (hu : ∀ i x, ∑ a, α i a * U i a x = 1) :
+    let p := fun _ : Fin d => fairBit
+    let L := fun i => channel (α i) (U i)
+    let W := fun r => channel fairBit (checkRatio w r)
+    ∃ μ, stationary p v w tag L W 1 μ ∧
+      (∀ ν, stationary p v w tag L W 1 ν →
+        uncertainty p v w tag L W 1 ν ≤ uncertainty p v w tag L W 1 μ) ∧
+      Tendsto (posterior p v tag L W) atTop (𝓝 (uncertainty p v w tag L W 1 μ))
+\end{verbatim}
+\end{minipage}\par
+
+In the first and third statements the reference masses times the
+likelihood entries are the channel probabilities. A zero predictive
+mass contributes zero to every posterior test. The second statement
+uses probability tables directly and takes an independent uniform
+permutation for every incidence.
+
+\clearpage
+\noindent\emph{Half-bit gap.}
+\texttt{graphBits} averages bits per variable for six pools
+if \texttt{lift} is true, two otherwise. \texttt{closed} imposes both updates.
+\texttt{bethe} gives bits per variable. \texttt{admissible} requires fair means
+and, if \texttt{tie} is true, equal laws within pools.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.Density.Xor.half_bit}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.Density.Xor.half_bit
+\begin{verbatim}
+theorem half_bit (lift : Bool) :
+    Tendsto (graphBits lift) atTop (𝓝 0) ∧
+    IsGreatest {z | ∃ a b, closed lift a b ∧ bethe lift a b = z} 0 ∧
+    ∀ tie, IsGreatest {z | ∃ a b, admissible lift tie a ∧ admissible lift tie b ∧
+      bethe lift a b = z} (1/2)
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.Density.Xor.six_ports}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.Density.Xor.six_ports
+\begin{verbatim}
+theorem six_ports (lift : Bool) :
+    let V := MET.potential node check (tags lift) emptyL
+    let B := DE node check (tags lift) emptyL
+    let P := graph node check (tags lift) emptyL
+    Tendsto (fun n => P.posteriorEntropy n / log 2) atTop (𝓝 0) ∧
+    IsGreatest {z | ∃ x, B x = x ∧ V x = z} 0 ∧
+    ∀ tie, IsGreatest {z | ∃ x, within lift tie x ∧ V x = z} (1/2)
+\end{verbatim}
+\end{minipage}\par
+
+The first proof counts components independently of the selection
+theorem. The second uses the same optimization bounds with the
+selection theorem to obtain the entropy limit in the original coordinates.
+
+\medskip\noindent\emph{Measurable outputs and simple graphs.}
+Each output space may depend on the site or factor.
+The declarations \nolinkurl{all_channels}, \nolinkurl{simple_channels},
+\nolinkurl{protograph} and \nolinkurl{simple_protograph} all omit
+\texttt{[NeZero d]}. Lean defines division by zero to give zero.
+Throughout the paper we use only $d\ge1$.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.Compare.all_channels}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.Compare.all_channels
+\begin{verbatim}
+variable {Q S Y : Type} [Fintype Q] [Fintype S] [DecidableEq Y]
+    {d m k : ℕ} {a b : ℝ} {D : Rate S} {P : Profile Q Y d m k}
+variable [Nonempty Q]
+variable {A : Fin d → Type} {T : Fin m → Type}
+    [∀ i, MeasurableSpace (A i)] [∀ r, MeasurableSpace (T r)]
+    (p : Fin d → Selection.Dist Q) (v : Fin k → Fin d) (w : Fin k → Fin m)
+    (tag : Fin k → Y) (L : ∀ i, Q → Measure (A i))
+    (W : ∀ r, ({j // w j = r} → Q) → Measure (T r))
+    [∀ i x, IsProbabilityMeasure (L i x)] [∀ r z, IsProbabilityMeasure (W r z)]
+theorem all_channels :
+    let P := profileLaw p v w tag L W
+    ∃ c, IsGreatest {z | ∃ μ, P.step 1 μ = μ ∧ P.uncertainty 1 μ = z} c ∧
+        Tendsto P.posteriorEntropy atTop (𝓝 c)
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.Compare.simple_channels}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.Compare.simple_channels
+\begin{verbatim}
+variable {Q S Y : Type} [Fintype Q] [Fintype S] [DecidableEq Y]
+    {d m k : ℕ} {a b : ℝ} {D : Rate S} {P : Profile Q Y d m k}
+variable [Nonempty Q]
+variable {A : Fin d → Type} {T : Fin m → Type}
+    [∀ i, MeasurableSpace (A i)] [∀ r, MeasurableSpace (T r)]
+    (p : Fin d → Selection.Dist Q) (v : Fin k → Fin d) (w : Fin k → Fin m)
+    (tag : Fin k → Y) (L : ∀ i, Q → Measure (A i))
+    (W : ∀ r, ({j // w j = r} → Q) → Measure (T r))
+    [∀ i x, IsProbabilityMeasure (L i x)] [∀ r z, IsProbabilityMeasure (W r z)]
+theorem simple_channels :
+    let P := profileLaw p v w tag L W
+    ∃ c, IsGreatest {z | ∃ μ, P.step 1 μ = μ ∧ P.uncertainty 1 μ = z} c ∧
+        Tendsto P.posteriorEntropy atTop (𝓝 c) ∧
+        Tendsto (fun n => Simple.average (Simple.simple P.tag P.home P.check n)
+          (Simple.onWire P.model) / n / d) atTop (𝓝 c)
+\end{verbatim}
+\end{minipage}\par
+
+\clearpage
+\noindent\emph{Parity checks.}
+The next two statements give the parity formulas in bits, with and
+without conditioning on simplicity. Both require symmetry only for
+the undithered code limit. The predicate \texttt{optimizer} expresses
+attainment and maximality over fixed points of the edge recursion.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.MET.protograph}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.MET.protograph
+\begin{verbatim}
+variable {Y : Type} [DecidableEq Y] {k d m n : ℕ} {a b : ℝ}
+variable (v : Fin k → Fin d) (w : Fin k → Fin m) (tag : Fin k → Y)
+  (L : Fin d → Rate Bool)
+variable {Z : Fin d → Type} [∀ i, MeasurableSpace (Z i)]
+  (K : ∀ i, Bool → Measure (Z i)) [∀ i x, IsProbabilityMeasure (K i x)]
+theorem protograph :
+    let U := channels K
+    ∃ z, optimizer v w tag U z ∧
+      Tendsto (fun n => (graph v w tag U).posteriorEntropy n / log 2) atTop (𝓝 z) ∧
+      Tendsto (fun n => dithered v w tag U n / log 2) atTop (𝓝 z) ∧
+      ((∀ i, Channel.Sym (K i)) →
+       Tendsto (fun n => codeEntropy v w tag U n / log 2) atTop (𝓝 z))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.MET.simple_protograph}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.MET.simple_protograph
+\begin{verbatim}
+variable {Y : Type} [DecidableEq Y] {k d m n : ℕ}
+variable (v : Fin k → Fin d) (w : Fin k → Fin m) (tag : Fin k → Y)
+    {Z : Fin d → Type} [∀ i, MeasurableSpace (Z i)]
+    (K : ∀ i, Bool → Measure (Z i)) [∀ i x, IsProbabilityMeasure (K i x)]
+theorem simple_protograph :
+    let U := channels K
+    let P := graph v w tag U
+    ∃ z, optimizer v w tag U z ∧
+      Tendsto (fun n => Simple.average (simple tag v w n)
+        (onWire P.model) / n / d / log 2) atTop (𝓝 z) ∧
+      Tendsto (fun n => Simple.average (simple tag v w n)
+        (fun e => (iid P.model.prior n).E (transmitted v w tag U e)) /
+          n / d / log 2) atTop (𝓝 z) ∧
+      ((∀ i, Channel.Sym (K i)) →
+       Tendsto (fun n => Simple.average (simple tag v w n)
+         (givenCode v w tag U) / n / d / log 2) atTop (𝓝 z))
+\end{verbatim}
+\end{minipage}\par
+
+\medskip\noindent\emph{One pool and the AR4JA example.}
+The one-pool theorem uses a common output space. Combine distinct
+spaces by a disjoint union with site tags and extend each symmetry
+by the identity off its own summand (W).
+The function \texttt{F} counts bits per base copy. Lean proves equality
+within each of eight edge orbits at fixed points for positive erasure
+probabilities and tests 100 terminal boxes at
+$0.499730725201$. Its upper certificate uses $0.499730725299$.
+Monotonicity then gives the displayed bounds. The independent Python
+check uses 467 terminal boxes in all 15 coordinates at the printed
+lower endpoint and tests positivity at the printed upper endpoint.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.MET.one_pool}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.MET.one_pool
+\begin{verbatim}
+variable {Y : Type} [DecidableEq Y] {k d m n : ℕ} {a b : ℝ}
+variable (v : Fin k → Fin d) (w : Fin k → Fin m) (tag : Fin k → Y)
+  (L : Fin d → Rate Bool)
+theorem one_pool [NeZero k] [NeZero d] {A : Type} [MeasurableSpace A]
+    (W : Fin d → Bool → Measure A) [∀ i x, IsProbabilityMeasure (W i x)]
+    (hs : ∀ i, Channel.Sym (W i)) :
+    let t := fun _ : Fin k => ()
+    let U := Coding.exactChannel W
+    let P := Coding.design v w U
+    ∃ x, SymmetricLaw x ∧ DE v w t U (common k x) = common k x ∧
+      optimizer v w t U (functional P x / log 2) ∧
+      IsGreatest (Set.range (fun y => functional P y / log 2)) (functional P x / log 2)
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.BEC.AR4JA.bracket}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.BEC.AR4JA.bracket
+\begin{verbatim}
+theorem bracket : 0.4997307252 < MAP ∧ MAP < 0.4997307253
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Codes.BEC.AR4JA.limits}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Codes.BEC.AR4JA.limits
+\begin{verbatim}
+theorem limits :
+    F 0.4997307252 = 0 ∧ 0.00000000019 ≤ F 0.4997307253
+\end{verbatim}
+\end{minipage}\par
+
+\clearpage
+\noindent\emph{Countable profiles.}
+Take \texttt{s} to be the variable count. \texttt{Population} imposes
+positive balanced pool masses and summability with weight one plus
+degree. \texttt{Experiment} enforces exact finite balance.
+The deterministic hypotheses express convergence of the normalized
+counts, both vertex totals and the socket total. For random tables
+\texttt{Counts} includes growth in probability. The underlying spaces
+may change with size and the observed tables have discrete measurable
+spaces.
+\texttt{ToConst} denotes convergence in probability and \texttt{UI}
+denotes uniform integrability of the number of reports per variable.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Profiles.Statement.profiles}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Profiles.Statement.profiles
+\begin{verbatim}
+variable {T Q : Type} [Fintype Q] [Nonempty Q] [Fintype T] [DecidableEq T] {b : ℝ}
+theorem profiles (G : ℕ → Experiment T Q b) {s : ℕ → ℝ} (hs : ∀ n, 0 < s n)
+    (hlarge : Tendsto s atTop atTop) (P : Population T Q b)
+    (ha : ∀ i, Tendsto (fun n => (count (G n).a i:ℝ) / s n) atTop (𝓝 (P.left.wt i)))
+    (hr : ∀ i, Tendsto (fun n => (count (G n).r i:ℝ) / s n) atTop (𝓝 (P.right.wt i)))
+    (hx : Tendsto (fun n => Fintype.card (G n).X / s n) atTop (𝓝 P.left.amount))
+    (hy : Tendsto (fun n => Fintype.card (G n).Y / s n) atTop (𝓝 P.right.amount))
+    (hk : Tendsto (fun n => Fintype.card (G n).S / s n) atTop (𝓝 P.left.slots)) :
+    ∃ x : T → Trial Q, P.update x = x ∧
+      (∀ y, P.update y = y → P.score y ≤ P.score x) ∧
+      Tendsto (fun n => (G n).cost .divergence / s n) atTop (𝓝 (P.score x)) ∧
+      Tendsto (fun n => (G n).cost .information / s n)
+        atTop (𝓝 (P.conditional - P.score x))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+{\footnotesize\color{ink}\nolinkurl{Profiles.Observed.from_counts}}\par
+\fontsize{9.15}{10.7}\selectfont
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+% source Profiles.Observed.from_counts
+\begin{verbatim}
+variable {Ω : ℕ → Type} [∀ n, MeasurableSpace (Ω n)]
+  (μ : ∀ n, Measure (Ω n)) [∀ n, IsProbabilityMeasure (μ n)]
+
+variable {T Q : Type} [Fintype Q] [Nonempty Q] [Fintype T] [DecidableEq T] {b : ℝ}
+  (G : ∀ n, Ω n → Experiment T Q b) (P : Population T Q b)
+theorem from_counts {A : ℕ → Type} [∀ n, MeasurableSpace (A n)]
+    [∀ n, DiscreteMeasurableSpace (A n)]
+    (R : ∀ n, Ω n → A n) (hr : ∀ n, Measurable (R n))
+    (E : ∀ n, A n → Experiment T Q b)
+    (h : Counts μ (fun n ω => E n (R n ω)) P) :
+    let G := fun n ω => E n (R n ω)
+    ∃ x : T → Trial Q, P.update x = x ∧
+      (∀ y, P.update y = y → P.score y ≤ P.score x) ∧
+      ToConst μ (normalized G .divergence) (P.score x) ∧
+      ToConst μ (normalized G .information) (P.conditional - P.score x) ∧
+      ToConst μ (entropyRate G) (P.priorEntropy - (P.conditional - P.score x)) ∧
+      Tendsto (fun n => ∫ ω, normalized G .information n ω ∂μ n) atTop
+        (𝓝 (P.conditional - P.score x)) ∧
+      Tendsto (fun n => ∫ ω, entropyRate G n ω ∂μ n) atTop
+        (𝓝 (P.priorEntropy - (P.conditional - P.score x))) ∧
+      (UI μ (reports G) → Tendsto (fun n => ∫ ω, normalized G .divergence n ω ∂μ n)
+        atTop (𝓝 (P.score x)))
+\end{verbatim}
+\end{minipage}\par

@@ -52,6 +52,16 @@ largest Bethe entropy among density-evolution fixed points. This holds
 on every binary-input memoryless symmetric channel, including at the
 decoding transition, with no parity restriction on the check degrees.
 
+### [Bethe entropy on random lifts and factor graphs with prescribed degrees](sockets/sockets.pdf)
+
+December 2026 · 40 pages · [Zenodo](https://doi.org/10.5281/zenodo.25394897) · [Proofs and reproduction guide](sockets/README.md) · [Lean index](sockets/lean/INDEX.tsv) · [Replay log](sockets/VERIFICATION.txt)
+
+For random lifts and matchings with several edge types, the limiting
+conditional entropy is the largest Bethe entropy among belief-propagation
+fixed points. Three parity checks on two bits show that dropping the
+fixed-point constraint can cost half a bit per variable. The paper also
+bounds the MAP entropy threshold of the rate-1/2 AR4JA protograph.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -66,6 +76,7 @@ To check the files from the repository root, run
 (cd bethe && shasum -a 256 -c SHA256SUMS)
 (cd selection && shasum -a 256 -c SHA256SUMS)
 (cd ldpc && shasum -a 256 -c SHA256SUMS)
+(cd sockets && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

@@ -1,0 +1,140 @@
+name = "socketsproof"
+version = "1.0.0"
+defaultTargets = ["Release"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Sockets"
+
+[[lean_lib]]
+name = "OnePool"
+
+[[lean_lib]]
+name = "Erasure"
+
+[[lean_lib]]
+name = "Inference"
+
+[[lean_lib]]
+name = "Profiles"
+
+[[lean_lib]]
+name = "Likelihood"
+
+[[lean_lib]]
+name = "Cells"
+
+[[lean_lib]]
+name = "Symmetry"
+
+[[lean_lib]]
+name = "Modulus"
+
+[[lean_lib]]
+name = "Processing"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Counting"
+
+[[lean_lib]]
+name = "Fibres"
+
+[[lean_lib]]
+name = "HalfBit"
+
+[[lean_lib]]
+name = "ParityEntropy"
+
+[[lean_lib]]
+name = "Experiments"
+
+[[lean_lib]]
+name = "Quantization"
+
+[[lean_lib]]
+name = "Gain"
+
+[[lean_lib]]
+name = "Order"
+
+[[lean_lib]]
+name = "CompareValue"
+
+[[lean_lib]]
+name = "Approximation"
+
+[[lean_lib]]
+name = "MeasurableOutputs"
+
+[[lean_lib]]
+name = "TypedOutputs"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_lib]]
+name = "Coding"
+
+[[lean_lib]]
+name = "LocalLimits"
+
+[[lean_lib]]
+name = "GraphLimits"
+
+[[lean_lib]]
+name = "GeneralBMS"
+
+[[lean_lib]]
+name = "BMSOrder"
+
+[[lean_lib]]
+name = "Garbling"
+
+[[lean_lib]]
+name = "Blackwell"
+
+[[lean_lib]]
+name = "Switches"
+
+[[lean_lib]]
+name = "SwitchCount"
+
+[[lean_lib]]
+name = "Positive"
+
+[[lean_lib]]
+name = "Conditional"
+
+[[lean_lib]]
+name = "SimpleLimit"
+
+[[lean_lib]]
+name = "Restricted"
+
+[[lean_lib]]
+name = "SimpleCoding"
+
+[[lean_lib]]
+name = "SimpleBits"
+
+[[lean_lib]]
+name = "SimpleBlocks"
+
+[[lean_lib]]
+name = "PoolCeiling"
+
+[[lean_lib]]
+name = "Release"
+
+[[lean_lib]]
+name = "Incidence"

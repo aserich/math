@@ -1,0 +1,2435 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.01}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=28mm,vmargin=26.5mm,headheight=14pt,footskip=29pt]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Bethe entropy on random lifts and factor graphs with prescribed degrees},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25394897}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{sockets-release}\else
+  \href{\ArchiveURL}{\texttt{sockets-release}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+
+% One typewriter column per Lean character. Preserve Unicode on copy.
+\newcommand{\leanglyph}[2]{%
+  \leavevmode\hbox to\fontcharwd\font`0{\hss
+    \pdfliteral direct {/Span << /ActualText <FEFF#1> >> BDC}%
+    \ensuremath{#2}%
+    \pdfliteral direct {EMC}\hss}}
+\DeclareUnicodeCharacter{03B1}{\leanglyph{03B1}{\alpha}}
+\DeclareUnicodeCharacter{03C1}{\leanglyph{03C1}{\rho}}
+\DeclareUnicodeCharacter{03B5}{\leanglyph{03B5}{\varepsilon}}
+\DeclareUnicodeCharacter{03C3}{\leanglyph{03C3}{\sigma}}
+\DeclareUnicodeCharacter{03BC}{\leanglyph{03BC}{\mu}}
+\DeclareUnicodeCharacter{03BD}{\leanglyph{03BD}{\nu}}
+\DeclareUnicodeCharacter{2115}{\leanglyph{2115}{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\leanglyph{211D}{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\leanglyph{2192}{\to}}
+\DeclareUnicodeCharacter{2200}{\leanglyph{2200}{\forall}}
+\DeclareUnicodeCharacter{2203}{\leanglyph{2203}{\exists}}
+\DeclareUnicodeCharacter{2208}{\leanglyph{2208}{\in}}
+\DeclareUnicodeCharacter{2227}{\leanglyph{2227}{\wedge}}
+\DeclareUnicodeCharacter{2211}{\leanglyph{2211}{\Sigma}}
+\DeclareUnicodeCharacter{2264}{\leanglyph{2264}{\le}}
+\DeclareUnicodeCharacter{1D4DD}{\leanglyph{D835DCDD}{\mathcal{N}}}
+\DeclareUnicodeCharacter{03B4}{\leanglyph{03B4}{\delta}}
+\DeclareUnicodeCharacter{03B7}{\leanglyph{03B7}{\eta}}
+\DeclareUnicodeCharacter{03BB}{\leanglyph{03BB}{\lambda}}
+\DeclareUnicodeCharacter{03B8}{\leanglyph{03B8}{\theta}}
+\DeclareUnicodeCharacter{2260}{\leanglyph{2260}{\ne}}
+\DeclareUnicodeCharacter{00D7}{\leanglyph{00D7}{\times}}
+\DeclareUnicodeCharacter{00AC}{\leanglyph{00AC}{\neg}}
+\DeclareUnicodeCharacter{2228}{\leanglyph{2228}{\vee}}
+\DeclareUnicodeCharacter{211A}{\leanglyph{211A}{\mathbb Q}}
+\DeclareUnicodeCharacter{21D2}{\leanglyph{21D2}{\Rightarrow}}
+\DeclareUnicodeCharacter{2194}{\leanglyph{2194}{\leftrightarrow}}
+\DeclareUnicodeCharacter{2297}{\leanglyph{2297}{\otimes}}
+\DeclareUnicodeCharacter{21A6}{\leanglyph{21A6}{\mapsto}}
+\DeclareUnicodeCharacter{2191}{\leanglyph{2191}{\uparrow}}
+
+\DeclareUnicodeCharacter{03A9}{\leanglyph{03A9}{\Omega}}
+\DeclareUnicodeCharacter{03C9}{\leanglyph{03C9}{\omega}}
+\DeclareUnicodeCharacter{222B}{\leanglyph{222B}{\int}}
+\DeclareUnicodeCharacter{2202}{\leanglyph{2202}{\partial}}
+\title{Bethe entropy on random lifts and factor graphs with prescribed degrees}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\subjclass[2020]{94A17, 05C80, 60C05, 94B05}
+\date{}
+\keywords{Random lifts, sparse inference, conditional entropy, Bethe functional, protographs}
+\begin{document}
+\begin{abstract}
+For random lifts and uniform matchings of repeated copies of a finite
+degree profile, we determine the limiting expected conditional entropy
+per variable. Independent finite labels generate local and factor
+observations through arbitrary measurable channels, possibly asymmetric
+or with zeros. The entropy at a given matching converges in $L^2$
+over the wiring to the largest Bethe entropy among belief-propagation
+fixed points. The same limit holds under simplicity conditioning.
+For three parity checks on two bits, dropping consistency while keeping
+the message means gives half a bit per variable instead of zero.
+We derive a formula for protograph and multi-edge-type codes and
+enclose the MAP entropy threshold of a punctured protograph.
+For multigraphs with finitely many pools, finite outputs and uniformly
+bounded likelihood ratios, the formula extends to countably many degree
+types under first-moment convergence.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+A local recursion can predict several entropies for the same graph
+ensemble. Which one survives the limit? For random lifts and matchings
+with several edge types it is the largest prediction consistent with
+the recursion. Even on a lift of a two-bit graph, dropping consistency
+can cost half a bit per variable.
+
+\subsection{The matching and observations}
+A finite list, called a batch, contains $d\ge1$ variables and $m$
+factors. On each side there are $k$ distinguishable incidences
+(sockets), partitioned into pools of equal sizes on the two sides.
+Number the two lists so that their pool indices
+$\ell_1,\ldots,\ell_k$ agree. The owners and pool sizes are
+\begin{equation}\label{eq:1}
+ v:[k]\to[d],\qquad w:[k]\to[m],\qquad c_l=\#\{i:\ell_i=l\}>0 .
+\end{equation}
+Write $d_a$ and $k_r$ for the degrees of variable $a$ and factor $r$.
+A factor's positions have a fixed order. The numbering prescribes no
+pairing.
+
+Take $n$ copies. In each pool independently match factor positions to
+variable sockets by a uniform bijection. The matching $e$ is observed.
+One pool per base edge gives a \emph{random lift}, with one uniform
+permutation per edge. Both base and lifted graphs may have parallel edges.
+
+Independently of $e$, draw independent labels on a finite alphabet $Q$,
+with prior $\pi_a$ at each copy of $a$. Given labels and matching, all
+reports are independent. Variable $a$ uses a channel $L_a$ on its own
+label. Factor $r$ uses $K_r$ on the ordered labels at its destinations,
+reading the same label at repeated visits. Output spaces are arbitrary
+measurable spaces. Logs are natural unless we specify bits.
+
+\subsection{The Bethe entropy}
+Consider the two fair bits and three parity checks of Theorem~\ref{thm:gap}.
+In the graph we see each parity. In the recursion, to learn about a left
+bit $x$ we also receive a belief $p$ about its right neighbor. Draw
+$z\sim p$ and report $(p,x\oplus z)$. For the uniform belief this tells us
+nothing about $x$. A point mass reveals $x$.
+
+Write $\Delta_Q$ for the simplex on $Q$ and $\mu_i$ for a probability
+law on $\Delta_Q$ at factor position $i$. We call the list $\mu$ a trial. To generate a report from
+position $i$ to an input label $x$, draw independent
+$p_h\sim\mu_h$ at every other position of factor $w(i)$, sample
+their labels independently with probabilities $p_h$, and use $x$
+at $i$. Reveal the vectors and the channel output.
+
+For the left bit in the lift, use three independent draws of the
+neighboring belief and bit, keeping $x$ fixed. The site entropy uses
+all three reports. The message sent back to one check uses only
+the other two.
+
+In general, at a variable $a$ of label $X_a\sim\pi_a$, take the local output
+$Y_a^0$ of $L_a$. At each socket $j$ of $a$, choose a position $i$
+uniformly in its pool. Let $Y_j$ include the choice and the report
+just described for $x=X_a$. All reports are independent conditional
+on $X_a$. Write $\mathcal Y_a$ for this collection including $Y_a^0$,
+and $\mathcal Y_a^{-j}$ for the collection omitting only $Y_j$,
+even when there are parallel edges. Define
+\[
+\begin{aligned}
+ G_a(\mu)&=\operatorname{Ent}(X_a\mid\mathcal Y_a),\\
+ P_j(\mu)&=\operatorname{Law}\bigl(\Pr(X_{v(j)}\in\cdot
+                         \mid\mathcal Y_{v(j)}^{-j})\bigr),\\
+ B(\mu)_i&=\sum_j R_{ij}P_j(\mu),\qquad
+ R_{ij}=\mathbf1_{\{\ell_i=\ell_j\}}/c_{\ell_i}.
+\end{aligned}
+\]
+For factor $r$, draw all its $p_i$ independently, then labels $V_i$
+independently from these vectors and the output $Y_r$ of $K_r$.
+The expected total correlation of the conditional law is
+\[
+ T_r(\mu)=\sum_{i\text{ at }r}\operatorname{Ent}(V_i\mid p,Y_r)
+      -\operatorname{Ent}((V_i)_{i\text{ at }r}\mid p,Y_r).
+\]
+
+The Bethe entropy per variable is
+$\mathcal H(\mu)=d^{-1}(\sum_a G_a(\mu)-\sum_r T_r(\mu))$.
+The subtraction accounts for the dependence within a factor after
+observing its output. We call $\mu$ a fixed point if $B(\mu)=\mu$.
+
+\begin{theorem}[Fixed-point selection]\label{thm:1}
+For any finite batch, independent finite labels and local and
+factor channels as above, let $X$ be the full label array and $Y$
+all reports. For the independent uniform matchings within pools,
+\begin{equation}\label{eq:47}
+ \lim_{n\to\infty}\frac{\operatorname{Ent}(X\mid e,Y)}{nd}
+   =\max_{\mu=B(\mu)}\mathcal H(\mu).
+\end{equation}
+The maximum is attained. Corollary~\ref{thm:simple} gives $L^2$
+concentration about this value. At a fixed point all positions in a pool
+have the same law, of mean $\sum_j R_{ij}\pi_{v(j)}$ at position $i$.
+\end{theorem}
+
+\subsection{The cost of dropping consistency}\label{sec:s5}
+Return to the two independent fair bits, left and right, with no local
+observations. Each of three checks reports the sum modulo two of
+one left and one right input. Each bit has degree three. We compare
+two ways of making $n$ copies.
+
+\begin{theorem}[A half-bit gap]\label{thm:gap}
+Use two pools, one per side, or take the random lift with a
+separate pool for each of the six incidences. In either case,
+in bits per variable,
+\[
+ \lim_{n\to\infty}\frac{\operatorname{Ent}(X\mid e,Y)}{2n}
+  =\max_{\mu=B(\mu)}\mathcal H(\mu)=0,\qquad
+ \max_{\mu\ \text{of the prescribed means}}\mathcal H(\mu)=\tfrac12.
+\]
+The last maximum is unchanged if laws must agree within each pool.
+\end{theorem}
+
+\begin{proof}
+We can check all three values without the selection theorem.
+
+\emph{The graph.}
+Contract each check to an edge. With two pools, composing the
+two independent permutations, one inverted, gives a uniform
+matching of the $3n$ half-edges on each side. In the lift, contraction
+gives three independent uniform perfect matchings of the vertices.
+Given the edge parities, one label determines the rest of its
+component, and flipping all labels there preserves the data.
+The conditional entropy in bits is the expected component count.
+
+Every component has equally many left and right vertices.
+Two specified sets of size $j$ are closed under the matching with
+probability $\binom{3n}{3j}^{-1}$ in the first model and
+$\binom nj^{-3}$ in the second. The first is at most the second,
+by selecting $j$ objects in each of three blocks. Hence the expected
+number of components other than a largest one is at most
+\[
+  \sum_{j=1}^{\lfloor n/2\rfloor}\binom nj^2\binom nj^{-3}
+  \le \frac1n+\frac{n/2}{\binom n2}=O(1/n).
+\]
+The entropy rate vanishes even though each individual bit stays fair.
+
+\emph{Consistent predictions.}
+At a check $i$, given the two beliefs and the parity, either
+input determines the other. The total correlation $T_i$ is thus
+the residual entropy of either input. At a fixed point the left
+belief has precisely the law of the posterior from the other two
+checks. For a lift this is the omitted-edge equation. With two pools
+the three checks send identically distributed messages at each side,
+so averaging the omitted-edge laws has the same effect. Adding back
+check $i$ therefore gives $G_{\rm left}=T_i$ for each $i$.
+The same holds on the right. Thus $\mathcal H=-T_1/2\le0$.
+A uniformly chosen point mass at each position is a fixed law
+with value zero.
+
+\emph{Unrestricted predictions.}
+Use a fair belief with probabilities $p,r$ on the left and
+right, respectively. Otherwise choose a point mass at a uniformly
+chosen bit. A check reveals one end exactly when the other end
+is known. Thus
+\begin{equation}\label{eq:10}
+ \mathcal H=\tfrac12(p^3+r^3-3pr),\qquad
+ p=r^2,\quad r=p^2\quad\text{for consistency}.
+\end{equation}
+The choice $(p,r)=(0,1)$ has both correct means and value $1/2$.
+For general laws let $a_i,b_i$ be the mean input entropies
+at check $i$ and $a,b$ their averages over the three checks.
+One parity observation at a fair root leaves the neighbor's
+mean entropy. At each site, using a uniformly chosen one of
+the three incoming reports instead of all three therefore gives
+$G_{\rm left}\le b$ and $G_{\rm right}\le a$ in either matching.
+The parity reveals at most one bit, so
+$T_i\ge\max\{a_i+b_i-1,0\}$. Summing gives
+\[
+  \mathcal H\le \tfrac12\big(a+b-3\max\{a+b-1,0\}\big)\le\tfrac12.
+\]
+\end{proof}
+
+The gain concerns message laws. The local marginal polytope gives
+zero for this lift, as we show in Section~\ref{sec:distinctions}.
+
+\subsection{Earlier results and the role of the matching}
+Montanari~\cite{pin} studies inference from sparse noisy observations.
+Related results include entropy concentration and limits for planted
+constraints~\cite{am} and Bethe formulas on locally tree-like
+graphs~\cite{dms}. Coja-Oghlan, Krzakala, Perkins and Zdeborov\'a
+\cite[Theorems~2.2 and~2.4, arXiv v4]{ckpz} show under symmetry,
+balance and positivity hypotheses that restricting the Bethe supremum
+to fixed points preserves its value. The prescribed-degree theorem
+of Coja-Oghlan et al.~\cite[Theorem~2.3, arXiv v1]{coja} assumes
+DEG, SYM, BAL and POS, including moments of order greater than two.
+Here the observation tables may have zeros and the restriction can
+change the answer.
+
+For dense selection see~\cite[Theorem~1]{miolane}. For sparse block
+models see~\cite[after (1.52), preprint]{dm0} and the representation
+assuming convergence in~\cite[Theorem~1.1]{dm}. For a related
+obstruction see~\cite[Proposition~7.1]{dm}.
+There edges carry information. In~\cite{selection} we treat counts as
+observations. Here we may expose new partners without changing the prior,
+but each match uses capacity in a prescribed pool. We adapt the ordered
+comparisons and centered test of~\cite{selection} to this constraint.
+
+Our one-pool paper~\cite{ldpc} proves the parity formula for
+binary-input symmetric channels directly. Its formal archive also gives a second
+proof via the common socket construction. This paper develops the
+general argument independently for several pools and arbitrary reports.
+
+\smallskip\noindent\emph{Guide to the proof.}
+After an outline we give the coding applications in Section~\ref{sec:codes}.
+Sections~\ref{sec:2}--\ref{sec:4} develop the information order,
+Sections~\ref{sec:5}--\ref{sec:6} prove the lower bound and
+Sections~\ref{sec:7}--\ref{sec:8} the upper bound.
+Section~\ref{sec:9} recovers entropy. Sections~\ref{sec:outputs}
+and~\ref{sec:11} treat general outputs, simplicity and varying profiles.
+
+\clearpage
+\section*{Proof strategy}
+
+In the parity example every bit stays fair even as the entropy per
+bit tends to zero. What can individual beliefs tell us? They let us
+estimate the change in entropy when we add a few observations.
+
+For finite outputs it is convenient to work with the divergence of
+the output law from a product reference. The chain rule writes
+conditional entropy as prior entropy minus the mean divergence with
+the inputs known, plus the output divergence. The first two terms
+have explicit limits. Our task is to bound the last one from both sides.
+
+\subsection*{What is a usable sample of beliefs?}
+Group each copy's factors into a row. Leave some rows unobserved
+but keep their matches. In each pool list the posterior at the
+destination of each vacant position. A variable with two vacant
+sockets appears twice, just as socket sampling in $B$ requires.
+
+There is still a dependence problem. In the parity example, two
+distant bits in the same component determine one another given the
+reports. Revealing one bit breaks that dependence throughout its
+component. In general we disclose the states of a small random sample of variable batches.
+Section~\ref{sec:5} shows that a bounded sample of vacant positions
+can then be treated as independent draws from the lists for the
+averaged tests we need. The lists themselves can remain random.
+
+\subsection*{Why every fixed point gives a lower bound}
+A fixed law can be unstable or disappear when we change the
+observations. How can we use its value in a comparison?
+
+Delete one observed row. In a second comparison fill a vacant row
+with separate one-input tests. Deletion makes the update less
+informative and the tests make it more informative. In either
+direction Lemma~\ref{thm:ascent} gives a fixed law for the changed
+problem whose value is at least that of the old trial evaluated
+there. This avoids tracking a branch of solutions.
+
+To compare both changes on the graph, begin with the observed row
+removed. Restore it alone, then compare with restoring it together
+with the tests. Both increments use the same posterior lists.
+Lemma~\ref{thm:moves} chooses the tests from their mean by changing
+one input law at a time. They can thus be chosen before the matching
+or the data are drawn. Near the supremum of the penalized excess,
+one change frees a row and the other consumes one. The vacancy
+penalty enters only through its second difference.
+Proposition~\ref{thm:lower} rules out a positive limiting excess
+per batch.
+
+\subsection*{Why the upper bound only sees fixed points}
+Inserting one batch changes a bounded number of matches. Its gain
+depends on a random list $\mu$. Theorem~\ref{thm:gap} warns against
+maximizing over all lists. Instead, for position $i$ and continuous
+$f$ on the simplex put
+\[
+  m_f=\int f\,d\mu_i,\qquad
+  \Delta=\int f\,dB(\mu)_i-m_f,\qquad
+  \psi(p)=\Delta\bigl(f(p)-m_f\bigr).
+\]
+Its mean under $\mu_i$ is zero. Its mean under the updated law is
+$\Delta^2$. Compactness gives a finite family of such tests detecting
+every trial whose predicted gain exceeds the best fixed value by
+a prescribed margin. The comparison persists near full occupancy.
+
+In the independent calculation we sample a socket in the chosen
+pool on the inserted batch. Conditional on vacancy, its posterior
+has the updated law at the current occupancy. Lemma~\ref{thm:stable}
+moves the centering to the enlarged list. Lemma~\ref{thm:step}
+restores uniform matching and extends the disclosures from the old
+batches to the whole graph. Now the test sums to zero over the list,
+so exchangeability gives zero expected contribution from the new
+batch. We sum the resulting bounds with a positive reserve of vacant
+rows and then let its fraction tend to zero.
+
+\clearpage
+\section{Protograph and multi-edge-type codes}\label{sec:codes}
+For a low-density parity-check (LDPC) code the protograph specifies
+which bit types each check sees. A lift matches copies along each
+base edge separately~\cite{thorpe}.
+In the multi-edge-type (MET) ensemble of Richardson and
+Urbanke~\cite{met,ru}, sockets with the same edge type may instead
+be matched together. Both give density evolution with one message
+law per edge type. The following formula specifies which solution
+gives the entropy of the graph.
+
+Use an arbitrary finite bipartite base multigraph. Give each
+incidence a pool, retaining parallel incidences separately.
+Write $M_e$ for the resulting binary parity-check matrix, counting
+multiplicity modulo two. Send independent fair bits $X$ through
+independent local binary-input channels $W_a$ and give the receiver
+both the outputs $Y^0$ and the syndrome $S=M_eX$. A punctured bit
+has constant output, equivalently an erasure with probability one.
+We call a channel symmetric if a measurable bijection with
+measurable inverse exchanges the two conditional output laws.
+Check degrees of either parity are allowed. In this section we
+work in bits and write $h_2$ for binary entropy.
+
+\subsection{The edge equations}
+Represent an input belief by its bias $z=\Pr(0)-\Pr(1)$. Write
+$\mu_l$ for its law in edge type $l$. Draw the $z_i$ independently
+with laws $\mu_{\ell_i}$. For a subset $S_0$ of the positions
+$I_r$ of check $r$, put
+\[
+ h_{\oplus}(S_0)=\mathbb E\,h_2\left(\frac{1+\prod_{i\in S_0}z_i}{2}\right),
+ \qquad h_{\oplus}(\varnothing)=0 .
+\]
+For an outgoing check message at $i$ take $u_i=\prod_{h\in I_r
+\setminus\{i\}} z_h$. Conditional on the root bit $x$ and these
+draws, the syndrome sign $s$ has distribution
+\begin{equation}\label{eq:parity}
+ \Pr(s\mid x,u_i)=\tfrac12(1+s(-1)^x u_i),\qquad s\in\{-1,1\}.
+\end{equation}
+Given the bit, its sockets receive independent reports $(s,u_i)$,
+each choosing $i$ uniformly in the edge type of that socket. Multiply the likelihoods in \eqref{eq:parity} by
+the local likelihood and normalize, starting from a fair prior. Denote the expected
+posterior entropy by $g_a(\mu)$. For the update $\mathcal T_l$
+choose a variable socket uniformly in type $l$, omit that socket
+and take the law of the resulting bias. These rules also apply to
+continuous observations and to likelihoods that vanish.
+
+\begin{corollary}[Multi-edge-type density evolution]
+\leavevmode\label{cor:met}%
+For a random lift or shared edge types as above, with arbitrary
+binary-input observation channels, the entropy per variable node
+(including punctured nodes) satisfies
+\begin{equation}\label{eq:met}
+\begin{split}
+ \lim_{n\to\infty}\frac{H(X\mid e,Y^0,S)}{nd}
+ &=\max_{\mu=\mathcal T(\mu)}\frac1d
+   \left[\sum_a g_a(\mu)-\sum_r t_r(\mu)\right],\\
+ t_r(\mu)&=\sum_{i\in I_r} h_{\oplus}(I_r\setminus\{i\})
+                  - (k_r-1)h_{\oplus}(I_r).
+\end{split}
+\end{equation}
+A maximizer exists. For binary-input memoryless symmetric (BMS)
+channels this is also the limiting entropy per variable node of a uniform
+codeword in $\ker M_e$ given the matching and its noisy outputs.
+For general channels the same codeword statement holds with a
+uniform independent binary dither added before transmission and
+revealed to the receiver.
+\end{corollary}
+
+\begin{proof}
+Use a deterministic parity report at each factor of
+Theorem~\ref{thm:1}. Conditional independence of the input bits
+given their beliefs gives \eqref{eq:parity}. The other beliefs
+enter that likelihood only through their product. The resulting
+site entropy is $g_a$ and the update is $\mathcal T$, including
+the averaging within edge types.
+
+Given the beliefs, the joint entropy of all input bits falls by
+$h_{\oplus}(I_r)$ on observing the parity, after averaging over beliefs.
+For input $i$ alone the drop is $h_{\oplus}(I_r)-h_{\oplus}(I_r\setminus\{i\})$,
+since knowing that input leaves just the other parity to predict.
+The inputs were conditionally independent before the observation.
+Subtracting the sum of the individual drops from the joint drop
+gives the total correlation $t_r$ in \eqref{eq:met}.
+
+For each matching take a uniform codeword $U$ independently of a
+uniform dither $D$. Then $X=U+D$ is uniform and $S=M_eD$. Given
+$e,D$, the law of $X$ is uniform in the indicated coset and depends
+on $D$ only through $S$. Thus
+\[
+ H(U\mid e,Y^0,D)=H(X\mid e,Y^0,D)=H(X\mid e,Y^0,S).
+\]
+For a BMS channel an invertible measurable output relabeling
+exchanges the two conditional laws. Applying it at the flipped
+coordinates removes the dither without changing conditional entropy.
+\end{proof}
+
+\emph{Relation to coding results.}
+For a single pool, compare the bounds of Montanari~\cite{mont}
+and Kudekar and Macris~\cite{km}. Giurgiu, Macris and
+Urbanke~\cite[Theorems~2, 5 and~7, arXiv v3]{gmu} study coupling
+and decoding curves with even check degree and obtain the exact
+formula in particular for sufficiently large regular degrees
+under their hypotheses.
+With no local information the entropy in bits at fixed matching
+is $nd-\operatorname{rank}_{\mathbb F_2} M_e$. For erased set $E$ the
+posterior entropy is $|E|-\operatorname{rank}_{\mathbb F_2} (M_e|_E)$
+bits, since the compatible words form a translate of the kernel of
+the submatrix on those columns. Average this nullity over $E$ at
+fixed matching. These specializations connect
+the one-pool formula to Lelarge~\cite{lel} and the sparse rank
+theorem of Coja-Oghlan et al.~\cite{rank}. For two edge types,
+Rathi et al.~\cite[Theorem~V.12]{rathi} obtain a conditional
+entropy above the erasure BP threshold under a residual rate
+condition. Corollary~\ref{cor:met} needs no residual rank test.
+
+For the Maxwell construction on the erasure channel see~\cite{mmu},
+and for potential methods see~\cite{kymp,yed}. The domain of the
+optimization matters. In particular, the vector potential threshold
+of Yedla et al.~\cite[Definition~7, arXiv v3]{vec} already minimizes
+over fixed points. Theorem~\ref{thm:gap} explains why replacing
+the message-law domain in \eqref{eq:met} by all trials of the right
+means would be unjustified.
+
+\subsection{AR4JA on the binary erasure channel}\label{sec:ar4ja}
+For the rate-$1/2$ AR4JA protograph, Lentmaier et al.~\cite[Example~3,
+(12)]{lfzc} report a belief-propagation threshold near $0.4387$.
+Mitchell, Lentmaier and Costello call this base graph ARJA and
+report a limiting iterative threshold of $0.4996$ for a spatially
+coupled sequence~\cite[Fig.~2(a) and Table~IV, preprint]{mlc}.
+Here we bound the maximum a posteriori (MAP) \emph{entropy}
+threshold of independent lifts of the uncoupled graph.
+\[
+ M_{\rm base}=\begin{pmatrix}
+ 1&2&0&0&0\\
+ 0&3&1&1&1\\
+ 0&1&2&1&2
+ \end{pmatrix},
+ \qquad 0.4997307252<\epsilon_{\rm MAP}<0.4997307253 .
+\]
+Column two is punctured, so $(p_a)=(\epsilon,1,\epsilon,\epsilon,\epsilon)$.
+Use 15 independent uniform permutations. For an edge $i$ in the
+bit list $E_a$ and check list $I_r$, the check and bit erasure
+probabilities satisfy
+\[
+ y_i=1-\prod_{j\in I_r\setminus\{i\}}(1-x_j),\qquad
+ x_i=(T_\epsilon x)_i=p_a\prod_{j\in E_a\setminus\{i\}}y_j .
+\]
+Let $D_r$ count independent erasures with probabilities $(x_i)_{i\in I_r}$.
+In bits per base copy,
+\[
+ F(\epsilon)=\max_{x=T_\epsilon x}\mathcal G_\epsilon(x),\qquad
+ \mathcal G_\epsilon(x)=\sum_a p_a\prod_{i\in E_a}y_i
+                      -\sum_r\Pr(D_r\ge2).
+\]
+Here $h_{\oplus}(S_0)$ is the probability of at least one erasure in $S_0$, giving the
+check cost in \eqref{eq:met}. The limiting entropy per transmitted bit
+is $F/4$ and $\epsilon_{\rm MAP}=\inf\{\epsilon:F(\epsilon)>0\}$.
+
+\emph{Why erasure messages suffice.}
+Even with bits revealed and checks omitted, the posterior is uniform
+on an affine binary space. Thus every empirical bias is $0$ or $\pm1$.
+Restrict the compact set in Lemma~\ref{thm:witness} to laws on these
+three values, allowing all means, and $C_\ast$ to their fixed points.
+The finite subcover and Lemma~\ref{thm:step} give this upper bound.
+Fixed laws have equal masses at $\pm1$ by the fair prior, leaving
+the displayed recursion. Every fixed point gives a lower bound.
+
+\emph{Certifying the threshold.}
+At the decoding solution only the leaf message $x_1=\epsilon$
+can be nonzero, and $\mathcal G_\epsilon=0$. At any other fixed point $u=\max_{i\ne1}x_i$
+is at least $1/125$. Indeed checks two and three send at most $5u$.
+Every message from a bit of degree at least three uses at least two
+such factors, hence is at most $25u^2$. The degree-two bit then sends
+at most $125u^2$, giving $u\le125u^2$.
+
+At the lower endpoint start with $[0,1]^{15}$. By monotonicity we
+can intersect each box $[l,r]$ with $[T_\epsilon l,T_\epsilon r]$
+without losing fixed points. Both sums increase, so the site sum at
+$r$ minus the check sum at $l$ bounds $\mathcal G_\epsilon$ above.
+Use units of $10^{-15}$, rounding each check message, bit
+message, site term and check cost down for a lower bound and up
+for an upper bound. Evaluate each product exactly
+on its grid inputs before rounding the resulting message or term.
+For each box repeat the intersection 14 times, stopping immediately
+on emptiness. Then discard it if $125\max_{i\ne1}r_i<1$, or if the
+upper site sum is strictly below the lower check sum. Otherwise
+split the first widest coordinate in row-major edge order at its
+midpoint rounded down. Include the common face in both children.
+This gives 466 splits, 419 empty boxes, one decoding box and 47
+strictly negative bounds. By compactness on
+$u\ge1/125$ this exclusion persists for slightly larger $\epsilon$.
+
+At the upper endpoint, set $l_i=0.48$ on transmitted bits and
+$0.85,0.80,0.80$ by check on the punctured bit. The inequality
+$T_\epsilon l\ge l$ makes $[l,\mathbf1]$ invariant. Iterating from
+$l$ therefore increases to a fixed point. At each step check $l\le T_\epsilon l\le T_\epsilon r\le r$
+with outward rounding, then replace both corners by these rounded
+images. After 120 steps the site
+sum at the lower iterate minus the check sum at the upper iterate
+gives a lower bound of $195295\cdot10^{-15}$ bits per copy.
+Finally, coupling the four transmitted bits per copy makes $F$
+nondecreasing and $4$-Lipschitz, since each extra erasure costs at
+most one bit. This gives the strict bracket.
+The independent formal certificate reduces parallel-edge orbits,
+uses 100 terminal boxes at $0.499730725201$ and a positive witness
+at $0.499730725299$. Monotonicity transfers the interior bounds to
+the stated interval.
+
+\subsection{Domains of optimization and symmetry}\label{sec:distinctions}
+\emph{Which Bethe optimization?}
+For the zero-syndrome lift in Theorem~\ref{thm:gap} the local marginal polytope forces a
+common Bernoulli marginal of entropy $h$ at both ends and a diagonal
+belief of entropy $h$ at each check. Its Bethe entropy per base copy
+is $3h-4h=-h$, with maximum zero. Equivalently, the mean number
+of satisfying words in an $n$-lift is
+$\sum_{j=0}^n\binom nj^{-1}\to2$. Two sets of $j$ ones
+can be chosen in $\binom nj^2$ ways and must correspond under three
+independent permutations, each with probability $1/\binom nj$.
+The interior terms vanish in sum by separating $j=1,n-1$ and
+bounding the others by $1/\binom n2$ each. This agrees with
+Vontobel's cover average before taking logarithms~\cite[Definition~32
+and Theorem~33, arXiv v2]{von}. The half-bit gain concerns laws of
+messages in the observed matching problem.
+
+
+\begin{remark}[One edge type versus several]
+For one pool of binary parity checks and BMS observations, the
+fixed-point maximum of Theorem~\ref{thm:1} equals the unrestricted
+maximum over a single common law in~\cite[Theorem~1 and
+Proposition~7]{ldpc}. Indeed, for a common law $\mu$ on $[-1,1]$,
+write $b_j$ for the entropy of the parity of $j$ independent
+inputs given their biases. In \eqref{eq:met} the cost of a
+degree-$j$ check is $jb_{j-1}-(j-1)b_j$ for $j>0$, and zero
+otherwise. The owner of the omitted bit socket is sampled proportionally to
+degree, giving exactly the one-pool update. This identification
+allows different BMS channels and isolated bits. With no sockets
+only the local entropies remain. The reason is already visible for erasure
+messages. If a bit is known with probability $u$, a degree-$j$ parity
+is known with probability $u^j$, a convex function.
+The full binary entropy expansion gives the same powers of each
+even moment. With two edge types the degree-two term becomes
+$uv$. Its tangent at $(1,0)$ takes the value one at $(0,1)$,
+where the product vanishes. The supporting inequality can therefore
+fail. Indeed, take all bits punctured in the protograph of
+Theorem~\ref{thm:gap}. Even with a separate permutation per
+incidence, unrestricted maximization in \eqref{eq:met} then gives
+$1/2$ bit per variable in place of zero.
+\end{remark}
+
+\noindent\emph{Public syndrome versus zero syndrome.}
+A channel can distinguish cosets. Consider a single pair of fair
+bits and one parity. Send zero to zero and one to a fair output bit
+at each site. At even parity only output $00$ leaves uncertainty,
+giving $\tfrac58 h_2(1/5)$ bits. At odd parity the mean is $1/2$
+bit. A lift of this pair just permutes disjoint pairs, so the
+difference persists per bit. Thus on asymmetric channels
+\eqref{eq:met} need not give the entropy with the syndrome fixed
+to zero. For density evolution on asymmetric channels see~\cite{wkp}.
+
+\subsection{A punctured bit with two parallel incidences}\label{sec:parallel}
+Take one check meeting a punctured bit $a$ twice and an observed
+bit $b$ once, with a different lift permutation for each incidence.
+Suppose $h=H(b\mid Y_b^0)>0$. The message from $b$ is its local
+posterior and its bias has second moment $\rho<1$. If $u$ is the
+second moment on either incidence of $a$, omitting that incidence
+leaves just the other check message. Its bias, up to sign, is a
+product of the input bias at the omitted position and the bias from $b$.
+Consequently $u=\rho u$ at a fixed point. Both laws at $a$ are
+point masses at zero. Thus $g_a=1$, $g_b=h$ and $t_r=1$.
+Formula~\eqref{eq:met} gives $h/2$ bits per variable.
+
+There is a direct check. Given all $b$ labels, the $n$ syndromes
+specify differences of $a$ labels along a uniform permutation, the
+composition of one lift permutation with the inverse of the other.
+If the permutation has $C$ cycles, this linear map has nullity
+$C$ and the differences have entropy $n-C$ bits. Hence $n-\mathbb E C\le H(S\mid e,Y^0)\le n$, where
+$\mathbb E C=\sum_{j=1}^n1/j$ since the $j$th symbol starts a
+new cycle with probability $1/j$. Subtracting $H(S\mid e,Y^0)$
+from $n(1+h)$ and dividing by $2n$ recovers $h/2$ in the limit.
+
+\section{Output divergence and the one-variable experiment}\label{sec:2}
+We prove Theorem~\ref{thm:1} first with finite output alphabets.
+No strict positivity of the observation probabilities is needed.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Notation & Meaning \\
+\midrule
+$n,d,m,k$ & Copies, variables and factors per batch, sockets per side per batch\\
+$a,r\quad d_a,k_r$ & Variable and factor indices, with their respective degrees\\
+$j,i\quad v(j),w(i)$ & Variable and factor sockets, with their respective owners\\
+$\ell_i,c_l,R_{ij}$ & Pool of $i$, multiplicity of pool $l$, routing probability\\
+$\Delta_Q,\mu_i$ & Probability simplex on $Q$ and a law of beliefs on it\\
+$P_j,B,G_a,T_r$ & Cavity law, update, site entropy and factor dependence cost\\
+$\mathcal H,A,f_n$ & Bethe entropy, known-input cost and mean output divergence per variable\\
+$t,F_a,H_r,J_t,C(t)$ & Occupancy, site and factor divergences, trial value and fixed maximum\\
+$F,H,\mathsf D_i$ & Grouped site and row divergences and the single-input test at $i$\\
+$r_0,N,\delta$ & Vacant rows, disclosure grid length and lower bound on vacancy fraction\\
+$\hat\mu,\mu^j,\bar\mu$ & Empirical cavity list, mean given disclosure count $j$ and grid average\\
+$\Psi_i,\Xi_s,L_t$ & Centered test, payment at variable $s$ and trial insertion gain\\
+$\alpha_a,r_b,c_l$ & In Section~\ref{sec:11}, frequencies of variables, factors and pool sockets per variable\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection*{Normalization}
+Let $Y$ denote the reports. For each channel fix a reference distribution dominating all its conditional laws, written $\rho_a^0$ or $\rho_r$, and let $\rho_{\rm out}$ be their product over the matching. With natural logs define
+\begin{equation}\label{eq:2}
+f_n = \frac{1}{nd}\mathbb{E}_e\operatorname{D}(\operatorname{Law}(Y|e)\| \rho_{\rm out}).
+\end{equation}
+A null channel supplies a deterministic constant. Padding different alphabets with unused symbols of zero reference mass is also allowed if the likelihood ratios remain finite on the support.
+
+Rational proportions are represented by clearing denominators in
+the counts of variables, factors and sockets.
+
+For reference, the required means and routing probabilities are
+\begin{equation}\label{eq:3}
+{\overline{\pi}}_i = \sum_jR_{ij}\pi_{v(j)},\quad R_{ij} = \frac{\mathbf{1}\left\{ \ell_i = \ell_j \right\}}{c_{\ell_i}}.
+\end{equation}
+The recursion accepts arbitrary input laws.
+
+\subsubsection*{From factors to variables}
+Draw $p_i$ independently with laws $\mu_i$. Average each channel over the independent inputs with these probabilities, using the same notation $K_r$ for the multilinear extension. Write
+\begin{equation}\label{eq:4}
+H_r(\mu) = \mathbb{E}\operatorname{D}(K_r\left( \cdot  \mid p \right)\|\rho_r).
+\end{equation}
+Only positions owned by $r$ matter. To make a test $\mathsf D_i(\mu)$ of one label $x$, take $r = w(i)$ and replace $p_i$ by the point mass at $x$. Report the drawn neighboring vectors together with the channel output. The reference reports the same vectors and an independent output of law $\rho_r$. Each use draws new vectors.
+
+At occupancy $0\le t\le1$, socket $j$ gets a null test with
+probability $1-t$ and otherwise gets $\mathsf D_i(\mu)$ with $i$
+drawn according to $R_{ji}$. The choices are independent and
+observed under both laws. Denote the experiment by $Y_j(t,\mu)$.
+
+\subsubsection*{From variables to factors}
+At variable $a$ give $L_a$ and all $Y_j$ with $v(j) = a$, conditionally independent given one label with prior $\pi_a$. Write $F_a(t,\mu)$ for their joint output divergence. For the posterior law $P_j(t,\mu)$ take the variable $v(j)$ and omit just socket $j$, keeping every other socket of its pool. Set
+\begin{equation}\label{eq:5}
+B_t(\mu)_i = \sum_jR_{ij}P_j(t,\mu).
+\end{equation}
+Bayes' rule gives \eqref{eq:3} for this output regardless of the initial means. Uniform socket sampling weights an owner by its number of sockets in the pool.
+
+Independence in this construction is part of the one-variable recursion. We still have to justify using it for a finite graph whose posterior can couple any two variables.
+
+\subsection{The selected value}\label{sec:s4}
+With the preceding definitions put
+\begin{equation}\label{eq:6}
+J_t(\mu) = \frac{1}{d}\left( \sum_aF_a(t,\mu) - t\sum_r(k_r - 1)H_r(\mu) \right),
+\end{equation}
+\begin{equation}\label{eq:7}
+C(t) = \max_{\mu:B_t(\mu) = \mu}J_t(\mu).
+\end{equation}
+
+The maximum exists throughout $[0,1]$. We will prove
+\[
+\lim_{t\uparrow1} C(t)= C(1)=\lim_{n\to\infty} f_n .
+\]
+Lemma~\ref{thm:conversion} converts this divergence formula into Theorem~\ref{thm:1}.
+
+\begin{samepage}
+\begin{corollary}[Mutual information]\label{thm:mi}
+For finite outputs in Theorem~\ref{thm:1} use the notation of \eqref{eq:2}--\eqref{eq:7}.
+Let $U_a \sim \pi_a$ and independently $V_i \sim {\overline{\pi}}_i$ for all factor positions. Put
+\begin{equation}\label{eq:8}
+A = \frac{1}{d}\left( \sum_a\mathbb{E}\operatorname{D}(L_a\left( \cdot |U_a \right)\|\rho_a^0) + \sum_r\mathbb{E}\operatorname{D}(K_r\left( \cdot |V \right)\|\rho_r) \right).
+\end{equation}
+The mutual information conditional on the observed matching satisfies
+\begin{equation}\label{eq:9}
+\lim_{n \rightarrow \infty}\frac{1}{nd}I\left( X;Y \mid e \right) = A - C(1).
+\end{equation}
+In \eqref{eq:9}, $X$ denotes the whole array of hidden labels. We prove the normalization and the sampling error in Section~\ref{sec:9}.
+\end{corollary}
+\end{samepage}
+
+The occupancy $t$ in \eqref{eq:6}--\eqref{eq:7} is a parameter of
+the variational problem. The graph limit is needed only at $t=1$.
+
+\section{One state per batch}\label{sec:3}
+We prove a stronger statement allowing dependence inside each batch. Use a finite state space $S$, a prior $p$ on $S$, a local channel $L$ on $S$, and a channel $W$ on $Q^k$. For every variable socket $j$ specify a map $\phi_j:S \rightarrow Q$. The states $Z_1,\dots,Z_n$ are independent draws from $p$. At factor row $r$ the label supplied to position $i$ is
+\begin{equation}\label{eq:11}
+\phi_j(Z_s)\quad\text{ where }\quad e(r,i) = (s,j).
+\end{equation}
+The map belongs to the \emph{destination}. This matters when two variable sockets of the same pool carry different components of the state.
+
+\subsubsection*{The recursion in this representation}
+For a trial $\mu$ define $H(\mu)$ as in \eqref{eq:4} with $W$ in place of one factor. Let $\mathsf D_i(\mu)$ be the experiment from $W$ with position $i$ distinguished. Write $\mathsf D(\mu)$ for the list. More generally, suppose $E_i$ is any single-label experiment sent from position $i$. At variable socket $j$ choose $i$ with weights $R_{ji}$ and use $E_i$ on $\phi_j(Z)$, independently at every socket, retaining the choices.
+
+Let $F(E)$ be the divergence of $L$ and all received data on a common $Z$. Omit socket $j$ and project the posterior onto $\phi_j(Z)$. Call its law $P_j(E)$. Route these laws back to define ${P(E)}_i = \sum_jR_{ij}P_j(E)$.
+
+\begin{samepage}
+\begin{proposition}[Batch limit]\label{thm:batch}
+For the independent states, channels and public matching of
+\eqref{eq:11}, set $E_i=t\mathsf D_i(\mu)+(1-t)\bot$ with the choice visible.
+Let $B_t(\mu)=P(E)$ and define
+\[
+ J_t(\mu)=F(E)-(k-1)tH(\mu),\qquad C_{\rm batch}(t)=\max_{B_t(\mu)=\mu}J_t(\mu).
+\]
+For every $0\le t\le1$ the maximum is attained. If $\mathcal D_n$
+is the expected output divergence of the full graph conditional
+on the matching, then
+\[
+ \lim_n\mathcal D_n/n=C_{\rm batch}(1)=\lim_{t\uparrow1}C_{\rm batch}(t) .
+\]
+\end{proposition}
+\end{samepage}
+If $k=0$ the update has an empty list of inputs and there is a
+single trial. The local reports and the zero-input rows are
+independent, so $\mathcal D_n/n=F+H=J_1$ by additivity,
+and the value is continuous in $t$. We may take $k>0$ below.
+We prove attainment and the second equality in Section~\ref{sec:4}.
+The two bounds on the graph value occupy Sections~\ref{sec:5}--\ref{sec:8}.
+\subsubsection*{Specialization}
+Use $S = Q^d$ with the product prior, $\phi_j(z) = z_{v(j)}$, $L$ the product of the local channels and $W$ the product of all factor channels on their assigned coordinates. The finite observation model is unchanged. The cancellation in Section~\ref{sec:9} will show that the trial values are exactly $d$ times \eqref{eq:6}.
+
+Until Section~\ref{sec:9} all quantities are per batch or total costs as indicated. We use $H,F,B,J$ for the grouped functions.
+
+\subsection{Likelihoods and posterior tests}\label{sec:s7}
+Represent a channel by the law $\gamma$ of its nonnegative likelihood vector $v$ under its reference. Its coordinates have mean one. For example $v_x(y) = \frac{K(y|x)}{\rho(y)}$ with $y \sim \rho$. Put $s_q(v) = \sum_xq_xv_x$, $\Lambda(s) = s\log s - s + 1$ and define
+\begin{equation}\label{eq:12}
+g_\gamma(q) = \int\Lambda(s_q(v))\gamma(dv),
+\end{equation}
+\begin{equation}\label{eq:13}
+\int f\,\mathrm d T_\gamma(q) = \int s_q(v)f\left( \left( \frac{q_xv_x}{s_q(v)} \right)_x \right)\gamma(dv).
+\end{equation}
+These are the output divergence and the law of the posterior at prior $q$. A zero multiplier contributes zero to \eqref{eq:13}. Indeed the absolute integrand is at most $s_q(v)\left\| f \right\|_{\infty}$. This continuous extension is used for all bounded continuous posterior tests, including the stability estimate in Section~\ref{sec:8}.
+
+\subsubsection*{Products and mixtures}
+Write $\gamma \star \gamma'$ for the law of the coordinatewise product of independent reference vectors, and use sums of laws for randomized channels with visible choices. Conditioning on the first observation gives
+\begin{equation}\label{eq:14}
+g_{\gamma \star \gamma'}(q) = g_\gamma(q) + \int g_{\gamma'}(p)T_\gamma(q)(dp).
+\end{equation}
+To check it, expand the logarithm of the joint predictive likelihood into the logarithm of the first likelihood and the logarithm of the second predictive likelihood at the updated prior. Multiply by their product before integrating. If a factor vanishes both weighted terms are zero. Applying the same conditioning to \eqref{eq:13} gives the posterior after two experiments.
+
+\subsubsection*{Continuity}
+Choose $b \geq 1$ bounding the likelihoods for $L,W$ and any one-use tests. Products of $j$ such channels have bound $b^j$. The simplexes and boxes are compact. All finite products of laws vary continuously for the weak topology, by approximating continuous tests with sums of products. Slicing $W$ amounts to averaging each reference vector multilinearly in the other input vectors. Thus $H$, $\mathsf D$, $P$, $F$, $B$ and $J$ are continuous at fixed multiplicities, even when some likelihoods vanish.
+
+The operations on laws use continuous tests. The graph observations themselves have finite alphabets. This distinction allows arbitrary probability measures on the simplex as trial laws.
+
+\section{Convexity and ascent to a fixed point}\label{sec:4}
+For probability laws $\alpha,\beta$ on a simplex write $\alpha \preccurlyeq \beta$ if every continuous convex function has greater or equal expectation under $\beta$. Compare likelihood laws the same way using continuous functions convex on the nonnegative cone. For a list of laws we require this comparison at every position in one common direction. At a fixed prior this order is closely related to comparison of experiments \cite{blackwell,strassen}. Indeed, averaging a finer posterior conditional on the coarser observation gives the coarse posterior. Given a martingale coupling, one realizes this averaging by first sampling the finer vector, then drawing the label from it and the coarser vector conditionally independently given it.
+
+\begin{samepage}
+\begin{lemma}[Refinement and convexity of the gain difference]\label{thm:gain}
+Refining every input law in convex order increases the update $B_t$
+in that order. For bounded likelihood laws $\gamma\preccurlyeq \gamma'$ the
+function $g_{\gamma'}-g_\gamma$ is convex on the simplex.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{Refinement.}
+The null channel is minimal by Jensen's inequality. Independent products preserve the order because multiplication by a fixed likelihood vector is linear. Applying an experiment to a function of the input also preserves it. By the convexity of the perspective in \eqref{eq:13}, $\gamma \preccurlyeq \gamma'$ implies $T_\gamma(q) \preccurlyeq T_{\gamma'}(q)$. To see this, normalize a convex combination of two unnormalized vectors. Their normalized weights are proportional to their individual masses. Multiply Jensen's inequality by the sum of those masses.
+
+Slicing and averaging $W$ against input laws preserve the order. For fixed values at every other position the sliced likelihood is linear in the remaining probability vector. Successively replace the laws in each position. This also proves monotonicity of the posterior update.
+
+\emph{Gain difference.}
+If $\gamma \preccurlyeq \gamma'$ then $q \mapsto g_{\gamma'}(q) - g_\gamma(q)$ is convex. Fix two priors $p,q$, and $0 < \lambda < 1$. Write $a = s_p(v)$, $c = s_q(v)$, $z = \lambda a + (1 - \lambda)c$. The Jensen gap
+\begin{equation}\label{eq:15}
+\lambda a\log a + (1 - \lambda)c\log c - z\log z
+\end{equation}
+is a convex function of $v$. It equals $z$ times the binary relative entropy of $\left( \lambda\frac{a}{z},(1 - \lambda)\frac{c}{z} \right)$ from $(\lambda,1 - \lambda)$, extended by zero at $z = 0$. Convexity follows from the same perspective argument. Its integral against $\gamma' - \gamma$ is nonnegative, precisely the asserted convexity.
+\end{proof}
+\smallskip\noindent\emph{The sign of the curvature.} Given coarse data $C$, let $U,V$ be independent conditional on $C$, giving additional detail about two inputs to a joint observation $Y$. By the chain rule
+\[
+I\left( Y;U,V \mid C \right) - I\left( Y;U \mid C \right) - I\left( Y;V \mid C \right) = I\left( U;V \mid Y,C \right)
+\]
+since $I\left( U;V \mid C \right) = 0$. At a variable put $Y$ equal to the hidden label. The extra
+reports now satisfy $U\perp V\mid(Y,C)$, since the reports are
+independent given the label and any coarsening is performed
+separately on each report. Indeed, conditioning on the separate
+coarse outputs then preserves the product law. In this case the
+general difference $I(U;V\mid Y,C)-I(U;V\mid C)$ reduces to
+$-I(U;V\mid C)$. Subtracting the information from the corresponding
+known-input cost accounts for the direction of each bound below.
+
+\subsection{Two inequalities and one update}\label{sec:s9}
+Write $\langle\mu,E\rangle=\sum_i\int g_{E_i}\,d\mu_i$ and extend
+bilinearly to differences. Restoring the missing input in each factor
+test gives $\langle\mu,\mathsf D(\mu)\rangle=kH(\mu)$.
+
+\begin{samepage}
+\begin{lemma}[Two supporting inequalities]
+\leavevmode\label{thm:tangent}%
+For two lists of laws comparable in one common direction,
+\begin{equation}\label{eq:16}
+H(\nu) - H(\mu) \geq \langle\nu - \mu,\mathsf D(\mu)\rangle.
+\end{equation}
+For two lists of experiments comparable in one common direction,
+\begin{equation}\label{eq:17}
+F(E') - F(E) \geq \langle P(E),E' - E\rangle.
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{At a factor.}
+Replace input laws successively. At position $i$ the exact increment is the integral against $\nu_i - \mu_i$ of the gain of the slice evaluated at the current hybrid law. Relative to the slice at $\mu$ that gain difference is convex for increasing replacements, by \eqref{eq:15}. Its integral against $\nu_i - \mu_i$ is nonnegative. For decreasing replacements both signs reverse. Summing proves \eqref{eq:16}.
+
+\emph{At a variable.}
+Replace the received experiments one socket at a time. When
+socket $j$ is changed, let $Q_j$ be the omitted posterior law in the experiment with the earlier changes
+already made. The increment is
+\[
+ \sum_i R_{ji}\int(g_{E'_i}-g_{E_i})\,dQ_j.
+\]
+For an increasing change, Lemma~\ref{thm:gain} gives
+$P_j(E)\preccurlyeq Q_j$ and convexity of each integrand. For a
+decreasing change both the order and the sign of the curvature
+reverse. In either case substituting $P_j(E)$ gives a lower bound.
+Summing in $j$ yields \eqref{eq:17}.
+\end{proof}
+\subsubsection*{Ascent along the update}
+Allow auxiliary experiments by setting $E(\mu) = t\mathsf D(\mu) + x$, where $x_i$ has mass and coordinate means $1 - t$ including any null mass. Set $B(\mu) = P\left( E(\mu) \right)$, $J(\mu) = F\left( E(\mu) \right) - (k - 1)tH(\mu)$.
+\begin{samepage}
+\begin{lemma}[Ascent to a fixed law]\label{thm:ascent}
+Fix $0\le t\le1$ and the auxiliary experiments $x$ above.
+If $\mu$ and $B(\mu)$ are comparable, some fixed law has value
+at least $J(\mu)$. The maximum over fixed laws is attained.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Set $\nu=B(\mu)$. By Lemma~\ref{thm:tangent},
+\begin{equation}\label{eq:18}
+J(\nu) - J(\mu) = ta + b' \geq 0,
+\end{equation}
+where $a$ is the slack in \eqref{eq:16} and $b'$ the slack in \eqref{eq:17} at $E(\mu),E(\nu)$. To see the equality expand both slacks, use $P\left( E(\mu) \right) = \nu$ and $\langle\nu,\mathsf D(\nu)\rangle = kH(\nu)$. Thus the two nonnegative terms in \eqref{eq:18} account for the entire gain in one update.
+
+Suppose $\mu \preccurlyeq B(\mu)$. The nonempty compact set
+\[
+\left\{ \nu:\nu \preccurlyeq B(\nu),J(\nu) \geq J(\mu) \right\}
+\]
+is carried into itself by \eqref{eq:18} and the monotonicity in Lemma~\ref{thm:gain}. Maximize the sum over positions of the expected squared norm of the probability vector. Its expectation increases strictly along every strict comparison. Therefore any maximizer is fixed. For $\mu \succcurlyeq B(\mu)$ reverse the order and negate the sum.
+
+To check strictness, for continuous $f$ and $\varepsilon > 0$ take $c \geq 0$ with $f(q) - f(p) \leq \varepsilon + c\left\| {q - p} \right\|^2$ by compactness. The convex function $\max_q\left\lbrack f(q) + c\left( 2p \cdot q - \left\| q \right\|^2 \right) \right\rbrack$ approximates $f(p) + c\left\| p \right\|^2$ to within $\varepsilon$. If the moments tie, apply the order and then repeat with $- f$. All continuous expectations coincide.
+
+Point masses at the routed means give an increasing start by Jensen. The fixed set is nonempty and compact, so $J$ attains its maximum there.
+\end{proof}
+\subsection{Fixed laws give supporting values}\label{sec:s10}
+\begin{samepage}
+\begin{lemma}[Two moves at a fixed law]\label{thm:support}
+Let $\mu$ be any fixed law of the experiment with auxiliary mass
+$x$ and value $J_0$. Replace $s\le t$ units of live mass by null
+reports, or replace $s$ units of available null mass at each
+position by a list $V$ of tests. For $s\ge0$ the respective new
+maxima satisfy
+\begin{equation}\label{eq:19}
+C_{-} \geq J_0 - sH(\mu),\quad C_{+} \geq J_0 + s\langle\mu,V\rangle.
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Freeze $\mu$ while changing the experiments. In the first move
+the updated law lies below $\mu$ and in the second it lies above,
+by Lemma~\ref{thm:gain} and minimality of the null report.
+Lemma~\ref{thm:ascent} bounds the new maximum below by the new
+objective at this same trial. In \eqref{eq:17} the omitted laws
+at the original point are $\mu$. Thus the forward gain is at least
+$s\langle\mu,V\rangle$ and the correction term is unchanged.
+For the backward step the loss from $F$ is at most $skH(\mu)$ while the correction decreases by $(k - 1)sH(\mu)$. The null channel has zero gain. These comparisons work at an arbitrary fixed law, with no stability assumption.
+\end{proof}
+\subsubsection*{Full occupancy}
+Write $C_{\ast}=C_{\rm batch}(1)$ for the grouped maximum at $t = 1$. The upper limit of the grouped maxima as $t \uparrow 1$ is at most $C_{\ast}$ by compactness, since a convergent sequence of fixed pairs has a fixed limit. Freeze any optimizer at one and use \eqref{eq:19} with $s = 1 - t$ for the reverse bound. The factor gain is bounded. This proves convergence of the values without continuing an optimizer through the endpoint.
+
+\section{Sampling and concentration on the finite graph}\label{sec:5}
+A new row can touch several labels that the earlier reports have made
+strongly dependent. Multiplying their posterior marginals could give
+the wrong answer even for a single parity. There are two separate
+issues. First we need a product approximation at a few specified
+vacant sockets. Then we need to compare a nonlinear function of their
+random population with the same function of its mean.
+
+Lemma~\ref{thm:sample} handles sampling by revealing a few states.
+Lemmas~\ref{thm:var} and~\ref{thm:grid} control the fluctuations of
+one posterior statistic at a time. Lemma~\ref{thm:panel} combines
+these estimates into the one-sided comparison needed in
+Section~\ref{sec:6}.
+
+\subsubsection*{Rows and observations}
+Keep all $n$ variable batches and every local observation. Choose a deterministic list $\mathcal R$ of $n$ factor rows. Keep the uniform matching. A row is in exactly one of three states.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Row & Observations given the matched labels & Count \\
+\midrule
+Live & One $W$ on the ordered list & $m_{\rm live}$ \\
+Tests & One channel $V_{ri}$ at each position $i$ & $r_{\rm test}$ \\
+Empty & No data & $r_0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests may vary by row and position. Each is a finite experiment with likelihoods bounded by $b$.
+
+Set $t = \frac{m_{\rm live}}{n}$ and send the following experiments in the comparison problem,
+\begin{equation}\label{eq:20}
+E_i(\mu) = t\mathsf D_i(\mu) + \frac{1}{n}\sum_{r\text{  tests}}V_{ri} + \frac{r_0}{n}\bot.
+\end{equation}
+The same matching pools are used at every row. Each empty row provides a unit of capacity for every position.
+
+\subsubsection*{Temporary disclosures}
+Choose $j$ uniformly from $0,\dots,N - 1$. Reveal $j$ independent uniform variable indices and their full states, drawing indices with replacement. Under the reference use uniform independent states, even for repeated indices. Enlarge $b$ to include $\operatorname{card}S$. Let $G(\mathcal R)$ be the expected \emph{total} output divergence including these disclosures. The extra cost is nonnegative and at most $N\log(\operatorname{card}S)$ by \eqref{eq:14}. We use $hn \leq N \leq n$ at fixed $h > 0$. This use of a few revealed coordinates is related to the pinning method of \cite{pin,ckpz}. We need independence at the destinations of \emph{unused} sockets.
+
+\subsubsection*{The empty population}
+Given the actual data and matching write $q$ for the posterior on all $n$ states. For position $i$ draw uniformly among the $r_0c_{\ell_i}$ empty source sockets of its pool. At its destination $(s,j')$ take the marginal law of $\phi_{j'}(Z_s)$ under $q$. The empirical distribution of these probability vectors is ${\hat{\mu}}_i$. Define the deterministic lists
+\begin{equation}\label{eq:21}
+\mu^j = \mathbb{E}\left\lbrack \hat{\mu} \mid j \right\rbrack,\quad\overline{\mu} = \frac{1}{N}\sum_{j = 0}^{N - 1}\mu^j.
+\end{equation}
+Here the index $j$ in \eqref{eq:21} counts disclosures. We work uniformly with $r_0 \geq \delta n$ for fixed $\delta > 0$ and all allowed test rows.
+
+\subsection{Sampling unused sockets}\label{sec:s12}
+There are two reasons a fixed list of unused sockets might fail to look like independent posterior draws. Their destinations come from a permutation, and the states at those destinations can be dependent under $q$. We handle them separately.
+
+\begin{samepage}
+\begin{lemma}[Sampling unused sockets]\label{thm:sample}
+Fix $h,\delta>0$ and $l\ge1$. Suppose $hn\le N\le n$ and
+$r_0\ge\delta n$. For any $l$ distinct prescribed empty sources we may
+sample instead independently from the empty sources in their respective
+pools. For a test of their joint posterior and the empirical list,
+bounded by $C$, the change in expectation is at most $2Cl^2/r_0$.
+Under independent sampling the expected $\ell_1$ distance from
+the joint posterior of the destination states to the product of its
+marginals is bounded by \eqref{eq:23}, uniformly in the arrangement
+and the prescribed pools.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{Placement.}
+Fix $l$ distinct empty source sockets, with specified pools. Instead draw $l$ empty sources independently, each uniformly in its pool. On distinct draws a pool-preserving permutation of empty sockets carries the original list to these draws. Construct it by placing the images in order, at each step interchanging at most two sockets. No previously placed image moves.
+
+Composing $e$ on the right with this permutation preserves its law, every observation and $\hat{\mu}$.
+It carries the full joint posterior on the chosen destinations to
+that for the permuted list, since no report depends on an empty
+row. Thus the comparison also applies to tests of the joint posterior. The probability of a collision in the new list is at most $\frac{l^2}{r_0}$. This replacement therefore costs at most $2C\frac{l^2}{r_0}$ in expectation for a test bounded in absolute value by $C$.
+
+\emph{Disclosure.}
+Fix the matching. Let $q_j$ be the posterior after $j$ disclosures and $|f| \leq 1$ any fixed function of the states. If the next disclosure reports $Z_i$, the conditional increase of $(q_jf)^2$ in expectation is
+\begin{equation}\label{eq:22}
+\sum_{a \in S}\frac{\mathrm{Cov}_{q_j}\left( f,\mathbf{1}\left\{ Z_i = a \right\} \right)^2}{q_j(Z_i = a)}.
+\end{equation}
+Use zero for an impossible event. This follows by conditioning on each answer and subtracting the old mean before squaring. Average over $i$ and telescope. For each $a$, at a uniform stage the expected squared covariance is at most $\frac{1}{N}$.
+
+For $l$ independent uniform indices, split off the last label in a joint cell and repeat. Each split costs at most $\frac{1}{\sqrt{N}}$ in mean absolute error by \eqref{eq:22} with the remaining cell as $f$. Sum over ${\operatorname{card}(S)}^l$ cells. Conditional on a fixed matching, each independent empty draw assigns any owner probability at most $k/(\delta n)$. The density of the whole sampled list relative to independent uniform indices is at most $(k/\delta)^l$ even if some owners repeat. The expected $\ell_1$ distance to the product of the $l$ marginals thus costs at most
+\begin{equation}\label{eq:23}
+\left( \frac{k}{\delta} \right)^l{\operatorname{card}(S)}^l\frac{l}{\sqrt{N}}.
+\end{equation}
+Projecting onto socket labels only reduces this distance.
+
+These estimates include repeated owners. The placement step is
+an identity in distribution after averaging over the matching.
+The disclosure estimate for independent draws holds even at a
+fixed matching, since their indices are then independent of the
+observations.
+\end{proof}
+\subsection{Variance with zero channel probabilities}\label{sec:s13}
+In addition to $j \leq n$ disclosures allow $l \leq n$ auxiliary reports. Each independently picks a uniform source socket and reports its choice. The channel at a selected source is specified in advance by the source and its role, may be null and has likelihood bound $b$. Only its input follows the matching. Thus a transposition of two images cannot change the rule at unrelated sources. At fixed $j,l$ let $Z$ denote the \emph{logarithm} of the predictive likelihood of the whole data relative to the reference, conditional on the matching. Put $b_{\ast} = b^{k + 1}$ so every local report, factor row, disclosure or auxiliary report has multiplier at most $b_{\ast}$.
+\begin{samepage}
+\begin{lemma}[Log likelihood variance]\label{thm:var}
+For every deterministic arrangement, $0\le j,l\le n$ and all the
+auxiliary channels above, the variance over the matching, states
+and observations satisfies
+\begin{equation}\label{eq:24}
+\operatorname{Var}Z \leq nC_{\rm var},\quad C_{\rm var} = 4(2b_{\ast})^2 + (2b_{\ast}(k + 3))^2 + k(16b_{\ast})^2.
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $\mathbf Z$ for the array of true states, $L_e(\mathbf Z)=
+\mathbb E[Z\mid e,\mathbf Z]$ and $\bar L(e)=\mathbb E[Z\mid e]$.
+Twice conditioning gives
+\[
+ \operatorname{Var}Z=
+ \mathbb E\operatorname{Var}(Z\mid e,\mathbf Z)
+ +\mathbb E\operatorname{Var}(L_e(\mathbf Z)\mid e)
+ +\operatorname{Var}\bar L(e).
+\]
+We control the three terms by deleting observations. The key is to
+bound the squared log change under the predictive law, which assigns
+zero mass to impossible outcomes.
+
+\emph{One deletion.}
+At fixed $e$, omit one block and denote the resulting log likelihood
+by $Z^-$. For fixed remaining reports, let $s$ be the predictive
+density of the omitted block relative to its reference $\rho$.
+The density is an average over the posterior given those remaining
+reports. Thus $s\le b_\ast$ and $Z-Z^-=\log s$ almost surely. Under
+the data law, averaging also over the truth,
+\[
+ \mathbb E[(Z-Z^-)^2\mid e,\text{remaining reports}]
+ =\int s\log^2 s\,d\rho\le (2b_\ast)^2 .
+\]
+The integrand is zero at zero, at most $4/\mathrm e^2$ on $(0,1]$,
+and at most $4s^2$ for $s\ge1$. The same estimate holds with
+all sampled indices fixed, since they are independent of the states
+and have the same laws under the reference.
+
+\emph{Observation noise.}
+Given $e,\mathbf Z$, the blocks are independent. Treat a sampled
+index and its answer as one block. The Efron--Stein inequality
+bounds the variance by the sum of mean squared errors of predictors
+omitting one block each. Use $Z^-$ as the corresponding predictor,
+then average over $\mathbf Z$ to apply the deletion estimate.
+There are at most $n+n+j+l\le4n$ blocks. This gives the first term
+of \eqref{eq:24}.
+
+\emph{Random states.}
+At fixed $e$ apply the same inequality to the independent states.
+For state $i$, first fix the list $I$ of sampled indices. Omit
+its local observation, at most $k$ factor rows incident to it,
+and every sampled report hitting it. The expected reduced log
+likelihood given $e,\mathbf Z,I$ depends only on the other states.
+If $H_i(I)$ sampled reports hit $i$, conditional Jensen and the
+triangle inequality over successive deletions bound the $L^2$
+change over $\mathbf Z$ by $2b_\ast(1+k+H_i(I))$. Each estimate
+applies to the current list of reports after earlier deletions.
+Average the reduced predictor over $I$ to obtain $L_{e,-i}$.
+Minkowski's inequality now gives
+\[
+ \|L_e-L_{e,-i}\|_{L^2(\mathbf Z)}
+ \le 2b_\ast(1+k+\mathbb E_I H_i(I))
+ \le 2b_\ast(k+3).
+\]
+Indeed each sampled index hits $i$ with probability $1/n$, since
+the $k$ destinations there form a fraction $1/n$ of the sockets.
+Averaging before squaring accounts for the factor $1/n$ per
+report. Summing the squares gives the second term.
+
+\emph{Random matching.}
+Two matchings differing by one transposition have identical
+reduced experiments after deleting at most two rows and the
+auxiliary reports at the two affected sources. Deleting and
+restoring costs at most $4b_\ast$ in mean per affected block.
+Averaging over the indices bounds the change in $\bar L$ by
+$4b_\ast(2+2l/(nk))\le16b_\ast$. Expose the $nk$ images in
+order. Completions after two possible choices of the next image
+are in bijection by swapping those images. Hence the conditional
+means have range at most $16b_\ast$. Summing the variances of the
+orthogonal martingale increments gives the last term. When $k=0$
+there is no socket sampling or matching variance.
+\end{proof}
+\subsection{Measuring one posterior statistic}\label{sec:s14}
+Fix position $i$ and a single-label channel $V$ of bound $b$. An auxiliary report at a uniform source socket applies $V$ only on empty sockets with pool $\ell_i$ and is otherwise null. After $j$ disclosures its conditional expected divergence and mean are
+\begin{equation}\label{eq:25}
+X_j = \frac{r_0c_{\ell_i}}{nk}\int g_Vd{\hat{\mu}}_i,\quad a_j = \mathbb{E}X_j.
+\end{equation}
+The fraction is at least $\frac{\delta}{k + 1}$. Choose $C$ bounding $\Lambda$ on $\lbrack 0,b_{\ast}\rbrack$. Then $0 \leq a_j \leq C$ and $a_j$ increases with $j$ by convexity of $g_V$.
+
+\begin{samepage}
+\begin{lemma}[Concentration over the disclosure grid]\label{thm:grid}
+For $k>0$, $r_0\ge\delta n$, $hn\le N\le n$ and $1\le l\le n$,
+the statistic of \eqref{eq:25} satisfies
+\begin{equation}\label{eq:27}
+\frac{1}{N}\sum_{j < N}\mathbb{E}|{X_j - a_j}| \leq \frac{2\sqrt{nC_{\rm var}}}{l} + \frac{2lC}{N}.
+\end{equation}
+Consequently the mean absolute deviation of
+$\int g_V\,d\hat\mu_i$ from $\int g_V\,d\mu_i^j$ tends to zero
+after averaging over $j$, uniformly in the position, the arrangement
+and the test of bound $b$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Let $Z^{\rm inc}_j$ be the conditional expected divergence of the next
+$l$ reports given the current observations. They are independent
+given the states and matching, but may be dependent after the
+states are averaged out. By \eqref{eq:14} and Jensen,
+\begin{equation}\label{eq:26}
+Z^{\rm inc}_j \geq lX_j,\quad\mathbb{E}Z^{\rm inc}_j \leq la_{j + l}.
+\end{equation}
+For the upper comparison, giving the state at a uniform variable simulates an auxiliary report. Choose a uniform socket of that variable, invert the matching and apply the prescribed rule. Thus $l$ further disclosures dominate all observations available before any report in the block. The test gain is convex in the posterior, giving the second inequality. Here $a_{j+l}$ is defined by continuing the disclosures if necessary. Only $j$ disclosures are used in applying the variance estimate.
+
+Let $Z_+$ and $Z_-$ be the log likelihoods with and without these
+$l$ reports, using the same data for the common observations.
+Their difference is the log of the joint predictive density of
+the new reports. Its conditional expectation given the matching
+and old data is $Z^{\rm inc}_j$. Contraction of conditional expectation in
+$L^2$ and Lemma~\ref{thm:var} give
+\[
+ \|Z^{\rm inc}_j-\mathbb E Z^{\rm inc}_j\|_2
+ \le \sqrt{\operatorname{Var} Z_+}+\sqrt{\operatorname{Var} Z_-}
+ \le 2\sqrt{nC_{\rm var}}.
+\]
+Use the triangle inequality along $lX_j,Z^{\rm inc}_j,\mathbb E Z^{\rm inc}_j,la_j$.
+The first and last differences have fixed signs by \eqref{eq:26},
+so their mean absolute values both equal $\mathbb E Z^{\rm inc}_j-la_j$.
+Consequently
+\[
+ l\,\mathbb E|X_j-a_j|\le
+ 2\sqrt{nC_{\rm var}}+2l(a_{j+l}-a_j).
+\]
+
+The sum of the differences $a_{j+l}-a_j$ over $j<N$ is at
+most $lC$ by cancellation. Divide by $Nl$ to obtain \eqref{eq:27}.
+Take $l=\lfloor n^{3/4}\rfloor$ and divide out the sampling
+fraction in \eqref{eq:25}, which is bounded below independently
+of $n$.
+\end{proof}
+The repeated reports are used only to estimate \eqref{eq:25}. They consume no actual capacity in the two finite moves. The only perturbation of the graph cost $G(\mathcal R)$ is the short sequence of disclosures.
+\subsection{The cost of a new row}\label{sec:s15}
+\begin{samepage}
+\begin{lemma}[Uniform replacement]\label{thm:panel}
+Fix $h,\delta>0$ and suppose $hn\le N\le n$, $r_0\ge\delta n$.
+Uniformly over arrangements and test rows of bound $b$,
+\begin{equation}\label{eq:28}
+H\left( \overline{\mu} \right) \leq \mathbb{E}H\left( \hat{\mu} \right) + o(1).
+\end{equation}
+For a fixed number of distinct empty sources, let $p$ be the
+joint posterior of their input labels. Conditional on the empirical
+list $\hat\mu$, draw a fresh vector for each input independently from
+its pool law and let $p'$ be their product distribution. Then
+\[
+  \mathbb E f(\hat\mu,p)-\mathbb E f(\hat\mu,p')=o(1)
+\]
+for each continuous test on this compact domain. The estimate is
+uniform over the selected sources and, for predictive divergences,
+over all channels with a common likelihood bound.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{The nonlinear gain.}
+Matching the means of a few statistics need not determine a
+law. We need only detect a rise of at least $\varepsilon$ in $H$.
+On the compact set of pairs $(\alpha,\beta)$ with
+$H(\beta)-H(\alpha)\ge\varepsilon$, replace positions successively
+from $\alpha$ to $\beta$. Some replacement increases $H$. Its
+increment is an average over the other input vectors, so for some
+fixed vectors the resulting channel slice $V$ satisfies
+\[
+ d_{i,V}(\alpha,\beta)=
+ \left|\int g_V\,d\beta_i-\int g_V\,d\alpha_i\right|>0.
+\]
+Each $d_{i,V}$ is continuous. A finite subcover therefore gives a
+list $\mathcal F$ of pairs $(i,V)$ whose sum of discrepancies has a
+positive minimum on this set. Dividing the oscillation of $H$ by
+that minimum gives a constant $c_\varepsilon$ such that everywhere
+\[
+ H(\beta)-H(\alpha)\le
+ \varepsilon+c_\varepsilon\sum_{(i,V)\in\mathcal F}d_{i,V}(\alpha,\beta).
+\]
+If the set is empty the first term suffices. Apply the estimate to
+$\hat\mu,\mu^j$ and average over disclosures. The list depends
+only on $W,\varepsilon$, so Lemma~\ref{thm:grid} bounds the
+averaged excess by $\varepsilon+o(1)$.
+
+The list $\mu^j$ increases in $j$ in convex order by conditioning. For $j\ge1$ put $\omega_j=j^{-1}\sum_{a<j}\mu^a$.
+Then $\omega_j\preccurlyeq\omega_{j+1}\preccurlyeq\mu^j$.
+Apply \eqref{eq:16} at $\omega_{j+1}$ toward both endpoints.
+With weights $j/(j+1)$ and $1/(j+1)$ the two linear terms cancel
+because $\omega_{j+1}$ is their weighted mean. Induction gives
+\[
+H\left( \overline{\mu} \right) \leq \frac{1}{N}\sum_{j < N}H\left( \mu^j \right).
+\]
+Combining the bounds and sending $\varepsilon$ to zero proves \eqref{eq:28}.
+
+\emph{The joint posterior.}
+Use Lemma~\ref{thm:sample} to replace the fixed sources by independent
+ones. For these draws the joint law can first be replaced by the
+product of the corresponding marginals. Indeed the change of a
+continuous test is at most
+$\varepsilon+c_\varepsilon\|p-p_{\rm prod}\|_1$ by compactness, and
+\eqref{eq:23} controls the expectation of the second term.
+Conditional on the data and matching, sampling the marginals this
+way gives precisely the product experiment defining $p'$.
+For a predictive divergence the modulus is uniform. Moving the input
+law by $\eta$ in $\ell_1$ changes a predictive likelihood by at most
+$b\eta$, so a single modulus for $\Lambda$ on $[0,b]$ suffices for
+all allowed channels, regardless of the output alphabet size.
+\end{proof}
+\section{The lower bound by two changes to the observations}\label{sec:6}
+Here the mean list $\bar\mu$ in \eqref{eq:21} allows us to choose
+a deterministic test. The empirical list $\hat\mu$ still enters the
+nonlinear gain of a full row. Combining the two increments below
+leaves one copy of this gain. Lemma~\ref{thm:panel} bounds it
+below by $H(\bar\mu)-o(1)$, which we can compare with the trial $\mu$.
+
+Let $\mathcal R$ contain at least one live row and have $r_0 \geq \delta n$ empty rows. Remove a specified live row to form $\mathcal R_{-}$ and, separately, fill one empty row of $\mathcal R$ with tests $V$ to form $\mathcal R_{+}$. \emph{Use \eqref{eq:21} in $\mathcal R_{-}$ throughout.} In particular the laws need never be compared between $\mathcal R_{-}$ and $\mathcal R$.
+
+\begin{samepage}
+\begin{lemma}[Comparison from a common graph]
+\leavevmode\label{thm:moves}%
+Fix $h,\delta>0$, $hn\le N\le n$. For every arrangement with a live
+row and $r_0\ge\delta n$, and for every trial $\mu$, there is a
+deterministic row of tests $V$ of bound $b$ such that
+\begin{equation}\label{eq:31}
+H(\mu) - \langle\mu,V\rangle \leq 2G(\mathcal R) - G(\mathcal R_{-}) - G(\mathcal R_{+}) + o(1).
+\end{equation}
+Here the error tends to zero uniformly in the arrangement, trial
+and choice of the live and empty rows.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{Two increments.}
+The chain rule \eqref{eq:14} and the two estimates of Lemma~\ref{thm:panel} give
+\begin{equation}\label{eq:29}
+\begin{aligned}
+G(\mathcal R) - G(\mathcal R_{-}) & = \mathbb{E}H\left( \hat{\mu} \right) + o(1), \\
+G(\mathcal R_{+}) - G(\mathcal R_{-}) & = \mathbb{E}H\left( \hat{\mu} \right) + \langle\overline{\mu},V\rangle + o(1).
+\end{aligned}
+\end{equation}
+For the first line take the $k$ sources of the removed row. For the second take also the $k$ sources of the new tests. With independent posterior inputs the observation on the first row and all the tests have product predictive law, so their divergences add. The errors are uniform in the choices of rows and tests.
+
+\emph{Choosing the tests.}
+Let $\mu$ be a trial law of interest for $\mathcal R$. Replace $\overline{\mu}$ by $\mu$, one position at a time. At position $i$ the exact change in $H$ averages
+\[
+\int g_{V_i}d\mu_i - \int g_{V_i}d{\overline{\mu}}_i
+\]
+over the other input vectors of the current list. Choose a deterministic slice maximizing this difference on the product of simplexes. With these choices,
+\begin{equation}\label{eq:30}
+H(\mu) - H\left( \overline{\mu} \right) \leq \langle\mu,V\rangle - \langle\overline{\mu},V\rangle.
+\end{equation}
+The choices may depend on $\mu$ and on the \emph{mean} law, and so are fixed before drawing the matching or the data. Uniformity in Lemma~\ref{thm:panel} permits a different maximizing slice at each size.
+Twice the first increment in \eqref{eq:29} minus the second is
+$\mathbb E H(\hat\mu)-\langle\overline\mu,V\rangle+o(1)$.
+Lemma~\ref{thm:panel} bounds this below by
+$H(\overline\mu)-\langle\overline\mu,V\rangle-o(1)$.
+Now \eqref{eq:30} gives \eqref{eq:31}.
+\end{proof}
+\subsection{A maximum away from the boundary}\label{sec:s17}
+\begin{samepage}
+\begin{proposition}[Lower bound]\label{thm:lower}
+In the batch model, $\liminf_n\mathcal D_n/n\ge C_\ast$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Fix $s,\delta,h > 0$ with $2\delta < 1$, $h < 1$. Choose $C$ bounding $\Lambda$ on $\lbrack 0,b_{\ast}\rbrack$ and $a > 0$ with $a\delta^2 \geq 2C$. For an arrangement $\mathcal R$ and a fixed law $\mu$ of \eqref{eq:20} consider
+\begin{equation}\label{eq:32}
+\begin{aligned}
+E(\mathcal R,\mu) & = nJ(\mu) - G(\mathcal R) - s m_{\rm live} - w(r_0), \\
+w(r) & = \frac{a}{n}\left( \max(2\delta n - r,0) \right)^{2}.
+\end{aligned}
+\end{equation}
+Here $J$ uses \eqref{eq:20}. The site gain is at most $C$ since at most $k + 1$ experiments act on one state. Thus $J \leq 2C$ even for $k = 0$. Positive excess forces $r_0 > \delta n$. For all $r$,
+\begin{equation}\label{eq:33}
+w(r + 1) + w(r - 1) - 2w(r) \leq 2\frac{a}{n}
+\end{equation}
+by the Lipschitz bound on the derivative of the squared positive part.
+
+\emph{No live rows.}
+In that case \eqref{eq:20} is independent of $\mu$. Given $e$, the observations decompose over variables. For a fixed variable its $k$ preimages give tests sampled without replacement within each pool. Replacing them by independent draws costs at most $2C\frac{k^2}{n}$ per variable by the placement argument. Their independent mixture is exactly \eqref{eq:20} and gives value $F = J$. Disclosures only increase $G$. Thus $nJ - G \leq ns$ for all large $n$.
+
+\emph{A positive number of live rows.}
+Take the supremum over all arrangements of size $n$, all allowed
+test channels and all corresponding fixed laws. The upper bound on $J$ makes the supremum finite. If it exceeds $ns$, take a pair with excess still above $ns$ and within $\eta$ of the supremum. Choose $0 < \eta < \frac{s}{4}$. Both moves are possible. Lemma~\ref{thm:moves} chooses the tests
+before the graph is drawn, and Lemma~\ref{thm:support} supplies
+one fixed law at each changed arrangement. Use \eqref{eq:19} with step $\frac{1}{n}$ and the tests of \eqref{eq:31}. The two new excesses are at most the old one plus $\eta$. The live-row penalty decreases by $s$ in the first
+move and is unchanged in the second. The empty-row counts change
+by $+1$ and $-1$, so by \eqref{eq:33} their combined penalty
+increases by at most $2a/n$. Adding the two comparisons gives
+\[
+s \leq H(\mu) - \langle\mu,V\rangle - 2G(\mathcal R) + G(\mathcal R_{-}) + G(\mathcal R_{+}) + 2\frac{a}{n} + 2\eta.
+\]
+By \eqref{eq:31} the right side is at most $2\frac{a}{n} + 3\eta$ eventually, a contradiction.
+
+Take $\left\lceil {2\delta n} \right\rceil$ empty rows, all others live. The penalty is zero, so $nJ \leq G + 2ns$. Discarding the disclosures
+reduces divergence by at most $N\log|S|$, and filling all vacant
+rows then increases it weakly. Thus $G(\mathcal R)\le
+\mathcal D_n+N\log|S|$. With $N=\lceil hn\rceil$, take the best fixed law of this
+arrangement, divide by $n$ and let $n$ grow. For $t_n=1-\lceil
+2\delta n\rceil/n$ the first move of Lemma~\ref{thm:support}
+gives $C_{\rm batch}(t_n)\ge C_\ast-(1-t_n)H(\mu_\ast)$ at any
+full optimizer $\mu_\ast$. Thus
+$\liminf_n\mathcal D_n/n\ge C_\ast-2\delta H(\mu_\ast)-2s-h\log|S|$.
+Let $s,h,\delta$ decrease to zero.
+\end{proof}
+
+\section{A centered test for the upper bound}\label{sec:7}
+The centered test in~\cite{selection} compares a list of beliefs
+with its update. Here we also track
+which sockets are vacant. Three lists play different roles. The trial
+$\mu$ in Lemma~\ref{thm:witness} is arbitrary. In the product calculation
+we substitute the empirical list of the common base, holding it fixed
+while drawing the new inputs. To use exchangeability we must instead
+center on the actual enlarged list. Lemma~\ref{thm:stable} controls
+the cost of this change.
+
+We use the size increment of the Aizenman--Sims--Starr method \cite{ass,coja}. A new variable socket has an unused preimage with probability $1-t$. It is on this event that we see the posterior omitting its own observation. We retain this factor in the comparison until we have a positive lower bound on $1-t$ throughout the size interval.
+
+For the rest of the finite comparison there are no test rows. Use
+\[
+E_t(\mu) = t\mathsf D(\mu) + (1 - t)\bot,\quad B_t(\mu) = P\left( E_t(\mu) \right).
+\]
+Write $C_{\ast}$ for the grouped maximum at full occupancy. The insertion calculation will produce the function
+\begin{equation}\label{eq:34}
+L_t(\mu) = F\left( E_t(\mu) \right) + (1 - kt)H(\mu) = J_t(\mu) + (1 - t)H(\mu).
+\end{equation}
+At $t = 1$ its value is bounded by $C_{\ast}$ on fixed laws. We need an inequality on \emph{all} lists, including those with incorrect means.
+
+\subsubsection*{A fixed-point error as an observable}
+\begin{samepage}
+\begin{lemma}[One centered test near full occupancy]\label{thm:witness}
+For every $\varepsilon>0$ there is an $\eta>0$ and a single family
+of bounded continuous functions $\Psi_i$ such that
+$\int\Psi_i(\mu,p)\,\mu_i(dp)=0$ for every $i,\mu$ and, for all
+lists $\mu$ and $1-\eta\le t\le1$,
+\begin{equation}\label{eq:35}
+L_t(\mu) \leq C_{\ast} + \varepsilon + \sum_i\int\Psi_i(\mu,p)\left( B_t(\mu) \right)_i(dp).
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For continuous $f$ on the simplex and position $i$ let
+\[
+d_{if}(\mu) = \int fd\left( B_1(\mu) \right)_i - \int fd\mu_i.
+\]
+Multiplying $f(p) - \int fd\mu_i$ by this discrepancy gives a test of $(\mu,p)$. Its mean at $\mu_i$ is zero and at $\left( B_1(\mu) \right)_i$ is $d_{if}(\mu)^2$.
+
+Set $\mathcal E_{\varepsilon}=\{\mu:L_1(\mu)\ge C_\ast+\varepsilon/2\}$.
+If it is empty take every test zero. Otherwise it is compact and
+contains no fixed law. Each point has a separating pair $(i,f)$
+and hence an open neighborhood on which $d_{if}^2>0$. Choose a
+finite subcover. The sum of the corresponding squares has minimum
+$\kappa>0$ on $\mathcal E_{\varepsilon}$. Multiply the associated tests by
+$\max_\mu(L_1(\mu)-C_\ast)_+/\kappa$ and group them by position.
+At $t=1$ the bound follows with slack $\varepsilon/2$ everywhere,
+since the sum of update expectations is nonnegative even off
+$\mathcal E_{\varepsilon}$. The difference of $L_t$ and the sum of update
+expectations is jointly continuous on a compact domain. One $\eta$
+therefore suffices for all trials.
+\end{proof}
+\subsubsection*{Evaluation at variable sockets}
+For a law $q$ of one state and a socket $j$ write $q_j$ for its projection under $\phi_j$. Define
+\begin{equation}\label{eq:36}
+U_j(\mu,q) = \sum_iR_{ji}\Psi_i\left( \mu,q_j \right).
+\end{equation}
+The sum of its expectations at the posteriors omitting each corresponding socket is exactly the sum on the right of \eqref{eq:35}, by symmetry of routing.
+
+The tests are chosen before the size comparison. They need no regularity of a maximizing branch.
+\subsection{Conditioning on the new sockets}\label{sec:s19}
+At size $n$ keep $r_0\ge1$ empty rows and $n - r_0 \geq k$ live rows. At size $n + 1$ insert a live row and an independent variable, both numbered zero. The number of empty rows and the disclosure grid stay fixed in this step. Put
+\begin{equation}\label{eq:37}
+t = 1 - \frac{r_0}{n + 1}.
+\end{equation}
+Denote the costs by $G_n,G_{n + 1}$. Choose $k$ distinct old live rows $g_j$ and one old empty row $z$. Deleting the observations at all $g_j$ gives the \emph{base} on $n$ variables, with $r_0 + k$ empty rows.
+
+\begin{samepage}
+\begin{lemma}[Representing an insertion]\label{thm:insert}
+Suppose $r_0\ge1$ and $n-r_0\ge k$. With disclosures restricted to
+old variables, the enlarged matching can be evaluated by the
+following experiment up to $O(1/n)$ in expected total divergence.
+Draw symbols $\rho_j$ independently with probabilities
+\begin{equation}\label{eq:38}
+\mathbb{P}(\rho_j = \bot) = 1 - t,\quad\mathbb{P}(\rho_j = i) = tR_{ji},
+\end{equation}
+and use the representative matching in the table below. The same
+estimate holds for the mean of any uniformly bounded statistic
+invariant under relabeling live rows and permuting unused sources
+within each pool. The constants are independent of $r_0,n,N$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{Conditioning.}
+For each new variable socket $(0,j)$ expose its preimage $w_j$. Given this injection, all completions are uniform. Indeed, postcomposition by permutations of the old destinations acts freely and transitively on the completions. A completion followed by an independent uniform old matching therefore has the required conditional law.
+
+For each $j$ record a symbol $\rho_j$. If the preimage row is empty, record $\bot$. Otherwise record its position $i$. When the live preimage rows are distinct the conditional experiment depends only on these symbols.
+
+\emph{Why the symbols suffice.}
+Two such lists with the same symbols can be aligned by a permutation of the live rows and separate permutations of empty sockets within each pool. The row permutation takes the prescribed distinct live rows to one another and keeps each input position unchanged. The empty permutations need only carry one injection to another. These permutations preserve the joint data up to relabeling reports, and preserve the population at unused sockets. They may involve row zero.
+
+Independent uniform preimages within the specified pools have
+independent uniform row indices and give \eqref{eq:38}. Conditioned
+on injectivity they give exactly the required preimage law. We
+will compare both experiments on the event of distinct rows,
+whose complement has probability at most $k^2/(n+1)$ under
+independent sampling.
+
+\emph{One explicit completion.}
+Take a uniform old matching $e$. For a given list of symbols, route the new preimages to $(g_j,i)$ when $\rho_j = i$ and to $(z,j)$ when $\rho_j = \bot$. All required pools agree. The following table specifies the enlarged matching.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Source & If $\rho_j = \bot$ & If $\rho_j = i$ \\
+\midrule
+New $(0,j)$ & $e(z,j)$ & $e(z,j)$ \\
+Empty $(z,j)$ & $(0,j)$ & $e(g_j,i)$ \\
+Live $(g_j,i)$ & Unchanged & $(0,j)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the middle column $g_j$ is unchanged. The last column moves only
+its position $i$. All unlisted old destinations are retained. The
+disjoint cycles of length two or three give a permutation. As $e$
+varies, each completion occurs once.
+
+\emph{Row collisions.}
+For independent draws let $N_r$ count the preimages in row $r$.
+Counting pairs of draws in the same row gives
+\[
+ \Pr(\text{some row repeats})\le
+ \mathbb E\sum_r\binom{N_r}{2}=\binom{k}{2}/(n+1).
+\]
+A collision of sockets requires a repeated row. It is important
+here that the conditional \emph{total} divergences vary by only
+$O(1)$ as the injection changes, since the total itself can be
+of order $n$. Align two injections by at most $k$ transpositions
+in their pools. This bijects their uniform completions. Each swap
+affects at most two live rows and leaves the old disclosures intact.
+By the deletion estimate of Lemma~\ref{thm:var}, the mean log
+likelihood changes by at most $8b_\ast$ per swap.
+
+Thus the conditional means range over an interval of width at
+most $8kb_\ast$ for the divergence, or twice the uniform bound
+for a test. Write $c_{\rm osc}$ for this width. On noninjections
+extend the conditional mean by its representative value, which
+lies in the same interval. Conditioning the independent draws
+on injectivity costs at most $c_{\rm osc}k^2/(n+1)$. On injections the
+representative differs only on row collisions, with conditional
+probability at most $2k^2/(n+1)$ for large $n$. The total error
+is bounded by $3c_{\rm osc}k^2/(n+1)$.
+\end{proof}
+\subsubsection*{Disclosing only old variables}
+In the enlarged graph replace each disclosure index by a uniform old index if it was zero. Its chance of replacement is $\frac{1}{n + 1}$. The change in expected total divergence is at most $4\operatorname{card}(S)\frac{N}{n + 1}$ by replacing one channel at a time. A bounded test changes in expectation by at most twice its bound times $\frac{N}{n + 1}$.
+
+\section{The upper bound by insertion}\label{sec:8}
+The insertion changes only a bounded number of reports, yet a single
+new report can change the posterior at every old vertex. This matters
+twice. The gain calculation samples the old population, while the
+centering identity holds on the enlarged population. We must justify
+using both in the same inequality.
+
+We first compute the gain and the test for independent draws from
+the common base (Lemma~\ref{thm:change}). To compare with the enlarged
+population, we follow an additional socket that stays vacant
+(Lemma~\ref{thm:stable}). Only after that comparison do we divide by
+the probability of a vacancy and sum the increments
+(Lemma~\ref{thm:step}).
+
+\subsubsection*{The common base}
+Use the common base in Section~\ref{sec:s19}. Let $\mu = \hat{\mu}$ be its \emph{random} list of posterior laws. We now assume $r_0 \geq \delta n$ and $N \geq hn$ for fixed positive $\delta,h$. Use only old disclosures as in the proof of Lemma~\ref{thm:insert}. Both size comparisons involve the $k + 1$ rows $z,g_1,\dots,g_k$, unused at the base. The estimate in Lemma~\ref{thm:panel} applies to their $k(k + 1)$ inputs. All error statements below are in expectation.
+
+\begin{samepage}
+\begin{lemma}[Insertion with independent symbols]\label{thm:change}
+Let $G^{\rm rep}_{n+1}$ denote the cost using the representative
+matching of Lemma~\ref{thm:insert} with disclosures on old variables.
+Uniformly for $r_0\ge\delta n$, $n-r_0\ge k$ and $hn\le N\le n$
+at fixed $\delta,h>0$,
+\[
+ G^{\rm rep}_{n+1}-G_n=\mathbb E L_t(\mu)+o(1).
+\]
+For the posterior comparison use the following product
+experiment. Given the base population $\mu$, draw an independent
+belief from its pool for each old input in the $k+1$ rows. Reveal
+these beliefs, draw conditionally independent labels from them and
+generate the added reports with the same symbol rule. Write
+$q_0^\circ$ for the posterior of the new state in this experiment.
+Then
+\begin{equation}\label{eq:39}
+ \mathbb E^\circ\left[\left.
+   \sum_j\mathbf1_{\{\rho_j=\bot\}} U_j(\mu,q_0^\circ)
+   \,\right|\,\mu\right]
+ =(1-t)\sum_i\int\Psi_i(\mu,p)\,B_t(\mu)_i(dp).
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{A common conditional experiment.}
+Fix the symbol list. Given the base observations and matching,
+let $p_{\rm in}$ be the joint posterior of the labels at the
+$k(k+1)$ sources in the indicated rows. The new state is independent
+with prior $p$. All added reports form a single finite channel
+on these labels and, at the larger size, the new state. Its mean
+log increment is its predictive gain at $p_{\rm in}$ or
+$p\otimes p_{\rm in}$ by \eqref{eq:14}. Let $\gamma$ be the reference law of the added likelihood vector $v$.
+The conditional second moment of the log
+increment at input law $q$ is
+$\int s_q(v)\log^2 s_q(v)\,d\gamma(v)$. The one-deletion estimate
+bounds it by $4b^{2(k+2)}$, since there are at most $k+1$ row
+reports and one local report. The factor $s_q$ makes this bound valid even for impossible reports.
+
+Lemma~\ref{thm:panel} permits replacing $p_{\rm in}$ by the product
+of fresh posterior vectors sampled from $\mu$, in the expected
+gain. At the original size the $k$ restored rows now use disjoint
+sets of independent inputs, so their predictive divergences sum to
+$kH(\mu)$ after averaging those draws.
+
+\emph{Enlarged size.}
+The new variable is independent of the base. It gives a local observation and each restored row $g_j$ contributes in one of two ways.
+\begin{itemize}
+\item If $\rho_j = \bot$, row $g_j$ is unchanged. Its output is independent of the new variable in the product calculation and contributes $H(\mu)$ in expectation.
+\item If $\rho_j = i$, row $g_j$ receives the new label $\phi_j(Z_0)$ at position $i$. Averaging the other inputs gives the experiment $\mathsf D_i(\mu)$ on that label.
+\end{itemize}
+Row zero receives the old inputs at $z$ and contributes $H(\mu)$. The symbols are independent with law \eqref{eq:38}, so the remaining observations on the new variable are exactly the routed experiments $E_t(\mu)$, together with the local observation. Their predictive outputs need not be independent. Their \emph{joint} gain is $F\left( E_t(\mu) \right)$.
+
+After averaging the symbols the change relative to the base is
+\[
+F\left( E_t(\mu) \right) + (1 + k(1 - t))H(\mu).
+\]
+Subtracting the original $kH(\mu)$ gives exactly $L_t(\mu)$ in \eqref{eq:34}.
+
+These gains are conditional on the independent draws from the base
+population and then averaged. In both comparisons the conditional
+chain rule leaves the same base divergence, so it cancels.
+Lemma~\ref{thm:panel} bounds the error uniformly since the number
+of inputs is fixed and only finitely many symbol lists occur.
+
+\emph{Testing the new posterior.}
+In the product experiment, conditional on $\rho_j=\bot$, row $g_j$
+is independent of the new state and its other reports. All other
+symbols retain their product law. The projection of $q_0^\circ$
+to $\phi_j$ therefore has the law omitting socket $j$.
+Multiplying by the probability $1-t$ and routing with \eqref{eq:36}
+proves \eqref{eq:39}.
+\end{proof}
+\subsection{The expected test at the new variable}\label{sec:s22}
+The right side of \eqref{eq:39} is the remainder in \eqref{eq:35}, multiplied by $1 - t$. To use it, define the analogous statistic in the \emph{actual} enlarged graph, with uniform disclosures including its new variable. Write $\nu$ for the population at unused sockets in that graph. For variable $s$ with state posterior $q_s$ let
+\begin{equation}\label{eq:40}
+\Xi_s = \sum_j\mathbf{1}\left\{ e^{- 1}(s,j)\text{  is unused} \right\} U_j\left( \nu,q_s \right).
+\end{equation}
+Here $e$ denotes the enlarged matching. For every realization we have
+\begin{equation}\label{eq:41}
+\sum_s\Xi_s = r_0\sum_i\int\Psi_i(\nu,p)\nu_i(dp) = 0.
+\end{equation}
+Indeed every pool with multiplicity $c$ has exactly $r_0c$ unused sockets, each counted with routing weight $\frac{1}{c}$ per position of that pool. Exchangeability of the variables gives $\mathbb{E}\Xi_0 = 0$. Centering at the old population here would destroy the identity. The variable numbered zero becomes exchangeable only after restoring the uniform matching and sampling disclosures among \emph{all} variables.
+
+\begin{samepage}
+\begin{lemma}[Expected test after insertion]\label{thm:stable}
+Fix $\delta,h>0$ and $k>0$. Use the representative matching of
+Lemma~\ref{thm:insert} with disclosures on old variables. Let $\mu$
+be the base population, $\nu$ the enlarged population and $q_0$
+the enlarged posterior of the new state. For any continuous test $U$ of a trial and a state posterior,
+\[
+ \left|\mathbb E^{[\rho]} U(\nu,q_0)-
+       \mathbb E^{\circ,[\rho]} U(\mu,q_0^\circ)\right|=o(1)
+\]
+uniformly over admissible symbol lists $\rho$, $r_0\ge\delta n$,
+$n-r_0\ge k$ and $hn\le N\le n$. Both expectations condition on the
+given list. The second uses the product experiment of
+Lemma~\ref{thm:change}.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{What a retained socket sees.}
+Outside $z,g_1,\ldots,g_k$ every old empty source keeps its
+destination. Its posterior may still change. Fix such a source
+$b'$ and add it as one extra input to the list used in
+Lemma~\ref{thm:change}. Write $p_{b'}$ for its original marginal,
+$w_y$ for the unnormalized joint masses of its label and the new
+reports $y$, and $s_y=\sum_x w_y(x)$. The expected change in
+its marginal, given the matching and the base data, is
+\[
+ \sum_{y:s_y>0}s_y\,\|w_y/s_y-p_{b'}\|_1
+   =\sum_y\|w_y-s_yp_{b'}\|_1 .
+\]
+The right side is a continuous test of the joint input law,
+including at zero masses. In the product calculation it is zero.
+Indeed the added reports use only the other inputs and the
+independent new state. By Lemma~\ref{thm:panel} the expected
+change is $o(1)$ uniformly in $b'$ and the finitely many lists
+$\rho$. This reasoning allows a retained destination to share
+an owner with one of the inputs.
+
+\emph{Coupling the populations.}
+In pool $l$ the old and new lists have $(r_0+k)c_l$ and $r_0c_l$
+entries. At each of the $(r_0-1)c_l$ retained sources, match
+mass $1/((r_0+k)c_l)$ of the old marginal to the new marginal
+at that same source. The unmatched mass on each side is
+$(k+1)/(r_0+k)$, which can be coupled at cost at most two per
+unit in $\ell_1$. Thus for position $i$ of pool $l$ the
+$1$-Wasserstein distance satisfies
+\[
+ W_1(\mu_i,\nu_i)\le
+ \frac{2(k+1)}{r_0+k}+
+ \frac{\sum_{b'\ {\rm retained\ in}\ l}
+       \|p_{b'}-p'_{b'}\|_1}{(r_0+k)c_l},
+\]
+where $p'_{b'}$ is the updated marginal. Taking expectations,
+the first term vanishes and the second is $o(1)$ by the preceding
+estimate. The maximum $d_{\rm W}$ over finitely many positions
+therefore tends to zero in mean.
+
+This metric induces weak convergence on the compact trial space.
+Choose a continuity radius $a>0$ for $U$ at tolerance
+$\varepsilon>0$. With the same random $q_0$ in both tests,
+splitting at $d_{\rm W}=a$ gives
+\[
+ |\mathbb E^{[\rho]} U(\nu,q_0)-\mathbb E^{[\rho]} U(\mu,q_0)|
+ \le\varepsilon+2\|U\|_\infty\,\mathbb E^{[\rho]}d_{\rm W}/a .
+\]
+This tends to zero as $n$ grows and then $\varepsilon$ decreases.
+
+\emph{Keeping the new state in the test.}
+It remains to change $q_0$ to its product-experiment counterpart.
+Given the base, let $v_y$ be the vector of joint masses of the new
+state and added report $y$. Each coordinate is linear in
+$p_{\rm in}$. With $a_y=\sum_xv_y(x)$ the conditional average is
+\[
+ \sum_{y:a_y>0} a_y\,U(\mu,v_y/a_y).
+\]
+Each summand extends continuously by zero at $a_y=0$. Thus the entire
+average is a continuous test of $(\mu,p_{\rm in})$. Applying
+Lemma~\ref{thm:panel} gives the second expectation in the statement
+up to $o(1)$. The list $\rho$ ranges over a fixed finite set,
+so this last error is uniform as well.
+\end{proof}
+
+\subsection{Summing the size increments}\label{sec:s23}
+
+\begin{samepage}
+\begin{lemma}[Size increment]\label{thm:step}
+Choose $\varepsilon,\eta,\Psi$ as in Lemma~\ref{thm:witness} and
+let $C'$ bound every $|U_j|$. For $1-\eta\le t\le1$,
+$r_0\ge\delta n$, $n-r_0\ge k$, $hn\le N\le n$ and fixed
+$h,\delta>0$, the costs with uniform disclosures satisfy
+\begin{equation}\label{eq:42}
+(1 - t)(G_{n + 1} - G_n) \leq (1 - t)\left( C_{\ast} + \varepsilon \right) + o(1) + C_{\rm pin}\frac{N}{n + 1},
+\end{equation}
+where $C_{\rm pin}=4|S|+2kC'$ and the error is uniform over this range.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Integrate \eqref{eq:35} at the random base population and multiply
+by $1-t$. Substitution of both conclusions of Lemma~\ref{thm:change}
+gives
+\[
+ (1-t)(G^{\rm rep}_{n+1}-G_n)
+ \le (1-t)(C_\ast+\varepsilon)
+     +\mathbb E^\circ\sum_j\mathbf1_{\{\rho_j=\bot\}}
+           U_j(\mu,q_0^\circ)+o(1).
+\]
+Fix a symbol list and apply Lemma~\ref{thm:stable} to $U_j$ for
+each $j$ with $\rho_j=\bot$. On averaging over lists the sum
+of the new expectations is exactly $\mathbb E_{\rm rep}\Xi_0$
+from \eqref{eq:40}, now centered at the enlarged population.
+The total replacement error is $o(1)$ since $k$ is fixed.
+
+Lemma~\ref{thm:insert}
+returns both quantities to the uniform matching. Its combined
+error is bounded by
+\[
+\frac{3k^3(8b_{\ast} + 2kC')}{n + 1}.
+\]
+Here the two range widths are $8kb_{\ast}$ and $2kC'$.
+Restoring uniform disclosures on all vertices costs at most
+$C_{\rm pin}N/(n+1)$ by the coupling in Section~\ref{sec:s19}.
+Now $\mathbb E \Xi_0=0$ by \eqref{eq:41}. Keeping the factor
+$1-t$ throughout avoids magnifying the error in the centered test.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{thm:batch}]
+Attainment and convergence of the fixed values follow from
+Lemmas~\ref{thm:ascent} and~\ref{thm:support}. Proposition~\ref{thm:lower}
+supplies the lower bound. For the upper bound fix $\varepsilon>0$
+and choose $\eta$ as in Lemma~\ref{thm:witness}.
+Let $n_{\rm end}$ be the final number of batches and $0 < \theta < 1$ fixed and small. Choose $0 < \delta < \eta\frac{\theta}{4}$, then $h > 0$ small. Keep
+\begin{equation}\label{eq:43}
+r_0 = \left\lceil {\delta n_{\rm end}} \right\rceil,\quad N = \left\lceil {hn_{\rm end}} \right\rceil
+\end{equation}
+constant from $n = \left\lceil {\theta n_{\rm end}} \right\rceil$ up to $n_{\rm end}$. Take $h < \frac{\theta}{2}$. For all sufficiently large $n_{\rm end}$, the graph contains the required $k$ live rows, $N \leq n$, and $\delta \leq 1 - t \leq \eta$. Also $\frac{N}{(n + 1)(1 - t)} = \frac{N}{r_0}$.
+
+Divide \eqref{eq:42} by $1 - t$ and sum. The starting divergence is at most a constant times $\left\lceil {\theta n_{\rm end}} \right\rceil$ since every block has bounded gain. The final unperturbed divergence is at most $G_{n_{\rm end}}$ plus the cost of the $r_0$ missing rows. Thus its upper limit per batch is at most
+\[
+C_{\ast} + \varepsilon + C_{\rm start}(\theta + \delta) + C_{\rm pin}\frac{h}{\delta}.
+\]
+Here $C_{\rm start}$ depends only on the channel bounds and $k$. For fixed $\delta,h,\theta$ the uniform error in
+Lemma~\ref{thm:step}, divided by $1-t\ge\delta$, still tends
+uniformly to zero throughout the interval. Its sum divided by $n_{\rm end}$
+therefore vanishes.
+Take $h$ arbitrarily small at fixed $\delta,\theta$, then shrink $\delta,\theta$ and finally $\varepsilon$. Together with Proposition~\ref{thm:lower}, this proves Proposition~\ref{thm:batch}.
+\end{proof}
+Holding a bounded number of unused rows would make \eqref{eq:23} ineffective and division in \eqref{eq:42} uncontrolled. We hold a small \emph{fraction of the final size} in reserve, and take the large-size limit first.
+\section{The site and factor contributions}\label{sec:9}
+\begin{samepage}
+\begin{lemma}[Regrouping]\label{thm:typed}
+Under the product specialization of Section~\ref{sec:3}, the grouped
+update is the typed update on every trial. The grouped objective
+equals $dJ_t$ for all $0\le t\le1$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Use the specialization in Section~\ref{sec:3}. The grouped observation given the matching is exactly a product over all the original local and factor channels, with each factor using its own inputs in their given order. Distinct factors have disjoint \emph{positions} in the row, even when their edges can lead to the same owner. This proves equality of the finite experiments.
+
+\emph{Independent factor outputs.}
+In a trial experiment the inputs at distinct positions are independent. The grouped factor divergence is therefore $H = \sum_rH_r$. A grouped test at position $i$ has one component from the factor $w(i)$ and a list of independent outputs from the other factors. Given the neighboring input vectors, the latter have predictive likelihood constant in the distinguished label. They cannot change its posterior. Their total expected divergence is
+\begin{equation}\label{eq:44}
+h_i = \sum_rH_r - H_{w(i)}.
+\end{equation}
+This holds even when an output has probability zero. The zero terms appear with zero predictive weight.
+
+The remaining incoming experiments and local observations now factorize over variables in the batch. The prior is a product as well. After omitting socket $j$ and projecting to its variable the resulting posterior is exactly $P_j$ of Section~\ref{sec:2}. Thus the grouped and original updates agree at every trial, including off the fixed set.
+
+\emph{Cancellation in the grouped value.}
+The grouped site divergence is
+\[
+\sum_aF_a + t\sum_j\sum_iR_{ji}h_i = \sum_aF_a + t\sum_r(k - k_r)H_r.
+\]
+Each position has total incoming weight one. Subtracting the grouped correction $(k - 1)t\sum_rH_r$ leaves
+\begin{equation}\label{eq:45}
+\sum_aF_a - t\sum_r(k_r - 1)H_r = dJ_t(\mu),
+\end{equation}
+as in \eqref{eq:6}. This counts zero-input factors once as well.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{thm:mi}]
+Proposition~\ref{thm:batch} and Lemma~\ref{thm:typed} give
+$\lim_n f_n=C(1)$ after division by $d$.
+Subtract \eqref{eq:2} from the conditional output divergence with all labels known. This is the chain rule for mutual information. The local part of that conditional divergence per variable equals its term in \eqref{eq:8} exactly. For a row, replace its destinations by independent uniform sockets in their respective pools, then use independent batch states. The probabilities of a repeated socket in the first sampling and a repeated batch in the second are each at most $\frac{k^2}{n}$. Thus the normalized error is at most $4C\frac{k^2}{nd}$ if $C$ bounds the grouped conditional factor divergence. This proves \eqref{eq:9}.
+\end{proof}
+\subsection{The entropy identity}\label{sec:s25}
+Let $G_a(t,\mu)$ be the posterior entropy at site $a$ with
+independent masks of retention probability $t$. Recall the
+conditional total correlation $T_r$ from Section~\ref{sec:1}.
+Before observing $Y_r$ the input labels $V_i$ are independent
+given their probability vectors $p$. Expanding the conditional
+entropies therefore gives, with $V=(V_i)_{w(i)=r}$,
+\begin{equation}\label{eq:46}
+ T_r=I(V;Y_r\mid p)-\sum_{i:w(i)=r}I(V_i;Y_r\mid p).
+\end{equation}
+
+Use batch totals. Let $A_0$ be the local part of $dA$ in
+\eqref{eq:8} and $A_r$ the term for factor $r$.
+
+\begin{samepage}
+\begin{lemma}[Conversion to site and factor entropies]\label{thm:conversion}
+For any trial with the routed means \eqref{eq:3}, the site entropy
+minus the dependence costs satisfies
+\begin{equation}\label{eq:49}
+ \frac{\sum_a G_a(t,\mu)-t\sum_r T_r}{d}
+ =J_t(\mu)+\frac{\sum_a\operatorname{Ent}(\pi_a)-A_0-t\sum_r A_r}{d}.
+\end{equation}
+In particular the two objectives have the same maximizers on the
+fixed-point set at each $t$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $M_i$ for the expected divergence of the output of $\mathsf D_i$
+given its distinguished input, averaged with the routed prior.
+We evaluate the information terms in \eqref{eq:46} by the chain rule.
+
+\emph{At the factor.}
+Condition on the input probabilities. The expected divergence when all labels are known is $A_r$ after averaging the probabilities, by their independent sampling and correct means. When only label $i$ is known the corresponding cost is $M_i$. With none known it is $H_r$. Consequently
+\begin{equation}\label{eq:48}
+T_r = (A_r - H_r) - \sum_{i:w(i) = r}(M_i - H_r).
+\end{equation}
+
+\emph{At the variable.}
+Given its label, a site's reports are independent. In the sum of
+known-input divergences, reversing the sums over receiving sockets
+$j$ and sent positions $i$ replaces the input at $i$ by its routed
+prior. Subtract the predictive divergence to find the information
+at each site. Thus
+\[
+ \sum_aG_a(t,\mu)=\sum_a\operatorname{Ent}(\pi_a)-A_0-t\sum_iM_i+\sum_a F_a .
+\]
+Subtracting $t\sum_rT_r$ cancels every $M_i$. The remaining
+coefficient of $H_r$ is $-t(k_r-1)$, giving \eqref{eq:49}.
+Every fixed law has the required means by Bayes' rule.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1} for finite outputs]
+The finite graph has prior entropy $n\sum_a\operatorname{Ent}(\pi_a)$
+even given the matching. Subtract the information in
+Corollary~\ref{thm:mi} and normalize to get the limiting entropy
+$d^{-1}\sum_a\operatorname{Ent}(\pi_a)-A+C(1)$.
+At $t=1$ every fixed law has the required means, so
+\eqref{eq:49} identifies this value with \eqref{eq:47}. The
+correction is independent of the trial. Hence the same maximizing
+laws work in both formulas, and attainment follows from
+Lemma~\ref{thm:ascent} and regrouping. A separate pool for every
+edge gives the lift statement, since each independent matching is
+then a uniform permutation of $n$ copies.
+\end{proof}
+
+\section{Measurable observations and simple graphs}\label{sec:outputs}
+\subsection{Retaining the fixed-point constraint}
+The difficulty is to keep the fixed-point constraint while refining
+the observations. A fixed point can disappear under quantization.
+We first show that none can appear spuriously in the limit, then
+use the information order to compare values in the other direction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:1} for measurable outputs]
+\emph{One observation.}
+For a channel $W$ with $s$ inputs take
+$\rho=s^{-1}\sum_x W(\cdot\mid x)$ and Radon--Nikodym derivatives
+$L_x=dW(\cdot\mid x)/d\rho$. We may take $L=(L_x)_x$ in $[0,s]^s$
+with $\sum_x L_x=s$ everywhere, changing it on a null set.
+For a factor use the entire ordered tuple as the input.
+Choose nested finite partitions of this box with sup-norm mesh
+$\varepsilon_j\downarrow0$, and report the cell of $L$. Its
+likelihood vector $L^{(j)}$ is the $\rho$-mean of $L$ on that cell.
+Null cells can be discarded. Thus
+$\|L^{(j)}-L\|_\infty\le\varepsilon_j$ almost surely.
+
+Given any input prior $q$, the information in nats is
+\begin{equation}\label{eq:rn}
+ \int\left\{\sum_x q_x\Lambda(L_x)-
+       \Lambda\left(\sum_x q_x L_x\right)\right\}\,d\rho .
+\end{equation}
+Let $\omega$ be a common modulus of continuity of $\Lambda$ from
+zero to the largest input alphabet size. Replacing $L$ by $L^{(j)}$
+changes \eqref{eq:rn} by at most $2\omega(\varepsilon_j)$, uniformly
+in $q$. On the graph, condition on $e$ and all other observations.
+The conditional distribution of the finite input is such a $q$,
+even when some entries are forced. Conditional independence gives
+\eqref{eq:rn} for the extra information about the entire label
+vector. Changing one output at a time therefore changes the
+entropy per variable by at most $2(d+m)\omega(\varepsilon_j)/d$,
+uniformly in $n$.
+
+\smallskip\noindent\emph{Moving trials.}
+Use full occupancy and first group the variables and factors into
+batches as in Section~\ref{sec:3}. Denote the update and the
+divergence objective per batch by $\widehat B,\widehat J$, with
+subscript $j$ for quantized channels. Write $\langle f,\nu\rangle$
+for integration against a law. For every position $i$ and continuous
+test $f$ on the simplex,
+\begin{equation}\label{eq:step-test}
+ \sup_\mu\left|\langle f,\widehat B_j(\mu)_i\rangle-
+                  \langle f,\widehat B(\mu)_i\rangle\right|\to0,
+ \qquad
+ \sup_\mu|\widehat J_j(\mu)-\widehat J(\mu)|\to0 .
+\end{equation}
+To see uniformity, couple each full reference draw with its cell
+and use the same positions and neighboring beliefs in the two
+calculations. Averaging over the other inputs of a factor is a
+convex combination of likelihoods. It does not increase the
+coordinate error. In a product of $r$ terms bounded by $b\ge1$
+the error is at most $rb^{r-1}\varepsilon_j$ by telescoping.
+The number of terms is bounded by the fixed batch, including when
+one incoming report is omitted.
+
+For a vector $v$ of joint likelihoods let $s_q(v)=\sum_x q_xv_x$.
+The test and gain integrands from \eqref{eq:13} and \eqref{eq:12}
+are
+\[
+ s_q(v)\,f\left((q_xv_x)_x/s_q(v)\right)
+ \quad\text{and}\quad \Lambda(s_q(v)).
+\]
+Set the first expression to zero at zero mass. Its absolute value
+is at most $s_q(v)\|f\|_\infty$. Both integrands are thus uniformly
+continuous on the compact range of priors and vectors. This proves
+\eqref{eq:step-test} after integration, including for channels with
+zeros. For each fixed grid the maps are continuous in $\mu$ by
+weak convergence of finite products. Their uniform limits are
+continuous as well. If $\mu^{(j)}\to\mu$, first replace the grid
+by the full channel at $\mu^{(j)}$ using \eqref{eq:step-test},
+then pass to $\mu$ by continuity. In particular
+\[
+ \langle f,\widehat B_j(\mu^{(j)})_i\rangle
+       \longrightarrow \langle f,\widehat B(\mu)_i\rangle .
+\]
+
+\smallskip\noindent\emph{Maxima in both directions.}
+Let $\widehat C_j$ denote the maximum of $\widehat J_j$ on its
+fixed set. Along a subsequence realizing the upper limit take
+maximizers $\mu^{(j)}$ and extract a convergent subsequence by
+compactness. In the last display the left side equals
+$\langle f,\mu^{(j)}_i\rangle$. Since continuous tests separate laws,
+the limit $\mu$ is fixed. The same proof works for \emph{any}
+sequence of fixed laws. In particular every open neighborhood of
+the full fixed set contains all sufficiently fine grid fixed sets.
+Otherwise a sequence outside the neighborhood would have a fixed
+limit outside it. This upper semicontinuity and the value convergence
+give $\limsup_j\widehat C_j\le\max_{\widehat B(\nu)=\nu}\widehat J(\nu)$.
+
+Conversely, fix any $\nu$ on the full fixed set. Taking a conditional
+mean of each likelihood decreases the experiment in convex order
+by Jensen's inequality. This order survives slicing, independent
+products and routing by Lemma~\ref{thm:gain}. Hence
+$\widehat B_j(\nu)\preccurlyeq\widehat B(\nu)=\nu$.
+Lemma~\ref{thm:ascent} now gives
+$\widehat C_j\ge\widehat J_j(\nu)\to\widehat J(\nu)$.
+This proves convergence of the maxima without following a branch
+of fixed points through the grids.
+
+\smallskip\noindent\emph{Separating sites and factors.}
+Write $B^{(j)},J^{(j)}$ for the individual-type formulas
+\eqref{eq:5}--\eqref{eq:6} with the cell observations at $t=1$.
+For \emph{every} trial, Lemma~\ref{thm:typed} gives
+\[
+ \widehat B_j(\mu)=B^{(j)}(\mu),\qquad
+ \widehat J_j(\mu)=dJ^{(j)}(\mu).
+\]
+In fact the outputs of the other factors in a grouped test multiply
+all the distinguished label weights by the same scalar. This scalar
+cancels in the posterior when positive and has zero predictive
+weight otherwise. Omitting a socket therefore gives the same
+projected posterior on its variable. The other outputs contribute
+$h_i$ in \eqref{eq:44}, which cancels as in \eqref{eq:45}.
+The test and product estimates above apply also to the individual
+channels. Passing to the limit at each trial identifies the
+\emph{updates}, so their fixed sets coincide before we maximize.
+
+For a trial with means \eqref{eq:3}, the site entropy $G_a$ uses the
+bounded continuous entropy test of its posterior. Each term of
+$T_r$ uses the entropy of the posterior on a finite input tuple or
+of one of its marginals. The same weighted-test argument gives
+convergence of all these terms, and the known-input costs converge
+by continuity of $\Lambda$. Thus \eqref{eq:49} passes to the limit
+at every such trial, in particular on the common fixed set.
+The finite-grid formula, convergence of its maximum and the
+graph bound following \eqref{eq:rn} give Theorem~\ref{thm:1}.
+\end{proof}
+
+\subsection{Conditioning on simplicity}
+\begin{samepage}
+\begin{corollary}[Concentration and simple incidence graphs]\label{thm:simple}
+For the fixed finite batch of Theorem~\ref{thm:1}, put
+$h_n(e_0)=\operatorname{Ent}(X\mid Y,e=e_0)/(nd)$ for each matching $e_0$.
+Then $h_n$ converges in $L^2$ over the matchings to the right side of
+\eqref{eq:47}. The same conclusion holds conditionally on simplicity,
+meaning that each factor uses distinct variables, even across pools.
+Socket types and input orders are retained.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+\emph{Concentration.}
+Interchanging two partners in one pool affects at most two factor
+reports. Delete both in each experiment. The remaining experiments
+have identical laws, since the labels are independent of the matching.
+Restoring either report at factor $r$ decreases the entropy by at most
+$k_r\log |Q|$ nats. Indeed, given the ordered inputs, that report is
+independent of all remaining data and labels. Thus the unnormalized
+entropy changes by at most $2k\log |Q|$ under a swap, also for
+measurable outputs.
+
+Expose the images in each permutation successively. Interchanging
+two available partners bijects the completions for the two choices,
+so the same bound applies to each of the $nk$ martingale differences.
+Orthogonality gives
+$\operatorname{Var} h_n\le nk(2k\log|Q|)^2/(nd)^2$.
+The mean converges by Theorem~\ref{thm:1}. Conditioning on an event
+of probability bounded away from zero increases the mean squared
+error about this limit by at most the reciprocal of its probability.
+
+\emph{Probability of simplicity.}
+Let $D_n$ count unordered pairs of distinct matches with the same
+two owners. An elementary event specifies both sockets of each match
+and respects their pools. Expand the falling factorial $(D_n)_j$
+over ordered lists of $j$ distinct such events. Incompatible
+assignments have probability zero. For a compatible list with
+$e_l$ distinct matches in pool $l$, its probability is exactly
+$\prod_l(nc_l)_{e_l}^{-1}$, by uniform sampling without replacement.
+
+At fixed $j$ there are only finitely many patterns of types, sockets
+and owner equalities. A pattern with $v$ vertices and $a=\sum_l e_l$
+matches has $O(n^v)$ placements and probability $O(n^{-a})$ per
+placement. A single event has two owners and two matches. For each
+type of event the number of placements is a constant times $n^2$,
+so $\mathbb E D_n$ has a finite limit $\lambda$. For vertex-disjoint
+events, excluding previously used owners changes the product count
+by a relative $O_j(1/n)$. The joint probability likewise differs
+from the product by a relative $O_j(1/n)$ by the falling factorials.
+Their total contribution therefore tends to $\lambda^j$.
+
+A connected component containing distinct events on two vertices
+needs at least three matches. On $v'\ge3$ vertices it needs at least
+$v'-1$ adjacencies, each with multiplicity at least two, hence more
+than $v'$ matches. All other components have at least as many matches
+as vertices. Overlapping lists thus contribute $O_j(1/n)$ in total.
+Bonferroni bounds for $\Pr(D_n=0)$ now tend at each fixed even and
+odd order to the corresponding partial sums of $\exp(-\lambda)$.
+Sending the orders to infinity gives the positive limit $e^{-\lambda}$.
+
+This proves both conclusions, including for Corollary~\ref{cor:met}.
+With one pool, each simple graph of the given labeled degrees admits
+the same number of socket orderings, the product of the degree
+factorials on both sides.
+\end{proof}
+
+\section{Countably many types}\label{sec:11}
+An approximation by repeated finite batches must do two jobs. It
+must preserve the value of the best fixed point, even when that
+point is unstable. It must also permit a comparison of the two graph
+experiments at large finite sizes. For the first job we round so
+that every incoming experiment can only lose information. For the
+second we count the sockets lost in rounding.
+
+Keep finitely many pools and a common finite label set. Each report
+has a finite output alphabet. We impose one bound $b_{\max}\ge1$ on
+likelihood ratios over all types, allowing both output alphabet sizes
+and degrees to be unbounded. Let $\alpha_a$ be the limiting proportion of variables of type $a$ and $r_b$ the number of factors of type $b$ per variable. A variable has $d_{al}$ sockets of pool $l$ and a factor has $m_{bl}$. Write $d_a = \sum_ld_{al}$ and $k_b = \sum_lm_{bl}$. Assume
+\begin{equation}\label{eq:50}
+\begin{aligned}
+ & \sum_a\alpha_a = 1,\quad 0 < c_l = \sum_a\alpha_ad_{al} = \sum_br_bm_{bl}, \\
+ & \sum_a\alpha_a(1 + d_a) + \sum_br_b(1 + k_b) < \infty.
+\end{aligned}
+\end{equation}
+All individual degrees are finite. For profiles $P=(\alpha,r)$ and
+$\widetilde P=(\tilde\alpha,\tilde r)$ on the same type lists put
+\[
+ \|P-\widetilde P\|_*=
+ \sum_a(1+d_a)|\alpha_a-\tilde\alpha_a|
+   +\sum_b(1+k_b)|r_b-\tilde r_b|.
+\]
+A missing type has weight zero. This distance also applies to
+unnormalized counts. For nonnegative profiles, coordinatewise
+convergence together with convergence of the two vertex totals
+and the socket totals implies convergence in this norm. Indeed,
+outside any finite list the weighted mass is the total less a
+finite sum. First choose the list to make the limiting tail
+small, then pass to the limit on the list. Only first moments
+enter, so degree laws of infinite second moment are allowed.
+
+\begin{samepage}
+\begin{theorem}[Countable profiles]\label{thm:profiles}
+Let the deterministic number $n$ of variables tend to infinity.
+Assume a common finite label set, finitely many pools, finite
+output alphabets by type and a uniform likelihood bound $b_{\max}$.
+Each type fixes its ordered sockets, channel, reference and, for
+variables, prior across all sizes. Labels are independent and reports
+are conditionally independent as in Section~\ref{sec:1}.
+Let the variable and factor counts divided by $n$ converge to
+limits $\alpha_a,r_b$ satisfying \eqref{eq:50}, in the corresponding
+weighted norm $\|\cdot\|_*$. Require exact socket balance at every size. Use independent
+uniform matchings within pools, independent of the labels, allowing
+parallel incidences. Then the mean output divergence per variable
+converges to the largest fixed-point value below.
+
+The update uses one law per pool. Each incoming experiment in pool
+$l$ selects a factor position of type $b$ with probability $r_b/c_l$
+per occurrence. A cavity posterior uses type $a$ with probability
+$\alpha_a d_{al}/c_l$ and omits a uniformly chosen socket of that pool.
+The objective is
+\begin{equation}\label{eq:51}
+J(\mu) = \sum_a\alpha_aF_a(\mu) - \sum_br_b(k_b - 1)H_b(\mu).
+\end{equation}
+The mutual information per variable converges to the corresponding
+known-input cost minus this maximum. In \eqref{eq:8} replace the two
+averages by the sums with weights $\alpha_a$ and $r_b$, respectively.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+\emph{Step 1. Passing to limits of fixed laws.}
+Write $B_P$ and $J_P$ for the update and the objective at profile
+$P$. Write $P_j$ for balanced profiles tending to $P$ in the weighted
+norm and $\mu^{(j)}$ for pool laws converging weakly to $\mu$ in
+each pool. We claim that
+\[
+ B_{P_j}(\mu^{(j)})\longrightarrow B_P(\mu),
+ \qquad J_{P_j}(\mu^{(j)})\longrightarrow J_P(\mu).
+\]
+
+First fix a pool $l$. Its socket total per variable converges to
+$c_l>0$. For a finite set $D$ of factor types the probability of
+drawing an incoming position outside $D$ is at most
+\[
+  \frac{2}{c_l}\sum_{b\notin D} k_b r_b^{(j)}
+\]
+for all sufficiently large $j$. The corresponding estimate for a
+variable draw uses $d_a\alpha_a^{(j)}$. Both tails can be made
+arbitrarily small. On the retained factor list, each likelihood
+vector is a continuous function of finitely many independent input
+beliefs, and is bounded by $b_{\max}$. Thus the incoming experiment
+laws converge weakly. For a fixed retained variable the joint likelihood
+uses a finite product of these laws. The weighted posterior test
+in \eqref{eq:13} is continuous even at zero predictive mass. Averaging
+over variable types now proves convergence of the update.
+
+For the objective the site term $F_a$ uses all sockets. The bounds
+\[
+  0\le F_a\le (1+d_a)\log b_{\max},\qquad
+  |(k_b-1)H_b|\le (1+k_b)\log b_{\max}
+\]
+follow by exposing the reports successively. These give precisely
+the tail control required to pass from the fixed types to the full
+sums. They include zero-input factors.
+
+Consequently any subsequential limit of maximizing fixed lists for
+finite approximations is fixed for $P$ and has the limiting value
+along that subsequence. Such limits exist by compactness of the
+finite product of spaces of laws on $\Delta_Q$. Once we construct
+the approximations below, this proves existence of a fixed law for
+$P$. Its fixed set is closed, so $J_P$ attains a maximum $V(P)$,
+and $\limsup_j V(P_j)\le V(P)$. Here a finite repeated batch uses
+the same pool formulation since equal routing rows give equal
+updated laws within a pool.
+
+\par\medskip\noindent\emph{Step 2. Rounding that loses information.}
+Continuity need not supply fixed laws of the finite problems
+approaching a chosen maximizer for $P$. Instead we keep that
+maximizer as a trial. To apply Lemma~\ref{thm:ascent} we arrange
+that every coordinate of its new update lies below the old one
+in convex order.
+
+Choose increasing finite sets of variable and factor types exhausting
+their supports. With integer scale $\mathfrak n$, keep
+$\lfloor\mathfrak n\alpha_a\rfloor$ and $\lfloor\mathfrak n r_b\rfloor$
+copies of the retained types. In every pool prescribe the same
+integer total on the two sides,
+\[
+ C_l=\lfloor\mathfrak n c_l\rfloor+1.
+\]
+Both lists have strictly fewer than $C_l$ sockets in this pool.
+Rounding the denominator up and every numerator down prevents any
+retained occurrence from gaining sampling weight. We fill the two
+deficits differently because a variable also carries a prior.
+
+\subsubsection*{Factor side}
+Add a separate unary factor with null output for each missing socket. Each retained occurrence of type $b$ now has sampling weight $\frac{\left\lfloor {\mathfrak{n}r_b} \right\rfloor}{C_l} \leq \frac{r_b}{c_l}$. At any fixed trial the new incoming channel is a degradation of the original. Indeed retain a channel of the old type with the ratio of these weights as probability. Otherwise replace it by the null report. The choice is independent of the hidden label given the experiment description. The thinning flag may be forgotten after it determines the new channel. On the null part the extra description would be independent of the input.
+
+\subsubsection*{Variable side}
+At pool $l$ put $w_a = \alpha_a\frac{d_{al}}{c_l}$ and $v_a = \left\lfloor {\mathfrak{n}\alpha_a} \right\rfloor\frac{d_{al}}{C_l}$, with $v_a = 0$ outside the retained set. Then $v_a \leq w_a$ and $s = 1 - \sum_av_a > 0$. Add degree-one variables with no local data, each of prior
+\begin{equation}\label{eq:52}
+\pi_l^{\ast} = \frac{1}{s}\sum_a(w_a - v_a)\pi_a.
+\end{equation}
+This keeps the routed prior exact. The added variables have posterior $\pi_l^{\ast}$ when the only socket is omitted.
+
+In the following sums over variable types we omit those with
+$d_{al}=0$, which have zero weight on both sides.
+Write $P_a$ for the original law of the posterior given type $a$
+with a uniformly chosen pool-$l$ socket omitted. For a retained
+type, omit the same socket in the new experiment. Its posterior
+law $P'_a$ satisfies $P'_a\preccurlyeq P_a$, since each other
+incoming report can be degraded independently as above. Also
+$P_a$ has mean $\pi_a$ by the tower property. Thus for every
+continuous convex $f$ on the simplex,
+\[
+ s f(\pi_l^\ast)
+ \le \sum_a(w_a-v_a) f(\pi_a)
+ \le \sum_a(w_a-v_a)P_a(f).
+\]
+Adding the contribution of the retained types gives
+\begin{equation}\label{eq:53}
+ \sum_{a:v_a>0}v_aP'_a(f)+s f(\pi_l^\ast)\le\sum_aw_aP_a(f).
+\end{equation}
+This holds simultaneously in all pools at any fixed trial.
+
+\par\medskip\noindent\emph{Step 3. Convergence of the maxima.}
+For truncation $j$ choose the scale $\mathfrak n$ so large that
+the sum of $1+d_a$ and $1+k_b$ over the retained types, divided by
+$\mathfrak n$, is less than $1/j$. This bounds the weighted loss
+from rounding. For example, with $D_j$ the retained variable list,
+the variable deficit in pool $l$ satisfies
+\[
+ 0<\frac{C_l-\sum_{a\in D_j}d_{al}\lfloor\mathfrak n\alpha_a\rfloor}
+             {\mathfrak n}
+ \le \sum_{a\notin D_j}d_{al}\alpha_a+\frac1j+\frac1{\mathfrak n}.
+\]
+Replacing $d_{al},\alpha_a$ by $m_{bl},r_b$ gives the factor
+estimate. Every new object has weight two in the norm. There are
+finitely many pools, so the total added weight is $o(\mathfrak n)$.
+We may give each new type its own name with limiting weight zero.
+The batch has $\mathfrak n+o(\mathfrak n)$ variables. Dividing by
+this actual number in place of $\mathfrak n$ still gives profiles
+$P_j$ converging to $P$.
+
+Take a maximizing fixed list $\mu^\ast$ for $P$ from Step 1.
+Repeat each pool law at all positions of that pool in the completed
+batch. By \eqref{eq:53},
+$B_{P_j}(\mu^\ast)\preccurlyeq B_P(\mu^\ast)=\mu^\ast$.
+Lemma~\ref{thm:ascent} now gives
+\[
+ V(P_j)\ge J_{P_j}(\mu^\ast)\longrightarrow J_P(\mu^\ast)=V(P).
+\]
+Together with the upper bound in Step 1 this proves convergence of
+the maxima, even if the maximizing law is unstable.
+
+\par\medskip\noindent\emph{Step 4. Comparing the graph experiments.}
+Fix $j$. For a target of $n$ variables with normalized profile
+$P^{[n]}$, repeat the completed batch to obtain a graph with $n'$
+variables, where $|n'-n|$ is at most one batch size.
+Identify as many copies of each common type as possible, including their corresponding socket positions. Let $U_0$ be the sum over unmatched vertices in both graphs of one plus their degree. By construction
+\[
+ U_0/n=\|P^{[n]}-(n'/n)P_j\|_*\longrightarrow\|P-P_j\|_*.
+\]
+Within a pool let $u,v$ be the numbers of common source and destination sockets. Retain the same $\min(u,v)$ on both sides in both graphs, choosing the subsets deterministically. If the pool sizes are $N_1,N_2$, the total number of pairs still to insert is
+\[
+ N_1+N_2-2\min(u,v)\le \sum_{i=1}^2\bigl[(N_i-u)+(N_i-v)\bigr].
+\]
+Summed over pools this costs at most $U_0$.
+
+Draw a shared uniform bijection of these retained lists. Complete it separately in each graph. At each step add a new source and destination, map them to each other, then interchange the new image with a uniform image, including itself. The enlarged bijection specifies the former partner of the new source by its image, and the old source to restore by the preimage of the new destination. If those new sockets are paired, no old source moves. This gives a bijection between an old permutation with one choice of image and an enlarged permutation. Hence the enlarged bijection is uniform, and each step changes at most one pre-existing assignment.
+
+\subsubsection*{Pay only for changed reports}
+Discard all noncommon observations and those of common factors whose inputs disagree. At most a constant times $U_0$ reports are discarded, since every changed old edge can affect only its own factor. The discard list depends only on the two matchings. Common retained inputs have the same priors, and their reports agree as experiments. Hence the remaining joint output laws and references coincide. Each removed report costs at most $\log b_{\max}$ by \eqref{eq:14}. Thus normalized divergences differ by at most
+\[
+C\left( \frac{U_0}{n} + \frac{|{n - n'}|}{n} \right).
+\]
+Here $C$ can be taken independent of $j$, since the report count
+per variable of the approximations stays bounded. Write $f_n$ for
+the mean output divergence per variable of the target. At fixed
+$j$, Section~\ref{sec:s4} gives convergence to $V(P_j)$ for the
+repetitions. Hence
+\[
+ \limsup_n |f_n-V(P)|\le C\|P-P_j\|_*+|V(P_j)-V(P)|.
+\]
+Now let $j$ tend to infinity and use Step 3.
+
+\par\medskip\noindent\emph{Step 5. The known-input cost.}
+Local reports pass to the limit by summation against the variable
+frequencies, with cost at most $\log b_{\max}$ each. For factors,
+first keep a finite list of types. Fix one such type $b$. To
+sample its destinations, draw sockets independently in the required
+pools and condition on no repeated socket. This conditioning costs
+$O_b(1/n)$ in total variation, since each pool has size asymptotic
+to $nc_l$ and the number of draws is fixed.
+
+Distinct sockets can still have the same owner. Let $\Delta_n$
+be the largest variable degree in the target. For each pair of
+independent draws, given the first owner, at most $\Delta_n$
+sockets in the second pool belong to that owner. The chance of
+any owner collision is thus $O_b(\Delta_n/n)$. For every cutoff
+$D$,
+\[
+ \frac{\Delta_n}{n}\le \frac Dn+
+       \frac1n\sum_{v:\,\deg v>D}\deg v.
+\]
+The right side tends to zero on first taking the upper limit in
+$n$ and then letting $D$ grow, by weighted convergence.
+
+When owners are distinct their labels are independent given their
+types. We may therefore draw fresh independent labels at the sampled
+sockets with an error tending to zero. Under independent sampling
+the input in pool $l$ has law tending to
+$\sum_a\alpha_a d_{al}\pi_a/c_l$. This gives the product of the
+routed priors in \eqref{eq:8} for every retained factor. The cost
+of the omitted factors per variable is bounded by their normalized
+count times $\log b_{\max}$. Let the list increase and subtract
+the limit of Step 4 by the divergence chain rule.
+\end{proof}
+
+In particular, writing $A$ for the limiting known-input cost, we obtain
+\[
+ \lim_{n\to\infty}\frac{\operatorname{Ent}(X\mid e,Y)}n
+   =\sum_a\alpha_a\operatorname{Ent}(\pi_a)-A+V(P).
+\]
+Indeed, labels are independent of the matching and of one another,
+and each prior entropy is bounded by $\log|Q|$. Weighted convergence
+therefore gives the prior term, from which we subtract the limiting
+mutual information.
+
+\subsubsection*{Random observed profiles}
+Assume the weighted convergence and growth of the number of variables
+hold in probability. From any subsequence take a further one along
+which both hold almost surely. For varying probability spaces one
+can first realize the count arrays on their product, then choose
+summable failure probabilities at tolerances tending to zero. Conditional on the counts use the same uniform matchings and independent-label experiment. Applying the deterministic limit on each such path yields convergence in probability of the conditional values. Entropy and mutual information per variable are bounded by $\log |Q|$, so their expectations converge too. For prescribed-reference divergence it suffices to require uniform integrability of the total report count per variable. This distinction matters. With probability $1/n$ add $n^2$ deterministic zero-input reports with a fair binary reference. They leave the profile limit in probability unchanged but add $\log 2$ to the expected divergence per variable.
+
+\section{Scope and open questions}\label{sec:questions}
+The matching is independent of the labels. The results select the
+limiting value and leave open the behavior of empirical posterior
+laws and convergence of the message iteration. For varying profiles,
+Theorem~\ref{thm:profiles} concerns multigraphs with finite outputs
+and a uniform likelihood bound. The measurable-output and simplicity
+results here concern repetitions of a fixed batch. The reduction to
+a prescribed syndrome in Corollary~\ref{cor:met} uses binary symmetry.
+
+\smallskip\noindent
+\emph{Which edge types can be optimized freely?}
+The half-bit gap already occurs in a lift of a small base graph.
+Can one characterize the protographs for which unrestricted
+maximization is valid for every symmetric channel? A related
+question is whether grouping particular edge types can restore
+the supporting inequality without changing the predicted entropy.
+
+\smallskip\noindent\emph{Beyond binary syndromes.}
+Theorem~\ref{thm:1} already allows ordered products in any finite
+group. Take the group as $Q$ and the point mass at the
+product in socket order as the factor channel. This gives a
+public report. For which nonbinary constraints, including noncommuting
+products, can one pass from a random public syndrome to a prescribed
+fiber? Such a result would need a replacement for the output
+relabeling in Corollary~\ref{cor:met}.
+
+\smallskip\noindent\emph{Unbounded types and alphabets.}
+Can the finite label set be replaced by a general space under a
+finite information cost, using mutual information in place of
+entropy? For countable degree profiles, what replaces the first-moment
+approximation if a vanishing fraction of vertices carries a positive
+fraction of the sockets?
+
+\input{certificate}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini
+(Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2) assisted
+with mathematical review and suggested improvements to the exposition. The author thanks the developers of
+Lean~4~\cite{lean}, Mathlib~\cite{mathlib}, Lean4Lean~\cite{lean4lean}
+and Nanoda~\cite{nanoda}. The author takes full responsibility for
+the content of this manuscript.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript,
+its \LaTeX{} source, the Lean sources, verification records,
+independent checks and file checksums. The endpoint computation
+in Section~\ref{sec:ar4ja} is reproduced by \texttt{checks/ar4ja.py}. No external data are required.
+
+\begin{thebibliography}{99}
+\bibitem{am} E.~Abbe and A.~Montanari, \emph{Conditional random fields, planted constraint satisfaction, and entropy concentration}, Theory Comput. \textbf{11} (2015), no.~17, 413--443, \doi{10.4086/toc.2015.v011a017}, \arxiv{1305.4274}.
+
+\bibitem{ass} M.~Aizenman, R.~Sims and S.~L.~Starr, \emph{Extended variational principle for the Sherrington--Kirkpatrick spin-glass model}, Phys. Rev. B \textbf{68} (2003), 214403, \doi{10.1103/PhysRevB.68.214403}.
+
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \url{https://github.com/ammkrn/nanoda_lib}.
+
+\bibitem{blackwell} D.~Blackwell, \emph{Equivalent comparisons of experiments}, Ann. Math. Statist. \textbf{24} (1953), no.~2, 265--272, \doi{10.1214/aoms/1177729032}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}. In \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}. \url{https://github.com/digama0/lean4lean}.
+
+\bibitem{rank} A.~Coja-Oghlan, A.~A.~Erg\"ur, P.~Gao, S.~Hetterich and M.~Rolvien,
+\emph{The rank of sparse random matrices}, Random Structures Algorithms
+\textbf{62} (2023), no.~1, 68--130, \doi{10.1002/rsa.21085}, \arxiv{1906.05757}.
+
+\bibitem{coja} A.~Coja-Oghlan, M.~Hahn-Klimroth, P.~Loick, N.~M\"uller, K.~Panagiotou and M.~Pasch, \emph{Inference and mutual information on random factor graphs}, STACS, LIPIcs \textbf{187} (2021), 24:1--24:15, \doi{10.4230/LIPIcs.STACS.2021.24}. Full version \arxiv{2007.07494}.
+
+\bibitem{ckpz} A.~Coja-Oghlan, F.~Krzakala, W.~Perkins and L.~Zdeborov\'a, \emph{Information-theoretic thresholds from the cavity method}, Adv. Math. \textbf{333} (2018), 694--795, \doi{10.1016/j.aim.2018.05.029}, \arxiv{1611.00814}.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}. \url{https://github.com/leanprover/lean4}.
+
+\bibitem{dms} A.~Dembo, A.~Montanari and N.~Sun, \emph{Factor models on locally tree-like graphs}, Ann. Probab. \textbf{41} (2013), no.~6, 4162--4213, \doi{10.1214/12-AOP828}, \arxiv{1110.4821}.
+
+\bibitem{dm0} T.~Dominguez and J.-C.~Mourrat, \emph{Mutual information for the sparse stochastic block model}, Ann. Probab. \textbf{52} (2024), no.~2, 434--501, \doi{10.1214/23-AOP1665}, \arxiv{2209.04513}.
+
+\bibitem{dm} T.~Dominguez and J.-C.~Mourrat, \emph{Critical point representation of the mutual information in the sparse stochastic block model}, Ann. Appl. Probab. \textbf{36} (2026), no.~5, 3904--3950, \doi{10.1214/26-AAP2320}, \arxiv{2406.15233}.
+
+\bibitem{selection} A.~S.~Erichsen, \emph{Fixed-point selection for the Bethe free energy in sparse inference}, Zenodo (2026), version 1.0.0, \doi{10.5281/zenodo.25385661}.
+
+\bibitem{ldpc} A.~S.~Erichsen, \emph{The replica formula for irregular LDPC codes on symmetric channels}, Zenodo (2026), version 1.0.0, \doi{10.5281/zenodo.25387521}.
+
+\bibitem{gmu} A.~Giurgiu, N.~Macris and R.~Urbanke, \emph{Spatial coupling as a proof technique and three applications}, IEEE Trans. Inform. Theory \textbf{62} (2016), no.~10, 5281--5295, \doi{10.1109/TIT.2016.2539144}, \arxiv{1301.5676}.
+
+\bibitem{km} S.~Kudekar and N.~Macris, \emph{Sharp bounds for optimal decoding of low-density parity-check codes}, IEEE Trans. Inform. Theory \textbf{55} (2009), no.~10, 4635--4650, \doi{10.1109/TIT.2009.2027523}, \arxiv{0807.3065}.
+
+\bibitem{kymp} S.~Kumar, A.~J.~Young, N.~Macris and H.~D.~Pfister, \emph{Threshold saturation for spatially coupled LDPC and LDGM codes on BMS channels}, IEEE Trans. Inform. Theory \textbf{60} (2014), no.~12, 7389--7415, \doi{10.1109/TIT.2014.2360692}, \arxiv{1309.7543}.
+
+\bibitem{lel} M.~Lelarge, \emph{Bypassing correlation decay for matchings with an application to XORSAT},
+IEEE Inform. Theory Workshop (2013), 1--5, \doi{10.1109/ITW.2013.6691322}.
+
+\bibitem{lfzc} M.~Lentmaier, G.~Fettweis, K.~Sh.~Zigangirov and D.~J.~Costello, Jr., \emph{Approaching capacity with asymptotically regular LDPC codes}, 2009 Information Theory and Applications Workshop, IEEE, 2009, 173--177, \doi{10.1109/ITA.2009.5044941}.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, \emph{Proc. CPP 2020}, ACM (2020), 367--381, \doi{10.1145/3372885.3373824}. \url{https://github.com/leanprover-community/mathlib4}.
+
+\bibitem{mmu} C.~M\'easson, A.~Montanari and R.~Urbanke, \emph{Maxwell construction: the hidden bridge between iterative and maximum a posteriori decoding}, IEEE Trans. Inform. Theory \textbf{54} (2008), no.~12, 5277--5307, \doi{10.1109/TIT.2008.2006466}, \arxiv{cs/0506083}.
+
+\bibitem{miolane} L.~Miolane, \emph{Fundamental limits of low-rank matrix estimation: the non-symmetric case}, preprint (2017), \arxiv{1702.00473}.
+
+\bibitem{mlc} D.~G.~M.~Mitchell, M.~Lentmaier and D.~J.~Costello, Jr., \emph{Spatially coupled LDPC codes constructed from protographs}, IEEE Trans. Inform. Theory \textbf{61} (2015), no.~9, 4866--4889, \doi{10.1109/TIT.2015.2453267}, \arxiv{1407.5366}.
+
+\bibitem{mont} A.~Montanari, \emph{Tight bounds for LDPC and LDGM codes under MAP decoding}, IEEE Trans. Inform. Theory \textbf{51} (2005), no.~9, 3221--3246, \doi{10.1109/TIT.2005.853320}, \arxiv{cs/0407060}.
+
+\bibitem{pin} A.~Montanari, \emph{Estimating random variables from random sparse observations}, Eur. Trans. Telecommun. \textbf{19} (2008), no.~4, 385--403, \doi{10.1002/ett.1289}, \arxiv{0709.0145}.
+
+\bibitem{rathi} V.~Rathi, M.~Andersson, R.~Thobaben, J.~Kliewer and M.~Skoglund, \emph{Performance analysis and design of two edge-type LDPC codes for the BEC wiretap channel}, IEEE Trans. Inform. Theory \textbf{59} (2013), no.~2, 1048--1064, \doi{10.1109/TIT.2012.2219577}, \arxiv{1009.4610}.
+
+\bibitem{met} T.~Richardson and R.~Urbanke, \emph{Multi-edge type LDPC codes}, manuscript, April~20, 2004.
+
+\bibitem{ru} T.~Richardson and R.~Urbanke, \emph{Modern Coding Theory}, Cambridge University Press, Cambridge, 2008, \doi{10.1017/CBO9780511791338}.
+
+\bibitem{strassen} V.~Strassen, \emph{The existence of probability measures with given marginals}, Ann. Math. Statist. \textbf{36} (1965), no.~2, 423--439, \doi{10.1214/aoms/1177700153}.
+
+\bibitem{thorpe} J.~Thorpe, \href{https://ipnpr.jpl.nasa.gov/progress_report/42-154/154C.pdf}{\emph{Low-density parity-check (LDPC) codes constructed from protographs}}, IPN Progress Report 42-154, Jet Propulsion Laboratory (2003), 1--7.
+
+\bibitem{von} P.~O.~Vontobel, \emph{Counting in graph covers: a combinatorial characterization of the Bethe entropy function}, IEEE Trans. Inform. Theory \textbf{59} (2013), no.~9, 6018--6048, \doi{10.1109/TIT.2013.2264715}, \arxiv{1012.0065}.
+
+\bibitem{wkp} C.-C.~Wang, S.~R.~Kulkarni and H.~V.~Poor, \emph{Density evolution for asymmetric memoryless channels}, IEEE Trans. Inform. Theory \textbf{51} (2005), no.~12, 4216--4236, \doi{10.1109/TIT.2005.858931}, \arxiv{cs/0509014}.
+
+\bibitem{vec} A.~Yedla, Y.-Y.~Jian, P.~S.~Nguyen and H.~D.~Pfister, \emph{A simple proof of threshold saturation for coupled vector recursions}, IEEE Inform. Theory Workshop (2012), 25--29, \doi{10.1109/ITW.2012.6404671}, \arxiv{1208.4080}.
+
+\bibitem{yed} A.~Yedla, Y.-Y.~Jian, P.~S.~Nguyen and H.~D.~Pfister, \emph{A simple proof of Maxwell saturation for coupled scalar recursions}, IEEE Trans. Inform. Theory \textbf{60} (2014), no.~11, 6943--6965, \doi{10.1109/TIT.2014.2352296}, \arxiv{1309.7910}.
+\end{thebibliography}
+\end{document}

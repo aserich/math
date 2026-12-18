@@ -1,0 +1,3 @@
+Lower endpoint: 466 splits, 419 empty, 1 decoding, 47 strictly negative.
+Upper endpoint: G >= 195295/1000000000000000 bits per base copy.
+MAP entropy threshold: 0.4997307252 < epsilon_MAP < 0.4997307253

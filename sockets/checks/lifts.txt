@@ -1,0 +1,7 @@
+Exact expected bits per variable
+copies  three matchings  punctured pair
+     1              1/2             1/2
+     2             5/16           13/32
+     3           47/216           13/36
+     4         373/2304        515/1536
+     5       9097/72000       3061/9600
