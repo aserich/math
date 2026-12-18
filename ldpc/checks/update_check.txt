@@ -1,0 +1,4 @@
+Zero bias   derivative 0   quadratic coefficient 0.120552036040
+Magnitude 0.65   derivative 0.001264879835
+Magnitudes 0.375 and 1, equal mass   derivative 0.070223943702
+Perfect information   derivative 0.520751935618

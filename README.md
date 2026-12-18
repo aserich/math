@@ -41,6 +41,19 @@ vertex is the largest Bethe entropy among belief-propagation fixed points.
 Maximizing over all trial laws can give too large a value. Starting the
 recursion from either extreme can miss the maximum.
 
+## Coding theory
+
+### [The replica formula for irregular LDPC codes on symmetric channels](ldpc/ldpc.pdf)
+
+December 2026 · 22 pages · [Zenodo](https://doi.org/10.5281/zenodo.25387521) · [Proofs and reproduction guide](ldpc/README.md) · [Lean index](ldpc/lean/INDEX.tsv) · [Replay log](ldpc/VERIFICATION.txt)
+
+How much uncertainty remains about a codeword after transmission?
+For bounded-degree irregular binary LDPC ensembles with one uniform
+matching, the limiting expected conditional entropy per bit equals the
+largest Bethe entropy among density-evolution fixed points. This holds
+on every binary-input memoryless symmetric channel, including at the
+decoding transition, with no parity restriction on the check degrees.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -54,6 +67,7 @@ To check the files from the repository root, run
 (cd cycles && shasum -a 256 -c SHA256SUMS)
 (cd bethe && shasum -a 256 -c SHA256SUMS)
 (cd selection && shasum -a 256 -c SHA256SUMS)
+(cd ldpc && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

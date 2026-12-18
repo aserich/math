@@ -1,0 +1,5 @@
+Regular (3,5), binary erasure channel
+  0.538660 < x_* < 0.538661
+  0.590989 < epsilon_* < 0.590990
+  Area above the tie = 2/5
+  At x = 1/2, epsilon = 128/225 < epsilon_*.

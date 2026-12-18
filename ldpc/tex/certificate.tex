@@ -1,0 +1,359 @@
+The main entropy theorem has two formal proofs. One sums the insertion
+bound and proves the fixed-point assertion by differentiation. The other
+specializes a more general theorem about prescribed sockets, proved in
+the same archive. The proofs share parts of the underlying library.
+The following table distinguishes direct certification (D), conclusions
+assembled from several declarations (C), an alternative formal argument
+(A), a conditional result (H), and written arguments only (W).
+Names beginning with \texttt{Repeated}, \texttt{Growth},
+\texttt{Increment} or \texttt{Stability} omit \texttt{Codes.Density}.
+\texttt{Binary} and \texttt{Five} omit \texttt{OnePool.Erasure}.
+
+\medskip
+\noindent{\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\dimexpr\linewidth-3pt\relax}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+Result & Entry points or scope & Status\\
+\midrule
+Theorem~\ref{thm:bms}, matching & \mbox{\nolinkurl{OnePool.Statement.bms}}, \mbox{\nolinkurl{Codes.Coding.bms}}, \mbox{\nolinkurl{Codes.Coding.gaussian}}, \mbox{\nolinkurl{Repeated.direct_bms}} & D\\
+Theorem~\ref{thm:bms}, simplicity & \mbox{\nolinkurl{Repeated.theorem_one}} & A\\
+Equations~\eqref{eq:coset}--\eqref{eq:affine} & \mbox{\nolinkurl{Repeated.coset}}, \mbox{\nolinkurl{Repeated.divergence_identity}}, \mbox{\nolinkurl{Repeated.affine}} & C\\
+Lemma~\ref{lem:pin} & \mbox{\nolinkurl{Codes.Pinning.one_matching}}, \mbox{\nolinkurl{Codes.Pinning.uniform_gain}} & C\\
+Lemma~\ref{lem:tangent} & \mbox{\nolinkurl{OnePool.info_tangent}}, \mbox{\nolinkurl{OnePool.replace_one}} & C\\
+Proposition~\ref{prop:lower} & \mbox{\nolinkurl{Repeated.bounds}}, \mbox{\nolinkurl{OnePool.sweep}} & A\\
+Lemma~\ref{lem:insert} & \mbox{\nolinkurl{Increment.comparisons}}, \mbox{\nolinkurl{Repeated.insertion_eq_bits}} (grouped version) & A\\
+Proposition~\ref{prop:upper} & \mbox{\nolinkurl{Repeated.insertion_refined}}, \mbox{\nolinkurl{Repeated.bounds}} & C\\
+Proposition~\ref{prop:stationary} & \mbox{\nolinkurl{Repeated.all_symmetric}}, \mbox{\nolinkurl{Repeated.all_unary}} & C\\
+Proposition~\ref{prop:profiles} & \mbox{\nolinkurl{Growth.bounded_lists}} & D\\
+Corollary~\ref{cor:threshold}, onset & \mbox{\nolinkurl{Repeated.map_potential}}, \mbox{\nolinkurl{Growth.map_potential}} & D\\
+Corollary~\ref{cor:threshold}, gap & \mbox{\nolinkurl{Repeated.map_gap}}, \mbox{\nolinkurl{Growth.map_gap}}, \mbox{\nolinkurl{Stability.Path.potential_gap}} & A\\
+Stability boundary & \mbox{\nolinkurl{Stability.unstable}}, \mbox{\nolinkurl{Stability.profitable}} & A\\
+Corollary~\ref{cor:window}, strict case & \mbox{\nolinkurl{Repeated.window_threshold}} (eventual bounds) & H\\
+Corollary~\ref{cor:window}, further steps & Inner limit and equal-threshold converse & W\\
+GEXIT, \eqref{eq:gexit} & \mbox{\nolinkurl{Repeated.smooth_channel}} & D\\
+Theorem~\ref{thm:bec} & \mbox{\nolinkurl{OnePool.Erasure.Statement.one_pool}}, \mbox{\nolinkurl{Codes.Simple.bec_simple}} & D\\
+Corollary~\ref{cor:bit} & \mbox{\nolinkurl{Binary.bit_derivative}}, \mbox{\nolinkurl{Binary.convex}}, \mbox{\nolinkurl{Binary.limit_at}}, \mbox{\nolinkurl{Binary.optimal_bit_limit}} & C\\
+Section~\ref{sec:odd} & \mbox{\nolinkurl{Five.regular_limit}}, \mbox{\nolinkurl{Five.area}}, \mbox{\nolinkurl{Five.separated_curves}} & C\\
+\bottomrule
+\end{tabularx}\par}
+
+\medskip
+\noindent\emph{Verification record.}
+Lean 4.36.0 (\nolinkurl{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9})
+and Mathlib at \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}
+were used. The Lean kernel, Lean4Lean and Nanoda checked the same
+export of 1523 theorem roots with 54176 declarations. The only axioms
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The SHA-256 digest of the export is
+\nolinkurl{9b8deb95744d820cdd8e61555e93a2f1c2a34796c88de7a52bac9439e2765b3d}.
+
+\subsection{Conventions and scope}
+The maps $v,w$ assign each of $k$ sockets to its bit and check.
+A formal belief is a law of probability vectors on the two letters.
+The corresponding bias is the difference of the two coordinates.
+For measurable outputs, \texttt{codeEntropy} averages the remaining
+entropy over matchings. For a fixed matching, let $p_u$ be the uniform
+code prior, $v_u$ the likelihood relative to the product of the
+fair-output references, and $r=\sum_u p_uv_u$. The integrand against
+that reference is $r$ times the entropy of $(p_uv_u/r)_u$, with
+value zero when $r=0$. Division by $\log 2$ converts nats to bits.
+The Gaussian parameter \texttt{σ2} is the variance. The convention
+that \texttt{true} has mean $a$ corresponds to $A=-a$ in
+Section~\ref{sec:star}.
+
+The bitwise pinning estimate is checked separately. For the insertion
+argument the formal proof pins whole copies of the $d$ bits and uses
+finite observations followed by approximation. Thus its intermediate
+increment uses a different experiment from Lemma~\ref{lem:insert}.
+For simplicity it uses switchings in place of the parallel-pair
+moment calculation. The energy-gap proof uses damped density evolution
+in place of the Gaussian trial. The trial itself, the comparison
+with the sparse rank theorem and the asymmetric channel example have
+written proofs only.
+
+The family of channels uses one measurable output space $Y$ and
+Markov kernels for degradation. One can take a common disjoint union
+with the parameter recorded at the output. The two arguments
+\texttt{UniqueBelow} and \texttt{KYMP47} are hypotheses about the
+formal window recursion, corresponding to Theorems~44 and~47
+of~\cite{kymp}. The latter requires $h_{\rm gap}<h_{\rm stab}$ and
+applies at every $h>h_{\rm gap}$. Neither external theorem is
+formalized here. For the strict case the certificate gives, for
+each tolerance, an eventual bound in width and then in length.
+The monotonicity in length and the extension at equality are proved
+in Section~\ref{sec:window}.
+
+\medskip
+\noindent\emph{Reading the main certificate.}
+The profile below gives every bit a fair prior, assigns one local
+channel per bit type and enforces even parity on the sockets of
+each check. The single tag \texttt{()} puts all sockets in one pool.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Coding.design}\par\color{black}
+\fontsize{9.10}{10.80}\selectfont
+% source Codes.Coding.design
+\begin{verbatim}
+def design (v : Fin k → Fin d) (w : Fin k → Fin m) (L : Fin d → Rate Bool) :
+    Profile Bool Unit d m k :=
+  ⟨fun _ => fair,L,v,w,fun r => hard (atCheck w r),fun _ => ()⟩
+\end{verbatim}
+\end{minipage}\par\smallskip
+At $t=1$ the update omits the returning socket
+(\texttt{without}) and mixes the resulting posterior laws over
+the possible routes. With the same trial law at all sockets,
+each coordinate of the result is $B(\mu)$ in bias coordinates.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Sockets.Profile.step}\par\color{black}
+\fontsize{9.10}{10.80}\selectfont
+% source Sockets.Profile.step
+\begin{verbatim}
+def step (P : Profile Q Y d m k) (t : ℝ) (μ : Fin k → Trial Q) (i : Fin k) :=
+  lawSum (P.prior (P.home i)) (routes P.tag i) (P.without t μ)
+\end{verbatim}
+\end{minipage}\par\smallskip
+The quantity \texttt{givenWiring} is the conditional entropy for
+the uniform codeword at a fixed matching. Averaging over the
+matching and dividing by $nd$ gives nats per bit.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.codeEntropy}\par\color{black}
+\fontsize{9.10}{10.80}\selectfont
+% source OnePool.codeEntropy
+\begin{verbatim}
+def codeEntropy (P : Profile Bool Unit d m k) (n : ℕ) :=
+  (wireLaw n P.tag).E (givenWiring P) / n / d
+\end{verbatim}
+\end{minipage}\par\smallskip
+The root experiment uses all incoming messages. Its remaining
+entropy and the degree-dependent parity correction give the two
+sums in \eqref{eq:bethe}, here in nats. The theorems below divide
+both sides by $\log 2$ to obtain bits.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.functional}\par\color{black}
+\fontsize{9.10}{10.80}\selectfont
+% source OnePool.functional
+\begin{verbatim}
+def functional (P : Profile Bool Unit d m k) (x : Belief) :=
+  ((∑ i, remaining (P.prior i) (P.root 1 (common k x) i)) +
+    ∑ r, correction x (atCheck P.check r).card) / d
+\end{verbatim}
+\end{minipage}\par\smallskip
+
+\subsection{Statement excerpts}
+These are source declarations without proof bodies, in their original
+section contexts. The first group takes the socket maps and channels
+as above. In the threshold group $I=[0,1]$ for the entropy-parametrized
+family, and \texttt{Growth} includes divergence of the block length.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.Statement.bms}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source OnePool.Statement.bms
+\begin{verbatim}
+theorem bms {d m k : ℕ} [NeZero d] [NeZero k]
+    {A : Type} [Fintype A] [Nonempty A] (v : Fin k → Fin d) (w : Fin k → Fin m)
+    (U : Fin d → Bool → Selection.Dist A)
+    (hs : ∀ i, ∃ σ : Equiv.Perm A, ∀ x y, U i (!x) y = U i x (σ y)) :
+    (∀ n (σ : Matching n k), (solutions v w σ).Nonempty) ∧
+    ∃ μ : ProbabilityMeasure
+        ({p : Bool → ℝ // (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1}), SymmetricLaw μ ∧
+      (ensemble v w U).step 1 (common k μ) = common k μ ∧
+      (∀ ν : ProbabilityMeasure
+        ({p : Bool → ℝ // (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1}),
+        scoreBits v w U ν ≤ scoreBits v w U μ) ∧
+      Tendsto (entropyBits v w U) atTop (𝓝 (scoreBits v w U μ))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Coding.bms}\par\color{black}
+\fontsize{8.85}{10.35}\selectfont
+% source Codes.Coding.bms
+\begin{verbatim}
+theorem bms (hs : ∀ i, Sym (W i)) :
+    let P := design v w (exactChannel W)
+    ∃ x : Belief, SymmetricLaw x ∧ P.step 1 (common k x) = common k x ∧
+      (∀ y : Belief, functional P y / Real.log 2 ≤ functional P x / Real.log 2) ∧
+      Tendsto (fun n => codeEntropy P n / Real.log 2) atTop (𝓝 (functional P x / Real.log 2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Coding.gaussian}\par\color{black}
+\fontsize{8.85}{10.35}\selectfont
+% source Codes.Coding.gaussian
+\begin{verbatim}
+theorem gaussian (a : Fin d → ℝ) (σ2 : Fin d → NNReal) :
+    let P := design v w (exactChannel (fun i => awgn (a i) (σ2 i)))
+    ∃ x : Belief, SymmetricLaw x ∧ P.step 1 (common k x) = common k x ∧
+      (∀ y : Belief, functional P y / Real.log 2 ≤ functional P x / Real.log 2) ∧
+      Tendsto (fun n => codeEntropy P n / Real.log 2) atTop (𝓝 (functional P x / Real.log 2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Repeated.direct_bms}\par\color{black}
+\fontsize{8.85}{10.35}\selectfont
+% source Codes.Density.Repeated.direct_bms
+\begin{verbatim}
+theorem direct_bms (hs : ∀ i, Sym (U i)) :
+    let P := design v w (exactChannel U)
+    ∃ x : Belief, SymmetricLaw x ∧ P.step 1 (common k x) = common k x ∧
+      (∀ y : Belief, functional P y / Real.log 2 ≤ functional P x / Real.log 2) ∧
+      Tendsto (fun n => codeEntropy P n / Real.log 2) atTop (𝓝 (functional P x / Real.log 2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Repeated.theorem_one}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Repeated.theorem_one
+\begin{verbatim}
+theorem theorem_one (hs : ∀ i, Sym (U i)) :
+    let P := design v w (exactChannel U)
+    ∃ x : Belief, SymmetricLaw x ∧ P.step 1 (common k x) = common k x ∧
+      (∀ y : Belief, functional P y / log 2 ≤ functional P x / log 2) ∧
+      Tendsto (fun n => codeEntropy P n / log 2) atTop (𝓝 (functional P x / log 2)) ∧
+      Tendsto (fun n => Simple.average (Simple.simple P.tag v w n)
+        (givenWiring P) / n / d / log 2) atTop (𝓝 (functional P x / log 2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Growth}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Growth
+\begin{verbatim}
+def Growth (D : ℕ → Lists V K) (C : Counts V K) :=
+  Tendsto (fun n => ((D n).d:ℝ)) atTop atTop ∧ C.Approaches (fun n => (D n).counts)
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Growth.bounded_lists}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Growth.bounded_lists
+\begin{verbatim}
+theorem bounded_lists (g : Growth D C) (hW : ∀ i, Sym (W i)) :
+    let P := C.data
+    let L := exactObs W
+    ∃ x, SymmetricLaw x ∧ P.B L x = x ∧
+      (∀ y, P.bethe L y / log 2 ≤ P.bethe L x / log 2) ∧
+      ∀ s : ℕ → ℕ, (∀ n, 0 < s n) →
+        Tendsto (fun n => codeEntropy ((D n).profile L) (s n) / log 2)
+          atTop (𝓝 (P.bethe L x / log 2)) ∧
+        Tendsto (fun n => (D n).conditioned L (s n) / log 2)
+          atTop (𝓝 (P.bethe L x / log 2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Repeated.map_potential}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Repeated.map_potential
+\begin{verbatim}
+theorem map_potential (I : Set ℝ) (hs : ∀ h ∈ I, ∀ i, Sym (W h i)) :
+    onset I (graphBits v w W) = potential I (Bethe v w W) ∧
+    onset I (simpleBits v w W) = potential I (Bethe v w W)
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Family}\par\color{black}
+\fontsize{8.66}{10.14}\selectfont
+% source Codes.Density.Family
+\begin{verbatim}
+structure Family : Prop where
+  sym : ∀ h ∈ I, Sym (W h)
+  entropy : ∀ h ∈ I, remaining fair (Channel.full (W h)) / log 2 = h
+  degraded : ∀ h ∈ I, ∀ t ∈ I, h ≤ t → ∃ D : Kernel Y Y, IsMarkovKernel D ∧ After (W h) (W t) D
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Repeated.map_gap}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Repeated.map_gap
+\begin{verbatim}
+theorem map_gap (F : Family W)
+    (hj : ∀ i, 2 ≤ (atCheck w i).card) (hv : ∀ i, 2 ≤ (atCheck v i).card)
+    (hr : 0 < designRate (scheme v w)) :
+    let T := crossing (scheme v w) (observations W)
+    onset I (graphBits v w (repeatAt W (Fin d))) = ↑T ∧
+    onset I (simpleBits v w (repeatAt W (Fin d))) = ↑T
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Stability.Coupled.UniqueBelow}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Stability.Coupled.UniqueBelow
+\begin{verbatim}
+def UniqueBelow (P : Scheme A R) (Q : ℝ → Rate Bool) :=
+  ∀ h ∈ I, h < crossing P Q → ∀ᶠ w : ℕ in atTop, ∀ N > 0, ∀ (_ : NeZero w),
+    ∀ x : Chain N w, (∀ i, SymmetricLaw (x i)) → step P (Q h) x = x →
+      ∀ i, x i = perfect
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Stability.Coupled.KYMP47}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source Codes.Density.Stability.Coupled.KYMP47
+\begin{verbatim}
+def KYMP47 (P : Scheme A R) (W : ℝ → Rate Bool) (u : Profile) :=
+  crossing P W < stability P W → ∀ h ∈ I, crossing P W < h →
+    ∀ w > 0, ∀ᶠ N in atTop, ¬ success u N w h
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{Codes.Density.Repeated.window_threshold}\par\color{black}
+\fontsize{8.48}{9.93}\selectfont
+% source Codes.Density.Repeated.window_threshold
+\begin{verbatim}
+theorem window_threshold (F : Family W)
+    (hj : ∀ i, 2 ≤ (atCheck w i).card) (hv : ∀ i, 2 ≤ (atCheck v i).card)
+    (hr : 0 < designRate (scheme v w))
+    (k44 : Coupled.UniqueBelow (scheme v w) (observations W))
+    (k47 : Coupled.KYMP47 (scheme v w) (observations W)
+      (Coupled.outcome (scheme v w) (observations W)))
+    (stable : crossing (scheme v w) (observations W) < stability (scheme v w) (observations W)) :
+    let T := crossing (scheme v w) (observations W)
+    let u := Coupled.outcome (scheme v w) (observations W)
+    onset I (graphBits v w (repeatAt W (Fin d))) = ↑T ∧
+    onset I (simpleBits v w (repeatAt W (Fin d))) = ↑T ∧
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ width in atTop, ∀ᶠ N in atTop, |Coupled.bp u N width - T| < ε
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.Erasure.Statement.one_pool}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source OnePool.Erasure.Statement.one_pool
+\begin{verbatim}
+theorem one_pool {d m k : ℕ} [NeZero d] [NeZero k]
+    (v : Fin k → Fin d) (w : Fin k → Fin m)
+    {ε : Fin d → ℝ} (he : ∀ i, ε i ∈ Set.Icc (0:ℝ) 1) :
+    ∃ x ∈ Set.Icc (0:ℝ) 1,
+      (∀ y ∈ Set.Icc (0:ℝ) 1, scalar v w ε y ≤ scalar v w ε x) ∧
+      Tendsto (entropyBits v w (transmit he)) atTop (𝓝 (scalar v w ε x))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.Erasure.Binary.optimal_bit_limit}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source OnePool.Erasure.Binary.optimal_bit_limit
+\begin{verbatim}
+theorem optimal_bit_limit (he : ε ∈ Set.Ioo (0:ℝ) 1)
+    (hl : ∀ t (h : t ∈ Probability), Tendsto (bySize v w h) atTop (𝓝 (E t)))
+    (hd : DifferentiableAt ℝ E ε)
+    {x} (hx : x ∈ Probability)
+    (hm : ∀ z ∈ Probability, scalar v w (fun _ => ε) z ≤ scalar v w (fun _ => ε) x) :
+    Tendsto (bitError v w (Set.Ioo_subset_Icc_self he)) atTop (𝓝 (ε*slopeAt v w x/2))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.Erasure.Five.regular_limit}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source OnePool.Erasure.Five.regular_limit
+\begin{verbatim}
+theorem regular_limit (he : ε ∈ Probability) :
+    Tendsto (entropyBits bits35 checks (data he)) atTop (𝓝 (maximum ε))
+\end{verbatim}
+\end{minipage}\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\color{ink}\nolinkurl{OnePool.Erasure.Five.separated_curves}\par\color{black}
+\fontsize{9.40}{11.00}\selectfont
+% source OnePool.Erasure.Five.separated_curves
+\begin{verbatim}
+theorem separated_curves (he : ε ∈ Set.Ioo (128/225) threshold) :
+    Tendsto (bp ε) atTop (𝓝 (upper ε)) ∧ 0.5 < upper ε ∧
+    0 < response (upper ε)^3 ∧ HasDerivAt maximum 0 ε
+\end{verbatim}
+\end{minipage}\par
