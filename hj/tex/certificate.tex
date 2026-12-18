@@ -1,0 +1,150 @@
+\section{Scope of the Lean verification}\label{sec:certificate}
+
+For the six-state law, \texttt{OddSpin.HJ.strict\_at\_every\_size} proves
+$f_K(1,0)+b^2/100\le F_N(1)$ for every $N,K\ge1$ under the two hypotheses below,
+with $0<b\le10^{-6}$, $\rho=b^{12}$ and $\kappa=3b^2/2$.
+At $b=10^{-6}$, \texttt{OddSpin.HJ.hj\_false} rules out a common limit
+along $N=n$, $K=n+1$ under those hypotheses on each grid.
+The physical term integrates the logarithm of the full $6^N$-term sum
+against Gaussian disorder.
+
+\smallskip\noindent\emph{Initial value.}
+\texttt{StartsAt} requires \eqref{eq:cascade} for every factorization
+$2\Delta q_j=C_jC_j\st$. Every path admits one by matrix square roots.
+Equal paths give identical terminal corrections and identical laws of
+the independent fields $C_jG_j$, with $G_j$ standard Gaussian vectors.
+The recursion therefore agrees for all factorizations, even at singular
+increments.
+
+\smallskip\noindent\emph{Grid subsolution.}
+\texttt{GridSubsolution} requires joint continuity, an upper bound
+$f_K(t,q)\le f_K(0,q)+Lt$ for some $L\ge0$ and all $t\ge0$, and the
+test in Lemma~\ref{lem:boundary} for functions of time and the diagonal
+entries. Local maxima use the relative topology of the paths.
+The stationary function $(t,q)\mapsto\PsiK(\mu,q)$ satisfies both
+hypotheses with $L=0$, since the time derivative of an upper test is
+zero and $\xi_K$ is nonnegative on $\Q^K$.
+
+For the actual solution these hypotheses follow from the external viscosity
+theory of \cite{CX,CHI} and Appendix~\ref{sec:grids}. Extend $f_K$ constantly
+to negative times for continuity on $\R\times\Q^K$. A diagonal test lifts to
+the full matrix space with diagonal gradient, so Lemma~\ref{lem:boundary}
+applies even at boundary contacts.
+
+\smallskip
+The archived checks in Lean~4.36.0, Lean4Lean and Nanoda cover both
+declarations. Their only axioms are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The grid identification, both limiting arguments,
+localization, the wider range in Proposition~\ref{prop:robust} and
+Section~\ref{sec:prod} are outside the certificate.
+The argument that the two hypotheses are satisfied, including
+the stationary example above, is given here in writing.
+Corollary~\ref{cor:two} also rests on its written proof.
+
+\subsection{Correspondence with the paper}
+The namespace \texttt{OddSpin.HJ} reflects the original development
+in a larger project. The present package is standalone.
+The table distinguishes a direct statement (D), a combination of
+statements (C), an alternative proof or estimate (A) and a written
+argument (W). The symbol H indicates a result conditional on the
+two hypotheses above. A code applies only to the part specified in
+that row.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+\toprule
+Result & Status & Coverage and entry points\\
+\midrule
+Theorem~\ref{th:gap}, \eqref{eq:pred} & C,A,H &
+\texttt{initial\_from\_recursion}, \texttt{projected\_subsolution}
+and \texttt{prediction} give the grid bound.\\
+Theorem~\ref{th:gap}, \eqref{eq:actual} & C,A &
+\texttt{six\_lower} and \texttt{value\_eq} give the physical bound
+with no grid assumption.\\
+Theorem~\ref{th:gap}, grid gap & D,H &
+\texttt{strict\_at\_every\_size} compares $f_K$ to the literal free energy.\\
+Theorem~\ref{th:gap}, limits & W &
+\texttt{hj\_false} (D,H) excludes a common limit at one parameter.
+The passage to $f$ is written.\\
+Theorem~\ref{th:scalar} & W & Scalar normalization and path reduction.\\
+Corollary~\ref{cor:two} & W & Tilted constraints and the empirical minimum.\\
+Lemma~\ref{lem:gradient} & W & General gradient and monotonicity.\\
+Lemma~\ref{lem:comparison} & A,H & \texttt{evolve} treats the quadratic
+bounds below, on the times needed here.\\
+Lemma~\ref{lem:ising} & D,A,W & \texttt{gaussian\_quadratic} gives the
+upper bound. \texttt{g\_ge} uses $320$ on $[0,1/2]$. Nonnegativity
+and the sharper lower bound are written.\\
+Section~\ref{sec:wells} & W & Localization and the matching scale estimate.\\
+Proposition~\ref{prop:robust} & W & Wider parameters, including the $10^{-8}$ example.\\
+Proposition~\ref{th:product} & W & Both product-law estimates.\\
+Lemma~\ref{lem:bias} & W & Off-diagonal bias inequality.\\
+Lemma~\ref{lem:boundary} & W & Boundary test and its use for the actual solution.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{How the certified comparison works}
+Set $X_i=\rho K^{-1}\sum_j(q_j)_{ii}$ for $i=1,2$ and $z=(q_K)_{33}$.
+Replacing each positive-exponent log moment by its lower bound,
+the ordinary expectation, gives the third-axis upper bound
+$\log\Zed+g(z)$ after changing sign. Using $g(z)\le z^2$ before
+comparison gives quadratic majorants. Tests of $(X_1,X_2,z)$ with
+partial derivatives $(u,v,w)\ge0$ lift to diagonal gradients
+$(\rho u,\rho v,Kw\one_{\{j=K\}})$ at level $j$. Their Hamiltonian
+is $(u+v)^2+\kappa uv+buw$. The exact comparison functions for these
+coordinates have the form
+\[
+ uX_1+vX_2+(z+but)^2+c(z+but)+k+t\big((u+v)^2+\kappa uv\big),
+ \qquad u+v=1,\quad 0\le c\le2 .
+\]
+Here $u,v\ge0$. The coefficient record \texttt{Coeff} stores these
+conditions and $k\in\R$. Put $S=1+X_1+X_2+z$. Its sublevel sets
+are compact, since bounding the diagonal bounds every matrix entry.
+On $0\le t<2$ add the penalty
+$\eps e^{64t}S^2+\eps/(2-t)$, with $0<\eps e^{128}\le1$.
+It increases each spatial derivative by $d=2\eps e^{64t}S\le2S$.
+Since $w=2(z+but)+c\le6S$, the Hamiltonian increases by
+\[
+ 4d+4d^2+\kappa(d+d^2)+b((u+w)d+d^2)\le24Sd,
+\]
+while the time derivative increases by more than $32Sd$.
+The initial first-axis bound and time growth give a linear bound in
+$S$ up to absolute time three. Thus any positive excess over the
+penalized function has a maximum away from $t=2$ and spatial infinity.
+Initial ordering excludes $t=0$, so the upper test gives a contradiction.
+Letting $\eps$ decrease to zero proves comparison for elapsed times
+and shifts in $[0,1]$. The same averaging times give~\eqref{eq:pred}.
+
+On the physical side, \texttt{gramAt\_eq} identifies the inner product
+of exponent coefficient vectors with $2N\xi(R)$. This is the covariance of the random exponents
+by independence and unit variance of the Gaussian coordinates.
+The pattern representation \texttt{freeEnergy} agrees with the literal
+one by \texttt{value\_eq}, using \texttt{logSum\_integrable}.
+The fractional power is $b^3$ in this proof, compared with $b^3/10$
+in Section~\ref{sec:physical}.
+
+\subsection{Verification record and source excerpts}
+The Lean kernel, Lean4Lean and Nanoda accepted the same export of
+198 theorem roots from 34 modules. Lean4Lean checked 52,128 declarations
+including dependencies. The only axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+Lean 4.36.0 & \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+Export SHA-256 & \texttt{3dcc6320c5c1009595f0397f9c0940b9dffe6fbd3ac7d2077de185d427b84f7c}
+\end{tabular}
+\end{center}
+
+The following excerpts are generated from the sources, omitting proof
+bodies. Grid indices start at zero. A \texttt{Stack} contains one
+$3\times3$ factor per cell. The law \texttt{triple} is standard
+Gaussian in dimension three, and \texttt{kick} multiplies it by
+the factor. The function \texttt{finish} gives the terminal diagonal.
+The six labels represent $+e_3,+e_1,-e_1,+e_2,-e_2,-e_3$, in order.
+The auxiliary comparison uses a general space $Q$ and a projection
+$D$ onto the three coordinates just described.
+
+\input{signatures}

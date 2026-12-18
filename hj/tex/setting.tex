@@ -1,0 +1,291 @@
+\section{Introduction}
+
+When an empirical spin law is free to vary, should one minimize over
+that law before or after solving the Hamilton--Jacobi equation?
+Chen, Ho and Issa~\cite[Theorem~1.1]{CHI} solve an equation for each
+law and then minimize, including the entropy cost. The single equation
+in the vector version of Mourrat's conjecture starts from the pointwise minimum.
+We show that the order matters, even for a quadratic covariance.
+Our first example uses six unit vectors. The second shows that the
+uniform-sign hypothesis in the multi-species theorem of Chen, Issa
+and Mourrat~\cite[Theorem~1.1]{CIM} cannot be replaced by centering alone.
+
+\subsection{Two counterexamples}
+For $N$ independent spins with law $\mu$ on the unit ball of $\R^3$,
+let $R(\sigma,\tau)=N^{-1}\sum_{a=1}^N \sigma_a\tau_a\st$.
+Take a centered Gaussian Hamiltonian with covariance
+$\E H_N(\sigma)H_N(\tau)=N\xi(R(\sigma,\tau))$. Following
+\cite[(1.1)--(1.2)]{CHI}, set
+\begin{equation}\label{eq:phys}
+ F_N(t)=-\frac1N\E\log\int
+ e^{\sqrt{2t}H_N(\sigma)-tN\xi(R(\sigma,\sigma))}
+ \,\mu^{\otimes N}(\dd\sigma).
+\end{equation}
+Let $\Q_2$ consist of square-integrable, right-continuous paths on
+$[0,1)$ of positive semidefinite matrices, nondecreasing in the Loewner
+order. Write $f$ for the Lipschitz viscosity solution on this cone of
+\begin{equation}\label{eq:path}
+ \partial_t f(t,q)=\int_0^1\xi(\partial_q f(t,q)(s))\dd s,\qquad
+ f(0,q)=\psi(q)=\overline F_{1,\mu}(0,q).
+\end{equation}
+The initial function is the enriched one-site free energy
+\cite[Proposition~3.2]{CM}, given on step paths by~\eqref{eq:cascade}.
+Equation~\eqref{eq:path} is shorthand for the viscosity problem of
+\cite[Definitions~4.2--4.3, (4.8)]{CX}. General test gradients use the
+regularized Hamiltonian extended by the dual cone, as specified in
+Appendix~\ref{sec:grids}. For the uniform grid of $K$ cells, $f_K$ denotes
+the continuous solution tested in the interior of the grid cone,
+with a uniform spatial Lipschitz bound, monotonicity along the dual
+cone and at most linear growth from its initial value
+\cite[(2.1)]{CX}.
+
+The vector form \cite[Conjecture~1.2, (1.7)--(1.8)]{CHI} of
+Mourrat's scalar conjecture \cite[Conjecture~2.5]{MW} predicts
+$\lim_N F_N(t)=f(t,0)$. The inequality $f(t,0)\le\liminf_N F_N(t)$
+is known \cite[Theorem~1.1, (1.7)]{MV}, \cite[Theorem~4.14]{CX}.
+Our minus sign in~\eqref{eq:phys} makes the upper bound on the pressure
+a lower bound on $F_N$. We use the numbering of the cited arXiv versions.
+
+Fix $0<b\le10^{-6}$ and $\rho=b^{12}$ for both examples.
+Put $c_1=(2+b^2)/\rho$, $c_2=2/\rho$, $c_3=0$ and $\kappa=3b^2/2$.
+For the coordinate vectors $e_i$ take
+\begin{equation}\label{eq:prior}
+ \Zed=\sum_{i=1}^3 e^{c_i},\qquad
+ \mu(\{+e_i\})=\mu(\{-e_i\})=\frac{e^{c_i}}{2\Zed}
+ \quad (i=1,2,3).
+\end{equation}
+For a real matrix $R$, put
+\begin{equation}\label{eq:xi}
+ u=R_{11}/\rho,\quad v=R_{22}/\rho,\quad w=R_{33},\qquad
+ \xi(R)=(u+v)^2+\kappa uv+buw.
+\end{equation}
+
+\begin{theorem}[Six states]\label{th:gap}
+For \eqref{eq:prior}--\eqref{eq:xi} and every $N,K\ge1$,
+\begin{subequations}
+\begin{align}
+ f_K(1,0)-\log\Zed&\le -1+\rho\log 2-b^2/64,\label{eq:pred}\\
+ F_N(1)-\log\Zed&\ge -1-b^2/256.\label{eq:actual}
+\end{align}
+\end{subequations}
+The first bound holds also for $f(1,0)$. In particular, for every $N$,
+\[
+ F_N(1)\ge f(1,0)+b^2/100.
+\]
+\end{theorem}
+
+Taking the lower limit in $N$ preserves the strict gap.
+This conclusion requires no thermodynamic limit theorem. The limit
+exists by~\cite[Theorem~1.1]{Ho}. At $b=10^{-6}$ the guaranteed gap
+is $10^{-14}$. Proposition~\ref{prop:robust} gives an open range of
+strict gaps and a second choice, $b=10^{-3}$ and $\rho=10^{-22}$,
+with gap at least $10^{-8}$.
+
+Chen, Issa and Mourrat~\cite[Theorem~1.1]{CIM} prove equality for
+multi-species models with uniform $\pm1$ spins without assuming convexity.
+An arbitrarily small positive mass at zero can break this equality
+for a suitably chosen quadratic covariance. The covariance varies
+with the mass in our family.
+We use the same centered law in all three species, with no external field.
+
+\begin{theorem}[Three species of scalar spins]\label{th:scalar}
+Split $3N$ i.i.d.\ spins into three equal species. Take
+\begin{equation}\label{eq:ternary}
+ \Pr(s=0)=\delta=\Zprod^{-1},\qquad
+ \Pr(s=1)=\Pr(s=-1)=(1-\delta)/2,\qquad
+ \Zprod=1+e^{2/\rho}.
+\end{equation}
+For $r_i=(3N)^{-1}\sum_{a=1}^N s_{a,i}s'_{a,i}$ use covariance
+$3N\xi_{\rm sc}(r)$, where
+\begin{equation}\label{eq:sc}
+ u=3r_1/\rho,\quad v=3r_2/\rho,\quad w=3r_3,\qquad
+ 3\xi_{\rm sc}(r)=(u+v)^2+b^2 v^2+\tfrac52 b^2uv+buw .
+\end{equation}
+Let $F_{{\rm sc},N}$ be \eqref{eq:phys} per scalar spin, with $3N$
+in place of $N$ and the actual self-overlap in the correction.
+Let $f_{\rm sc}$ and $f_{{\rm sc},K}$ solve \eqref{eq:path} on triples of
+increasing nonnegative scalar paths and on their $K$-cell grids,
+respectively, in the path sense of~\cite[Definition~7.2, (7.3)]{CIM}
+and the interior grid sense above, with Hamiltonian $\xi_{\rm sc}$
+and initial function
+$a(q)=\tfrac13\sum_{i=1}^3\psi_{\rm ter}(q_{\cdot,i})$, where
+$\psi_{\rm ter}$ is the one-site function of \eqref{eq:ternary}.
+Then for every $N,K\ge1$,
+\[
+ F_{{\rm sc},N}(1)\ \ge\ f_{{\rm sc},K}(1,0)+b^2/300,\qquad
+ \lim_{N\to\infty} F_{{\rm sc},N}(1)\ \ge\ f_{\rm sc}(1,0)+b^2/300 .
+\]
+\end{theorem}
+
+For uniform signs each self-overlap is $1/3$. For ternary spins it counts
+the nonzero spins in that species, divided by $3N$. Section~\ref{sec:prod}
+uses this freedom to recover the two populations in Theorem~\ref{th:gap}.
+
+Both covariances exist on all inputs. For \eqref{eq:xi}, write
+$\xi(R)=\sum_{i,j}d_{ij}R_{ii}R_{jj}$ with nonnegative coefficients
+on $(1,1),(2,2),(1,2),(1,3)$. For independent standard normals $G_{ijac}$ set
+\begin{equation}\label{eq:real}
+ H_N(\sigma)=\sum_{i,j}\sqrt{\frac{d_{ij}}{N}}
+                  \sum_{a,c=1}^N G_{ijac}\,\sigma_{a,i}\sigma_{c,j}.
+\end{equation}
+The same construction applies to \eqref{eq:sc} after grouping
+the spins into triples as in Section~\ref{sec:prod}. Both quadratics
+are strictly concave along $u+v=1$ at fixed $w$.
+
+\subsection{The order of minimization}
+Mourrat obtained a one-sided bound for the bipartite model
+\cite[Theorem~1.1]{MB} and for vector spins~\cite[Theorem~1.1]{MV}.
+Chen and Mourrat gave a critical point description conditional on
+convergence \cite[Theorem~1.2]{CM}. Ho proved convergence
+\cite[Theorem~1.1]{Ho}. The formula of Chen, Ho and Issa
+identifies the limiting value by first fixing the empirical law.
+A related use of a constraint occurs in the work of Boursier and
+Mourrat~\cite{BM}, who fix the magnetization of Ising spins in
+external fields. Our examples have no external field.
+
+Let $S_t$ be the solution operator. For a law $\nu$ on
+$\mathcal A=\supp\mu$ put
+\[
+ C_\nu=\Ent(\nu\mid\mu)+\varphi^\nu,\qquad
+ \varphi^\nu(q)=\sup_{h:\mathcal A\to\R}
+ \left\{\overline F_{1,e^h\nu}(0,q)+\int h\dd\nu\right\},
+\]
+where $\Ent$ is relative entropy. By \cite[(1.3), Theorem~1.1]{CHI},
+$\lim_N F_N(t)=\min_\nu(S_t C_\nu)(0)$, since $S_t$ commutes with addition
+of constants. The same theorem at time zero and arbitrary $q$, together
+with \cite[Proposition~3.2]{CM}, gives $\psi=\min_\nu C_\nu$ pointwise.
+Both data satisfy the comparison hypotheses by \cite[Lemmas~2.1--2.2]{CHI}.
+Thus $S_t\psi\le S_t C_\nu$ for each $\nu$. Our examples give
+\[
+ (S_1(\min_\nu C_\nu))(0)=f(1,0)
+ \ <\ \min_\nu(S_1 C_\nu)(0)=\lim_N F_N(1).
+\]
+The same obstruction occurs with just two laws. In the six-state
+model let $\eta_0$ be uniform on $\{-e_3,e_3\}$ and
+$\eta_i=\delta_{e_i}$ for $i=1,2$.
+
+\begin{corollary}[Two empirical laws]\label{cor:two}
+Under the hypotheses of Theorem~\ref{th:gap}, set
+$\nu_i=(1-\rho)\eta_0+\rho\eta_i$ for $i=1,2$. Then
+\[
+  \min_{i=1,2}(S_1 C_{\nu_i})(0)-
+     \bigl(S_1(\min\{C_{\nu_1},C_{\nu_2}\})\bigr)(0)
+  \ \ge\ b^2/100.
+\]
+\end{corollary}
+The minimum in the initial datum is pointwise. The $\nu_i$ are
+target laws in the limiting formula, so no integrality of $\rho N$
+is required. The proof in
+Section~\ref{sec:two} does not assume that either law minimizes the
+full variational problem.
+
+\subsection{Why restarting the equation helps}\label{sec:mechanism}
+In the six-state example let $\rho Nx$ and $\rho Ny$ count sites on the
+first and second axes. Once these spins are fixed, the third axis sees
+independent Gaussian fields of variance $2bx$ in the exponent. The mean cost
+per remaining site is $g(bx)$, where
+\[
+ g(r)=r-\E\log\cosh(\sqrt{2r}\,G),\qquad G\ \text{standard normal}.
+\]
+Since $g(r)=r^2+O(r^3)$ by Lemma~\ref{lem:ising}, the leading cost of a single pattern relative to
+$\log\Zed-1$ for bounded $x,y$ is
+\[
+ (x+y-1)^2+\kappa xy+b^2(x^2-x).
+\]
+The choice $c_1-c_2=b^2/\rho$ gives the first pure population a credit
+of $b^2$ per site, canceling $g(b)$ to leading order at $t=1$. Thus on
+$x+y=1$ the cost is $b^2xy/2$ with equal leading minima at $(1,0)$ and
+$(0,1)$. Intermediate counts pay for both populations at once.
+Section~\ref{sec:physical} controls the errors and the sum over \emph{all}
+counts. With high probability the Gibbs mass outside the two wells is
+exponentially small.
+
+On the equation side, each pure choice gives an upper bound at every
+matrix path. We evolve the bounds separately to time $1-s$, then
+restart from their average.
+The mixed term costs only $s\kappa/4$, and the two final field arguments
+are $b(1-s/2)$ and $bs/2$. By $0\le g(r)\le r^2$, the excess over the
+common pure bound $\log\Zed-1+\rho\log2$ is at most
+\[
+ -\frac{b^2}{2}+\frac{s\kappa}{4}
+ +\frac{b^2}{2}\big((1-s/2)^2+(s/2)^2\big)
+ =\frac{s}{4}\big(\kappa-(2-s)b^2\big).
+\]
+Here $s$ is the time left after the restart. This upper bound is $b^2/8$ for
+mixing at the outset and zero for no mixing. Its minimum is $-b^2/64$ at
+$s_*=1/4$, so we restart at $t_0=3/4$ (Figure~\ref{fig:restart}).
+Comparison lets us choose when to average. Each physical configuration
+has just one pair of counts.
+
+For convex $\xi$ the formula holds \cite[Theorem~1.1]{CM}.
+In that case Jensen's inequality gives $\partial_t\bar U\ge\xi_K(\nabla_K\bar U)$
+for the average of two classical grid solutions, so delaying the average
+cannot improve the bound. For uniform signs it is the initial function
+that is convex \cite[Corollary~2.3]{CIM}.
+
+% Horizontal coordinates are 12x or 12s. Heights are 192 times the
+% excess in units of b^2. The cubic Bezier segments are exact quadratics.
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  x=14pt,y=3.45pt,font=\footnotesize,
+  heading/.style={font=\small\bfseries,text=ink,anchor=base},
+  axis/.style={draw=black!68,line width=.42pt},
+  guide/.style={draw=ink!32,line width=.35pt,densely dashed},
+  curve/.style={draw=ink,line width=1.1pt,line cap=round},
+  dot/.style={draw=white,line width=.5pt,fill=ink},
+  every node/.style={inner sep=1.4pt}]
+  \foreach \shift in {0,225}{
+    \begin{scope}[xshift=\shift pt]
+      \draw[axis] (0,0)--(0,26);
+      \foreach \level/\tick in {0/0,12/{1/16},24/{1/8}}{
+        \draw[axis] (-.18,\level)--(0,\level);
+        \node[left=3.5pt] at (0,\level) {$\tick$};
+      }
+      \draw[guide] (0,12)--(12,12) (0,24)--(12,24);
+    \end{scope}
+  }
+  \node[heading] at (6,34) {Physical cost on $x+y=1$};
+  \draw[axis] (0,0)--(12,0);
+  \draw[guide] (6,0)--(6,24);
+  \draw[curve] (0,0) .. controls (4,32) and (8,32) .. (12,0);
+  \foreach \p in {(0,0),(6,24),(12,0)} \filldraw[dot] \p circle (2.1pt);
+  \node[above=2.8pt] at (6,24) {\strut Barrier};
+  \node[below=3.6pt] at (0,0) {Well $(0,1)$};
+  \node[below=3.6pt] at (6,0) {$(1/2,1/2)$};
+  \node[below=3.6pt] at (12,0) {Well $(1,0)$};
+
+  \begin{scope}[xshift=225pt]
+    \node[heading] at (6,34) {PDE restart bound};
+    \fill[ink!22] (0,0) .. controls (2,-4) and (4,-4) .. (6,0)--cycle;
+    \draw[axis] (0,-3)--(0,0)--(12.5,0);
+    \draw[axis] (-.18,-3)--(0,-3) (6,0)--(6,-.9) (12,0)--(12,-.9);
+    \draw[guide] (0,-3)--(3,-3) (12,0)--(12,24);
+    \draw[curve] (0,0) .. controls (2,-4) and (4,-4) .. (6,0)
+                       .. controls (8,4) and (10,12) .. (12,24);
+    \foreach \p in {(0,0),(3,-3),(12,24)} \filldraw[dot] \p circle (2.1pt);
+    \node[left=3.5pt] at (0,-3) {$-1/64$};
+    \node[above right=2.8pt] at (0,0) {No mixing ($s=0$)};
+    \node[above left=2.8pt] at (12,24) {\strut Mix at $t=0$};
+    \node[below=3.6pt,text=ink] at (3,-3) {$s_*=1/4$};
+    \node[below=3.6pt] at (6,0) {$1/2$};
+    \node[below=3.6pt] at (12,0) {$1$};
+    \node[right=1pt] at (12.5,0) {$s$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Excesses in units of $b^2$. The leading physical cost
+$x(1-x)/2$ peaks halfway between the wells. The restart bound
+$s(s-1/2)/4$ is negative for $0<s<1/2$ (shaded) and reaches
+$-1/64$ at $s_*=1/4$, corresponding to $t_0=3/4$.}
+\label{fig:restart}
+\end{figure}
+
+
+\medskip\noindent\textit{Plan of the proof.}
+Section~\ref{sec:comparison} constructs the two comparison functions
+and restarts their average. Section~\ref{sec:physical} bounds the sum
+over physical configurations, proves robustness and returns to the
+two empirical laws. Section~\ref{sec:prod} treats the ternary example,
+including its normalization on scalar paths. Appendix~\ref{sec:grids}
+identifies the grid and path solutions, and Appendix~\ref{sec:certificate}
+specifies the scope of the formal verification.

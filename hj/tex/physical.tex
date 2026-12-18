@@ -1,0 +1,239 @@
+
+\section{A lower bound from one fractional moment}\label{sec:physical}
+
+Fix the locations and signs of the spins on the first two axes.
+We can then sum over the remaining spins exactly. One fractional
+moment suffices to control the sum over all choices of the fixed spins.
+
+Record the first two axes as a pattern $\alpha\in\{0,\pm1,\pm2\}^N$.
+An entry $\pm i$ fixes $\pm e_i$ and a zero leaves the sign on the third
+axis free. Let $\rho Nx,\rho Ny$ count sites on the first two axes and put
+\[
+ n=x+y,\qquad r=bx,\qquad B=B(x,y)=n^2+\kappa xy.
+\]
+The counts are integers. The self-overlap cost is $\xi(R(\sigma,\sigma))=B+r(1-\rho n)$.
+
+Let $W_\alpha$ be its contribution to the partition function with
+$\Zed^{-N}$ removed. The first three arrays in~\eqref{eq:real} contribute
+a common $\sqrt2\,\Gamma_\alpha$ in the exponent, with $\Gamma_\alpha$
+centered Gaussian of variance $NB$. In the fourth array the coefficient
+of a free sign at site $c$ is
+$\sqrt{2b/(N\rho)}\sum_a G_{13ac}\sigma_{a,1}$, of variance $2r$.
+Distinct columns are independent. Summing the free signs gives, in law,
+\begin{equation}\label{eq:za}
+ \log W_\alpha=N(2n+b^2x-\rho n\log2-B)+\sqrt2\,\Gamma_\alpha
+ +\sum_{j=1}^{N(1-\rho n)}
+       \big(\log\cosh(\sqrt{2r}\,G_j)-r\big).
+\end{equation}
+The $G_j$ are i.i.d.\ standard normals independent of $\Gamma_\alpha$.
+The terms $2n+b^2x-\rho n\log2$ come from the fixed signs
+in~\eqref{eq:prior}. We need no independence across patterns.
+
+\subsection{The cost of a pattern}
+Take $\theta=b^3/10$. For $r\ge0$ put
+$T_r=\log\cosh(\sqrt{2r}\,G)$ and $M(r)=\E e^{\theta T_r}$.
+Since $\E e^{T_r}=e^r$, Jensen gives $\theta^{-1}\log M(r)\le r$.
+For $0\le r\le2b$ we also have
+\begin{equation}\label{eq:tiny}
+ \theta^{-1}\log M(r)\le r-r^2+\tfrac83 r^3+2\theta r.
+\end{equation}
+Indeed, integrating $e^{\theta u}-1\le\theta(e^u-1)$ over $0\le u\le s$
+and multiplying by $\theta$ yields
+$e^{\theta s}\le1+\theta s+\theta^2(e^s-1-s)$. Take $s=T_r$ and use
+$\log M\le M-1$, $\E T_r=r-g(r)$, Lemma~\ref{lem:ising} and $e^r-1\le2r$.
+
+Reserve a penalty $\theta n$ for the sum over patterns. By~\eqref{eq:za},
+dropping the nonpositive sign cost gives
+\begin{equation}\label{eq:one}
+ \frac1{N\theta}\log\E W_\alpha^\theta +\theta n
+ \le 2n+b^2x-B+\theta(B+n)+(1-\rho n)(\theta^{-1}\log M(r)-r).
+\end{equation}
+For $n>2$, Jensen bounds the right side by
+$(2+1/16+1/8)n-\tfrac78 n^2\le7/8$ since the quadratic decreases for $n\ge2$.
+For $n\le2$ use~\eqref{eq:tiny}. The leading terms give the two wells
+of Figure~\ref{fig:restart} on $n=1$. Indeed, $x^2=nx-xy$ gives
+\[
+ 2n+b^2x-B-r^2
+   =1-(n-1)^2-\tfrac12 b^2xy-b^2x(n-1).
+\]
+We bound the error in a form that also applies in Section~\ref{sec:prod}.
+For $0\le B\le5$, $n\le2$ and $0\le r\le bn$ we have
+\begin{equation}\label{eq:errors}
+ \theta(B+n)+\tfrac83 r^3+2\theta r+\rho(1+nr^2)
+ \le 34\theta+\tfrac1{10}b^2|n-1|.
+\end{equation}
+Indeed, $n^3\le1+7|n-1|$, so the cubic costs at most
+$\tfrac{80}3\theta+19b^3|n-1|$, and $2\theta r+\rho(1+nr^2)\le0.01\theta$.
+Here $B=n^2+\kappa xy\le5$. Absorbing the linear term by
+$3.1 b^2|n-1|\le\tfrac12(n-1)^2+5b^4$ and $5b^4\le\theta$ gives
+\begin{equation}\label{eq:wellcost}
+ \frac1{N\theta}\log\E W_\alpha^\theta+\theta n
+ \le 1+35\theta-\tfrac12\big((n-1)^2+b^2xy\big)\qquad(n\le2).
+\end{equation}
+
+\subsection{Summing the patterns}\label{sec:sum}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:gap}]
+The penalty $\theta n$ supplies a factor $\omega=\exp(-\theta^2/\rho)$
+per fixed sign. We have $\omega\le e^{-1/(10b)}\le\theta^2/4$ since $\rho\le b^7/10$
+and $u^6e^{-u}\le 100^6e^{-100}<10^{-28}$ for $u=1/(10b)\ge100$.
+Each nonzero entry has four choices. Jensen's inequality and
+subadditivity of the power $\theta$ give
+\[
+ \frac1N\E\log\sum_\alpha W_\alpha
+ \le\frac1{N\theta}\log\sum_\alpha \E W_\alpha^\theta
+ \le1+35\theta+\frac1\theta\log(1+4\omega)
+ \le1+36\theta .
+\]
+Restoring $\Zed^{-N}$ gives~\eqref{eq:actual} since $36\theta\le b^2/256$.
+By~\eqref{eq:pred} the gap is at least $3b^2/256-\rho\log2\ge b^2/100$.
+\end{proof}
+
+\subsection{Where the physical weight lies}\label{sec:wells}
+Take one pattern $\alpha_0$ with $\lfloor\rho N\rfloor$ entries $+2$
+and all other entries zero. Then $x=r=0$ and $n\to1$.
+By \eqref{eq:za}, $N^{-1}\log W_{\alpha_0}$ has variance $2n^2/N$ and
+mean $1-(n-1)^2-\rho n\log2$. Since $0\le 1-n<1/(\rho N)$, this single
+term gives $F_N(1)-\log\Zed\le -1+\rho\log2+(\rho N)^{-2}$. Hence
+\begin{equation}\label{eq:scale}
+ -1-b^2/256\le\lim_{N\to\infty}\big(F_N(1)-\log\Zed\big)
+              \le -1+\rho\log2 .
+\end{equation}
+Thus the interaction contribution is close to $-1$.
+At $b=10^{-6}$ the scale $10^{72}$ comes entirely from the
+normalizing constant $\log\Zed$. The guaranteed gap is $10^{-14}$.
+
+In fact the Gibbs mass concentrates on the union of two disjoint regions.
+Let $\mathcal E$ be the patterns with $(n-1)^2+b^2xy\ge b^2/32$.
+For $n\le2$ the saving in \eqref{eq:wellcost} is at least $b^2/64$ on
+$\mathcal E$, and the bound $7/8$ suffices for $n>2$. The same sum gives
+\[
+ \E\left(\sum_{\alpha\in\mathcal E}W_\alpha\right)^\theta
+ \le e^{N\theta(1+36\theta-b^2/64)}
+ \le e^{N\theta(1-3b^2/256)} .
+\]
+With probability tending to one, Markov's inequality bounds the sum by
+$e^{N(1-b^2/128)}$ and the variance estimate gives
+$W_{\alpha_0}\ge e^{N(1-b^2/256)}$.
+Indeed the Markov upper tail is at most $e^{-N\theta b^2/256}$.
+For the lower tail, the mean for $\alpha_0$ tends to
+$1-\rho\log 2>1-b^2/256$ and the variance tends to zero.
+Thus, for fixed $b$, the Gibbs mass of $\mathcal E$ is at most
+$e^{-Nb^2/256}$ with high probability. Outside $\mathcal E$ we have
+$|n-1|<b/\sqrt{32}$ and $xy<1/32$. If both coordinates were at least
+$1/16$, then $xy\ge (n-1/16)/16>1/32$, since $n>3/4$.
+Consequently either $x<1/16$ or $y<1/16$, and these two regions are
+disjoint there. This localization gives no lower bound for the mass
+of either individual region.
+
+\subsection{Robustness}\label{sec:stability}
+\begin{proposition}\label{prop:robust}
+In \eqref{eq:prior}--\eqref{eq:xi} take $c_1=(2+d b^2)/\rho$
+and $\kappa=\gamma b^2$. Throughout the range
+\[
+ 0<b\le10^{-3},\quad 0<\rho\le b^7/10,\quad
+ |t-1|,|d-1|\le1/200,\qquad 5/4\le\gamma\le31/20 ,\tag{R}\label{eq:range}
+\]
+we have $F_N(t)-f_K(t,0)\ge b^2/400$ for every $N,K\ge1$ and the
+same bound for the limits. At $t=d=1$, $\gamma=3/2$, the stronger
+bound $b^2/100$ and \eqref{eq:scale} hold throughout the indicated
+range of $b,\rho$. In particular $b=10^{-3},\ \rho=10^{-22}$ give a
+gap of at least $10^{-8}$.
+\end{proposition}
+\begin{proof}
+For the equation give the fixed sign in \eqref{eq:vi} weight
+$\rho/t$, so the scaled gradients are $(1/t,0)$ and $(0,1/t)$.
+Restarting at $3t/4$ leaves the shifts $7b/8$ and $b/8$ unchanged.
+The constant rates now integrate to $(1+\kappa/16)/t$, giving
+\[
+ t(f_K(t,0)-\log\Zed)\le
+ -1+\rho\log2-\tfrac12 d b^2+\tfrac{\kappa}{16}+(t-\rho)\tfrac{25b^2}{64}.
+\]
+
+For the physical bound count $\rho Nx/t,\rho Ny/t$ sites and multiply
+the log moment in \eqref{eq:one} by $t$, retaining the penalty $\theta n$.
+The Gaussian variance in the exponent becomes $2NB/t$ and the free
+fields still have variance $2r$. Thus only $b^2x$ and $1-\rho n$ on the
+right change, to $d b^2x$ and $t-\rho n$. Put $\eps=(d-t)_+$.
+For $n\le2$ the leading terms satisfy
+\[
+ 2n+d b^2x-B-tr^2\le1+\eps b^2-(n-1)^2
+    +(\eps-tx)b^2(n-1)-(\kappa-tb^2)xy .
+\]
+The error bound \eqref{eq:errors} still holds, since
+$t(\tfrac83 r^3+2\theta r)+\rho(1+nr^2)\le26.81\theta+19b^3|n-1|$.
+We have $|\eps-tx|\le3$ and $\kappa>tb^2$, and the $n>2$ estimate is unchanged.
+Each fixed sign still costs $\omega$, since $N\theta^2n/t$ is $\theta^2/\rho$
+times the number of fixed signs. The same absorption and summation give
+$t(F_N(t)-\log\Zed)\ge-1-\eps b^2-(35+t)\theta$.
+Using $(35+t)\theta\le b^2/256$ and $d/2-\eps=(t-|d-t|)/2$ gives
+\[
+ \frac{t(F_N(t)-f_K(t,0))}{b^2}
+ \ge \frac{7t}{64}-\frac{\gamma}{16}-\frac{|d-t|}{2}
+     -\frac1{256}-\frac{\rho\log2}{b^2}>\frac{t}{400},
+\]
+using $|d-t|\le1/100$ and $\rho/b^2\le10^{-16}$.
+At the original $t,d,\gamma$ this gives $b^2/100$ and the pattern
+$\alpha_0$ still gives \eqref{eq:scale}.
+\end{proof}
+
+The interior of \eqref{eq:range} thus gives an open set of strict gaps
+in this five-parameter family.
+Even at the improved scale the second axis has $e^{2/\rho}$ times the
+prior weight of the third.
+
+\subsection{Two constrained problems suffice}\label{sec:two}
+
+The comparison used only two upper bounds on the initial function.
+We now relate them to two particular empirical measures. This step
+is where the constrained formula enters the proof of
+Corollary~\ref{cor:two}. The finite-size estimates of
+Theorem~\ref{th:gap} did not use that formula.
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+Fix $i\in\{1,2\}$ and write $p_0=1-\rho$, $p_i=\rho$. The two
+components $\eta_j$ of $\nu_i$ have disjoint supports. The original
+law assigns these supports masses $m_0=1/\Zed$ and
+$m_i=e^{c_i}/(2\Zed)$, and has conditional laws $\eta_0,\eta_i$.
+We claim that on each grid
+\[
+ C_{\nu_i}(L_Kq)\le V_i(q).
+\]
+In fact, for any tilt $h$, restrict the terminal sum of $e^h\nu_i$
+to each support in turn. As in~\eqref{eq:vi}, averaging the two upper
+bounds with weights $p_j$ gives
+\begin{align*}
+ &\overline F_{1,e^h\nu_i}(0,L_Kq)+\int h\dd\nu_i\\
+ &\qquad\le\sum_{j\in\{0,i\}} p_j
+ \left(\overline F_{1,e^h\eta_j}(0,L_Kq)+\int h\dd\eta_j-\log p_j\right).
+\end{align*}
+For the atom $\eta_i$ the two tilt terms cancel. For $\eta_0$ write
+$h(\pm e_3)=a\pm c$. The mean $a$ cancels and $c$ shifts the argument
+of the terminal $\log\cosh$. The iterated log partition function is
+convex in $c$ by H\"older's inequality at each positive exponent and
+linearity at the root, as detailed in Lemma~\ref{lem:bias}. It is even
+by simultaneous reflection of all Gaussian fields. After reversing
+the sign, its maximum is therefore at $c=0$.
+
+Taking the supremum in $h$ and adding
+$\Ent(\nu_i\mid\mu)=\sum_j p_j\log(p_j/m_j)$ now gives
+\[
+ C_{\nu_i}(L_Kq)\le\sum_{j\in\{0,i\}}p_j
+       \big(\PsiK(\eta_j,q)-\log m_j\big)=V_i(q).
+\]
+Put $a_*=\min\{C_{\nu_1},C_{\nu_2}\}$. A pointwise minimum preserves
+dual monotonicity and the common $L^1$ Lipschitz bound.
+The grid solution from $a_*\circ L_K$ starts below both $V_i$.
+The restart in Lemma~\ref{lem:comparison}, evaluation at the origin
+and passage to paths by Appendix~\ref{sec:grids} give
+\[
+ (S_1 a_*)(0)\le\log\Zed-1+\rho\log 2-b^2/64.
+\]
+For the opposite comparison, minimizing over just the two laws can
+only raise the minimum in~\cite[Theorem~1.1]{CHI}. Hence
+\[
+ \min_{i=1,2}(S_1 C_{\nu_i})(0)
+ \ge \lim_{N\to\infty}F_N(1)
+ \ge \log\Zed-1-b^2/256 .
+\]
+Subtracting gives $3b^2/256-\rho\log2\ge b^2/100$.
+\end{proof}

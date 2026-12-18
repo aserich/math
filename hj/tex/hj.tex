@@ -1,0 +1,109 @@
+% Build with pdfLaTeX, three passes. See README.md in the source archive.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,tabularx,xcolor}
+\usepackage{tikz}
+\usepackage[a4paper,hmargin=28mm,vmargin=26mm,headheight=14pt,footskip=27pt]{geometry}
+\definecolor{ink}{RGB}{19,69,92}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={A counterexample to the single Hamilton-Jacobi formula for vector spin glasses},
+  pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}},
+  pdfsubject={Nonconvex vector spin glasses and Hamilton-Jacobi equations},
+  pdfkeywords={free energy, vector spin glasses, viscosity solutions, empirical measures}}
+% Omit clock- and path-dependent fields. Derive the PDF ID from the source.
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{\pdfmdfivesum{\pdfmdfivesum file{hj.tex}%
+  \pdfmdfivesum file{setting.tex}\pdfmdfivesum file{comparison.tex}%
+  \pdfmdfivesum file{physical.tex}\pdfmdfivesum file{product.tex}%
+  \pdfmdfivesum file{signatures.tex}\pdfmdfivesum file{grids.tex}\pdfmdfivesum file{certificate.tex}\pdfmdfivesum file{bibliography.tex}}}
+
+% Set this to the permanent public archive URL when one has been assigned.
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25398255}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{hj}\else
+  \href{\ArchiveURL}{\texttt{hj}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:\detokenize{#1}}}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dual}{(\Q^K)^*}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\Zprod}{\mathcal Z_{\otimes}}
+\newcommand{\PsiK}{\Psi_K}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\st}{^{\mathsf T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gridnorm}[1]{|#1|_{\ell^1_K}}
+\newcommand{\maxnorm}[1]{|#1|_{\ell^\infty}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+
+\title[A counterexample for vector spin glasses]{A counterexample to the single Hamilton--Jacobi\\
+formula for vector spin glasses}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{December 2026}
+\subjclass[2020]{82B44, 60K35, 35F21}
+\keywords{Vector spin glasses, Hamilton--Jacobi equations, viscosity solutions,
+empirical measures}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+We disprove the single Hamilton--Jacobi formula for the corrected free
+energy of vector spin glasses (Chen, Ho and Issa, Conjecture~1.2).
+For a six-state law on the unit sphere in dimension three, the equation
+strictly underestimates the free energy at every system size and on
+every uniform grid. Even for two prescribed target laws, minimizing
+before evolution gives a strictly smaller value than minimizing afterwards.
+The failure persists for three species with a common centered ternary law.
+Both examples use quadratic covariances and strongly unequal prior weights.
+One explicit six-state choice gives a gap of at least $10^{-8}$.
+Whether comparable weights suffice remains open.
+\end{abstract}
+\maketitle
+\input{setting}
+\input{comparison}
+\input{physical}
+\input{product}
+\clearpage
+\appendix
+\input{grids}
+\clearpage
+\input{certificate}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini (Gemini 4 Neon)
+and Anthropic Claude (Claude Fable 5.2) assisted with mathematical review
+and suggested improvements to the exposition. The author takes full
+responsibility for the content of this manuscript.
+
+The author thanks the developers of Lean~4~\cite{Lean},
+Mathlib~\cite{Mathlib}, Lean4Lean~\cite{L4L} and Nanoda~\cite{Nanoda}.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript, its \LaTeX{}
+sources, the Lean files for the six-state example, the verification log, independent numerical checks and
+file checksums. No external data are required.
+\input{bibliography}
+\end{document}

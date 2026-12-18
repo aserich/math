@@ -1,0 +1,210 @@
+\section{Upper bound on the full matrix cone}\label{sec:comparison}
+
+We use comparison before evaluating at the origin. A bound there alone
+would give no control of the translated paths visited after a restart.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$F_N,f,f_K$ & Corrected free energy, path solution, uniform grid solution\\
+$\Q_2,\Q^K$ & Increasing positive semidefinite paths and their $K$-cell versions\\
+$L_K,P_K$ & Step-function lift and cell averaging\\
+$\psi,\PsiK$ & Initial datum and one-site recursion on a grid\\
+$S_t,C_\nu$ & Solution operator and constrained datum including entropy\\
+$b,\rho,\kappa$ & Field coupling, reference occupancy and mixed coefficient\\
+$x,y,n$ & Rescaled populations and their sum $n=x+y$\\
+$E,g(r)$ & Constant third-axis projection and one-sign cost at variance $2r$\\
+$t_0,s$ & Restart time and duration after restart\\
+$\theta,\omega$ & Fractional power and penalty factor per fixed sign\\
+$\otimes,\mathrm{sc}$ & Per column of three spins and per scalar spin, respectively\\
+$D,I$ & Diagonal extraction and diagonal insertion in Section~\ref{sec:prod}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+On the cone $\Q^K$ of paths $0\preceq q_1\preceq\cdots\preceq q_K$,
+take the gradient for $\ip{p}{q}_K=K^{-1}\sum_j\tr(p_jq_j)$ and solve
+\begin{equation}\label{eq:grid}
+  \partial_t f_K=\xi_K(\nabla_K f_K),\qquad
+  \xi_K(p)=K^{-1}\sum_j\xi(p_j),\qquad f_K(0,q)=\PsiK(\mu,q).
+\end{equation}
+Here $\PsiK$ is the one-site function on the step path with values
+$q_j$, and Appendix~\ref{sec:grids} verifies the comparison hypotheses
+and the passage $f_K(t,0)\to f(t,0)$.
+
+\subsection{The initial function and its gradient}
+For a finitely supported spin law $\eta$, put $q_0=0$, $\Delta q_j=q_j-q_{j-1}$, $\lambda_j=(j-1)/K$ and
+take independent centered Gaussian vectors $Y_j$ of covariances $2\Delta q_j$.
+For a field $\zeta\in\R^3$ the step-path recursion is
+\begin{equation}\label{eq:cascade}
+ \begin{aligned}
+ \ell_K(\zeta)&=\log\int e^{\zeta\cdot\omega-\omega\st q_K\omega}\,\eta(\dd\omega),\\
+ \ell_{j-1}(\zeta)&=\lambda_j^{-1}\log\E_{Y_j}
+      \exp\{\lambda_j\ell_j(\zeta+Y_j)\}\qquad (K\ge j\ge2),\\
+ \ell_0(\zeta)&=\E_{Y_1}\ell_1(\zeta+Y_1),\qquad
+ \PsiK(\eta,q)=-\ell_0(0).
+ \end{aligned}
+\end{equation}
+
+The following is the one-site, equal-cell specialization of the
+identity in~\cite[proof of Proposition~3.6, (3.31)]{MV}. We derive it
+in the coordinates needed for the comparison.
+
+\begin{lemma}\label{lem:gradient}
+For $\eta$ of finite support in the unit ball, $\PsiK(\eta,\cdot)$ is smooth
+in the interior, continuous on $\Q^K$, $\dual$-increasing and $1$-Lipschitz
+for the average Frobenius norm $\gridnorm q=K^{-1}\sum_j|q_j|$. More precisely, put $S_j=\sum_{i\le j}Y_i$ and $S_0=0$.
+Tilt transition $j$ by
+$\exp\{\lambda_j(\ell_j(S_j)-\ell_{j-1}(S_{j-1}))\}$, then sample $\omega$
+from the normalized terminal integrand at $S_K$. Under this law, denoted
+by $\E^*$, put $\bar\omega_j=\E^*[\omega\mid Y_1,\ldots,Y_j]$. Then in the interior
+\begin{equation}\label{eq:grad}
+ (\nabla_K\PsiK(\eta,q))_j=\Pi_j,\qquad \Pi_j=\E^*[\bar\omega_j\bar\omega_j\st].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\E^*_j$ for conditional expectation given the first $j$ fields.
+Differentiating \eqref{eq:cascade} once in $\zeta$ gives
+$\nabla\ell_j(S_j)=\bar\omega_j$ by backward induction. Differentiating the
+tilted density adds the centered gradient multiplied by $\lambda_j$.
+
+Thus, for $D_j=\nabla^2\ell_j(S_j)$,
+\[
+ D_K=\E^*_K[\omega\omega\st]-\bar\omega_K\bar\omega_K\st,\qquad
+ D_{j-1}=\E^*_{j-1}[D_j]
+       +\lambda_j\big(\E^*_{j-1}[\bar\omega_j\bar\omega_j\st]
+                         -\bar\omega_{j-1}\bar\omega_{j-1}\st\big).
+\]
+Here $\bar\omega_0=\E^*\omega$.
+
+Next vary only $\Delta q_i$ in direction $A$.
+By Gaussian integration by parts, a covariance variation $2A$ acts on
+$\E F$ as $\E\tr(A\nabla^2 F)$. At step $i>1$,
+the Hessian of $F=e^{\lambda_i\ell_i}$ divided by $\lambda_i F$ is
+$D_i+\lambda_i\bar\omega_i\bar\omega_i\st$ at $S_i$. For $i=1$ the ordinary
+expectation gives $D_1$ directly. Earlier steps take conditional means of
+this derivative.
+
+The change in $-\omega\st q_K\omega$ contributes $-\E^*[\omega\omega\st]$ to
+the derivative of $\ell_0(0)$. Hence the matrix derivative of $-\ell_0(0)$ is
+\[
+ \begin{aligned}
+ \partial_{\Delta q_i}\PsiK
+ &=\E^*[\omega\omega\st]-\E^*D_i-\lambda_i\Pi_i\\
+ &=\Pi_K-\sum_{j>i}\lambda_j(\Pi_j-\Pi_{j-1})-\lambda_i\Pi_i
+   =\frac1K\sum_{j=i}^K \Pi_j .
+ \end{aligned}
+\]
+Subtract the expression for $i+1$ (zero beyond $K$) and multiply by $K$
+to obtain~\eqref{eq:grad}. All derivatives are justified by finite support
+and Gaussian exponential moments.
+
+The increments $\Pi_j-\Pi_{j-1}$ are expected conditional covariances, and
+$|\Pi_j|\le\tr \Pi_j\le1$. Thus $(\Pi_j)_j\in\Q^K$ and
+$|\ip{\Pi}{p}_K|\le\gridnorm p$. Integration along segments proves the two
+spatial bounds. Coupling the fields by continuous positive square roots in
+\eqref{eq:cascade} gives continuity up to the boundary and extends the bounds.
+\end{proof}
+
+\subsection{Two initial bounds and a restart}
+Use the laws $\eta_0,\eta_1,\eta_2$ of Corollary~\ref{cor:two}.
+Restricting the terminal sum to a set of mass $m$ bounds $\PsiK(\mu,q)$
+above by the value for the conditional law minus $\log m$, since every step
+preserves order and additive constants. Take weights $1-\rho,\rho$ on
+the restrictions to the third axis and to $+e_i$, respectively. This gives
+\begin{equation}\label{eq:vi}
+ \begin{aligned}
+ \PsiK(\mu,q)&\le V_i(q),\\
+ V_i(q)&=(1-\rho)\PsiK(\eta_0,q)+\rho\PsiK(\eta_i,q)
+      +\log\Zed-2-b^2\one_{\{i=1\}}+\rho\log 2.
+ \end{aligned}
+\end{equation}
+The first two diagonal entries of $\nabla_K V_i$ divided by $\rho$ are
+$(1,0)$ for $i=1$ and $(0,1)$ for $i=2$, at every level, by~\eqref{eq:grad}.
+
+Write $E$ for the constant path $e_3e_3\st$, $t_0=3/4$ and $s_*=1/4$. Set
+\begin{equation}\label{eq:solutions}
+ \begin{aligned}
+ U_1(t,q)&=V_1(q+btE)+t,& U_2(t,q)&=V_2(q)+t,\\
+ V_*(q)&=\tfrac12\big(U_1(t_0,q)+U_2(t_0,q)\big),&
+ U_*(s,q)&=V_*(q+bsE/2)+s(1+\kappa/4).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Comparison and restart]\label{lem:comparison}
+On the whole closed cone $\Q^K$, for $t,s\ge0$,
+\[
+ f_K(t,q)\le\min\{U_1(t,q),U_2(t,q)\},\qquad f_K(t_0+s,q)\le U_*(s,q).
+\]
+\end{lemma}
+
+\begin{proof}
+If $p=\nabla_K V$ has the same first two scaled entries $(u,v)$ at each level, then
+\[
+ \xi_K(p)=(u+v)^2+\kappa uv+bu\ip{p}{E}_K .
+\]
+Thus $V(q+butE)+t((u+v)^2+\kappa uv)$ solves the PDE in \eqref{eq:grid}
+from $V$ when $u,v\ge0$. Translation preserves the
+interior since it adds a positive semidefinite matrix to the first increment.
+In \eqref{eq:solutions} the pairs for $V_1,V_2,V_*$ are $(1,0),(0,1),(\tfrac12,\tfrac12)$.
+Consequently $U_1,U_2,U_*$ are classical solutions there and hence both
+viscosity sub- and supersolutions in the sense of \cite[Definition~5.1]{CHI}.
+
+Only interior tests enter the comparison principle
+\cite[Theorem~2.2(1)]{CX}. At such a contact the derivatives of a
+classical solution agree with those of the test. No boundary
+condition is required. To check the class in \cite[(2.1)]{CX},
+note that the convex combinations,
+translations and added constants preserve continuity, $\dual$-monotonicity and the $1$-Lipschitz
+bound of Lemma~\ref{lem:gradient}. Since $\gridnorm E=1$, the absolute changes
+from time zero are bounded by $(1+b)t$, $t$ and $(1+\kappa/4+b/2)s$,
+respectively. Appendix~\ref{sec:grids} gives the same spatial bounds for $f_K$ and
+the time bound $M_0t$ with $M_0=\sup_{|A|\le1}|\xi(A)|$.
+Autonomy and uniqueness \cite[Theorem~2.2(2)]{CX} give the semigroup property.
+In particular $s\mapsto f_K(t_0+s,\cdot)$ solves the same equation from
+$f_K(t_0,\cdot)$ with the same bounds.
+
+In particular, the uniform spatial bound in the average norm also
+bounds the Lipschitz constant for the Hilbert norm by Cauchy--Schwarz.
+The polynomial $\xi_K$ is locally Lipschitz and dual-increasing on
+the cone by Appendix~\ref{sec:grids}. Thus global initial ordering
+implies ordering at every later time. Equivalently, one can apply
+\cite[Lemma~5.5, (5.8)]{CHI} on each bounded cylinder since the
+ordering holds on every initial ball.
+
+Apply comparison to~\eqref{eq:vi} for each $i$. At $t_0$ this gives
+$f_K(t_0,\cdot)\le\min_i U_i(t_0,\cdot)\le V_*$.
+One more comparison gives the restart bound. This proof works for
+any admissible initial datum below both $V_i$. Appendix~\ref{sec:certificate}
+describes a different comparison using quadratic upper bounds for
+the six-state calculation.
+\end{proof}
+
+\begin{lemma}[One free sign]\label{lem:ising}
+For $r\ge0$, $g(r)\ge0$ and $r^2-\tfrac83r^3\le g(r)\le r^2$.
+\end{lemma}
+\begin{proof}
+Gaussian integration by parts gives $g'(r)=\E\tanh^2(\sqrt{2r}\,G)$ for
+$r>0$. For $s\ge0$, $0\le s-\tanh s=\int_0^s\tanh^2 v\dd v\le s^3/3$.
+Thus $s^2-2s^4/3\le\tanh^2 s\le s^2$ by symmetry. The second and fourth
+Gaussian moments and integration from zero give the claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:pred}]
+On the constant path $rE$, \eqref{eq:cascade} gives
+$\PsiK(\eta_0,rE)=g(r)$ and $\PsiK(\eta_i,rE)=0$ for $i=1,2$.
+Evaluating the comparison only now at the origin yields
+\begin{align*}
+ f_K(1,0)&\le U_*(s_*,0)\\
+ &=\log\Zed-1+\rho\log2-\tfrac{b^2}{2}+\tfrac{\kappa}{16}
+      +\tfrac{1-\rho}{2}\big(g(7b/8)+g(b/8)\big)\\
+ &\le\log\Zed-1+\rho\log2+
+ b^2\left(-\tfrac12+\tfrac{3}{32}+\tfrac{49+1}{128}\right)
+ =\log\Zed-1+\rho\log2-b^2/64.
+\end{align*}
+The estimate is independent of $K$ and passes to $f(1,0)$.
+\end{proof}

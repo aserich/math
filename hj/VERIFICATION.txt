@@ -1,0 +1,262 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6476/6546] Built OddSpin.HjScalar (4.3s)
+✔ [6478/6546] Built OddSpin.HjMGF (1.0s)
+✔ [6480/6546] Built OddSpin.HjQuadratic (1.3s)
+✔ [6482/6546] Built OddSpin.HjField (1.6s)
+✔ [6484/6546] Built OddSpin.HjProfile (1.2s)
+✔ [6486/6546] Built OddSpin.HjGaussianBlock (1.1s)
+✔ [6488/6546] Built OddSpin.HjPDE (1.2s)
+✔ [6490/6546] Built OddSpin.HjPatterns (1.1s)
+✔ [6492/6546] Built OddSpin.HjBarrier (1.2s)
+✔ [6494/6546] Built OddSpin.HjPhysical (1.1s)
+✔ [6496/6546] Built OddSpin.HjComparison (1.2s)
+✔ [6498/6546] Built OddSpin.HjGap (1.0s)
+✔ [6500/6546] Built OddSpin.HjNormal (945ms)
+✔ [6502/6546] Built OddSpin.HjRows (871ms)
+✔ [6504/6546] Built OddSpin.HjAxes (884ms)
+✔ [6506/6546] Built OddSpin.HjCommon (962ms)
+✔ [6508/6546] Built OddSpin.HjDisorder (861ms)
+✔ [6510/6546] Built OddSpin.HjModel (1.1s)
+✔ [6512/6546] Built OddSpin.HjReduction (1.0s)
+✔ [6514/6546] Built OddSpin.HjSix (1.1s)
+✔ [6516/6546] Built OddSpin.HjPrior (1.2s)
+✔ [6518/6546] Built OddSpin.HjHeat (1.3s)
+✔ [6520/6546] Built OddSpin.HjLoading (1.0s)
+✔ [6522/6546] Built OddSpin.HjBackward (930ms)
+✔ [6524/6546] Built OddSpin.HjAffine (909ms)
+✔ [6526/6546] Built OddSpin.HjTerminal (984ms)
+✔ [6528/6546] Built OddSpin.HjTower (952ms)
+✔ [6530/6546] Built OddSpin.HjPaths (1.0s)
+✔ [6532/6546] Built OddSpin.HjCompact (995ms)
+✔ [6534/6546] Built OddSpin.HjInitial (1.0s)
+✔ [6536/6546] Built OddSpin.HjEquation (1.0s)
+✔ [6538/6546] Built OddSpin.HjLift (987ms)
+✔ [6540/6546] Built OddSpin.HjCounterexample (1.1s)
+✔ [6542/6546] Built OddSpin.HjPhysicalLimit (932ms)
+✔ [6544/6546] Built Release (7.2s)
+Build completed successfully (6546 jobs).
+OddSpin.HJ.affine_kick_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.affine_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.signal_sq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.other_sq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.loc_injective uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fresh_loc uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fresh_sum uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.backward uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.jensen uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.diff_upper uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_upper uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.no_local uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.layer_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.product_id uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.common_inner uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.avg_nn uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.final_nn uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.radius_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.diagonal_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.entry_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.radius_compact uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.localize uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.penalized uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.evolve uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.projected_subsolution uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.six_state_counterexample uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.limit_counterexample uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.no_common_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.self_X uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.self_Y uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.column_inner uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.common_energy uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.column_energy uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.actual_first uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.actual_second uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.vector_inc uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.ham_vector uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.cubics uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fourth_upper uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.g_le uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.g_ge uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.one_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.one_large uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.one_small uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.restart_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.endpoint_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.start uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prediction uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.slack uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.finite_gap uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_limits uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.powered_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.powered_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.expectation uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.pattern_estimate uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.integrable_exp_abs uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.id_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.added_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_zero uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_g uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.origin_values uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.initial_from_recursion uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.grid_gap uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.vary_avg uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.reduce_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.reduced_gradient uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.kick_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.kick_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.kick_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.kick_zero uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.norm_coordinate uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.exp_kick_norm uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.cont uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.norm uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.integrable uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Calm.integrable_exp uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.field_ge uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.jump_ge uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.field_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.const uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.plus uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.minus uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.times uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.over uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.change uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.le uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.exp_linear uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.hyp uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.mult uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.basic uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.first uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.double uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.quadruple uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.second uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.third uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.fourth uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.logfield uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Mean.sandwich uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.gramAt_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.thirdR_self uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.factor_mass uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.dot_measurable uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.dot_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Projection.large uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Projection.csize uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.us uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.vs uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.ctest uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.dx uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.dy uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.dz uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Coeff.dt uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.le_lastK uses [propext, Quot.sound]
+OddSpin.HJ.path_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.present_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.diagonal_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.avg_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.final_cts uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.path_diag uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.diag_nn uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.finish_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.sum_tails uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.avg_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.x_nonneg uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.v_nonneg uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.flag_sum uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.relation uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.w_formula uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.atom_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.total_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.block_moment uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.moment_budget uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.zero_log uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fractional_sum uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_tangent uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.physical_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.siteSum_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.logSum_integrable uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.value_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_at_every_size uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.hj_false uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prior_normalized uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prior_identity uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.unit uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rate_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rate_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rate_tiny uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rho_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rho_tiny uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.rho_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.cross_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.Small.cross_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.variance_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.step_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.well uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.error_small uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.profile uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.margin uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.normal_moments uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.hyp_slope uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.hyp_cubic uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.hyp_quartic uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.gaussian_quadratic uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.integrate_sign uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.signs_integrated uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.model_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.six_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.eval_product uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.select_rows uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.energy_nn uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.standard_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.destandardize uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.positive_by_slope uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_four uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_three uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_two uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.exp_frac_tangent uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fractional uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.y_bounds uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strip_read uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.read_write uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.read_injective uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.axis_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.axes_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.cosh_change uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.calm_terminal uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.axis_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.pure_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.cascade_calm uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.affine_cascade uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.heat_cascade uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.levels_nn uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.psi_pure uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.psi_heat uses [propext, Classical.choice, Quot.sound]
+'OddSpin.HJ.strict_at_every_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.HJ.hj_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_at_every_size {K : ℕ} [NeZero K] {N : ℕ} {b : ℝ} {f : ℝ → OddSpin.HJ.PointK K → ℝ}
+  (hb : OddSpin.HJ.Small b) (hN : 0 < N) (hf : OddSpin.HJ.GridSubsolution b f) (h0 : OddSpin.HJ.StartsAt b f) :
+  f 1 (OddSpin.HJ.originK K) + b ^ 2 / 100 ≤ OddSpin.HJ.literalFreeEnergy N b
+OddSpin.HJ.hj_false (F : (n : ℕ) → ℝ → OddSpin.HJ.PointK (n + 1) → ℝ)
+  (hf : ∀ (n : ℕ), OddSpin.HJ.GridSubsolution (1 / 1000000) (F n))
+  (h0 : ∀ (n : ℕ), OddSpin.HJ.StartsAt (1 / 1000000) (F n)) :
+  ¬∃ a,
+      Filter.Tendsto (fun n => F n 1 (OddSpin.HJ.originK (n + 1))) Filter.atTop (nhds a) ∧
+        Filter.Tendsto (fun n => OddSpin.HJ.literalFreeEnergy n (1 / 1000000)) Filter.atTop (nhds a)
+Theorem roots passed
+f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897  leanexport
+30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092  leanchecker
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c  nanoda_bin
+Exporting 198 audited declarations
+Export format 3.1.0 using Lean 4.36.0
+Matched 198 theorem records with proof terms
+Exported axioms Classical.choice, Quot.sound, propext
+Export SHA-256 3dcc6320c5c1009595f0397f9c0940b9dffe6fbd3ac7d2077de185d427b84f7c
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 52128 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+Replayed SHA-256 3dcc6320c5c1009595f0397f9c0940b9dffe6fbd3ac7d2077de185d427b84f7c

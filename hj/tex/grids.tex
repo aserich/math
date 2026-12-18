@@ -1,0 +1,168 @@
+\section{Grid conventions and passage to paths}\label{sec:grids}
+
+There are two distinct identifications to make. First we identify the
+one-site recursion on a step path. Then we show that evolving these
+data on finer grids gives the path solution used in the conjecture.
+The final lemma supplies a boundary test for the separate argument
+in Appendix~\ref{sec:certificate}.
+
+\subsection{The cones and the one-site recursion}
+We use the conventions of~\cite[Section~5.1]{CHI}. In $E_K=(\mathbb S^3)^K$,
+where $\mathbb S^3$ denotes real symmetric matrices with Frobenius norm
+$|A|=(\tr AA\st)^{1/2}$, the inner product in \eqref{eq:grid} gives
+$\nabla_K$ equal to $K$ times the ordinary gradient.
+A function on $\Q^K$ is $\dual$-increasing if its value at $q$ is at
+least its value at $q'$ whenever $\ip{q-q'}{p}_K\ge0$ for all $p\in\Q^K$.
+For $p\in\Q^K$, $\nabla_K\xi_K(p)=(\nabla\xi(p_j))_j\in\Q^K$ by the
+nonnegative coefficients in \eqref{eq:real}. Integration on segments
+gives this monotonicity for $\xi_K$.
+
+\smallskip\noindent\textit{One-site recursion.}
+The lift $L_Kq$ takes value $q_j$ on $[(j-1)/K,j/K)$ and its adjoint
+$P_K$ takes cell averages. To identify
+$\PsiK(\eta,q)=\overline F_{1,\eta}(0,L_K q)$, apply
+\cite[Proposition~4.6, (4.16)]{CM} with Lipschitz terminal function
+$z\mapsto\ell_K(\sqrt2\,z)$ and breakpoints $j/K$, $1\le j<K$.
+This replaces the continuous cascade in \cite[(2.1)]{CHI} by its
+discrete version. In the notation of \cite[proof of Proposition~3.6,
+(3.30)]{MV}, take $N=1,t=0$, a common root of covariance $2q_1$ and
+$K-1$ further Gaussian levels of covariances $2\Delta q_j$,
+$j=2,\ldots,K$. Their breakpoints are $\lambda_j=(j-1)/K$.
+That recursion gives exactly~\eqref{eq:cascade}, including the
+outer expectation and the negative sign. For $K=1$ only the root
+remains. Repeated path values correspond to zero increments and
+can be merged by~\cite[proof of Proposition~3.1]{CM}.
+
+Here is why the normalization in this identification matters.
+Conditionally on the parent fields, multiplying Poisson points of
+intensity $\lambda x^{-1-\lambda}\dd x$ by independent marks $e^J$
+rescales the process in law by $(\E e^{\lambda J})^{1/\lambda}$.
+The next subtree contributes a positive stable factor whose index
+is the next, strictly larger breakpoint. Its moment of order
+$\lambda$ is therefore finite. The same moment occurs in the
+unmarked normalization. The common constants cancel when we subtract
+the two \emph{expected} logarithms. Indeed a positive stable variable
+of index $\beta$ has finite moments of orders $p<\beta$, including
+negative orders, so its logarithm is integrable. The two sums need
+not be proportional for a given realization.
+
+\subsection{From the interior equation to the path solution}
+Write $\Q_2^*$ for the dual cone in the $L^2$ pairing. To specify
+\eqref{eq:path} for arbitrary test gradients, let $\bar\xi$ be a
+Lipschitz proper regularization on the semidefinite cone agreeing
+with $\xi$ on its unit ball. As our covariances are nonconvex,
+\cite[Definitions~4.2--4.3, Lemma~4.4]{CX} requires no convexity of
+this regularization. The Hamiltonian on the full Hilbert space is
+\begin{equation}\label{eq:extended}
+ \mathcal H(p)=\inf_{\substack{Q\in\Q_2\\Q-p\in\Q_2^*}}
+              \int_0^1\bar\xi(Q(s))\dd s .
+\end{equation}
+By \cite[(4.8), Lemma~4.6]{CX}, this is Lipschitz and dual-increasing.
+It equals the integral of $\xi$ on cone gradients of essential
+supremum norm at most one. On other gradients, in particular at
+a relative boundary contact, the extension in~\eqref{eq:extended}
+is essential.
+
+\smallskip\noindent\textit{Initial data.}
+For the constrained datum $\varphi^\nu$, let $f^{\nu,K}$ start from
+$\varphi^\nu\circ L_K$. Then \cite[Definition~5.2, (5.4)]{CHI} defines
+$(S_t\varphi^\nu)(q)=\lim_K f^{\nu,K}(t,P_Kq)$ on $\R_+\times\Q_2$.
+For a general datum $a$ on $\Q_2$, we use $S_t a$ for the
+path solution with that initial value. We verify the grid
+approximation for all data used in this paper. For the unconstrained
+datum we apply \cite[Theorem~4.7(1)]{CX} directly.
+It requires $\xi$ locally Lipschitz on all matrices and proper on the
+positive semidefinite cone, and $\psi$ increasing along $\Q_2^*$ and
+$1$-Lipschitz in $L^1$. Both polynomials are smooth. For $A,B,D\succeq0$,
+\[
+ \xi(A+D)\ge\xi(A),\qquad
+ \xi(A+B+D)-\xi(A+D)-\xi(A+B)+\xi(A)
+ =\sum_{i,j}d_{ij}(B_{ii}D_{jj}+D_{ii}B_{jj})\ge0 .
+\]
+This is properness. No monotonicity off the cone is required.
+For both priors the spins have norm at most one, so
+\cite[Lemma~2.1, (2.4) and final assertion]{CHI} gives the two
+properties of $\psi$. By \cite[Lemma~2.2]{CHI} they hold also
+for $C_\nu$ and hence for the minimum of any two such functions. They pass to
+$\psi\circ L_K$ since $\|L_Kq\|_{L^1}=\gridnorm q$ and $P_K$ maps
+$\Q_2$ into $\Q^K$.
+
+\smallskip\noindent\textit{Interior tests.}
+The grid equation used to construct the path solution initially
+has Hamiltonian $p\mapsto\mathcal H(L_Kp)$. Its reduction to
+$\xi_K$ needs a bound on the test gradients independent of $K$.
+An estimate in the Hilbert norm alone would allow one cell to have
+size $\sqrt K$. This is where the $L^1$ estimate on the datum enters.
+
+In the proof of \cite[Theorem~4.7(1), (4.18)--(4.19)]{CX}, the projected
+regularized solutions are $1$-Lipschitz in $\gridnorm{\cdot}$ by
+\cite[Proposition~2.4]{CX} with weights $1/K$. At an interior contact let $p$ be the spatial test
+gradient. For an upper contact and $h\in\dual$, comparing at $q$
+and $q+\delta h$ gives $\ip{p}{h}_K\ge0$. At a lower contact use
+$q-\delta h$ instead. Thus $p\in\Q^K$ by bipolarity.
+Testing along both signs of an arbitrary direction gives
+$|\ip{p}{h}_K|\le\gridnorm h$, whence $\maxnorm p\le1$. There the projected Hamiltonian equals $\xi_K$, giving
+\eqref{eq:grid} in the interior with continuous extension to the boundary.
+The $C^1$ tests of \cite[Definition~5.1]{CHI} give the same interior
+notion. Make contact strict by adding or subtracting a squared distance
+and approximate in $C^1$ by smooth tests on a small closed ball. The
+contacts converge to the original one, so the inequalities pass to the limit.
+
+Put $M_0=\sup_{|A|\le1}|\xi(A)|$. For fixed $t\ge0$ the same gradient
+bounds make $f_K(t,q)\pm M_0s$ a super- and a subsolution in $(s,q)$,
+respectively. Comparison \cite[Theorem~2.2(1)]{CX} with $f_K(t+s,q)$ gives
+the time Lipschitz constant $M_0$.
+
+\smallskip\noindent\textit{Passage to paths.}
+The dyadic partitions are nested and generate the Borel sets, so
+\cite[Section~3.1.1, Theorem~4.7(1)]{CX} gives the path solution along
+them. Proposition~4.13 there identifies it with Mourrat's solution.
+The dyadic sequence alone transfers a bound uniform in $K$.
+For the full sequence use the nested uniform grids $K\mid J$.
+The coarse projection of $P_Jq$ is $P_Kq$, and the weighted
+Hilbert norm of $P_Jq$ is at most $\|q\|_{L^2}$ by Jensen.
+Thus \cite[proof of Proposition~3.10, (3.42)]{CX} with $p=1$ gives
+\[
+ |f_K(t,P_Kq)-f_J(t,P_Jq)|\le C K^{-1/2}(t+\|q\|_{L^2}).
+\]
+Compare $K$ and $2^m$ through $J=\operatorname{lcm}(K,2^m)$ and let
+$m\to\infty$. Hence $f_K(t,P_Kq)\to f(t,q)$ for arbitrary grid sizes.
+
+The convergence argument uses only the two bounds on the initial
+datum and therefore applies also to the minimum in
+Corollary~\ref{cor:two}.
+
+\subsection{A boundary test for the six-state certificate}
+We need only an upper test whose limiting gradient lies in the cone.
+The following argument avoids evaluating the raw polynomial at an
+arbitrary boundary gradient.
+
+\begin{lemma}[Boundary contacts]\label{lem:boundary}
+Let $\tau\ge0$ and let $f_K(\tau+t,q)-\phi(t,q)$ attain a local maximum
+at $(t_*,q_*)$ relative to $(0,\infty)\times\Q^K$.
+For a $C^2$ test with $p_*=\nabla_K\phi(t_*,q_*)\in\Q^K$,
+one has $\partial_t\phi(t_*,q_*)\le\xi_K(p_*)$.
+\end{lemma}
+\begin{proof}
+Add squared distance to the test to make contact strict. On a small
+closed cylinder about $(t_*,q_*)$ intersected with the cone, maximize
+\[
+ f_K(\tau+t,q)-\phi(t,q)+\eps\Omega(q),\qquad
+ \Omega(q)=\sum_j\log\det(\Delta q_j).
+\]
+The barrier is bounded above and tends to $-\infty$ at the cone
+boundary, so maximizers lie in the open cone. Comparison with each
+fixed interior point and density show that any limit point maximizes
+the unperturbed difference. Strictness therefore gives convergence to
+$(t_*,q_*)$, away from the cylinder's sides and ends.
+
+At these interior maxima the test $\phi-\eps\Omega$ gives
+$\partial_t\phi\le\xi_K(p_\eps)$ with $p_\eps=\nabla_K\phi-\eps\nabla_K\Omega$.
+Testing in directions $\pm h$ gives
+$|\ip{p_\eps}{h}_K|\le\gridnorm h$, whence $\maxnorm{p_\eps}\le1$.
+For $h\in\dual$, monotonicity gives $\ip{p_\eps}{h}_K\ge0$, so $p_\eps\in\Q^K$.
+For $a\in\Q^K$ we have
+$\ip{\nabla_K\Omega(q)}{a}_K=\sum_j\tr((\Delta q_j)^{-1}\Delta a_j)\ge0$.
+Thus every subsequential limit $p$ satisfies $p_*-p\in\dual$.
+Dual monotonicity gives $\partial_t\phi(t_*,q_*)\le\xi_K(p)\le\xi_K(p_*)$.
+\end{proof}

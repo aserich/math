@@ -1,0 +1,296 @@
+\section{Three species with centered ternary spins}\label{sec:prod}
+
+Group the three species of Theorem~\ref{th:scalar} into columns
+$\sigma_a=(s_{a,1},s_{a,2},s_{a,3})/\sqrt3$. Denote the law of a column
+by $\mu_\otimes$. For $R$ a real matrix let $DR$ be its diagonal
+as a vector and set
+\begin{equation}\label{eq:ipar}
+ \xi_\otimes(R)=3\xi_{\rm sc}(DR),\qquad
+ u=3R_{11}/\rho,\quad v=3R_{22}/\rho,\quad w=3R_{33}.
+\end{equation}
+Since $R_{ii}=r_i$, the covariance $N\xi_\otimes(R)$ and the correction
+in \eqref{eq:phys} agree exactly with their scalar counterparts.
+In particular $F_{{\rm sc},N}=F_{\otimes,N}/3$.
+
+The difference from the six-state example is that fixing a nonzero
+first or second coordinate leaves the third spin free at the same
+site. We first control the bias this creates on nondiagonal paths.
+We then transfer the resulting comparison functions to scalar paths.
+
+\begin{proposition}[Product law]\label{th:product}
+For $(\mu_\otimes,\xi_\otimes)$ and every $N,K\ge1$,
+\begin{align*}
+ f_{\otimes,K}(1,0)-2\log\Zprod&\le -1+\tfrac{63}{64}b^2-\log(1-\delta)+\rho\log 2,\\
+ F_{\otimes,N}(1)-2\log\Zprod&\ge -1+b^2-b^2/256 .
+\end{align*}
+The first bound also holds for $f_\otimes(1,0)$. The gap is at least $b^2/100$.
+\end{proposition}
+
+\subsection{The cost of fixing a coordinate}
+In this section the component laws change. Let $\nu_0$ be uniform on $\{\pm e_3/\sqrt3\}$. For $i=1,2$ let $\nu_i$
+be uniform on $\{(e_i\pm e_3)/\sqrt3\}$.
+
+\begin{lemma}\label{lem:bias}
+For every $q\in\Q^K$, including paths with nonzero off-diagonal entries,
+\begin{equation}\label{eq:offs}
+ \PsiK(\nu_i,q)\le\PsiK(\nu_0,q)+\frac1{3K}\sum_{j=1}^K(q_j)_{ii}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $A_j=q_j/3$, $\Delta A_j=A_j-A_{j-1}$, and $\widehat Y_j=Y_j/\sqrt3$.
+For $\nu_i$ the terminal logarithm in~\eqref{eq:cascade} is
+\[
+ \sum_j \widehat Y_{j,i}-(A_K)_{ii}-(A_K)_{33}
+ +\log\cosh\left(\sum_j \widehat Y_{j,3}-2(A_K)_{i3}\right).
+\]
+
+For $\lambda_j>0$ and any nonnegative measurable $J$, Gaussian tilting gives
+\[
+ \E\big[e^{\lambda_j \widehat Y_{j,i}}J(\widehat Y_{j,3})\big]
+  = e^{\lambda_j^2(\Delta A_j)_{ii}}
+    \E J\big(\widehat Y_{j,3}+2\lambda_j(\Delta A_j)_{i3}\big).
+\]
+Taking logs and dividing by $\lambda_j$ adds $\lambda_j(\Delta A_j)_{ii}$.
+At $j=1$ the linear term averages to zero.
+Thus the recursion for $\nu_i$ reduces to that for $\nu_0$ with an extra
+constant $-(A_K)_{ii}+\sum_j\lambda_j(\Delta A_j)_{ii}$
+and a bias $-2(A_K)_{i3}+2\sum_j\lambda_j(\Delta A_j)_{i3}$ inside the
+terminal $\log\cosh$.
+
+Fix the preceding fields. If the next logarithm $h(a)$ is convex in
+the bias $a$ for each realization, then for $0<\alpha<1$ and
+$\lambda=\lambda_j>0$, H\"older gives
+\[
+ \E e^{\lambda h(\alpha a+(1-\alpha)c)}
+ \le \E\big[(e^{\lambda h(a)})^\alpha(e^{\lambda h(c)})^{1-\alpha}\big]
+ \le(\E e^{\lambda h(a)})^\alpha(\E e^{\lambda h(c)})^{1-\alpha}.
+\]
+Taking $\lambda^{-1}\log$ gives convexity at the preceding level.
+Start with $\log\cosh$ and use linearity at $j=1$. Reflection of the
+fields gives evenness, hence the minimum at zero bias.
+Reversing the sign and using
+$(A_K)_{ii}-\sum_j\lambda_j(\Delta A_j)_{ii}=K^{-1}\sum_j(A_j)_{ii}$
+proves~\eqref{eq:offs}.
+\end{proof}
+
+\subsection{Comparison on the matrix cone}\label{sec:prodcomparison}
+The two restrictions giving $\nu_0,\nu_i$ have masses
+$(1-\delta)/\Zprod^2$ and $(1-\delta)e^{2/\rho}/(2\Zprod^2)$.
+With weights $1-\rho,\rho$ as in~\eqref{eq:vi}, Lemma~\ref{lem:bias} gives
+\[
+ \PsiK(\mu_\otimes,q)\le V_{\otimes,i}(q)
+ :=\PsiK(\nu_0,q)+\frac{\rho}{3K}\sum_j(q_j)_{ii}
+       +2\log\Zprod-\log(1-\delta)-2+\rho\log 2 .
+\]
+\begin{proof}[Equation bound in Proposition~\ref{th:product}]
+By~\eqref{eq:grad} these gradients are in $\Q^K$ with maximum norm at most
+$(1+\rho)/3$. Their first two entries scaled as in~\eqref{eq:ipar} are
+$(1,0)$ and $(0,1)$ at every level. For any such constant pair $(u,v)$
+the evolution of $V$ is
+\[
+ V(q+3butE)+t\,c_\otimes(u,v),\qquad
+ c_\otimes(u,v)=(u+v)^2+b^2v^2+\tfrac52 b^2uv .
+\]
+Indeed the last term of $\xi_\otimes$ gives
+$3bu\ip{\nabla_K V}{E}_K$. These translations and the average at $t_0$
+preserve the spatial bounds. The absolute time change is bounded by
+$t(c_\otimes(u,v)+3bu)$, so the proof of Lemma~\ref{lem:comparison}
+applies with the new covariance.
+
+After averaging, $u=v=1/2$. The total constant increment is
+\[
+ \tfrac34(1+b^2/2)+\tfrac14(1+7b^2/8)=1+19b^2/32.
+\]
+The linear terms vanish on the third axis, where $\PsiK(\nu_0,3rE)=g(r)$.
+By Lemma~\ref{lem:ising} the field cost is $\tfrac12(g(7b/8)+g(b/8))\le25b^2/64$.
+Thus $19/32+25/64=63/64$ gives the asserted bound on $f_{\otimes,K}$ and,
+by passage to the limit, on $f_\otimes$.
+\end{proof}
+
+\subsection{Physical bound}
+As in Section~\ref{sec:physical}, fix the first two coordinates at every
+site, with counts $\rho Nx,\rho Ny$
+of nonzero entries. The two sets of sites may now overlap. Set $n=x+y$, $r=bx$
+and $B_\otimes=n^2+b^2y^2+\tfrac52 b^2xy$.
+
+\begin{proof}[Physical bound in Proposition~\ref{th:product}]
+Removing $\Zprod^{-2N}$ gives,
+in law for each pattern $\alpha$,
+\[
+ \log W_{\otimes,\alpha}
+ =N(2n-\rho n\log2-B_\otimes)+\sqrt2\,\Gamma_{\otimes,\alpha}
+ +\sum_{j=1}^N \log\big(\delta+(1-\delta)e^{-r}\cosh(\sqrt{2r}\,G_j)\big).
+\]
+Here $\Gamma_{\otimes,\alpha}$ is centered Gaussian of variance $NB_\otimes$,
+independent of the i.i.d.\ standard normals $G_j$ as in~\eqref{eq:za}.
+Indeed the first three arrays depend only on the fixed pattern.
+The last array gives independent column fields of variance $2r$ in
+the exponent, even on sites with fixed nonzero entries. The correction
+$-r$ occurs exactly when the third coordinate is nonzero.
+
+Again take $\theta=b^3/10$. The factor inside each logarithm has mean one. For $n>2$, Jensen bounds
+$(N\theta)^{-1}\log\E W_{\otimes,\alpha}^\theta+\theta n$ by
+$(2+\theta)n-(1-\theta)n^2\le3/4$ since $\theta\le1/8$.
+
+For $n\le2$, the expression inside each logarithm is at most
+$(1+\delta e^r)e^{-r}\cosh(\sqrt{2r}\,G_j)$ because $\cosh\ge1$.
+The extra logarithmic cost is at most $2\delta\le\rho$ per site.
+Now $B_\otimes\le5$ and
+$b^2y^2+\tfrac52 b^2xy+r^2\ge b^2n^2$. Thus~\eqref{eq:tiny}
+and~\eqref{eq:errors} with $B=B_\otimes$ give
+\begin{align*}
+ \frac1{N\theta}\log\E W_{\otimes,\alpha}^\theta+\theta n
+ &\le 2n-B_\otimes-r^2+34\theta+\tfrac1{10}b^2|n-1|\\
+ &\le 1-b^2-(n-1)^2+3.1 b^2|n-1|+34\theta
+ \le 1-b^2+35\theta .
+\end{align*}
+Here $|n^2-1|\le3|n-1|$. The last bound covers both ranges. Each of the
+$2N$ entries can independently be zero or a sign, so summation gives
+$(1+2\omega)^{2N}$ with $\omega$ as in Section~\ref{sec:sum}.
+Its logarithm divided by $N\theta$ is at most $\theta$.
+Restoring the common factor and using $36\theta\le b^2/256$ proves
+the physical bound. Since
+$-\log(1-\delta)=\log(1+e^{-2/\rho})\le\rho/2$, the gap is at least
+$3b^2/256-\tfrac32\rho\ge b^2/100$.
+\end{proof}
+
+\subsection{Passage to scalar paths}
+Use the normalization of \cite[(1.1), (1.6), (1.10)]{CIM} with
+the ternary law \eqref{eq:ternary} and its configuration-dependent
+self-overlap correction. On the grid, use the averaged Euclidean
+inner product and the Hamiltonian
+$H_{{\rm sc},K}(p)=K^{-1}\sum_j\xi_{\rm sc}(p_j)$.
+Write $I=D^*$ for diagonal insertion.
+\begin{proof}[Proof of Theorem~\ref{th:scalar}]
+We first compare on finite grids. To pass to the limit we then
+introduce an auxiliary matrix problem, constant in its off-diagonal
+coordinates. This second problem has a different initial condition
+from the product model.
+
+\smallskip\noindent\textit{Step 1. Normalization.}
+For a scalar grid $q$ write $q^{(i)}$ for its $i$th component.
+If $Q=3Iq$, the fields $Y_{j,i}/\sqrt3$ are independent across $i$
+and have variances $2\Delta q^{(i)}_j$. The terminal quadratic
+correction for a column is $\sum_i q_K^{(i)}s_i^2$.
+The terminal integral therefore factors into three one-site
+integrals. Each subsequent log moment of the sum of the three
+logarithms is again a sum, since the increments are independent.
+The root expectation is linear. Dividing by the number of spins in
+a column gives
+\[
+ \tfrac13\PsiK(\mu_\otimes,3Iq)
+ =\tfrac13\sum_i\psi_{\rm ter}(L_K q^{(i)})=a(L_K q).
+\]
+The initial function is dual-increasing
+and $1$-Lipschitz in $L^1$ by the scalar case of \cite[Lemma~2.1]{CHI}
+and Cauchy--Schwarz. As $\nabla\xi_{\rm sc}$ is nonnegative and order
+preserving on the orthant, the grid Hamiltonian is dual-increasing on its
+cone. Thus \cite[Theorem~2.2]{CX} applies.
+
+\smallskip\noindent\textit{Step 2. Restricting the comparison functions.}
+A scalar interior point has strictly positive increments in every
+component, so $3Iq$ lies in the matrix interior.
+For each comparison function $U$ in Section~\ref{sec:prodcomparison}
+put $V(t,q)=U(t,3Iq)/3$.
+In the interior the chain rule and \eqref{eq:ipar} give
+\[
+ \nabla_K V=D\nabla_K U(t,3Iq),\qquad
+ \partial_t V=\tfrac13\xi_{\otimes,K}(\nabla_K U(t,3Iq))
+             = H_{{\rm sc},K}(\nabla_K V).
+\]
+Here $\xi_{\otimes,K}$ is the grid average of $\xi_\otimes$.
+Indeed the differential of $Q=3Iq$ contributes a factor three
+which cancels the prefactor of $V$. Since $I$ is isometric, the
+spatial Lipschitz bound is preserved. The gradient belongs to the
+scalar cone by diagonal extraction, giving dual monotonicity on
+segments and then by continuity on the boundary. The time bound
+is divided by three. The two initial majorizations and the
+arithmetic mean at the restart are preserved under restriction. Comparison
+\cite[Theorem~2.2(1)]{CX} and the same restart give the equation
+bound of Proposition~\ref{th:product} divided by three. Consequently
+\[
+ f_{{\rm sc},K}(1,0)\le \tfrac13(F_{\otimes,N}(1)-b^2/100)
+                      = F_{{\rm sc},N}(1)-b^2/300 .
+\]
+This argument only restricts the explicit comparison functions to
+diagonal paths. It requires no restriction principle for viscosity solutions.
+
+\smallskip\noindent\textit{Step 3. Identifying the grid limit.}
+For the path limit use the auxiliary matrix data $a\circ D$ and $\xi_{\rm sc}\circ D$.
+They satisfy the hypotheses of Appendix~\ref{sec:grids}. Indeed, $D$ is
+contractive, $D,I$ preserve the cones and hence their duals by adjointness,
+and $\xi_{\rm sc}$ is proper on the orthant. The matrix grid solution is
+$f_{{\rm sc},K}(t,DQ)$. To see this, at an interior contact at $Q$ restrict
+the test to $Q+I(q-DQ)$ for $q$ near $DQ$. This stays in the interior
+and its diagonal is $q$. If $\phi$ is the matrix test and $p$ its gradient at the contact,
+the scalar test has the same time derivative and gradient $Dp$.
+The scalar inequality at an upper contact therefore gives
+$\partial_t\phi\le K^{-1}\sum_j\xi_{\rm sc}(Dp_j)$, precisely the
+matrix inequality for the auxiliary Hamiltonian. At a lower contact
+the restricted test touches from below and the inequality reverses.
+The candidate inherits spatial Lipschitz continuity, dual monotonicity
+and the time bound by composition with $D$. Grid uniqueness proves the
+identity.
+
+To see explicitly why the scalar limit exists, denote the auxiliary
+matrix path solution by $u$. Evaluation at $Iq$ and commutation of
+$D$ with cell averages give
+\[
+  u(t,Iq)=\lim_{K\to\infty} f_{{\rm sc},K}(t,P_Kq).
+\]
+Define the function on the left to be $f_{\rm sc}(t,q)$ for now.
+Evaluation instead at any $Q$ gives the same limit as at $IDQ$,
+so $u(t,Q)=f_{\rm sc}(t,DQ)$. In particular
+$f_{{\rm sc},K}(1,0)\to f_{\rm sc}(1,0)$. The gap passes to the
+limit first in $K$ and then in $N$, using \cite[Theorem~1.1]{Ho}
+for the grouped law and $F_{{\rm sc},N}=F_{\otimes,N}/3$.
+
+\smallskip\noindent\textit{Step 4. Scalar path tests.}
+This limit solves the scalar path equation in
+\cite[Definition~7.2]{CIM}. Take a proper Lipschitz regularization
+$\bar\xi$ of $\xi_{\rm sc}$, obtained by composing a matrix regularization
+with $I$ \cite[Lemma~4.4]{CX}. Then $\bar\xi\circ D$ regularizes the
+matrix data. The extended Hamiltonian in \cite[(4.8)]{CX} at $Ip$ equals
+the scalar one in \cite[(7.3)]{CIM} at $p$. Indeed, writing $\mathcal P$
+for the cone of triples of increasing nonnegative $L^2$ paths, we have
+\[
+ \inf_{\substack{Q\in\Q_2\\Q-Ip\in\Q_2^*}}
+   \int_0^1\bar\xi(DQ(s))\dd s
+ =
+ \inf_{\substack{q\in\mathcal P\\q-p\in\mathcal P^*}}
+   \int_0^1\bar\xi(q(s))\dd s .
+\]
+For any scalar cone path $r$,
+$\ip{DQ-p}{r}_{L^2}=\ip{Q-Ip}{Ir}_{L^2}\ge0$ for a matrix competitor.
+Conversely, for a scalar competitor $q$ and $R\in\Q_2$,
+$\ip{Iq-Ip}{R}_{L^2}=\ip{q-p}{DR}_{L^2}\ge0$.
+Both operations preserve cost since $DI$ is the identity.
+
+At a scalar contact at $q$, composing the test with $D$ gives a
+matrix contact at $Iq$ with gradient inserted by $I$. The test
+regularity is preserved since $D$ is a linear contraction, including
+the quadratic remainder estimate. Applying the matrix subsolution
+or supersolution inequality and the identity of infima proves the
+respective scalar inequality. Uniqueness follows from
+\cite[Theorem~7.3 and Remark~7.8]{CIM} for three scalar paths.
+\end{proof}
+
+\medskip\noindent\textit{Scope and open questions.}
+The two examples separate the value of one equation from the physical
+free energy with the self-overlap correction in~\eqref{eq:phys}.
+The correction depends on the configuration in both examples.
+Removing it changes the relative weights of the populations, so
+these estimates give no conclusion for the corresponding uncorrected
+free energies.
+
+Mourrat's lower bound $f(t,0)\le\liminf_N F_N(t)$ holds in general.
+Equality holds for convex $\xi$ and for multi-species models with
+centered uniform signs, as recalled in Section~\ref{sec:mechanism}. The scalar-overlap conjecture in~\cite[Conjecture~2.5]{MW} is
+a separate question. Even in Theorem~\ref{th:scalar} the order
+parameter consists of three paths. The empirical-measure formula
+of \cite[Theorem~1.1]{CHI} applies to both counterexamples.
+
+Can a gap
+occur at order-one scale with comparable prior weights? More generally,
+which pairs of site law and nonconvex covariance make Mourrat's bound
+an equality for every $t$?

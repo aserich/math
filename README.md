@@ -74,6 +74,18 @@ The same holds for any fixed mixture without a common constant solution.
 When a common constant exists, the paper identifies a set on which every
 solution is almost constant at fixed limiting densities above threshold.
 
+## Spin glasses
+
+### [A counterexample to the single Hamilton–Jacobi formula for vector spin glasses](hj/hj.pdf)
+
+December 2026 · 17 pages · [Zenodo](https://doi.org/10.5281/zenodo.25398255) · [Proofs and reproduction guide](hj/README.md) · [Lean index](hj/lean/INDEX.tsv) · [Replay log](hj/VERIFICATION.txt)
+
+For a six-state spin law in dimension three, the single Hamilton–Jacobi
+equation strictly underestimates the corrected free energy at every system size.
+Even with just two target laws, minimizing before evolution can give a
+strictly smaller value than minimizing afterwards. A second example uses
+three species of centered ternary spins.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -90,6 +102,7 @@ To check the files from the repository root, run
 (cd ldpc && shasum -a 256 -c SHA256SUMS)
 (cd sockets && shasum -a 256 -c SHA256SUMS)
 (cd ue && shasum -a 256 -c SHA256SUMS)
+(cd hj && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations
