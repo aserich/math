@@ -1,5 +1,7 @@
 # Mathematics · Amund S. Erichsen
 
+[ORCID iD · 0009-0002-8430-9285](https://orcid.org/0009-0002-8430-9285)
+
 ## Random-cluster models
 
 How much of a large graph do we need to see to determine its pressure?
