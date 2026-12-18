@@ -62,6 +62,18 @@ fixed points. Three parity checks on two bits show that dropping the
 fixed-point constraint can cost half a bit per variable. The paper also
 bounds the MAP entropy threshold of the rate-1/2 AR4JA protograph.
 
+## Random constraint satisfaction
+
+### [The satisfiability threshold for random uniquely extendable constraints](ue/ue.pdf)
+
+December 2026 · 33 pages · [Zenodo](https://doi.org/10.5281/zenodo.25396701) · [Proofs and reproduction guide](ue/README.md) · [Lean index](ue/lean/INDEX.tsv) · [Replay log](ue/VERIFICATION.txt)
+
+For every fixed arity k ≥ 3 and every finite alphabet of size at least two,
+uniform random uniquely extendable constraints have the k-XORSAT threshold.
+The same holds for any fixed mixture without a common constant solution.
+When a common constant exists, the paper identifies a set on which every
+solution is almost constant at fixed limiting densities above threshold.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -77,6 +89,7 @@ To check the files from the repository root, run
 (cd selection && shasum -a 256 -c SHA256SUMS)
 (cd ldpc && shasum -a 256 -c SHA256SUMS)
 (cd sockets && shasum -a 256 -c SHA256SUMS)
+(cd ue && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

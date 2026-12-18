@@ -1,0 +1,2393 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.035}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,hmargin=30mm,vmargin=26mm,headheight=14pt,footskip=27pt]{geometry}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The satisfiability threshold for random uniquely extendable constraints},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25396701}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{ue-release}\else
+  \href{\ArchiveURL}{\texttt{ue-release}}\fi}
+\newcommand{\lean}[1]{\mbox{\normalfont\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newtheorem{auxlemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\clip}{\operatorname{clip}_{[0,1]}}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\SSol}{\mathcal X}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\type}{\theta}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\op}{\mathcal L}
+\newcommand{\uQ}{u_Q}
+
+\title[Random uniquely extendable constraints]{The satisfiability threshold for random\\uniquely extendable constraints}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{}
+\subjclass[2020]{05C80, 68Q87, 60C05}
+\keywords{Uniquely extendable constraints, random hypergraphs, satisfiability}
+\begin{document}
+\begin{abstract}
+For every fixed arity $k\ge3$ we prove the Connamacher--Molloy
+conjecture on random uniquely extendable constraints. On every
+finite alphabet of size $q\ge2$ the uniform model has the
+satisfiability threshold of $k$-XORSAT. The same holds for any
+fixed mixture with no common constant solution. Below threshold,
+every fixed mixture gives $(1+o_{\PP}(1))q^{n-m}$ solutions and
+asymptotically uniform marginals at finitely many random locations.
+At fixed limiting density above threshold, if common constants
+exist, the unmarked hypergraph determines a set on which every
+solution is nearly constant. We give its sharp limiting fraction
+and the limiting probability that two random locations agree. The proof counts solutions after
+rewiring occurrences with identical allocation histories.
+The limits are at fixed distance from the threshold. We obtain
+no convergence rate or critical window.
+\end{abstract}
+\maketitle
+
+\section{The threshold and the solution set}\label{sec:1}
+
+Why does the alphabet disappear? The threshold is the orientability
+threshold of the underlying hypergraph. A clause is \emph{uniquely
+extendable} (UE) if each choice of labels in any $k-1$ slots has
+exactly one completion. The saving is one slot per clause.
+Below threshold almost every clause can be assigned a distinct
+incident variable. We count this saving even around cycles, without
+using any algebraic structure on the alphabet.
+
+Fix $k\ge3$ and an alphabet $A$ of size $q\ge2$. Each of $m$ clauses
+consists of an ordered list of $k$ variables from $[n]$ (a \emph{row})
+and a UE predicate $\psi:A^k\to\{0,1\}$ (a \emph{mark}). Given the table $x$ of rows,
+we draw the marks independently from a fixed law $\pi$. Write $\CC$ for
+the \emph{common constants}, the labels $a$ such that $\psi(a,\ldots,a)=1$
+for every $\psi$ in the support of $\pi$.
+
+In the \emph{uniform simple model} we choose $m$ distinct $k$-sets
+uniformly and give each a uniform UE mark. For general $\pi$ we
+order the vertices of each edge independently and uniformly.
+Alternatively, we draw independent rows, either uniform ordered
+lists of distinct variables or lists of independent uniform draws.
+Both rules allow repeated rows.
+
+\hypertarget{threshold}{}
+\begin{theorem}[Threshold for every arity $k\ge3$]\label{thm:threshold}
+The uniform simple model has the satisfiability threshold $\alpha_k$
+of $k$-XORSAT. The same holds for every fixed UE mixture with
+$\CC=\varnothing$, under all three sampling rules. For fixed
+$0\le c_-<\alpha_k<c_+$ the probability of satisfiability tends
+to one uniformly for $m\le c_-n$ and to zero uniformly for $m\ge c_+n$
+within the range of the model.
+\end{theorem}
+
+Here $z_k$ is the unique positive root in
+\begin{equation}\label{eq:1}
+ \frac{z_k(e^{z_k}-1)}{e^{z_k}-1-z_k}=k,\qquad
+ r(z)=1-e^{-z},\qquad g(z)=\frac{z}{k r(z)^{k-1}},\qquad
+ \alpha_k=g(z_k).
+\end{equation}
+Let $\SSol\subseteq A^n$ be the solution set and $Z=|\SSol|$. For $Z>0$
+let $\mu_{\mathbf i}$ be the marginal of a uniform solution at $\ell$
+independent uniform locations $\mathbf i\in[n]^\ell$, conditional on
+the instance and locations. With $u_q$ uniform on $A$, put
+\[
+ \Delta_\ell=\E_{\mathbf i}\TV(\mu_{\mathbf i},u_q^{\otimes\ell}),
+ \qquad \TV(\mu,\nu)=\tfrac12\sum_v|\mu(v)-\nu(v)|.
+\]
+
+On the event $Z=0$ set $\Delta_\ell=1/2$, the value obtained by
+using the zero measure in the displayed half-sum.
+
+\begin{theorem}[Structure at fixed margins]\label{thm:1}
+Fix a UE law $\pi$ and $\varepsilon,\delta>0$. In each part, the
+cutoff on $n$ is uniform in $m$ and in the two independent-row rules.
+\begin{enumerate}
+\item[(i)] Fix $0\le c_-<\alpha_k$ and an integer $\ell\ge0$. For all
+sufficiently large $n$ and every $m\le c_-n$, with probability at
+least $1-\delta$,
+\[
+ Z>0,\qquad |Zq^{m-n}-1|\le\varepsilon,\qquad
+ \Delta_\ell\le\varepsilon .
+\]
+\item[(ii)] Fix $y>z_k$ and $0<p<r(y)$. There is a
+$c_+\in(\alpha_k,g(y))$ such that for all sufficiently large $n$ and
+every $m\ge c_+n$, with probability at least $1-\delta$ there is
+a set $S\subseteq[n]$ with $|S|\ge pn$ satisfying
+\[
+ \forall \sigma\in\SSol\quad\exists a\in\CC\quad
+     |\{i\in S:\sigma_i\ne a\}|\le\varepsilon n .
+\]
+\end{enumerate}
+\end{theorem}
+
+Here and below, \emph{with high probability} means with probability
+tending to one. All logarithms are natural.
+
+If $m/n\to c<\alpha_k$, then $Z=(1+o_{\PP}(1))q^{n-m}$ and
+$\Delta_\ell\to0$ in probability. For finite-field equations with
+nonzero coefficients and fixed independent mark law this gives full row rank with high probability,
+since a nonzero $Zq^{m-n}$ equals $q^{m-\mathrm{rank}}$.
+Part (i) gives the same precision for nonlinear predicates.
+
+If $m/n\to g(y)$ with $y>z_k$, the slack $c_+<g(y)$ allows the ratio to approach
+its limit from either side. The set $S$ in (ii) works for all solutions at once.
+The label $a$ can depend on the solution, as for $\sum_i x_i=0\bmod q$
+when $q$ divides $k$. Each $a\in\CC$ always gives a constant solution.
+If $\CC=\varnothing$, (ii) forces $Z=0$.
+
+\begin{corollary}[Simple hypergraphs]\label{thm:2}
+Both parts of Theorem~\ref{thm:1} hold for $m\le\binom nk$ in the simple model
+with independent uniform orderings of the vertices of each edge. If $\pi$ is
+invariant under slot permutations, any order chosen before the marks
+suffices. In particular the uniform model has threshold $\alpha_k$,
+with $0.9179<\alpha_3<0.9180$.
+\end{corollary}
+
+The full catalogue has no common constant, as it includes
+$\sum_i x_i=a\bmod q$ for every $a$. When a common
+constant exists, two random locations still detect the transition.
+
+\begin{corollary}[Two random locations]\label{thm:separation}
+Suppose $\CC\ne\varnothing$ and $c>\alpha_k$. Under either rule of
+Theorem~\ref{thm:1}, uniformly for $m\ge cn$, with high probability
+$Z>0$ and
+\[
+ \Delta_2\ \ge\
+ \E_{\mathbf i}\,\mu_{\mathbf i}\{(a,b):a=b\}-1/q\ \ge\ 2/9 .
+\]
+\end{corollary}
+One location need not suffice. For homogeneous binary parity of even
+arity, complementation pairs the solutions with opposite labels at
+every location, so $\Delta_1=0$.
+
+At a fixed limiting density $g(y)>\alpha_k$ on the increasing
+branch and with $\CC\ne\varnothing$, we can identify the set in
+part (ii) from the rows alone. Take the largest set maximizing
+the number of internal rows minus its size. Its limiting fraction
+is $p_0=r(y)$, and the agreement excess in Corollary~\ref{thm:separation}
+converges to $(1-1/q)p_0^2$. Proposition~\ref{thm:parity} also
+bounds how far any competing set can extend beyond this one.
+
+\subsection{Earlier results and conjectures}\label{sec:prior}
+Connamacher and Molloy proved the case $(k,q)=(3,4)$
+\cite[preprint, \S1, Theorem~1]{cm}. They specify the uniform
+simple model in \S3 and state their conjecture in \S7 for $k\ge2$.
+The sharp-threshold assertion requires $k\ge3$, as in
+Gao and Morrison \cite[Conjecture~1.3]{gm}. At arity two even a
+cycle of bounded length can obstruct satisfiability.
+
+Peeling a variable of degree zero divides $Z$ by $q$.
+Peeling one of degree one together with its clause leaves $Z$ unchanged.
+Counting occurrences, both steps preserve $Zq^{m-n}$, so
+the normalized count in Theorem~\ref{thm:1}(i) is that of the $2$-core. Their
+proof locates a global maximum over overlaps on the core by interval
+arithmetic \cite[preprint, Lemma~18 and appendix]{cm}. Rewiring
+bypasses the corresponding General Maximum Hypothesis in
+\cite[Hypothesis~4.12, Theorem~4.13 and \S4.6]{ct} and leaves it open.
+
+For $q=2$ every UE predicate is a parity check (see \cite{dm,dietz,ps}
+for the threshold). The case $q=3$ is also linear
+\cite[proof of Theorem~3.8]{ct}. Ayre et al.\ \cite[preprint,
+Theorems~1.1 and~1.5 and \S1.3]{ayre} treat finite-field equations
+and sums in finite abelian groups with uniform right-hand sides,
+and ask about UE predicates. Goerdt and Falke
+\cite[preprint, Theorems~2 and~3]{gf} give higher-arity results,
+including subcritical satisfiability in a four-symbol binomial model
+for $k>8$. In particular the uniform result here covers
+$q=4$ at arities four through eight and all $q\ge5$.
+
+Gao and Morrison \cite[Theorem~1.11]{gm} prove the threshold for
+mixtures assuming reducibility of the support as a family for
+$k\ge4$, or symmetry of every function in $F_2(\operatorname{supp}\pi)$
+for $k=3$. Their Conjecture~1.20 asks to impose the corresponding
+condition on each predicate separately. Here we can dispense with both
+conditions.
+They draw independent ordered rows of distinct variables
+\cite[Definition~1.4]{gm}. Their $r$ is our $q$, and their mean-degree
+threshold is $d_k=k\alpha_k$ (Appendix~\ref{sec:2.3}). We use their
+version~2 numbering. The threshold claims assume $\CC=\varnothing$.
+
+\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Conjecture & Model or conclusion & Result here\\
+\midrule
+Connamacher--Molloy, $k\ge3$ & Uniform catalogue on a simple hypergraph & Theorem~\ref{thm:threshold}\\
+Gao--Morrison 1.3 & Uniform catalogue on independent rows & Theorem~\ref{thm:threshold}\\
+Gao--Morrison 1.19 & Finite groups, $uxv=a\iff x=u^{-1}av^{-1}$ & Theorem~\ref{thm:1}\\
+Gao--Morrison 1.20 & No need for per-predicate reducibility ($k\ge4$) or symmetry of $f_\psi^{(2)}$ ($k=3$) & Theorem~\ref{thm:1}\\
+Gao--Morrison 1.21(a) & $\Delta_2\to0$ in probability below $\alpha_k$ & Theorem~\ref{thm:1}(i)\\
+Gao--Morrison 1.21(b) & Agreement gap $\ge2/9$ above $\alpha_k$ if $\CC\ne\varnothing$ & Corollary~\ref{thm:separation}\\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Conjecture~1.21(a) has no explicit high-probability qualifier.
+We take total variation before averaging over locations, a stronger
+conclusion on typical instances. Convexity and $\Delta_2\le1$ give
+the averaged form as well. Under their hypotheses, Gao and Morrison
+\cite[Remark~1.22]{gm} deduce (a) for square-free $q$ and (b) for
+all $q$. For higher prime powers the limitation is in the reduction
+for (a). Their later work on rings \cite[\S1]{gmr} allows equations
+that can fail unique extension. 
+\subsection*{Proof map}
+Section~\ref{sec:strategy} explains the argument.
+Sections~\ref{sec:2}--\ref{sec:4} build a fractional orientation
+that works even after conditioning on a solution.
+Section~\ref{sec:5} turns it into a counting bound.
+Sections~\ref{sec:6} and~\ref{sec:7} apply the bound on opposite
+sides of the threshold. Appendix~\ref{sec:excess-proof} supplies
+the hypergraph estimates, Appendix~\ref{sec:8} a finite example
+and Appendix~\ref{sec:9} the formal statements.
+
+\section{Proof strategy}\label{sec:strategy}
+
+\subsection*{What an orientation buys}
+Suppose each clause has a variable that occurs just once in it and
+is absent from all earlier clauses. Choose one such variable per
+clause. Label the other $n-m$ variables arbitrarily, then recover
+the chosen labels in order. This gives exactly $q^{n-m}$ solutions. A weaker condition assigns the clauses distinct incident variables. A set of variables containing more rows
+than vertices obstructs such an assignment. The largest excess,
+normalized by $n$, has a positive limit precisely above $\alpha_k$.
+The same excess will enter our count as the cost of the clauses
+for which we cannot save a label.
+
+An assignment alone gives no elimination order. In two copies of
+$a+b=c$ modulo three, assign the first clause to $b$ and the second
+to $c$. Each waits for the other. There are nine solutions. Interchange
+$b$ and $c$ in the second clause. Now $a+b=c$ and $a+c=b$ force
+$a=0$ and $b=c$, leaving just three solutions.
+
+\subsection*{What the rewiring remembers}
+We run a different allocation, allowing fractions of a clause.
+In each round every clause votes for its cheapest input, with ties
+going to the first slot. A variable that receives more than its
+capacity $b$ in votes raises its price, subject to clipping.
+The average votes at variable $i$ give its load $L_i$.
+Record the price and vote at each position in each round.
+If two occurrences have the same record, switching them leaves the
+next vote counts and prices unchanged, round by round. In the example
+above, a single round gives both losing positions the same record.
+Thus the switch preserves all loads while changing the solution count.
+
+The decisive step is to average over all such switches. Given an
+alphabet of size $Q$, let $Z_\theta$ count solutions of type $\theta$.
+At bounded density and for fixed allocation parameters,
+Lemma~\ref{thm:6} gives
+\[
+ \E_{\mathrm{rewiring}} Z_\theta
+ \le (n+1)^{O(1)}Q^{\,n-m+W}
+   \exp\!\bigl\{-(1-b)n\KL(\theta\|u_Q)\bigr\},
+ \qquad W=\sum_i(L_i-b)_+ .
+\]
+To see the cancellation behind the bound, prescribe the number of
+occurrences of each symbol in each record class. The probability
+of matching a specified ordering within a class is the reciprocal
+of the multinomial count. The cost of describing the symbols on
+the two sides of the matching would usually exceed that count.
+Here each clause can omit one input. Split this saving according
+to its votes. The costs at a slot and its variable now add up to
+one share of the class description, apart from the overload.
+Reserving a fraction $1-b$ of each variable for a description at
+the global frequencies gives the relative entropy term.
+
+\subsection*{Why the two moments need different estimates}
+Even below threshold a rare set of tables can dominate
+the second moment, as the parity example in Section~\ref{sec:6}
+shows. We keep only tables with small overload. To retain the first
+moment, it would be insufficient to show that almost all tables
+survive. We show that almost all still survive \emph{given that a
+specified nearly uniform word solves the instance}. For the second
+moment an upper bound suffices. Regard two solutions as one word
+on $q^2$ symbols. Near the uniform type we can drop the restriction
+on the table. Far from it the rewiring estimate suppresses the
+contribution of pairs on the retained tables.
+
+Above threshold a positive fraction of the clauses cannot
+be assigned distinct variables. A price level set captures enough internal rows to
+cancel this overload in the exponent. The remaining list of possible
+restrictions to that set is short enough for fresh rows to exclude
+every restriction far from all common constants. To identify the
+largest possible fraction, we then reverse the perspective and
+ask where a single variable can still be changed locally.
+
+\medskip\par
+\begingroup\small\noindent\textbf{Notation}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+$k,q,\pi,\CC$ & Arity, alphabet size, mark law and common constants\\
+$x,n,m,c$ & Table of rows, variable count, row count and limiting density\\
+$z_k,r,g,\alpha_k$ & Positive root, survival fraction, density and threshold in \eqref{eq:1}\\
+$\SSol,Z,\Delta_\ell$ & Solution set, size and mean marginal distance on $\ell$ locations\\
+$e_x(S),F_b,B(c)$ & Internal row count, maximum excess at capacity $b$ and limit at unit capacity\\
+$S_*,p_0$ & Largest unit-capacity maximizer and its limiting fraction above threshold\\
+$\gamma,T,L_i,W$ & Price step, rounds, average load and total overload\\
+$\mathrm{err}(x),\GG,G_x$ & Allocation error, retained tables and rewiring group\\
+$Q,\theta,d(\theta),\Phi$ & Counting alphabet size, type, distance in $\ell^1$ from uniform and one-row acceptance probability\\
+$Y,\rho_n,J,\mathcal E$ & Normalized count, type cutoff, weighted count of distant pairs and combined error\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\clearpage
+\section{The cost of orienting the clauses}\label{sec:2}
+
+Until Section~\ref{sec:7.1} we draw all slots independently and
+uniformly unless stated otherwise. Let $e_x(S)$ count rows of $x$
+lying entirely in $S$. At capacity $b$ these rows alone force a
+total overload of at least $e_x(S)-b|S|$. Put
+\begin{equation}\label{eq:2}
+ F_b(x)=\max_{S\subseteq[n]}\{e_x(S)-b|S|\},\qquad 0\le b\le1 .
+\end{equation}
+By Hall's deficiency formula $F_1$ is the fewest clauses left
+unassigned when each variable can take one clause. Indeed, take
+the neighborhood of a set of clauses in one direction and all
+rows internal to $S$ in the other.
+
+\begin{proposition}[Limiting excess]\label{thm:excess}
+For fixed $c\ge0$ and $m=\lfloor cn\rfloor$,
+\begin{equation}\label{eq:5}
+ \frac{\E F_1(x)}n\longrightarrow
+ B(c)=\max_{0\le p\le1}\{cp^k-I(p)\},\qquad
+ I(p)=p+(1-p)\log(1-p),
+\end{equation}
+with $I(1)=1$. The same limit holds in probability for $F_1(x)/n$.
+We have $B(c)=0$ exactly for $c\le\alpha_k$. In \eqref{eq:1},
+$z_k>2$, $0<\alpha_k<1$ and $g$ increases strictly to infinity
+on $[z_k,\infty)$. For $c=g(y)$ with $y>z_k$ the unique maximizing
+fraction is $p_0=r(y)$.
+\end{proposition}
+
+\begin{lemma}[One more row]\label{thm:row}
+At capacity one there is a largest maximizing set $S_*$. Adding
+a row increases $F_1$ by one exactly when the row lies in $S_*$,
+and never shrinks $S_*$.
+\end{lemma}
+\begin{proof}
+Each containment indicator is supermodular and the size cost is
+modular. Thus the union of all maximizers is a maximizer. By
+integrality a rise requires an old maximizer containing the row.
+Conversely $S_*$ witnesses the rise if it contains the row. In
+either case it remains optimal.
+\end{proof}
+
+\begin{lemma}[Backbone fraction]\label{thm:backbone}
+For $m=\lfloor cn\rfloor$ and fixed $c=g(y)$ with $y>z_k$,
+$|S_*|/n\to p_0=r(y)$ in probability.
+\end{lemma}
+
+\begin{lemma}[Change of capacity]\label{thm:3}
+Under the hypotheses of Lemma~\ref{thm:backbone}, for every fixed
+$0<b<1$ and $0<p'<p_0$, with high probability
+\begin{equation}\label{eq:12}
+ F_b(x)-F_1(x)\ge(1-b)p'n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Testing $S_*$ at capacity $b$ gives $F_b\ge F_1+(1-b)|S_*|$.
+\end{proof}
+
+Appendix~\ref{sec:excess-proof} proves Proposition~\ref{thm:excess}
+and Lemma~\ref{thm:backbone} for independent slots. We now use the
+one-row rule to control the excess even after conditioning on a solution.
+
+\section{Conditioning on a solution}\label{sec:3}
+
+To control the first moment after discarding atypical tables, we
+must show that most tables still qualify when a particular labeling
+is required to solve the instance. Fix $\sigma\in A^n$, let
+$\theta_a=n^{-1}|\{i:\sigma_i=a\}|$ be its type and write
+$d(\theta)=\sum_a|\theta_a-1/q|$. Set
+\[
+  w(v)=\PP_{\psi\sim\pi}\{\psi(v)=1\},\qquad
+  \Phi(\theta)=\E_{v\sim\theta^{\otimes k}}w(v).
+\]
+The event $\sigma\in\SSol$ has probability $\Phi(\theta)^m$.
+When $\Phi(\theta)>0$, conditioning on this event leaves the rows
+independent. Each row $X$ now has law $\mathsf P_\sigma$ with
+density $w(\sigma\circ X)/\Phi(\theta)$ relative to its uniform law.
+
+\subsubsection*{Comparing rows by containment}
+Write $X\subseteq S$ when every entry of $X$ lies in $S$. To compare
+expected excesses at capacity one, it suffices to compare the
+probabilities of these events. Indeed, hold all other rows fixed.
+The expected increment from $X$ is the probability that
+$X\subseteq S_*$ for their largest maximizing set (Lemma~\ref{thm:row}). A uniform
+upper bound on the difference of the containment probabilities
+therefore bounds the increase from replacing one row. Repeating
+this comparison costs at most $m$ times the same bound.
+
+When every color occurs, let $\mathsf C$ choose $a\in A$ uniformly and
+draw all $k$ slots independently from the class of color $a$.
+
+\begin{lemma}[Containment after conditioning]\label{thm:contain}
+Suppose $d(\theta)<1/q$ and $\Phi(\theta)>0$. For every
+$S\subseteq[n]$ the conditional row law satisfies
+\begin{equation}\label{eq:13}
+  \mathsf P_\sigma(X\subseteq S)
+  \le \mathsf C(X\subseteq S)+2qk d(\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every color class is nonempty. For a fixed $S$ let $s_a$ be the
+fraction of class $a$ in $S$. Then
+\[
+ \mathsf C(X\subseteq S)=q^{-1}\sum_a s_a^k,\qquad
+ \mathsf P_\sigma(X\subseteq S)=\frac{N_\theta}{\Phi(\theta)},\qquad
+ N_\theta=\E_{\theta^{\otimes k}}\!\left[w(v)\prod_{i=1}^k s_{v_i}\right].
+\]
+At $\theta=u_q$ the acceptance probability is $1/q$. Each slot
+color remains uniform given acceptance, since after fixing it
+we can sum over a different slot using unique extension.
+Applying $\prod_i s_{v_i}\le k^{-1}\sum_i s_{v_i}^k$ under this
+conditional law gives $N_{u_q}\le\mathsf C(X\subseteq S)/q$.
+
+Change the $k$ factors of the product law from $u_q$ to $\theta$
+one at a time, keeping the fractions $s_a$ fixed. The integrands
+lie in $[0,1]$, so both $N_\theta$ and $\Phi(\theta)$ change by
+at most $kd(\theta)$. With $P_S=\mathsf P_\sigma(X\subseteq S)$,
+the identity $P_S/q=N_\theta+P_S(1/q-\Phi(\theta))$ yields
+\eqref{eq:13}.
+\end{proof}
+
+\subsection{Uniform control near the uniform type}\label{sec:3.1}
+
+\begin{lemma}[Slack below threshold]\label{thm:4}
+Fix $0\le c_-<\alpha_k$ and $s>0$. There are $0<b<1$ and
+$d_0>0$, both allowed to depend on $c_-$ and $s$, such that for
+all sufficiently large $n$ and every $m\le c_-n$,
+\begin{equation}\label{eq:14}
+ \E F_b\le(1-b)sn,\qquad
+ \operatorname{Var}F_b\le m
+\end{equation}
+under ordinary sampling and under $\mathsf P_\sigma^{\otimes m}$
+for every $\sigma$ with $d(\theta)\le d_0$.
+\end{lemma}
+\begin{proof}
+The row comparison in Lemma~\ref{thm:contain} works at capacity
+one, whereas we need slack at a smaller capacity. We bridge the
+two by adding rows. A large maximizing set should collect enough
+new rows to pay for the increase in capacity. A small one costs
+little even if it collects none.
+
+\emph{The comparison law has negligible excess.}
+We may assume $s\le1$. Choose $\beta>0$ and $c$ with
+$c_-+\beta<c<\alpha_k$. First sample $m'\le(c_-+\beta)n$ rows
+of law $\mathsf C$. Their systems on the color classes are disjoint,
+so $F_1$ is the sum of their separate maxima. Conditional on the
+chosen colors, each system uses independent uniform slots in its class.
+
+The number $m'_a$ of rows of color $a$ has mean $m'/q$ and
+$\E|m'_a-m'/q|\le\sqrt{m'}$. For $d_0$ small enough,
+$n\theta_a\ge n/(2q)$ and $\lfloor m'/q\rfloor\le c n\theta_a$
+for all $a$. By \eqref{eq:5} and monotonicity, the expected
+excess at $\lfloor m'/q\rfloor$ rows in each class is $o(n)$,
+uniformly since every class size tends to infinity. Changing the
+row count to $m'_a$ costs at most $|m'_a-\lfloor m'/q\rfloor|$.
+Consequently
+\[
+ \E_{\mathsf C^{\otimes m'}} F_1\le o(n)+q(\sqrt{m'}+1)=o(n).
+\]
+
+\emph{Buying the capacity increase.}
+Let $X$ have the original $m$ rows of law $\mathsf P_\sigma$
+and append $m_+=\lfloor\beta n\rfloor$ independent rows $Y$ of law
+$\mathsf C$. Choose a maximizer $S$ of $F_b(X)$ before seeing $Y$.
+Testing this same set on the enlarged table gives
+\[
+ F_1(X,Y)\ge F_b(X)-(1-b)|S|+e_Y(S).
+\]
+Conditional on $X$, the last term has mean
+$m_+q^{-1}\sum_a s_a^k$. If $|S|\ge sn/2$, the identity
+$\sum_a\theta_a s_a=|S|/n$ forces some $s_a\ge s/2$.
+Choose $b<1$ so close to one that
+$1-b<\beta(s/2)^k/q$. For all large $n$, the conditional mean
+then covers $(1-b)n$. If $|S|<sn/2$, discard $e_Y(S)$ and
+bound the loss by $(1-b)sn/2$. In either case
+\[
+ F_b(X)\le \E[F_1(X,Y)\mid X]+(1-b)sn/2 .
+\]
+
+\emph{Replacing the original rows.}
+
+Take $d_0<1/(qk)$. Then $d(\theta)<1/q$ and
+$\Phi(\theta)>0$, since every symbol has positive frequency and
+each UE predicate accepts at least one word.
+In replacing any one of the first $m$ rows, freeze all the other
+rows, including $Y$. The largest maximizing set of this smaller
+table is independent of the row being replaced. By
+Lemma~\ref{thm:row} and \eqref{eq:13}, restoring that row under
+$\mathsf P_\sigma$ increases expected excess by at most
+$2qk d(\theta)$ more than restoring it under $\mathsf C$.
+Summing the $m$ comparisons gives
+\[
+ \E_{\mathsf P_\sigma^{\otimes m}}F_b
+ \le \E_{\mathsf C^{\otimes(m+m_+)}}F_1+
+          2mqk d(\theta)+(1-b)sn/2 .
+\]
+Choose $d_0$ still smaller to bound the middle term by
+$(1-b)sn/4$, then take $n$ large. For ordinary rows the same
+argument uses a single class and has zero comparison error.
+The same $b$ works since the probability of containment of
+a large set is then at least $(s/2)^k$. Under either law changing
+one row changes $F_b$ by at most one, giving the variance bound.
+\end{proof}
+
+\section{An allocation that can be recorded}\label{sec:4}
+
+An orientation assigns each hyperedge to one of its vertices.
+We allow a fractional orientation, so a clause can distribute
+its unit of load among its inputs. Our goal is to keep the total
+load above capacity $b$ close to $F_b$. There is a second
+requirement that will matter in the count. We need to be able
+to exchange occurrences of variables while preserving the loads.
+We use a local protocol with a fixed number of rounds and keep
+the messages exchanged at each occurrence.
+
+In Hajek's balanced allocation \cite[Theorem~2 and Corollaries~4--5]{haj}
+a row sends load only to its least loaded variables. Hence any row
+sending load to $S_b=\{i:\ell_i\ge b\}$ is internal there, giving
+$\sum_i(\ell_i-b)_+=e_x(S_b)-b|S_b|=F_b$ for the resulting loads
+$\ell_i$ (see also \cite{hajinf,as,da}).
+We approximate this minimum by projected
+supergradient ascent on the concave function of prices in $[0,1]^n$
+$\sum_e\min_j y_{x_{ej}}-b\sum_i y_i$.
+A choice of minimizing slots gives an affine upper bound that
+is exact at the current prices. Its slope is the vector of vote
+counts minus capacity, which explains the update below.
+
+Initially every variable has price $y_i^0=0$. In round
+$t=0,\ldots,T-1$, variable $i$ sends its current price $y_i^t$
+to all its occurrences. Each clause orients itself towards its
+cheapest slot, breaking ties by the first position. We call this
+choice a \emph{vote}. The clause sends a one to the chosen slot
+and a zero to every other slot. If $v_i^t$ votes reach variable
+$i$, we update its price by
+\[
+  y_i^{t+1}=\clip\bigl(y_i^t+\gamma(v_i^t-b)\bigr),
+  \qquad \gamma>0 .
+\]
+Here $\clip$ denotes projection onto $[0,1]$. A variable that
+receives more than its share of votes thus becomes more expensive
+until its price reaches one. Since the choices may change from
+round to round, we use the fraction of rounds in which each slot
+was chosen as its weight. Write
+\[
+  L_i=T^{-1}\sum_{t=0}^{T-1}v_i^t,\qquad
+  W=\sum_i(L_i-b)_+
+\]
+for the resulting load on $i$ and the total overload. The entire
+allocation depends only on the incidence table.
+
+\begin{lemma}[Allocation and a price level set]\label{thm:5}
+Fix a table $x$, capacity $0\le b\le1$, step size $\gamma>0$
+and integer $T\ge1$. Run the price updates from zero for $T$
+rounds and let $W$ be the overload of the averaged allocation.
+Let $\deg_x(i)$ count occurrences of $i$, including repetitions.
+For some round $0\le t<T$ and some level $\zeta\in(0,1]$ the set
+$S=\{i:y_i^t\ge\zeta\}$ satisfies
+\begin{equation}\label{eq:15}
+ F_b\le W\le e_x(S)-b|S|+\mathrm{err}(x),\qquad
+ \mathrm{err}(x)=\frac{n}{2\gamma T}+\frac{\gamma}{2}\sum_i(\deg_x(i)+1)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every clause internal to $S$ sends its unit of load into $S$,
+so $e_x(S)-b|S|\le\sum_{i\in S}(L_i-b)\le W$ for every $S$.
+
+To find a set that nearly attains this bound, observe that
+$W=\max_{u\in[0,1]^n}u\cdot(L-b\mathbf1)$, with the maximum
+attained by the indicator of the overloaded variables. We compare
+any such fixed vector $u$ with the prices used during the rounds.
+Put $\Gamma^t=v^t-b\mathbf1$. Since projection onto the cube
+cannot increase the distance to $u$,
+\[
+\begin{aligned}
+ \|y^{t+1}-u\|^2
+ &\le\|y^t+\gamma \Gamma^t-u\|^2\\
+ &=\|y^t-u\|^2-2\gamma(u-y^t)\cdot \Gamma^t+\gamma^2\|\Gamma^t\|^2,\\
+ 2\gamma (u-y^t)\cdot \Gamma^t
+ &\le\|y^t-u\|^2-\|y^{t+1}-u\|^2+\gamma^2\|\Gamma^t\|^2 .
+\end{aligned}
+\]
+On summing over the rounds the squared distances telescope.
+Using $\|y^0-u\|^2\le n$ and $|\Gamma_i^t|\le\deg_x(i)+1$ gives
+\[
+ \frac1T\sum_t(u-y^t)\cdot \Gamma^t
+ \le\frac{\|y^0-u\|^2-\|y^T-u\|^2}{2\gamma T}
+       +\frac{\gamma}{2T}\sum_t\|\Gamma^t\|^2\le \mathrm{err}(x).
+\]
+Taking the maximizing $u$ now bounds $W$ by the average of
+$y^t\cdot\Gamma^t$ plus $\mathrm{err}(x)$. To interpret this average, raise
+a level $\zeta$ from zero to one and let
+$S_{t,\zeta}=\{i:y_i^t\ge\zeta\}$. A clause stays internal until
+the level passes the price of its cheapest slot, precisely the
+one it chose. Thus
+\[
+ y^t\cdot \Gamma^t
+ =\sum_e\min_j y_{x_{ej}}^t-b\sum_i y_i^t
+ =\int_0^1\bigl(e_x(S_{t,\zeta})-b|S_{t,\zeta}|\bigr)\,d\zeta .
+\]
+Some round and some positive level attain at least the average
+over rounds and levels, which proves \eqref{eq:15}.
+\end{proof}
+
+\subsection{Fixing the error before counting}\label{sec:4.1}
+
+Fix $T$ before $n$ grows. From any current price, a vote count
+of at least $\lceil b+1/\gamma\rceil$ gives next price one.
+Including that clipped value leaves at most $\lceil1/\gamma\rceil+2$
+choices for the next price, irrespective of the degree. A record
+at one occurrence consists of its price and the vote bit returned
+to it in each round. Starting at price zero, the number of records
+is therefore bounded by
+\[
+ C_0=\bigl[2(\lceil1/\gamma\rceil+2)\bigr]^T .
+\]
+This makes the number of profiles in Section~\ref{sec:5}
+polynomial in $n$ for each fixed choice of the parameters.
+
+\subsubsection*{Degree bound}
+Suppose $m\le cn$ for a fixed $c$. Under ordinary sampling,
+and also in the conditioned setting of Lemma~\ref{thm:4},
+$\E\sum_i(\deg_x(i)+1)^2\le Cn$ for a fixed $C$. Indeed, take
+$d_0$ small enough to have $\Phi(\theta)\ge1/(2q)$. A given slot
+then hits $i$ with probability at most $2q/n$. A row contributes
+a multiplicity $U\in[0,k]$ with $U^2\le kU$. Independence
+between rows gives
+\[
+ \E\deg_x(i)\le 2qkc,\qquad
+ \E\deg_x(i)^2\le k\E\deg_x(i)+(\E\deg_x(i))^2 .
+\]
+The two terms in $\mathrm{err}(x)$ explain the order of choices. Given
+$\nu,\xi>0$, first choose $\gamma$ small enough to make
+$\gamma C/2<\nu\xi$, then choose $T$ large enough that
+$1/(2\gamma T)+\gamma C/2\le\nu\xi$. Markov's inequality now
+gives $\PP(\mathrm{err}(x)>\nu n)\le\xi$.
+
+\begin{lemma}[Typical tables below threshold]\label{thm:typical}
+Fix $0\le c_-<\alpha_k$ and $s>0$. There are $0<b<1$ and
+$d_0>0$ such that for each $\xi>0$ one can fix $\gamma>0$ and
+an integer $T\ge1$ for which the event
+\begin{equation}\label{eq:16}
+ \GG=\{W\le(1-b)sn\}
+\end{equation}
+has probability at least $1-\xi$ for all large $n$, uniformly
+for $m\le c_-n$. This holds under ordinary independent sampling
+and under the law conditioned on any solution of type
+$d(\theta)\le d_0$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{thm:4} with $s/3$ and put $\nu=(1-b)s/3$.
+The degree bound lets us choose $\gamma,T$ so that $\mathrm{err}(x)\le\nu n$
+except with probability at most $\xi/2$. Since $\E F_b\le\nu n$
+and $\operatorname{Var}F_b\le m$, the probability of $F_b>2\nu n$
+is at most $m/(\nu n)^2\le\xi/2$ for all large $n$.
+On the intersection of the two good events, \eqref{eq:15} gives
+$W\le3\nu n$.
+\end{proof}
+
+\subsubsection*{Above threshold}
+On the event in \eqref{eq:12}, \eqref{eq:15} gives
+\[
+ (1-b)|S|\ge W-F_1-\mathrm{err}(x)\ge(1-b)p'n-\mathrm{err}(x) .
+\]
+Thus any smaller target fraction can be attained by choosing
+$\nu$ sufficiently small. In both applications the protocol may
+depend on the margins and on $\xi$. We first fix it, then let
+$n$ grow, and finally let $\xi$ decrease to zero. Since $\gamma$
+and $T$ depend on $\xi$, this argument gives no explicit rate
+of convergence in Theorem~\ref{thm:1}(i).
+
+\section{Counting after a random rewiring}\label{sec:5}
+
+We now detach the variable occurrences from the clauses and
+reattach them at random, subject to one restriction. At each
+position $j$ (a row and a slot), keep a \emph{record} $\chi_j$
+of the price sent by the variable and the vote bit returned by
+the clause in each of the $T$ rounds. We may permute occurrences
+freely within each class of equal records. Write $G_x$ for the
+group of these permutations of the $km$ positions and put
+$x^\tau_j=x_{\tau(j)}$ for $\tau\in G_x$. Occurrences of the
+same variable remain distinct, even within a single clause.
+
+\subsubsection*{A complete orbit}
+Return to the two copies of $a+b=c$ modulo three from
+Section~\ref{sec:strategy}. Here $a,b,c$ name variables. Take a single
+round, so every position sends price zero. The first slot wins
+both ties. With the price first and the vote second, the table
+and its records are
+\[
+ x=\begin{pmatrix}a&b&c\\a&b&c\end{pmatrix},\qquad
+ \chi=\begin{pmatrix}(0,1)&(0,0)&(0,0)\\(0,1)&(0,0)&(0,0)\end{pmatrix}.
+\]
+The loads are $(2,0,0)$. The group $G_x$ is the product of the
+symmetric groups on the two winning and four losing positions.
+Among its $2!4!=48$ elements, each order of the multiset
+$\{b,b,c,c\}$ occurs $2!2!2!=8$ times. The vertical bar below
+separates the two rows after their initial $a$.
+\[
+\begin{array}{lll}
+ \text{Losing slots} & \text{Resulting condition} & Z\\ \hline
+ bb\mid cc,\ cc\mid bb & a=0 & 9\\
+ bc\mid bc,\ cb\mid cb & \text{one equation repeated} & 9\\
+ bc\mid cb,\ cb\mid bc & a=0,\ b=c & 3
+\end{array}
+\]
+For instance $a+b=b$ and $a+c=c$ both impose just $a=0$.
+In the last line adding the equations gives $2a=0$ modulo three.
+Thus $\E_\tau Z=(4\cdot9+2\cdot3)/6=7$. The load vector is
+constant on this orbit, while $Z$ is not. The next lemma explains
+why we may replace $Z$ by this kind of orbit average inside an
+expectation over tables.
+
+\begin{lemma}[Rewiring invariance]\label{thm:rewire}
+Fix the allocation protocol. For every table $x$ and $\tau\in G_x$,
+rerunning it on $x^\tau$ preserves the records, all loads and
+the internal row indices of each recorded price level set
+$S_{t,\zeta}$, $0\le t<T$. In particular
+$G_{x^\tau}=G_x$. Under independent uniform sampling, every
+real function $f$ of the table satisfies
+\begin{equation}\label{eq:17}
+ \E_x f(x)=\E_x\frac1{|G_x|}\sum_{\tau\in G_x} f(x^\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two entries in a record serve different purposes. Preserving
+the prices keeps each clause's choice unchanged, while preserving
+the votes ensures that each variable can reproduce its price
+history. To see the induction, run the allocation again on
+$x^\tau$, starting from the same zero prices. Suppose every
+variable has its old price at round $t$. The variable now at $j$
+sends the price formerly seen at $\tau(j)$, which by equality of
+records is the old price at $j$. Each clause therefore sees its
+original ordered list of prices and votes for the same slot.
+Since the vote bits at $j$ and $\tau(j)$ also agree, each
+occurrence receives its original bit. Summing over the occurrences
+of a variable gives its original vote count and hence its old
+price at round $t+1$.
+
+It follows that $G_{x^\tau}=G_x$. All degrees and loads are
+unchanged, as are $W$ and $\mathrm{err}(x)$. Moreover, for each recorded price level
+set $S$ we know at every position whether its variable belongs
+to $S$. Thus even the \emph{indices} of the internal clauses
+remain the same. The terminal prices $y_i^T$ are preserved at
+variables, but they have never been sent. We make no assertion
+about the terminal level sets at individual slots.
+
+To prove \eqref{eq:17} we must account for the dependence of
+$G_x$ on $x$. The map $(x,\tau)\mapsto(x^\tau,\tau^{-1})$ is
+an involution on the admissible pairs. It preserves their weights
+because the tables are equiprobable and the two group sizes agree.
+\end{proof}
+
+We may hold the predicates fixed in this argument and average
+over any additional independent clauses afterwards.
+
+In Section~\ref{sec:7} we choose the level from $x$ before averaging
+over $\tau$. Each slot keeps its membership in that fixed level set.
+The selection rule itself may depend on the wiring.
+In particular we do not condition the rewired table on a
+bound for $F_b-F_1$. The overload and the internal row indices
+suffice for the conditional count.
+
+\begin{lemma}[Counting on a rewiring]\label{thm:6}
+Fix a density bound $c>0$, an alphabet of size $Q\ge2$ and
+a table $x$ with $m\le cn$ rows of length $k$. Fix $0\le b\le1$,
+$\gamma>0$ and an integer $T\ge1$. Use the resulting records and overload $W$. Leave $m_0$ designated rows unconstrained.
+On each other row fix a predicate with at most one completion
+at any missing slot. For uniform $\tau\in G_x$, let $Z_\theta$
+count valid labelings of type $\theta$ on $x^\tau$. Then
+\begin{equation}\label{eq:18}
+ \log\E_\tau Z_\theta
+ \le (n-m+m_0+W)\log Q-(1-b)n\KL(\theta\|\uQ)+O(\log(n+1)).
+\end{equation}
+Here $\KL(\theta\|\uQ)=\sum_{\theta_a>0}\theta_a\log(Q\theta_a)$.
+A zero count satisfies the exponential bound. The error depends
+only on $Q,k$, the density bound and the number of possible records.
+\end{lemma}
+
+\begin{proof}
+We group the labelings by the multiplicities of their symbols
+within each record class. Three claims give the contribution of
+one group, a bound for the cost of describing it, and the
+cancellation of the matching factor.
+
+For a record $\chi$ let $N_\chi$ be the number of its positions
+and $w_\chi$ the fraction of rounds in which each such position
+received a vote. Refine the count by a profile
+$M=(M_{\chi,a})$ giving the number of occurrences of each
+symbol $a$ in each record class. The two sets below correspond to the two sides of the matching.
+\begin{itemize}
+\item $\VV$ consists of the variable labelings of type $\theta$ giving
+profile $M$ on the occurrences of $x$.
+\item $\AAc$ consists of the assignments to clause slots with profile
+$M$ satisfying the active predicates.
+\end{itemize}
+
+\emph{Claim A (matching probability).}
+The contribution of profile $M$ to $\E_\tau Z_\theta$ is
+\begin{equation}\label{eq:19}
+ |\VV||\AAc|\prod_\chi\frac{\prod_a M_{\chi,a}!}{N_\chi!}.
+\end{equation}
+Indeed, for each pair in $\VV\times\AAc$ the permutation can
+match the two lists arbitrarily within each record and symbol,
+giving $\prod_{\chi,a}M_{\chi,a}!$ choices. Conversely, a labeling
+and a permutation determine the slot assignment uniquely.
+Dividing by $|G_x|=\prod_\chi N_\chi!$ gives \eqref{eq:19}.
+
+In the orbit above, label $b$ by zero and $c$ by one. The four
+losing occurrences carry $0,0,1,1$ and contribute $2!2!/4!=1/6$. The six possible orders of
+the symbols are equally likely even when some occurrences belong to
+the same variable. At the opposite extreme a class carrying just one
+symbol has matching probability one. It also has only one order to
+describe. The cancellation in Claim C uses this exact
+dependence on the multiplicities.
+
+By Section~\ref{sec:4.1} there are at most $C_0$ records, hence at most
+$(km+1)^{QC_0}$ profiles. We can therefore afford a logarithmic
+loss per profile in the exponent.
+
+To turn the fractional savings into a counting bound we use the
+following form of Kraft's inequality. Call a real cost $\kappa$
+on a finite set a \emph{code} if $\sum_a e^{-\kappa(a)}\le1$.
+A subset on which the cost is constant at $C$ then has at most
+$e^C$ elements.
+
+On a product set we can add the costs of the coordinates, since
+the sums factor. On a single set we can average codes by convexity
+of the exponential. We can even use nonnegative weights summing
+to more than one, as we shall need at an overloaded variable.
+Indeed, each cost is nonnegative, so increasing all the weights
+of a convex combination by the same factor preserves the bound.
+
+\emph{Claim B (omitting one symbol per clause).}
+For any codes $\kappa_\chi$ on the alphabet and any global code
+$\kappa_\circ$, the two counts satisfy
+\[
+\begin{aligned}
+ \log(|\VV||\AAc|)
+ &\le (1-b)n\sum_a\theta_a\kappa_\circ(a)
+       +(nb-m+W+m_0)\log Q\\
+ &\quad+\sum_{\chi,a}M_{\chi,a}\kappa_\chi(a).
+\end{aligned}
+\]
+We prove this bound by splitting the cost of each occurrence
+between its two endpoints.
+
+\emph{On the clause side,}
+deleting any one slot of an active clause gives an injective
+map from accepted tuples to lists of $k-1$ symbols. The sum of
+the remaining costs is therefore a code on accepted tuples.
+We average over the deleted slot with weights $w_{\chi_j}$,
+which sum to one because the clause votes once per round.
+This yields the cost
+\begin{equation}\label{eq:20}
+  \sum_{j\text{ in row}}(1-w_{\chi_j})\kappa_{\chi_j}(a_j).
+\end{equation}
+For an unconstrained row add $\log Q$, the cost of sending the
+omitted symbol uniformly.
+
+\emph{On the variable side,} each occurrence has a fraction
+$w_{\chi_j}$ of its cost
+left to assign. At variable $i$ these fractions sum to $L_i$.
+We reserve weight $1-b$ for the global type, and if $L_i<b$ we
+supply the missing weight $b-L_i$ with the uniform code. Thus
+for label $a$ at $i$ we use
+\begin{equation}\label{eq:21}
+ (1-b)\kappa_\circ(a)+(b-L_i)_+\log Q
+                  +\sum_{j:x_j=i}w_{\chi_j}\kappa_{\chi_j}(a).
+\end{equation}
+This is a code even when the variable is overloaded, since the
+sum of the coefficients is
+\[
+ (1-b)+(b-L_i)_++L_i=1+(L_i-b)_+\ge1 .
+\]
+Summing this identity over $i$ and using $\sum_i L_i=m$ gives
+$\sum_i(b-L_i)_+=nb-m+W$. This is where the total overload
+enters the count.
+
+On $\VV\times\AAc$ the class profiles agree. For each
+$(\chi,a)$, \eqref{eq:20} charges $1-w_\chi$ and \eqref{eq:21}
+charges $w_\chi$ on the same number $M_{\chi,a}$ of symbols.
+Thus the total cost is constant on $\VV\times\AAc$ and equals
+the right side of Claim B. The code bound gives the claim.
+
+\emph{Claim C (cancellation).}
+We can choose the codes so that the last sum in Claim B is at
+most the negative logarithm of the matching probability in
+\eqref{eq:19} plus $O(\log(n+1))$, while the global code costs
+at most $n$ times the entropy of the type plus $O(1)$.
+
+For counts $v_a$ summing to $N$, write
+$\mathcal H(v)=N\log N-\sum_a v_a\log v_a$, with $0\log0=0$.
+The code $\kappa_v(a)=\log(N+Q)-\log(v_a+1)$ works even for
+absent symbols or empty classes. It satisfies
+\begin{equation}\label{eq:22}
+ \sum_a v_a\kappa_v(a)\le\mathcal H(v)+Q
+ \le\log\frac{N!}{\prod_a v_a!}+Q(2+\log(N+1)).
+\end{equation}
+For $N>0$ the first step follows from
+$N\log(1+Q/N)\le Q$, and for $N=0$ it is immediate. For the
+second step compare the sum of logarithms with its integral on
+unit intervals. With $\varphi(j)=j\log j-j$ this gives
+\[
+  \varphi(j)\le\log(j!)\le\varphi(j)+1+\log(j+1).
+\]
+Use the lower bound for $N!$ and the upper bound for each $v_a!$.
+
+For the global code $\kappa_\circ$ we use the counts $n\theta$
+and the first inequality of \eqref{eq:22}. Within each record
+$\chi$ we use the counts $(M_{\chi,a})_a$ and both inequalities.
+The resulting multinomial coefficient cancels its reciprocal
+in \eqref{eq:19}, leaving an error in the logarithm of at most
+\[
+ (1-b)Q+\sum_\chi Q(2+\log(N_\chi+1)).
+\]
+Finally $\mathcal H(n\theta)=n(\log Q-\KL(\theta\|\uQ))$.
+Combining the coefficients $(1-b)n$ and $nb-m+W+m_0$ of
+$\log Q$ gives $n-m+W+m_0$. Summing over the polynomially many
+profiles proves \eqref{eq:18}.
+\end{proof}
+
+\begin{corollary}[Counting on one level set]\label{thm:cancel}
+Choose a recorded level set $S=S_{t,\zeta}$ with $0\le t<T$ satisfying \eqref{eq:15} as
+in Lemma~\ref{thm:5}. Require at most one completion in every
+slot of every internal row. Let $N(S)$ count labelings of $S$ satisfying its internal rows after rewiring.
+With the same uniformity as in Lemma~\ref{thm:6},
+\begin{equation}\label{eq:23}
+\begin{aligned}
+ \log\E_\tau N(S)
+ &\le (|S|-e_x(S)+W)\log Q+O(\log(n+1))\\
+ &\le ((1-b)|S|+\mathrm{err}(x))\log Q+O(\log(n+1)).
+\end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Activate exactly the $e_x(S)$ internal rows. Their indices are
+preserved, so $m_0=m-e_x(S)$ is fixed throughout the average.
+Each valid labeling on $S$ has $Q^{n-|S|}$ unconstrained
+extensions. Sum \eqref{eq:18} over at most $(n+1)^Q$ types,
+discard the nonpositive divergence term and divide the count by
+this extension factor. This gives the first line. By \eqref{eq:15}
+the overload cancels against the internal rows in the second line.
+In particular a large positive excess at capacity one causes no
+loss in this estimate.
+\end{proof}
+
+\section{First and second moments on typical tables}\label{sec:6}
+
+Fix $0\le c_-<\alpha_k$ and $m\le c_-n$. Write $Y=Zq^{m-n}$.
+An ordered pair of solutions satisfies the predicate
+\[
+  ((a_i,a'_i))_{i=1}^k\longmapsto
+  \psi(a_1,\ldots,a_k)\psi(a'_1,\ldots,a'_k)
+\]
+on $A\times A$. This is UE since each component has a unique
+completion. The two components use the \emph{same} random
+predicate. Thus we can study $Y$ and $Y^2$ as normalized counts
+on alphabets of size $Q=q$ and $Q=q^2$ respectively.
+
+\subsubsection*{The need for truncation}
+Even for binary parity checks the unrestricted second moment
+can grow exponentially below threshold. Take $k=3$, $10\mid n$,
+$m=9n/10$ and uniform independent right-hand sides. Here
+$\E Y=1$. For two words differing in $n/10$ places, the parity
+of their difference on a row is even with probability
+$(1+(4/5)^3)/2$. Given this agreement, a uniform
+right-hand side matches both words with probability $1/2$. Counting just these
+pairs gives
+\[
+ \E Y^2\ \ge\ 2^{-n}\binom n{n/10}\bigl(1+(4/5)^3\bigr)^{9n/10}.
+\]
+By Stirling's formula the $10/n$ power of the right side tends
+to $21^9/5^{17}>1$, although $9/10<\alpha_3$. This
+example uses independent slots. We will retain the high probability
+event $\GG$ throughout the moment estimates.
+
+\subsubsection*{A cancellation of degree $k$}
+For either alphabet let $\Phi(\theta)$ be the acceptance probability
+at independent inputs of law $\theta$, averaged over the mark.
+For each fixed predicate, averaging over a single uniform slot
+gives $1/Q$ for every setting of the other slots. Expand the
+product law with $\theta=\uQ+(\theta-\uQ)$. In each mixed term
+we can average over a uniform slot first. The remaining signed
+factor sums to zero. The all-uniform term gives $1/Q$, so
+\begin{equation}\label{eq:24}
+ |\Phi(\theta)-1/Q|\le d(\theta)^k,\qquad
+ d(\theta)=\sum_a|\theta_a-1/Q|.
+\end{equation}
+
+For $\sigma$ uniform among the $Q^n$ labelings write $\theta_\sigma$
+for its type. Given a set $\mathcal J$ of types, the expected
+normalized contribution of these types on the event $\GG$ is
+\begin{equation}\label{eq:25}
+ \E_{\sigma}\!\left[
+  \ind_{\{\theta_\sigma\in\mathcal J\}}
+  (Q\Phi(\theta_\sigma))^m
+  \PP_\sigma(\GG)\right].
+\end{equation}
+Indeed, for each fixed labeling, the probability of satisfying
+the clauses is $\Phi(\theta_\sigma)^m$, and $\PP_\sigma(\GG)$
+denotes the conditional probability of $\GG$ given this event.
+It uses the product of the $m$ conditional row laws, with the
+one-row law of Section~\ref{sec:3} on the relevant alphabet.
+Summing over labelings and multiplying by $Q^{m-n}$ yields the
+formula. Terms with zero acceptance probability and $m>0$ vanish.
+For $m=0$ use the empty table.
+
+We need a lower bound for $\PP_\sigma(\GG)$ only in the first
+moment, where Lemma~\ref{thm:4} applies to a single labeling.
+For pairs near the uniform type we merely use
+$\PP_\sigma(\GG)\le1$. For distant pairs, \eqref{eq:18} will
+bound the count directly on $\GG$.
+
+\subsection{The truncated moments}\label{sec:6.1}
+
+Let $\rho_n=(\log n)/\sqrt n$ and let $J$ be the contribution to
+$Y^2$ of ordered solution pairs whose joint type satisfies
+$d(\theta)>\rho_n$. Thus $J$ counts these pairs with weight
+$q^{2(m-n)}$ each. Put $\mathcal E=(Y-1)^2+J$.
+
+\begin{proposition}[Count and joint type]\label{thm:moment}
+For every $0<\xi<1$ we can fix a protocol and event $\GG$ as in
+\eqref{eq:16} such that for all large $n$, uniformly in $m\le c_-n$,
+\[
+ \E[\ind_\GG Y]\ge1-3\xi,\qquad
+ \E[\ind_\GG Y^2]\le1+3\xi,\qquad \E[\ind_\GG J]\le2\xi .
+\]
+In particular
+\begin{equation}\label{eq:26}
+ \E[\ind_\GG\mathcal E]\le11\xi,\qquad
+ \PP(\mathcal E>\omega)\le\xi+11\xi/\omega\quad(\omega>0).
+\end{equation}
+Thus $\mathcal E\to0$ in probability uniformly below this margin.
+\end{proposition}
+\begin{proof}
+Choose $0<t_0\le1$ with $q^2t_0\le1/8$ and choose $s>0$ so that
+$s\log(q^2)\le t_0^2/8$. Use the protocol of \eqref{eq:16} for
+this $s$ and $\xi$. The same event $\GG$ applies to both counts.
+The order of choices and limits is
+\[
+ (c_-,t_0,s)\ \longrightarrow\ b\ \longrightarrow\ d_0
+ \ \longrightarrow\ \xi\ \longrightarrow\ \gamma
+ \ \longrightarrow\ T\ \longrightarrow\ n\to\infty .
+\]
+Only after taking the upper limit in $n$ do we let $\xi\downarrow0$.
+In particular the number of possible records is constant during
+each limit in $n$.
+
+\subsubsection*{Central types}
+For either alphabet, a uniform labeling satisfies
+$d(\theta_\sigma)\le\rho_n$ with probability tending to one.
+Indeed each frequency has variance at most $1/n$ and there are
+only $Q$ frequencies. By \eqref{eq:24} the factor
+$(Q\Phi(\theta_\sigma))^m$ on this range lies between
+$(1-Q\rho_n^k)^m$ and $(1+Q\rho_n^k)^m$ for large $n$.
+Both tend to one uniformly, since $m\le n$ and
+$n\rho_n^k\to0$ for $k\ge3$.
+
+For $Q=q$ we eventually have $\rho_n\le d_0$. In \eqref{eq:25}
+the probability of a central type, the acceptance factor there
+and the conditional probability of $\GG$ are each at least
+$1-\xi$. Their product gives $\E[\ind_\GG Y]\ge1-3\xi$.
+For $Q=q^2$ the expected central contribution to $Y^2$ is at
+most $1+\xi$ even without truncation.
+
+\subsubsection*{Intermediate pair types}
+Now $Q=q^2$ and $\rho_n<d(\theta)\le t_0$. A fixed type under
+uniform sampling has probability at most
+$\exp(Q-n\KL(\theta\|\uQ))$, by the code with counts $n\theta$
+in \eqref{eq:22}. We use $\KL(\theta\|\uQ)\ge d(\theta)^2/4$.
+Indeed $-\log x\ge2(1-\sqrt x)$ on positive coordinates gives
+\[
+ \KL(\theta\|\uQ)\ge\sum_a(\sqrt{\theta_a}-1/\sqrt Q)^2 .
+\]
+Factoring each difference $\theta_a-1/Q$ and using
+$\sum_a(\sqrt{\theta_a}+1/\sqrt Q)^2\le4$ gives the claim
+by Cauchy--Schwarz.
+
+By \eqref{eq:24}, $m\le n$ and $k\ge3$,
+\[
+ (Q\Phi(\theta))^m\le\exp(nQd(\theta)^k)
+ \le\exp(nQt_0d(\theta)^2)\le\exp(nd(\theta)^2/8).
+\]
+Here $d(\theta)^{k-2}\le t_0$ and $Qt_0\le1/8$.
+Thus the total in \eqref{eq:25} from these types is at most
+$(n+1)^Q\exp(Q-n\rho_n^2/8)$, which tends to zero since
+$n\rho_n^2=(\log n)^2$.
+
+\subsubsection*{Far pair types}
+For $d(\theta)>t_0$ use \eqref{eq:17} with $f$ the normalized
+pair count of that type times $\ind_\GG$. The event $\GG$ is
+preserved by rewiring. With all rows active, the factor $Q^{m-n}$
+cancels the term $(n-m)\log Q$ in \eqref{eq:18}. On $\GG$ the
+remaining exponent, up to $O(\log(n+1))$, is at most
+\[
+ -(1-b)nt_0^2/4+W\log Q
+ \le -(1-b)nt_0^2/8 .
+\]
+As $b<1$ is fixed, summing over at most $(n+1)^Q$ types still
+gives a vanishing bound.
+
+Each of the last two contributions is eventually at most $\xi$.
+This proves the three moment bounds. Expanding the square yields
+\[
+ \E[\ind_\GG\mathcal E]
+ \le (1+3\xi)-2(1-3\xi)+1+2\xi=11\xi .
+\]
+Markov's inequality and $\PP(\GG^c)\le\xi$ give \eqref{eq:26}.
+Although $\GG$ depends on $\xi$, the quantity $\mathcal E$
+depends only on the solution set and the parameters $n,m,q$.
+We may therefore take $\xi$ arbitrarily small.
+\end{proof}
+
+\subsection{From pairs to fixed marginals}\label{sec:6.2}
+
+\begin{proposition}[Random locations]\label{thm:marginal}
+For any instance with $\mathcal E\le1/8$ we have $Z>0$ and,
+for every $\ell\ge0$,
+\begin{equation}\label{eq:27}
+ \Delta_\ell^2\le q^\ell(\ell\rho_n+4\mathcal E).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $Y\ge1-\sqrt{\mathcal E}\ge1/2$. Draw two independent
+uniform solutions $\sigma,\sigma'$ and let
+$\operatorname{agr}(\sigma,\sigma')$ be the fraction of coordinates
+on which they agree. Draw the ordered locations $\mathbf i$
+independently with replacement. Conditional on the locations the
+probability of agreement there is the sum of squared marginal
+probabilities. Conditional on the two solutions it is the
+$\ell$-th power of their agreement fraction. Hence
+\[
+  \E_{\mathbf i}\sum_v\mu_{\mathbf i}(v)^2
+    =\E_{\sigma,\sigma'}\operatorname{agr}(\sigma,\sigma')^\ell.
+\]
+The chance of an exceptional pair is $J/Y^2\le4\mathcal E$.
+Otherwise summing the diagonal entries of the joint type gives
+$\operatorname{agr}(\sigma,\sigma')\le1/q+\rho_n$.
+Since $x\mapsto x^\ell$ is $\ell$-Lipschitz on $[0,1]$,
+\[
+ \E_{\sigma,\sigma'}\operatorname{agr}(\sigma,\sigma')^\ell-q^{-\ell}
+ \le\ell\rho_n+\PP_{\sigma,\sigma'}\{d(\theta)>\rho_n\}
+ \le\ell\rho_n+4\mathcal E .
+\]
+Cauchy--Schwarz, first in the locations and then over the $q^\ell$
+tuples, now gives
+\[
+\begin{aligned}
+ 4\Delta_\ell^2
+ &\le q^\ell\E_{\mathbf i}\sum_v
+         (\mu_{\mathbf i}(v)-q^{-\ell})^2\\
+ &=q^\ell\left(\E_{\mathbf i}\sum_v\mu_{\mathbf i}(v)^2-q^{-\ell}\right)
+ \le q^\ell(\ell\rho_n+4\mathcal E).
+\end{aligned}
+\]
+This implies \eqref{eq:27} with room to spare.
+\end{proof}
+
+For fixed $\ell$, Proposition~\ref{thm:moment} gives $Y\to1$ and
+Proposition~\ref{thm:marginal} gives $\Delta_\ell\to0$ in probability.
+The bounds are uniform in $m\le c_-n$. To include the randomness
+of the locations, restrict to $Z>0$ and write $D_{\mathbf i}$
+for the total variation at the sampled locations. Given the
+instance its mean is $\Delta_\ell$. For $v,\eta>0$, splitting
+according to whether this mean exceeds $\eta$ and applying
+Markov's inequality on the other event gives
+\[
+  \PP(Z>0,\ D_{\mathbf i}>v)
+  \le \PP(Z>0,\ \Delta_\ell>\eta)+\eta/v .
+\]
+Let $n\to\infty$ and then $\eta\downarrow0$.
+
+\section{One set for all solutions}\label{sec:7}
+
+Above threshold we cannot simply estimate $\E Z$ by $q^{n-m}$.
+For $m=2n$ binary parity checks with independent right-hand sides
+equal to zero with probability $9/10$, the all-zero word alone
+contributes $(9/10)^{2n}>2^{-n}$ to the expectation. Instead we
+count restrictions to a set rich in internal clauses and test
+those restrictions against fresh clauses. We continue with
+independent slots until Section~\ref{sec:7.1}.
+
+\begin{proposition}[A common set above threshold]\label{thm:shared}
+Fix $y>z_k$, $0<p<r(y)$ and $\varepsilon>0$. There is a
+$c_+<g(y)$ such that with high probability, uniformly for
+$m\ge c_+n$, there exists a single set of at least $pn$ variables
+on which each solution differs from some constant in $\CC$ at
+most $\varepsilon n$ times.
+\end{proposition}
+\begin{proof}
+By continuity choose $z_k<y_0<y$ and $p<p'<r(y_0)$.
+Use the first $\lfloor g(y_0)n\rfloor$ rows as a prefix and
+reserve the rest. Choose $\beta>0$ and $c_+$ so that
+$g(y_0)+\beta<c_+<g(y)$. At least $\beta n$ rows remain in
+reserve, irrespective of how much larger $m$ is.
+
+\subsubsection*{Rejection by a fresh row}
+For $|S|\ge pn$ call a labeling on $S$ bad if it disagrees
+with each constant in $\CC$ in more than $\varepsilon n$ places.
+Let $a$ be a most frequent symbol on $S$, occurring at least
+$pn/q$ times, and let $\pi_*$ be the least positive mark mass.
+
+If $a\notin\CC$, a fresh row rejects the labeling whenever
+all slots fall in this class and the predicate rejects the
+constant tuple. If $a\in\CC$, require the first $k-1$ slots in
+this class and the last in $S$ with another symbol. There are
+more than $\varepsilon n$ choices for that last variable, and
+the constant tuple already supplies the only possible completion.
+In either case the probability
+of an internal rejecting row is at least
+\[
+  \lambda=\pi_*\min(p/q,\varepsilon)^k>0 .
+\]
+
+\subsubsection*{One choice before averaging}
+Fix $b<1$ near one, then $\nu_0>0$ small enough that
+\[
+ \nu_0<(1-b)(p'-p),\qquad (1-b+\nu_0)\log q<\beta\lambda/2 .
+\]
+For any $\xi>0$, use Section~\ref{sec:4.1} on the prefix to
+ensure $\mathrm{err}(x)\le\nu_0n$ except with probability at most $\xi/2$.
+Lemma~\ref{thm:3} gives \eqref{eq:12} except with probability at
+most $\xi/2$ for all large $n$. On their intersection choose
+from the prefix table $x$ one price level set $S=S(x)$ as in
+Lemma~\ref{thm:5}. Then $|S|\ge p'n-\mathrm{err}(x)/(1-b)\ge pn$.
+
+The order of the quantifiers matters here. For a table $u$ with
+its prefix marks fixed and reserve $R$ (including its marks), let
+$E_D(u,R)$ mean that some solution of the full instance is bad on
+$D$. Failure of the proposition for that instance is the event
+\[
+ \mathcal F(u,R)=\bigcap_{D\subseteq[n],\ |D|\ge pn} E_D(u,R).
+\]
+Now freeze a good original table $x$. For \emph{every}
+$\tau\in G_x$ and every $R$,
+\[
+ \mathcal F(x^\tau,R)\ \subseteq\ E_{S(x)}(x^\tau,R).
+\]
+The intersection ranges over all large sets, so we are free to
+test the very same member $S(x)$ throughout the orbit. We need
+neither $S(x^\tau)=S(x)$ nor a new maximization on $x^\tau$.
+
+Two facts about this fixed member suffice. Its internal prefix
+row indices do not change, by Lemma~\ref{thm:rewire}. The bound
+\eqref{eq:15} for the original table thus supplies the same
+upper bound on $W$ in terms of these rows throughout the average.
+Write $N_\tau(S(x))$ for the number of restrictions satisfying
+these rows on $x^\tau$. Once $\tau$ is fixed, this list is known
+before drawing $R$. Each bad member survives all the fresh tests
+with probability at most $(1-\lambda)^{\beta n}$. A union bound
+at fixed $\tau$, followed by Corollary~\ref{thm:cancel}, gives
+\[
+\begin{aligned}
+ \E_\tau\PP_R(\mathcal F(x^\tau,R))
+ &\le e^{-\beta\lambda n}\E_\tau N_\tau(S(x))\\
+ &\le \exp\bigl(((1-b+\nu_0)\log q-\beta\lambda)n
+                    +O(\log(n+1))\bigr).
+\end{aligned}
+\]
+The count on the right includes good restrictions as well.
+
+Finally apply \eqref{eq:17} to $f(u)=\PP_R(\mathcal F(u,R))$,
+which has no reference to the choice rule. Averaging also over
+prefix marks gives
+\[
+ \PP(\mathcal F)\le \xi+
+ \exp\bigl(-\beta\lambda n/2+O(\log(n+1))\bigr).
+\]
+The first term pays for exceptional original tables, on which
+the inner probability is at most one. The bound is uniform in
+the size of the reserve once it contains $\beta n$ rows.
+Let $n$ grow and then let $\xi$ decrease to zero.
+\end{proof}
+
+\subsection{Distinct variables and simple hypergraphs}\label{sec:7.1}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:1}]
+Propositions~\ref{thm:moment} and~\ref{thm:marginal} give (i) for
+independent slots, and Proposition~\ref{thm:shared} gives (ii).
+A row of independent slots repeats a variable with probability
+at most $k^2/n$. Thus for $m\le cn$ and $n\ge2k^2$ the probability
+of no repetition within any row is at least
+\[
+  (1-k^2/n)^m\ge e^{-2ck^2}.
+\]
+Conditioning gives independent uniform ordered injections and
+leaves the marks independent. Dividing a vanishing failure
+probability by this fixed positive lower bound preserves convergence
+to zero. This proves (i) for the other sampling rule. For (ii),
+use just the first $\lceil c_+n\rceil$ rows. They have bounded
+density and adding constraints can only remove solutions, so
+the set still works. Taking the larger size cutoff for the two
+rules gives the stated uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:2} and the \hyperlink{threshold}{threshold theorem}]
+A uniform ordered injection is a uniform $k$-set with a uniform
+vertex order. For $m=O(n)$ the chance of repeating a $k$-set is at
+most $m^2/\binom nk=o(1)$ since $k\ge3$. Conditional on no repetitions,
+every simple hypergraph has $m!$ enumerations and hence the same
+probability. The vertex orders and marks remain independent. Slot
+symmetry of the mark law allows any order fixed before the marks.
+
+This transfers (i). For (ii), order the $m$ edges at random and
+transfer only the first $\lceil c_+n\rceil$. This prefix has the
+uniform simple law at bounded density and its set works for all
+remaining solutions. If $\CC=\varnothing$ and $c=g(y)$ with $y>z_k$,
+(ii) forces $Z=0$ with high probability uniformly for $m\ge cn$.
+Together with (i) this proves Theorem~\ref{thm:threshold}. Appendix~\ref{sec:2.3} gives the
+bracket for $\alpha_3$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:separation}]
+Choose $y>z_k$ with $g(y)=c$. Since $y>z_k>2$ by Proposition~\ref{thm:excess}, we have $r(y)>5/6$. Apply Theorem~\ref{thm:1}(ii)
+with $5/6<p<r(y)$ and $\varepsilon=p-5/6$. In every
+solution some symbol $a$ has frequency $f_a\ge 5/6$.
+
+For a fixed solution, independence of the two locations gives
+agreement probability $\sum_b f_b^2$. Set $t=1/q\le1/2$.
+Since $\sum_b f_b=1$, one square suffices to bound the excess
+over the uniform agreement probability,
+\[
+ \sum_b f_b^2-t
+ =\sum_b(f_b-t/3)^2-4t/9
+ \ge (5/6-t/3)^2-4t/9
+ \ge 4/9-2/9 .
+\]
+Equality in this frequency estimate requires $q=2$ and frequencies
+$5/6$ and $1/6$. Averaging over solutions preserves the bound even if $a$ varies
+with the solution. For each pair of locations, total variation
+bounds the probability difference for the agreement event.
+Averaging this inequality gives the first comparison.
+\end{proof}
+
+\clearpage
+\subsection{Scope of the common-set conclusion}\label{sec:scope}
+
+Theorem~\ref{thm:1}(ii) needs only \emph{at most} one completion
+in each slot. Lemma~\ref{thm:6} already assumes just this, and in
+the fresh-row test of Proposition~\ref{thm:shared} the constant tuple
+supplies the required completion. The sampling transfers are unchanged.
+Part (i) fails for an identically false predicate.
+
+\begin{proposition}[The canonical set and two-site agreement]\label{thm:parity}
+Fix a UE law with $\CC\ne\varnothing$ and let $m/n\to c=g(y)$ with $y>z_k$.
+Use any of the three sampling rules, with the ordering convention
+of Corollary~\ref{thm:2} for simple graphs. Put $p_0=r(y)$ and let
+$S_*$ be the largest maximizer of $e_x(S)-|S|$. For any set $S$ put
+\[
+ d_x(S)=\frac1n\max_{\sigma\in\SSol}\min_{a\in\CC}
+                 |\{i\in S:\sigma_i\ne a\}|.
+\]
+Here the marks are understood in $d_x$, whereas $S_*$ uses only $x$.
+Then in probability
+\[
+ \frac{|S_*|}{n}\longrightarrow p_0,\qquad d_x(S_*)\longrightarrow0,\qquad
+ \max_{S\subseteq[n]}\left(\frac{|S\setminus S_*|}{n}
+           -\frac{q}{q-1}d_x(S)\right)\longrightarrow0 .
+\]
+In particular, for $M_\varepsilon=\max\{|S|:d_x(S)\le\varepsilon\}$
+and any fixed $\varepsilon,\eta>0$, with high probability
+\[
+ p_0\le M_\varepsilon/n\le p_0+\frac{q}{q-1}\varepsilon+\eta.
+\]
+For two independent uniform locations,
+\[
+ \E_{\mathbf i}\,\mu_{\mathbf i}\{(a,b):a=b\}-1/q
+ \ \xrightarrow{\PP}\ (1-1/q)p_0^2 .
+\]
+\end{proposition}
+
+For binary even parity on $A=\{0,1\}$ the upper bound reads
+$p_0+2\varepsilon+\eta$. The last limit concerns the agreement
+event alone. It does not identify the entire two-site marginal.
+
+\begin{proof}
+The proof here uses finite neighborhoods. Appendix~\ref{sec:9}
+describes a different formal proof using bounded sets of variables
+on which one can change a root symbol.
+
+A vertex outside $S_*$ typically admits a local change to any
+prescribed symbol. We first find many such vertices, then use a
+second moment under the uniform solution law. Its bound will
+hold for every proposed set, even one chosen after seeing all marks.
+
+\subsubsection*{A local test on the unmarked table}
+Start with independent slots. Lemma~\ref{thm:backbone} still gives
+$|S_*|/n\to p_0$ when $m/n\to c$. Indeed, sandwich $m$ between
+$\lfloor(c-h)n\rfloor$ and $\lfloor(c+h)n\rfloor$ for small $h>0$
+using a common sequence of rows. Apply Lemma~\ref{thm:row} and
+let $h\downarrow0$, using continuity of the inverse of $g$ on the
+increasing branch.
+
+Explore the bipartite incidence graph from a root variable to
+distance $2j$, counting parallel incidences as cycles. On a tree,
+send ones up from variables at depth $2j$. Each clause sends one
+if all its children send one, and each variable, including the
+root, sends one if at least one child clause sends one. Write $T_j$
+for the roots with a tree neighborhood and output zero. Let $D_j$
+count ordered pairs of roots with intersecting neighborhoods,
+including equal roots. For fixed $j$,
+\[
+ |T_j|/n\ \xrightarrow{\PP}\ 1-v_j,\qquad D_j/n^2\ \xrightarrow{\PP}\ 0,
+ \qquad v_0=1,\quad v_{j+1}=1-\exp(-kc\,v_j^{k-1}).
+\]
+
+We justify both limits together. We need two independent copies
+of the limiting tree because the square of the observed fraction
+involves two roots in the \emph{same} table.
+
+\emph{1. Conditional law of a query.}
+Start from one or two independently sampled uniform variables.
+With two roots charge probability $1/n$ for equality. Explore
+breadth first, querying variables only at depths less than $2j$.
+A query reveals the indices and full contents of all previously
+unrevealed rows meeting that variable. After $s$ queries, the
+information about each remaining row consists exactly of avoidance
+of the $s$ queried variables. Indeed the choice of the next query
+uses only the history so far, and each miss imposes a separate
+condition on each row. Induction therefore leaves independent
+uniform rows on the $N=n-s$ unqueried variables, including those
+already discovered but still in the queue.
+
+\emph{2. Coupling the offspring counts.}
+Stop on a collision or when the combined number of discovered
+variables and rows would exceed $K$. With $m'$ rows left, the
+next variable meets a binomial number of new rows, with parameters
+$m'$ and $a=1-(1-1/N)^k$. Conditional on the history, the distance
+to $\operatorname{Poisson}(kc)$ in total variation is at most
+\[
+ m'a^2+|m'a-kc|=O_{k,c,K}(1/n+|m/n-c|).
+\]
+Indeed, a Bernoulli variable of mean $a$ and a Poisson variable of
+the same mean have total variation $a(1-e^{-a})\le a^2$.
+Couple the $m'$ pairs independently, then couple Poisson sums of
+different means by adding an independent variable of mean equal
+to the difference. Here $m-m'\le K$, $s\le K$ and
+$a=k/N+O_k(N^{-2})$. At each query we can use a fresh independent
+Poisson count in this coupling, since its conditional law is fixed.
+There are at most $K$ queries before stopping.
+
+\emph{3. Excluding collisions and removing the cutoff.}
+Given the indices of the new rows, their contents are independent
+conditional on a hit in each. For one such row the probability
+of two or more hits is at most $\binom{k}{2}/(N^2a)=O_k(1/N)$.
+Given one hit and its slot, expose the other $k-1$ entries one at
+a time. Each is uniform on the other $N-1$ variables. A repeat
+within the row, a return to the queue, or a meeting of the two
+explorations requires hitting a previously discovered variable.
+At most $K$ names are forbidden at any draw. Thus the total
+collision probability before the cutoff is $O_{k,K}(1/n)$.
+This includes parallel incidences.
+
+For fixed $K$ the probability of a discrepancy before stopping
+tends to zero. On agreement, exceeding the cutoff requires the
+one or two limiting trees to exceed it as well. Each has independent
+Poisson$(kc)$ offspring at variable nodes and $k-1$ children at
+each clause, hence finite size almost surely through depth $2j$.
+Letting $K$ grow proves the joint tree limit and shows that two
+uniform roots have intersecting neighborhoods with probability
+$o(1)$.
+
+\emph{4. Reading the messages.}
+At height zero a variable sends one. If its probability of sending
+one at height $i$ is $v_i$, then a forward clause succeeds with
+probability $v_i^{k-1}$. The number of successful clauses is
+Poisson with mean $kc v_i^{k-1}$, giving the recursion above.
+Conditional on the table, one uniform root belongs to $T_j$ with
+probability $|T_j|/n$, and two both belong with probability
+$(|T_j|/n)^2$. By the joint limit their expectations tend to
+$1-v_j$ and $(1-v_j)^2$. This gives the first convergence by a
+vanishing variance. The intersection probability is $\E D_j/n^2$,
+so Markov's inequality gives the second.
+
+The recursion is increasing as a function of its input, so iteration
+from one decreases to the largest fixed point. Each positive fixed
+point $v$ gives $z=kc v^{k-1}$ with $v=r(z)$ and $g(z)=c$.
+Equation~\eqref{eq:1} and strict increase of $g$ above $z_k$ thus
+identify the largest one as $p_0$.
+
+\subsubsection*{Locating the zeros}
+
+For $U\subseteq S_*$, optimality against $S_*\setminus U$ gives
+\[
+ e_x(S_*)-e_x(S_*\setminus U)\ge |U|.
+\]
+By Hall's theorem each variable in $S_*$ can therefore be assigned
+a distinct row internal to $S_*$. In a tree neighborhood a root in
+$S_*$ uses its assigned row, then the children of that row use
+their own assigned rows. None can use the incoming row again.
+This witnesses a one through depth $j$. Hence $T_j\cap S_*=\varnothing$
+and $B_j=n-|S_*|-|T_j|$ satisfies $B_j/n\to v_j-p_0$ in probability.
+
+\subsubsection*{Changing a root}
+At a zero variable choose in advance one zero child variable in
+each forward clause. Continue from each chosen variable. At the
+last variable level above the boundary, a zero has no forward
+clause. Now prescribe a new symbol at the root and keep the
+unchosen children fixed. Each forward clause determines the
+new symbol of its chosen child uniquely. No two branches meet.
+Every row incident to a changed variable has been accounted for,
+and the exterior is untouched. Restoring the original root symbol
+recovers all original child symbols by uniqueness, level by level.
+This gives a bijection between any two root-symbol classes of
+solutions, preserving the exterior. Here we use existence of every
+completion as well as uniqueness.
+
+\subsubsection*{Uniformity over sets}
+Fix the marked instance. There is a constant solution. Under the
+uniform solution law the symbol at a root in $T_j$ is uniform even
+given the exterior of its neighborhood. Thus roots in $T_j$ with
+disjoint neighborhoods have independent uniform symbols.
+For any $U\subseteq T_j$, let $N_a(U)$ count the occurrences of $a$
+on $U$ in a uniform solution. Expanding the squares gives
+\[
+ \E_\sigma\sum_{a\in A}\big(N_a(U)-|U|/q\big)^2
+ =\sum_{i,i'\in U}\left(\Pr_{\sigma}(\sigma_i=\sigma_{i'})-1/q\right)
+ \le D_j .
+\]
+For $U=S\cap T_j$, some solution therefore has each count at most
+$|U|/q+\sqrt{D_j}$. One of its counts is at least $|U|-nd_x(S)$.
+Consequently
+\[
+ |S\setminus S_*|\le B_j+\frac{q}{q-1}\big(nd_x(S)+\sqrt{D_j}\big).
+\]
+The solution could depend on $S$, but both error terms are common
+to all sets. First choose $j$ so $v_j-p_0$ is arbitrarily small
+and then let $n$ grow. This proves the claimed maximum limit,
+since the empty set gives zero.
+
+\subsubsection*{Transferring rigidity}
+For $0<\delta<p_0$ use Theorem~\ref{thm:1}(ii) with $p=p_0-\delta$
+and tolerance $\delta$. With high probability its witness $S$ has
+$d_x(S)\le\delta$ and $|S|\ge(p_0-\delta)n$. Now
+\[
+ d_x(S_*)\le d_x(S)+\frac{|S_*|-|S|+|S\setminus S_*|}{n}
+ \le \left(2+\frac{q}{q-1}\right)\delta+o_{\PP}(1).
+\]
+Let $\delta$ decrease to zero. For the lower bound on $M_\varepsilon$,
+enlarge $S_*$ if necessary to size $\lceil p_0n\rceil$. This costs
+only $o_{\PP}(n)$ further exceptions. The upper bound follows from
+the simultaneous estimate and $|S_*|/n\to p_0$.
+
+\subsubsection*{Agreement}
+Let $v_\sigma$ be the vector of symbol frequencies on all $n$
+vertices, $p_n=|S_*|/n$, and $\bar u$ the uniform probability
+vector. Choose for each solution a best constant $a(\sigma)$ on
+$S_*$. The square estimate for $U=T_j$ and Cauchy--Schwarz give
+\[
+ \E_\sigma\big\|v_\sigma-p_n e_{a(\sigma)}-(1-p_n)\bar u\big\|_2
+ \le 2d_x(S_*)+\sqrt{D_j}/n+2B_j/n ,
+\]
+where $e_a$ is the unit vector at $a$. Indeed each exception
+and each of the $B_j$ remaining vertices costs at most $2/n$.
+Two locations sampled with replacement agree with probability
+$\E_\sigma\|v_\sigma\|_2^2$. The squared norm is $2$-Lipschitz
+on the probability simplex, and the comparison vector has squared
+norm $1/q+(1-1/q)p_n^2$ for every choice of $a(\sigma)$.
+Taking $n$ large at fixed $j$, then $j$ large, gives the limit.
+The bounded-density conditioning in Section~\ref{sec:7.1}
+transfers all conclusions to the other two sampling rules.
+\end{proof}
+
+\subsubsection*{Why exceptions matter}
+Even the unmarked maximizer $S_*$ need not be exactly constant
+in every solution. Take $k=3$, $m=n$, independent uniform ordered
+injections and the single predicate $xyz=\mathrm{id}$ on the symmetric
+group $S_3$. Here $\CC=\{\mathrm{id},(123),(132)\}$.
+
+\emph{A witness.}
+Choose an unordered pair of vertices $u,v$ and an unordered pair
+of row indices. Require all remaining rows to avoid $u,v$.
+On this residual table choose a maximizer $T$ of the unit-capacity
+excess of smallest cardinality, breaking ties deterministically.
+Require both selected rows to contain $u,v$ and a third vertex
+in $T$. The third vertices may coincide.
+
+\emph{Why both vertices belong to the canonical set.}
+Write $e'$ for the residual row count and put
+$D'=D\setminus\{u,v\}$ for any set $D$. Neither selected row
+can be internal unless $D$ contains both vertices. Thus
+\[
+ e_x(D)-|D|
+ \le e'(D')-|D'|+2\ind_{\{u,v\}\subseteq D}-|D\cap\{u,v\}|
+ \le e'(T)-|T|.
+\]
+Equality holds for $T\cup\{u,v\}$, placing this entire set in
+$S_*$. Each vertex of $T$ touches at least two internal residual
+rows. Deleting a vertex touching none would improve the excess,
+and deleting one touching just one would preserve it on a smaller
+set. The enlarged set therefore has minimum internal degree at
+least two, so it also lies in the $2$-core.
+
+Assign the same transposition to $u,v$ and the identity elsewhere.
+Every residual row has product the identity, and in either selected
+row the two transpositions cancel in any order. Since $T$ contains
+at least one third vertex, the solution is nonconstant on both
+$S_*$ and the core. This is a short flippable cycle as in XORSAT
+\cite{am}.
+
+\emph{The cost of a prescribed witness.}
+The avoidance probability is
+$\bigl(\binom{n-2}{3}/\binom n3\bigr)^{n-2}\to e^{-6}$.
+Given avoidance, the residual table has $n-2$ independent rows
+on $n-2$ vertices. Its maximum excess is at least $\kappa n$
+with high probability for some $\kappa>0$, by
+Proposition~\ref{thm:excess} at density one and the conditioning
+in Section~\ref{sec:7.1}. Each residual degree has distribution
+$\operatorname{Bin}(n-2,3/(n-2))$, hence bounded second moment.
+By Markov's inequality, for a sufficiently large fixed $C$ the
+excess bound and $\sum_i\deg(i)^2\le Cn$ hold together with
+probability bounded below. On this event
+\[
+ (\kappa n)^2\le e'(T)^2
+ \le \Big(\sum_{i\in T}\deg(i)\Big)^2
+ \le |T|\sum_i\deg(i)^2,
+\]
+so $|T|\ge\kappa^2 n/C$. Conditional on the residual table,
+each selected row independently has probability $|T|/\binom n3$
+of completing the witness. This is always $O(n^{-2})$ and is
+bounded below by a positive multiple of $n^{-2}$ on the event
+just described. If $X$ counts witnesses, the $\binom n2^2$
+possible choices therefore give $\E X=\Theta(1)$.
+
+\emph{Overlapping witnesses.}
+In either selected row the paired vertices have degree two in
+the full table. Its third vertex has degree at least three by the
+residual degree bound on $T$. A shared row therefore identifies
+the same vertex pair, and a shared paired vertex identifies the
+same two rows. Distinct simultaneous witnesses consequently use
+four distinct selected rows. For each of the $O(n^8)$ ordered
+choices of two witnesses, requiring only that those four rows
+contain their respective prescribed pairs costs at most
+$((n-2)/\binom n3)^4$. No independence between the two residual
+maximizers is needed. It follows that $\E X^2=\E X+O(1)$ and
+$\PP(X>0)\ge (\E X)^2/\E X^2$ stays bounded away from zero.
+
+\subsection*{Open questions}
+When $\CC\ne\varnothing$, does each common constant index a single
+cluster above $\alpha_k$ for every UE mixture? Gao and Morrison
+\cite[Theorem~1.13(c)]{gm} prove this under additional hypotheses,
+with logarithmic Hamming moves within a cluster and linear distance
+between clusters. How do these clusters form as the density approaches
+$\alpha_k$? When $\CC=\varnothing$, what is the width of the critical
+window, and is the limiting satisfiability curve independent of the
+alphabet? Even at fixed distance below threshold, what rates hold for
+the count and the marginals in Theorem~\ref{thm:1}(i)? If a missing slot
+admits several completions, when does rewiring still suppress
+nonuniform types at the scale of the first moment?
+
+\clearpage
+\appendix
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\theHequation}{app.\thesection.\arabic{equation}}
+\section{Excess and the size of the largest maximizer}\label{sec:excess-proof}
+
+This appendix proves the two limits used in Section~\ref{sec:2}
+directly for independent slots. At unit capacity $F_1=0$ is
+$1$-orientability, the feasibility condition for cuckoo hashing.
+The threshold for this property is classical
+\cite{dietz,fp,fm}. The matching-size result of Frieze and Melsted
+\cite[preprint, (1) and Theorem~3]{fm} also gives the limiting
+deficiency on the positive branch. Their parameters $(n,m,d)$
+are our $(m,n,k)$. Our formula~\eqref{eq:5} recovers the same
+transition in deficiency per variable. A limit of zero only
+gives sublinear deficiency. For related matching and orientation
+problems see Lelarge~\cite{lel} and Leconte, Lelarge and
+Massouli\'e~\cite{llm}.
+
+\subsubsection*{The two increments}
+Allow $j$ extra rows, each consisting of one uniform variable
+independent of all other choices. The proof of Lemma~\ref{thm:row}
+works for rows of any length, so it applies to these unary rows
+as well. In particular the maximizing sets remain closed under
+union and intersection.
+
+Let $f_m(j)$ be the expectation of $F_1$ with $m$ ordinary rows and
+$j$ unary rows, and write $P=|S_*|/n$ for the random fraction at
+these parameters. Conditioning on the current table gives the
+forward differences (each taken with step one)
+\begin{equation}\label{eq:3}
+ \nabla_m f_m(j)=\E P^k,\qquad \nabla_j f_m(j)=\E P.
+\end{equation}
+Both are nondecreasing in $j$. For $m=0$ the largest maximizer
+consists of the distinct locations hit by the $j$ draws. Hence
+\begin{equation}\label{eq:4}
+ f_0(j)=j-n+n(1-1/n)^j .
+\end{equation}
+
+Recall $I(p)=p+(1-p)\log(1-p)$ with $I(1)=1$.
+One way to anticipate \eqref{eq:5} is to read \eqref{eq:3} on
+the scale $c=m/n$, $t=j/n$, with $u=f_m(j)/n$. If $P$ concentrates,
+the two increments suggest the Hamilton--Jacobi equation
+$u_c=(u_t)^k$. The convex initial profile $u(0,t)=t-1+e^{-t}$
+from \eqref{eq:4} has convex conjugate $I$ on $[0,1]$. The
+corresponding Hopf formula maximizes $pt+cp^k-I(p)$ over that
+interval, giving \eqref{eq:5} at $t=0$.
+
+At finite $n$, Jensen's inequality gives only
+$\nabla_m f_m(j)\ge(\nabla_j f_m(j))^k$. For the lower bound we
+use a tangent to the power function at each trial slope $p$.
+For the upper bound we estimate the random slope $P$ by adding
+several unary rows at once. Both comparisons use the same increasing
+update and require no assumption of concentration of $P$.
+
+\subsection{Comparison from below}\label{sec:2.1}
+Fix a shift $h\ge k$ and a window length $D\ge1$, both integers.
+Write $\av u(j)=D^{-1}\sum_{i=0}^{D-1}u(j+i)$. For $0\le p\le1$
+and $d_p=kp^{k-1}$ define
+\begin{equation}\label{eq:6}
+ \op_p u(j)=u(j)+p^k+d_p\left(\frac{u(j+h)-u(j)}h-p\right).
+\end{equation}
+The two coefficients of $u$ are $1-d_p/h$ and $d_p/h$. They are
+nonnegative and sum to one. Thus $\op_p$ preserves order and
+commutes with addition of a constant.
+
+\begin{auxlemma}[Averaged comparison]\label{thm:shift}
+For integers $h\ge k$ and $D\ge1$, let $\av f_m$ denote the
+forward average over $D$ consecutive unary counts. For all
+$m,j\ge0$ and every $p\in[0,1]$,
+\begin{equation}\label{eq:7}
+ \op_p\av f_m(j)\le\av f_{m+1}(j)+h/D .
+\end{equation}
+\end{auxlemma}
+\begin{proof}
+At $j+h$ unary rows use the tangent to $x^k$ at $p$ in
+\eqref{eq:3}. Monotonicity of the unary increments gives
+\[
+\begin{aligned}
+ \nabla_m f_m(j+h)&\ge p^k+d_p(\nabla_j f_m(j+h)-p)\\
+ &\ge p^k+d_p\left(\frac{f_m(j+h)-f_m(j)}h-p\right).
+\end{aligned}
+\]
+Average over the window. Moving the average of $\nabla_m f_m$
+back by $h$ places changes it by at most $h/D$, since at most
+$h$ terms are replaced and each lies in $[0,1]$. Adding $\av f_m(j)$
+gives \eqref{eq:7}.
+\end{proof}
+
+For $n\ge2$ and $p<1$, the tangent to $t-1+e^{-t}$ at
+$t=-\log(1-p)$ is $pt-I(p)$. Set $t=j/(n-1)$.
+Since $\log(1-1/n)\ge-1/(n-1)$, \eqref{eq:4} gives
+\[
+\begin{aligned}
+ f_0(j)&\ge j-n+ne^{-t}\\
+       &=(n-1)(t-1+e^{-t})-1+e^{-t}\\
+       &\ge pj-nI(p)-1,
+\end{aligned}
+\]
+where $I(p)\ge0$. This lower bound survives averaging in $j$.
+Define
+\[
+ v_m(j)=pj-nI(p)-1+m(p^k-h/D).
+\]
+Since $\op_p v_m=v_{m+1}+h/D$, order preservation and
+\eqref{eq:7} give $v_m\le\av f_m$ by induction.
+Each unary row adds at most one, so $\av f_m(j)\le f_m(j)+D$.
+With $h=k$ this proves
+\begin{equation}\label{eq:8}
+ f_m(j)\ge pj-nI(p)+mp^k-1-D-mk/D .
+\end{equation}
+For $m=O(n)$ and $D=\lceil\sqrt n\rceil$ the error is $o(n)$
+uniformly in $j$. We retain this uniformity for Appendix~\ref{sec:2.4}.
+
+\subsection{Comparison from above}\label{sec:2.2}
+Fix $m,j$. Use the actual difference quotient
+\[
+  p_*=\frac{f_m(j+h)-f_m(j)}h\in[0,1].
+\]
+For the current random table let $V$ be its optimum and $U$ the
+conditional mean of the optimum after adding $h$ fresh unary rows.
+Testing $S_*$ in the enlarged table gives $U-V\ge hP$. Moreover
+$\E U-\E V=hp_*$. Subtracting these relations gives
+\[
+ \begin{aligned}
+ h(P-p_*)&\le (U-V)-(\E U-\E V)\\
+         &=(U-\E U)-(V-\E V).
+ \end{aligned}
+\]
+Changing any one old row changes either optimum by at most one.
+The same is true of $U$, since the fresh rows are averaged out.
+Exposing the old rows one by one therefore gives variances at most
+$m+j$ for both $U$ and $V$. Indeed each conditional-mean increment
+is bounded in absolute value by one, and distinct increments are
+orthogonal. It follows that
+\[
+ \E(P-p_*)_+\le
+ \frac{\E|U-\E U|+\E|V-\E V|}{h}\le\frac{2\sqrt{m+j}}h .
+\]
+Since $P^k\le p_*^k+k(P-p_*)_+$ and
+$\op_{p_*} f_m(j)=f_m(j)+p_*^k$, \eqref{eq:3} yields
+\begin{equation}\label{eq:9}
+ f_{m+1}(j)\le \op_{p_*} f_m(j)+2k\sqrt{m+j}/h .
+\end{equation}
+
+Here the placement of the averages matters. In \eqref{eq:7}
+the lower comparison acts on $\av f_m$. For the upper comparison
+we keep $f_m$ unaveraged in \eqref{eq:9}, choosing $p_*$ at the
+particular $j$ being estimated. Averaging the resulting powers
+$p_*^k$ would leave the average of the powers \emph{above} the
+power of the average by convexity. Instead we average only the
+comparison function $R_m$ constructed below. Its bound
+\eqref{eq:10} holds for every $p$, including our choice at $j$.
+
+\subsubsection*{A comparison function}
+Fix the target density $c$ and write $B=B(c)$. We want a function
+that dominates the initial data and has value at most $nB$ at
+$j=0$, $m\le cn$. Split the expression $ju-nI(u)$ into
+$ju-cnu^k$ and $n(cu^k-I(u))$. This suggests
+\[
+ R_m(j)=\max_{0\le u\le1}\{ju+(m-cn)u^k\}.
+\]
+Indeed, at $t=j/n$ and $u=1-e^{-t}$ we have
+\[
+ f_0(j)\le n(t-1+e^{-t})=ju-nI(u)\le R_0(j)+nB.
+\]
+We claim for every $p\in[0,1]$ that
+\begin{equation}\label{eq:10}
+ \op_p\av R_m(j)\le\av R_{m+1}(j)+h/D.
+\end{equation}
+Choose an optimizer $u$ for $R_m(j+h)$. Using it also at $j$ and
+at $(m+1,j+h)$ gives
+\[
+ \frac{R_m(j+h)-R_m(j)}h\le u,\qquad
+ \nabla_m R_m(j+h)\ge u^k .
+\]
+The tangent bound $u^k\ge p^k+d_p(u-p)$ and the window argument
+of Lemma~\ref{thm:shift} give \eqref{eq:10}, since
+$0\le\nabla_m R_m\le1$.
+
+\subsubsection*{Large unary counts}
+We need a uniform comparison in $j$, although the error in
+\eqref{eq:9} grows with $j$. The derivative of $cu^k-I(u)$ tends
+to $-\infty$ at one, so $B>c-1$. Choose $K>0$ with
+$e^{-K}\le1-c+B$. If $j\ge Kn$, then
+\[
+ \begin{aligned}
+ f_0(j)&\le j-n+ne^{-K}\le j-cn+nB,\\
+ f_m(j)&\le f_0(j)+m\le j+m-cn+nB\le R_m(j)+nB .
+ \end{aligned}
+\]
+The final inequality evaluates $R_m$ at $u=1$. Thus there is no
+accumulated error for these $j$.
+
+\subsection{Proof of the excess formula and the threshold}\label{sec:2.3}
+
+\begin{auxlemma}[Uniform induction]\label{thm:induction}
+Fix $c\ge0$ and $K>0$ with $e^{-K}\le1-c+B(c)$. For integers
+$h\ge k$ and $D\ge1$, let $\av R_m$ be the forward average of
+$R_m$ over $D$ consecutive unary counts. For every $m\le cn$
+and all $j\ge0$,
+\[
+ f_m(j)\le\av R_m(j)+nB+m\delta_n,\qquad
+ \delta_n=\frac{2k\sqrt{(K+c+1)n}}h+\frac hD .
+\]
+\end{auxlemma}
+\begin{proof}
+The initial and large-$j$ bounds hold with $\av R_m$ in place
+of $R_m$ by monotonicity in $j$. Suppose the claim holds at $m$
+simultaneously for all $j$. To pass to $m+1\le cn$ it remains to
+treat $j<Kn$. Choose $p_*$ using $f_m$ at this $j$, then keep it
+fixed. The two inputs of \eqref{eq:6} are at $j$ and $j+h$, both
+covered by the induction hypothesis. By \eqref{eq:9}, order
+preservation and \eqref{eq:10},
+\[
+\begin{aligned}
+ f_{m+1}(j)
+ &\le \op_{p_*} f_m(j)+2k\sqrt{m+j}/h\\
+ &\le \op_{p_*}\av R_m(j)+nB+m\delta_n+2k\sqrt{m+j}/h\\
+ &\le \av R_{m+1}(j)+nB+(m+1)\delta_n .
+\end{aligned}
+\]
+The comparison works even when $j+h\ge Kn$.
+For $j<Kn$, the fluctuation term in \eqref{eq:9} is
+$O(\sqrt n/h)$ per step, so we take $h\gg\sqrt n$.
+The shift by $h$ in \eqref{eq:10} costs $h/D$ per step, so
+we take $D\gg h$. Finally, $D=o(n)$ makes the cost of the
+window at $j=0$ negligible.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{thm:excess}]
+Set $m=\lfloor cn\rfloor$. Since $R_m(i)\le i$, we have
+$\av R_m(0)\le D$. Take $h=\lceil n^{2/3}\rceil$ and
+$D=\lceil n^{5/6}\rceil$, so $\delta_n\to0$ and $D/n\to0$.
+Lemma~\ref{thm:induction} gives the upper limit $B(c)$.
+Equation~\eqref{eq:8} gives a lower limit of at least $cp^k-I(p)$
+for every $0\le p<1$. Continuity includes $p=1$ and proves
+\eqref{eq:5}.
+Replacing one row changes $F_1$ by at most one, so
+$\operatorname{Var}F_1\le m$ and $F_1/n\to B(c)$ in probability.
+
+For $0<p<1$ put $p=r(z)$. Then $I(p)=1-(1+z)e^{-z}$,
+$I'(p)=z$ and
+\[
+ \frac{pI'(p)}{I(p)}
+ =\frac{z(e^z-1)}{e^z-1-z}\eqqcolon H(z).
+\]
+The quotient increases strictly from two to infinity. The endpoint
+limits follow from the exponential series at zero and the dominant
+exponential term at infinity. The numerator of $H'(z)$ after
+clearing the squared denominator is
+$(e^z-1)^2-z^2e^z>0$, since $2\sinh(z/2)>z$.
+Also $H(2)<3$ because $e^2>7$. This proves existence and uniqueness
+of $z_k$ and gives $z_k>2$.
+
+The derivative of $I(p)/p^k$ has the sign of $H(z)-k$. Its strict
+minimum is at $p=r(z_k)$, where $pI'(p)=kI(p)$, so the minimum
+equals $z_k/(k r(z_k)^{k-1})=\alpha_k$. It is positive and less
+than the value one at $p=1$. Now $p=0$ contributes zero to $B(c)$,
+whereas for $p>0$ the objective is $p^k(c-I(p)/p^k)$. Therefore
+\[
+ B(c)=0\quad\Longleftrightarrow\quad
+ c\le\min_{0<p\le1}\frac{I(p)}{p^k}=\alpha_k .
+\]
+
+When $c>\alpha_k$ a positive maximum is attained in $(0,1)$, since
+the derivative is negative near one. At any maximizer $p=r(z)$,
+stationarity gives $c=g(z)$ and positivity gives
+$pI'(p)=kcp^k>kI(p)$, so $z>z_k$.
+The derivative of $g$ has the sign of $e^z-1-(k-1)z$.
+For $z\ge z_k$ use $H(z)\ge k$ and the identity
+\[
+ (e^z-1-(H(z)-1)z)(e^z-1-z)=(e^z-1)^2-z^2e^z>0 .
+\]
+Thus $g$ is strictly increasing on this branch. This proves
+uniqueness and continuity of the inverse used in Theorem~\ref{thm:1}.
+\end{proof}
+
+\subsubsection*{Matching the density conventions}
+In \cite[Theorem~1.2]{gm}, $d$ is the mean degree. A positive
+solution of $p=1-e^{-dp^{k-1}}$ has $p=r(z)$ and $d=kg(z)$.
+For such a solution the expression tested there equals
+\[
+ p-dp^{k-1}+(1-1/k)dp^k=I(p)-g(z)p^k .
+\]
+It is negative exactly when $H(z)>k$, or $z>z_k$. The zero
+solution contributes zero. Since $g$ increases to infinity on
+$[z_k,\infty)$, the largest solution gives a negative value
+exactly when $d>k\alpha_k$. This proves $d_k=k\alpha_k$.
+
+\subsubsection*{The value at arity three}
+For $k=3$ we have $8.577307<e^{2.14912}<e^{2.14913}<8.577393$.
+For example, summing the exponential series through degree 16
+bounds it from below, and the omitted tail for $0<x\le2.15$
+is at most $x^{17}/(17!(1-x/18))$.
+Substitution gives $H(2.14912)<3<H(2.14913)$ and
+\[
+ 0.9179<\frac{2.14912}{3(1-1/8.577393)^2}
+ <\alpha_3<
+ \frac{2.14913}{3(1-1/8.577307)^2}<0.9180 .
+\]
+Thus the bracket in Corollary~\ref{thm:2} uses only rational
+comparisons. The corresponding fraction $r(z_3)$ is about $0.8834$.
+
+\subsection{The largest maximizer and the capacity bound}\label{sec:2.4}
+
+\begin{proof}[Proof of Lemma~\ref{thm:backbone}]
+For $c=g(y)>\alpha_k$ on the branch $y>z_k$, the optimizer
+$p_0=r(y)$ is the largest solution of $p=1-e^{-kc p^{k-1}}$.
+The reason a size can be recovered from an optimal value is
+that one additional row measures the size of the current
+maximizer. We use a window on either side of $m$ to estimate
+this increment without differentiating a random limit.
+Appendix~\ref{sec:9} records the alternative formal argument.
+
+Expose the ordinary rows successively. Let $P_i$ denote $|S_*|/n$ after $i$ rows and
+$V_i$ the corresponding value of $F_1$. By Lemma~\ref{thm:row},
+$V_{i+1}-V_i$ has conditional mean $P_i^k$ and $P_i$ is nondecreasing.
+Set $D_i=V_{i+1}-V_i-P_i^k$. For $i<i'$ the variable $D_i$ is
+known before row $i'+1$ is drawn, when $D_{i'}$ still has
+conditional mean zero. Thus $\E D_iD_{i'}=0$ and, since
+$|D_i|\le1$, for any deterministic window of $a$ consecutive rows
+\[
+ \E\left(\frac1a\sum_{i=t}^{t+a-1}D_i\right)^2\le\frac1a .
+\]
+The average of $P_i^k$ over the window ending at $i=m-1$ is at
+most $P_m^k$, while that over the window starting at $i=m$ is
+at least $P_m^k$. For $m=\lfloor cn\rfloor$ and $a=\lfloor hn\rfloor$
+with $0<h<c-\alpha_k$, it follows that
+\[
+  \frac{V_m-V_{m-a}}{a}-o_{\PP}(1)
+  \ \le\ P_m^k\ \le\
+  \frac{V_{m+a}-V_m}{a}+o_{\PP}(1).
+\]
+By Proposition~\ref{thm:excess} the two quotients converge to the
+left and right difference quotients of $B$ at $c$ with step $h$.
+Rounding changes each row count by at most one. For $u<v$ above threshold write $p(u),p(v)$ for the optimizers.
+The objective at fixed $p$ has slope $p^k$ in the density.
+Testing $p(u)$ at $v$ and $p(v)$ at $u$ therefore gives
+\[
+ p(u)^k\le \frac{B(v)-B(u)}{v-u}\le p(v)^k .
+\]
+By continuity at $c$, choose $h$ small enough that both limiting
+quotients are as close as desired to $p_0^k$. At that fixed $h$
+let $n$ grow. The window bounds give $P_m^k\to p_0^k$ in
+probability, hence the claim by continuity of the $k$th root.
+\end{proof}
+
+\begin{samepage}
+In $k$-XORSAT the same $p_0$ is the \emph{backbone} fraction.
+Starting from the $2$-core, repeatedly adjoin the last variable of
+any clause whose other variables are already present. The variables
+in this closure are fixed once the core labels are specified
+\cite[Definition~3.7 and Lemmas~4.3, 4.8]{ikm}. The core itself
+has fraction $1-(1+y)e^{-y}$, smaller by $ye^{-y}$. As $c$
+decreases to $\alpha_3$ for $k=3$, the backbone and core fractions
+approach approximately $0.8834$ and $0.633$, respectively.
+Proposition~\ref{thm:parity} explains why the former is sharp for
+every UE law with a common constant. This is a statement about
+limiting sizes, not an identification of the two sets on each
+finite table.\par
+\end{samepage}
+
+\begin{proof}[Alternative proof of Lemma~\ref{thm:3}]
+The capacity bound also follows directly from the response to unary
+rows, without the two-sided limit for $|S_*|/n$.
+Fix $c>\alpha_k$ and $m=\lfloor cn\rfloor$. Write $p_0=r(y)$,
+where $y>z_k$ solves $g(y)=c$. Append $j=\lfloor tn\rfloor$ unary rows for a fixed $t>0$.
+Let $P$ denote the maximizing fraction on the enlarged table.
+Its mean is at least the mean of the previous unary increments.
+In \eqref{eq:8} choose $p=p_0$. The ordinary part
+$mp_0^k-nI(p_0)$ equals $nB(c)+O(1)$, cancelling the leading term
+of $f_m(0)$ in \eqref{eq:5}. Thus
+\begin{equation}\label{eq:11}
+ \E P=\nabla_j f_m(j)
+ \ge \frac{f_m(j)-f_m(0)}{j}
+ \ge p_0-o(1).
+\end{equation}
+
+Retain the maximizing set of the enlarged table while deleting the unary rows and
+reducing the capacity. The deletion costs at most $j$ and the new
+capacity saves $(1-b)nP$. Before deletion the enlarged optimum was
+at least $F_1(x)$. Consequently
+\[
+ \E(F_b-F_1)\ge(1-b)n\E P-j .
+\]
+Choose $t<(1-b)(p_0-p')/2$ and let $n$ grow. The mean exceeds
+$(1-b)p'n$ by a linear margin. Replacing one ordinary row changes
+the difference by at most two, so its standard deviation is at most
+$2\sqrt m$. Chebyshev's inequality gives the claim.
+\end{proof}
+
+If $e_x(S)-b|S|\ge F_b-\eta n$ then, on \eqref{eq:12},
+\[
+ (1-b)|S|\ge F_b-F_1-\eta n\ge (1-b)p'n-\eta n ,
+\]
+since $e_x(S)-|S|\le F_1$. This holds for \emph{every} such set,
+including the price level set used in Section~\ref{sec:4.1}.
+
+\clearpage
+\section{A rewiring that changes the count}\label{sec:8}
+Label the elements of $S_3$ from 0 to 5 in lexicographic order of their one-line representations.
+Take two clauses of arity three on these six symbols. The first
+requires the ordered permutation product (rightmost permutation
+applied first) to be symbol 1. The second requires the sum of
+the indices to be 4 modulo 6. Both predicates are UE.
+
+Use one round, so both first slots win. To obtain the second
+wiring below from the first, swap the second slot of the product
+with the last slot of the sum.
+Both occurrences have price zero and vote bit zero. Here are all
+solutions, obtained by solving the sum for $a$ and checking the
+$36$ pairs $(b,c)$ in the product.
+\[
+\begin{array}{ccc}
+ \text{Product row} & \text{Sum row} & \text{Solutions }(a,b,c)\\
+ \midrule
+ (a,b,c) & (a,b,c) & (2,4,4)\\
+ (a,c,c) & (a,b,b) & (2,1,4),\ (2,4,4)
+\end{array}
+\]
+Thus preserving the records need not preserve $Z$. For comparison,
+allow all permutations, including those that change the records. Of all $6!$
+wirings of the six labeled occurrences, $288$ have $Z=1$ and
+$432$ have $Z=2$. The archive includes the enumeration and
+larger parity checks.
+
+\clearpage
+\section{Verification and reproducibility}\label{sec:9}
+\begingroup\small
+\noindent
+The written proofs above stand on their own. The table records the
+conclusions checked in Lean, using names relative to \lean{UE}.
+D denotes a direct statement or specialization, C a combination of
+checked statements, A a checked conclusion with a different proof,
+and W a written argument only. These codes describe the results,
+not a line-by-line translation of the exposition.
+
+\phantomsection\label{trace}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\LTpre}{.65em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}c>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\toprule
+\textbf{Paper result} & \textbf{Status} & \textbf{Lean entry points}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:threshold}, threshold & D & \lean{Partial.threshold}, \lean{Partial.uniform_threshold}, \lean{Statement.location}\\
+Theorem~\ref{thm:1}, structure & D & \lean{Statement.universal}, \lean{Partial.lower_all}, \lean{Partial.upper_all}\\
+Corollary~\ref{thm:2}, simple model & D & \lean{Partial.lower_all}, \lean{Partial.upper_all}, \lean{Statement.connamacher_molloy}, \lean{Statement.cubic}\\
+Corollary~\ref{thm:separation}, agreement & D & \lean{Statement.agreement}, \lean{Statement.parity_one}\\
+Conjecture translations & C & \lean{Predicate.threshold_degrees}, \lean{Predicate.group_threshold}, \lean{Predicate.two_location_limit}, \lean{Predicate.two_location_gap}\\
+Finite fields and peeling & D & \lean{FieldRows.full_rank}, \lean{Peel.leaf_invariant}, \lean{Peel.isolated_invariant}\\
+Ternary illustration & W & Direct counts in Sections~\ref{sec:strategy} and~\ref{sec:5}\\
+Proposition~\ref{thm:excess}, excess & C & \lean{limiting_excess}, \lean{excess_probability}, \lean{excess_max}, \lean{excess_zero_iff}, \lean{unique_fraction}, \lean{density_inc}\\
+Lemma~\ref{thm:row}, one row & C & \lean{peak_step}, \lean{top_mono}, \lean{inside_gain}\\
+Lemma~\ref{thm:backbone}, largest set & A & \lean{backbone_limit}\\
+Lemma~\ref{thm:3}, capacity & D & \lean{capacity_test}, \lean{capacity_probability}\\
+Lemma~\ref{thm:contain}, containment & C & \lean{planted_domination}, \lean{empirical_lower}\\
+Lemma~\ref{thm:4}, slack & C & \lean{low_hall}, \lean{iid_variance}, \lean{peak_change}\\
+Lemma~\ref{thm:5}, allocation & D & \lean{Market.bounded_cut}, \lean{Market.record_bound}, \lean{Allocation.minimum_overload}\\
+Lemma~\ref{thm:typical}, truncation & D & \lean{budget_choice}, \lean{root_safe}\\
+Lemma~\ref{thm:rewire}, invariance & C & \lean{Respects.paid}, \lean{Respects.internal}, \lean{orbit_average}\\
+Lemma~\ref{thm:6}, counting & D & \lean{profile_identity}, \lean{type_bound}\\
+Corollary~\ref{thm:cancel}, internal rows & D & \lean{internal_bound}\\
+Parity moments & D & \lean{Parity.subcritical_growth}, \lean{Parity.biased_expectation}\\
+Proposition~\ref{thm:moment}, moments & C & \lean{first_estimate}, \lean{central_estimate}, \lean{middle_estimate}, \lean{far_estimate}, \lean{risk_parts}, \lean{risk_control}\\
+Proposition~\ref{thm:marginal}, locations & C & \lean{risk_read}, \lean{local_square}, \lean{finite_error}, \lean{satisfactory}\\
+Proposition~\ref{thm:shared}, common set & C & \lean{rigidity}, \lean{Partial.upper_all}, \lean{Partial.empty_failure}\\
+Proposition~\ref{thm:parity}, canonical set & A & \lean{Repair.canonical_limit}, \lean{Fibre.all_models}, \lean{Fibre.observed_fin}\\
+Binary specialization & A & \lean{Parity.sharpness}\\
+$S_3$ example & A & \lean{Cycle.exceptions_needed}\\
+Lemma~\ref{thm:shift}, comparison & C & \lean{sweep_support}, \lean{volume_edge_mem}, \lean{volume_support_far}\\
+Lemma~\ref{thm:induction}, induction & D & \lean{volume_bound}, \lean{forward}\\
+Appendix~\ref{sec:8}, enumeration & C & \lean{Wiring.one_round}, \lean{Market.initial_pick}, \lean{Wiring.enumeration}\\
+\end{longtable}
+\endgroup
+
+\begingroup\small
+\subsection{How to read the statements}
+In a rule or instance, $A,M,V$ denote the alphabet, mark and vertex
+types. In \lean{backbone_limit} and \lean{Parity.sharpness}, $M$
+instead counts rows as a function of $n$, written $L$ in
+\lean{Repair.canonical_limit}. In the
+abstract statements they carry the usual finiteness and, where used,
+nonemptiness and decidable equality instances. A \lean{Rules} law
+weights marks by nonnegative reals summing to one and requires
+exactly one completion after any update of one slot.
+The predicate \lean{common} tests only positive-weight marks.
+The map \lean{forget} retains the law and tests, weakening the
+completion requirement to at most one. The functions
+\lean{truncMean}, \lean{survival} and \lean{density} are the
+left side of \eqref{eq:1}, $r$ and $g$ respectively.
+
+For a solution set $D$, \lean{models} bounds the probability of
+the displayed event by $\delta$ for each independent-row law and,
+when feasible, for the simple law with the stated orderings.
+In \lean{probability}, a true flag requires ordered injections,
+a false flag allows all rows. For $n\ge k$ each row in the
+specified set has equal weight and marks have product law.
+The function \lean{averageTV} is $\Delta_\ell$, including the
+empty-set convention. The lower success event requires $D\ne\varnothing$.
+The upper part of \lean{Statement.universal} records only $c<g(y)$.
+Apply \lean{Partial.upper_all} to the same law to get the full
+open interval $(g(z_k),g(y))$.
+
+In \lean{Fibre.Result}, \lean{found} counts solutions,
+\lean{backbone} is the largest maximizer $S_*$ and \lean{fraction}
+its relative size. The predicate \lean{closeTo} allows at most
+the specified tolerance times $n$ exceptions from a common constant.
+The predicate \lean{rigid} asks for such a set of size at least $pn$
+simultaneously for all solutions. The statistic \lean{equalityRate}
+averages agreement over solutions and ordered locations with replacement.
+The simple-model clause \lean{Fibre.Simple} evaluates the same event
+on the largest maximizer and the solution list. The hypothesis
+\lean{HasRate} means $L(n)/n\to c$. In the last two statements,
+\lean{largest} is $M_\varepsilon$ for binary homogeneous parity and
+\lean{exception} asks for a solution nonconstant on a core subset
+of $S_*$ in the $S_3$ example.
+
+In the excess statements \lean{draw} uses independent slots.
+The functions \lean{meanDefect} and \lean{excessLimit} are the two
+sides of \eqref{eq:5} before taking the limit on the left.
+In the counting bounds \lean{Market} specifies the price protocol,
+\lean{bill} is $W$, \lean{regret} is $\mathrm{err}(x)$,
+and \lean{orbit} gives equal weight to all permutations in $G_x$.
+The set $I$ in \lean{type_bound} lists the unconstrained rows,
+and \lean{recordError} is the explicit logarithmic remainder.
+
+\subsection{Compositions and different proofs}
+For Corollary~\ref{thm:cancel} the formal statement requires at most one
+completion on every row. On unused rows substitute identically
+false predicates, since the internal row indices are preserved.
+For Proposition~\ref{thm:moment} the central estimate contributes
+at most $1+\xi$ to the second moment. The two remaining slices
+each contribute at most $\xi$ to the distant pairs. Combining
+these bounds with the first moment gives \eqref{eq:26}.
+Proposition~\ref{thm:marginal} combines the bound on bad pairs with
+the local square estimate on $q^\ell$ words.
+For Proposition~\ref{thm:shared} choose $z_k<y'<y$ with $r(y')>p$.
+The cutoff $g(y')$ then works for every failure tolerance by
+applying the formal bound at $y'$ separately for each tolerance.
+
+For Lemma~\ref{thm:backbone} the formal proof combines a tail estimate
+with a moment bound. For Proposition~\ref{thm:parity} the local tree
+calculation is written only. Lean instead calls a root free when
+there is a set of bounded size containing it such that every
+nonempty subcollection of the rows meeting the set has a vertex
+in the set, other than the root, with exactly one occurrence in
+that subcollection. Removing
+a leaf and its row at a time, then restoring them by unique
+completion, gives the same bijections. Only vertices in a root's own set
+can contribute to its row of the covariance sum, so the bound for
+sets of size at most $K$ is $Kn$.
+
+The formal argument for abundance of these sets resamples the
+rows through a vertex. The new root can use one free child per
+incident row provided the repairs do not interfere. At bounded
+root degree and fixed $K$ the collision cost vanishes. The map
+$u\mapsto1-\exp(-kc\,u^{k-1})$ now acts on the random fraction
+without a certificate. Its tangent at $p_0$ is a global upper
+bound of slope less than one (\lean{support_curve},
+\lean{support_slope}). This permits iteration after averaging
+without a concentration assumption on the fraction.
+In the binary case there is also a separate proof via character
+sums and rank deficiency. For the $S_3$ example the certificate
+counts a restricted family of ordered witnesses.
+Historical comparisons and interpretations of the cited conjectures
+rest on the text.
+
+\endgroup
+\clearpage
+\subsection{Verification record}
+\begingroup\small
+The Lean 4.36.0 kernel (via \lean{leanchecker}), Lean4Lean and
+Nanoda checked the same export of 956 theorem roots. Lean4Lean
+checked 34,930 declarations including dependencies. The audited
+roots use only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+The index lists all audited roots. The toolchain and export are
+identified below.
+
+\smallskip
+\noindent\begin{tabular}{@{}ll@{}}
+Lean & \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+Export SHA-256 & {\scriptsize\texttt{9c707fb237e0379d0eccdb406f12bc26931500ac46b885b91f474a4e4a256d46}}
+\end{tabular}
+\endgroup
+
+\subsection{Selected source declarations}
+We first give the definitions governing completion, sampling and
+total variation, followed by the theorem headers and the joint
+conclusion of Proposition~\ref{thm:parity}. In these declarations
+\texttt{Row A k} means a function from \texttt{Fin k} to $A$.
+The two structures named \lean{Rules} differ in the last field.
+Only the first promises existence of a completion. In the simple
+model \lean{randomMean} averages over the orders, whereas
+\lean{chosenMean} uses the supplied ordering of each graph.
+The excerpts are extracted from the Lean sources. Variables bound by the
+surrounding sections are implicit. Only line breaks, spacing and
+the typesetting of symbols have been adjusted.
+\input{signatures}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini (Gemini 4 Neon)
+and Anthropic Claude (Claude Fable 5.2) assisted with mathematical review
+and suggested improvements to the exposition. The author takes full
+responsibility for the content of this manuscript.
+
+The author thanks the developers of
+Lean~4~\cite{lean}, Mathlib~\cite{mathlib}, Lean4Lean~\cite{lean4lean}
+and Nanoda~\cite{nanoda}.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript and
+its \LaTeX{} source, the Lean sources and verification log, the
+enumeration scripts and their outputs, and file checksums.
+No external data are required.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{am} D.~Achlioptas and M.~Molloy, \emph{The solution space geometry of random linear equations}, Random Structures Algorithms \textbf{46} (2015), 197--231, \doi{10.1002/rsa.20494}.
+
+\bibitem{as} V.~Anantharam and J.~Salez, \emph{The densest subgraph problem in sparse random graphs}, Ann. Appl. Probab. \textbf{26} (2016), 305--327, \doi{10.1214/14-AAP1091}, \arxiv{1312.4494}.
+
+\bibitem{ayre} P.~Ayre, A.~Coja-Oghlan, P.~Gao and N.~M\"uller, \emph{The satisfiability threshold for random linear equations}, Combinatorica \textbf{40} (2020), 179--235, \doi{10.1007/s00493-019-3897-3}, \arxiv{1710.07497v4}.
+
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \mbox{\href{https://github.com/ammkrn/nanoda_lib}{\nolinkurl{https://github.com/ammkrn/nanoda_lib}}}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}. In \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}. \mbox{\href{https://github.com/digama0/lean4lean}{\nolinkurl{https://github.com/digama0/lean4lean}}}.
+
+\bibitem{ct} H.~S.~Connamacher, \emph{Threshold Phenomena in Random Constraint Satisfaction Problems}, Ph.D. thesis, \href{https://www.cs.toronto.edu/~hsc/connamacher-thesis.pdf}{University of Toronto}, 2008.
+
+\bibitem{cm} H.~Connamacher and M.~Molloy, \emph{The satisfiability threshold for a seemingly intractable random constraint satisfaction problem}, SIAM J. Discrete Math. \textbf{26} (2012), 768--800, \doi{10.1137/090777268}, \arxiv{1202.0042v3}.
+
+\bibitem{da} P.~Delgosha and V.~Anantharam, \emph{Load balancing in hypergraphs}, J. Stat. Phys. \textbf{173} (2018), 546--625, \doi{10.1007/s10955-018-1977-1}, \arxiv{1710.00308}.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}. \mbox{\href{https://github.com/leanprover/lean4}{\nolinkurl{https://github.com/leanprover/lean4}}}.
+
+\bibitem{dietz} M.~Dietzfelbinger, A.~Goerdt, M.~Mitzenmacher, A.~Montanari, R.~Pagh and M.~Rink, \emph{Tight thresholds for cuckoo hashing via XORSAT}, ICALP 2010, Part I, Lecture Notes in Comput. Sci. \textbf{6198}, Springer, 2010, 213--225, \doi{10.1007/978-3-642-14165-2_19}, \arxiv{0912.0287}.
+
+\bibitem{dm} O.~Dubois and J.~Mandler, \emph{The 3-XORSAT threshold}, C. R. Math. Acad. Sci. Paris \textbf{335} (2002), 963--966, \doi{10.1016/S1631-073X(02)02563-3}.
+
+\bibitem{fp} N.~Fountoulakis and K.~Panagiotou, \emph{Sharp load thresholds for cuckoo hashing}, Random Structures Algorithms \textbf{41} (2012), no.~3, 306--333, \doi{10.1002/rsa.20426}, \arxiv{0910.5147}.
+
+\bibitem{fm} A.~Frieze and P.~Melsted, \emph{Maximum matchings in random bipartite graphs and the space utilization of Cuckoo Hash tables}, Random Structures Algorithms \textbf{41} (2012), no.~3, 334--364, \doi{10.1002/rsa.20427}, \arxiv{0910.5535}.
+
+\bibitem{gm} P.~Gao and T.~Morrison, \emph{The satisfiability threshold and solution space of random uniquely extendable constraint satisfaction problems}, \arxiv{2512.13819v2}, 25 January 2026.
+
+\bibitem{gmr} P.~Gao and T.~Morrison, \emph{The satisfiability threshold of random linear equations over finite commutative rings}, preprint, 20 September 2026, \arxiv{2609.23282v1}.
+
+\bibitem{gf} A.~Goerdt and L.~Falke, \emph{Satisfiability thresholds beyond $k$-XORSAT}, Computer Science---Theory and Applications, CSR 2012, Lecture Notes in Comput. Sci. \textbf{7353}, Springer, 2012, 148--159, \doi{10.1007/978-3-642-30642-6_15}, \arxiv{1112.2118v1}.
+
+\bibitem{haj} B.~Hajek, \emph{Performance of global load balancing by local adjustment}, IEEE Trans. Inform. Theory \textbf{36} (1990), 1398--1414, \doi{10.1109/18.59935}.
+
+\bibitem{hajinf} B.~Hajek, \emph{Balanced loads in infinite networks}, Ann. Appl. Probab. \textbf{6} (1996), 48--75, \doi{10.1214/aoap/1034968065}.
+
+\bibitem{ikm} M.~Ibrahimi, Y.~Kanoria, M.~Kraning and A.~Montanari, \emph{The set of solutions of random XORSAT formulae}, Ann. Appl. Probab. \textbf{25} (2015), 2743--2808, \doi{10.1214/14-AAP1060}, \arxiv{1107.5377v2}.
+
+\bibitem{llm} M.~Leconte, M.~Lelarge and L.~Massouli\'e, \emph{Convergence of multivariate belief propagation, with applications to cuckoo hashing and load balancing}, in \emph{Proc. SODA 2013}, SIAM, 2013, 35--46, \doi{10.1137/1.9781611973105.3}.
+
+\bibitem{lel} M.~Lelarge, \emph{A new approach to the orientation of random hypergraphs}, in \emph{Proc. SODA 2012}, SIAM, 2012, 251--264, \doi{10.1137/1.9781611973099.23}, \arxiv{1201.5335}.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \doi{10.1145/3372885.3373824}. \mbox{\href{https://github.com/leanprover-community/mathlib4}{\nolinkurl{https://github.com/leanprover-community/mathlib4}}}.
+
+\bibitem{ps} B.~Pittel and G.~B.~Sorkin, \emph{The satisfiability threshold for $k$-XORSAT}, Combin. Probab. Comput. \textbf{25} (2016), 236--268, \doi{10.1017/S0963548315000097}. Preprint \arxiv{1212.1905v2}.
+\end{thebibliography}
+\end{document}

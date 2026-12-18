@@ -1,0 +1,11 @@
+Admissible rewiring pairs: 82956 with changed table: 67200
+Record partitions: 17 binary word pairs per partition: 4096
+Long run with five parallel rows: overload 2 error 51/128
+Terminal price counterexample: internal row count 1 to 0
+Ordinary and unary insertions on three vertices: 295230
+Peeling steps: isolated 5832 leaf 11664
+Ternary equations: identical rows 9 solutions, transposed second row 3
+Ternary orbit: 32 permutations with 9 solutions, 16 with 3, mean 7
+Ternary profile identity: 18 type-profile pairs, 48 permutations per labeling
+Core example: all 11 vertices in the core, 3 in the largest maximizer
+Flexible roots: tables 4870 depth-root checks 13996 nonisolated 1939 disjoint pairs 10653

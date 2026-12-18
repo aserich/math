@@ -1,0 +1,29 @@
+S3 and C6 001123 rounds 1 wirings 720 record fibers 15 fibers with varying Z 0 nonempty profiles 2927
+  Z -> frequency [(36, 720)]
+binary 001123 rounds 1 wirings 720 record fibers 15 fibers with varying Z 0 nonempty profiles 79
+  Z -> frequency [(4, 720)]
+binary pairs 001123 rounds 1 wirings 720 record fibers 15 fibers with varying Z 0 nonempty profiles 570
+  Z -> frequency [(16, 720)]
+S3 and C6 001122 rounds 1 wirings 720 record fibers 15 fibers with varying Z 15 nonempty profiles 126
+  Z -> frequency [(1, 288), (2, 432)]
+S3 and C6 001123 rounds 3 wirings 720 record fibers 218 fibers with varying Z 0 nonempty profiles 14556
+  Z -> frequency [(36, 720)]
+binary 001123 rounds 3 wirings 720 record fibers 218 fibers with varying Z 0 nonempty profiles 1108
+  Z -> frequency [(4, 720)]
+binary pairs 001123 rounds 3 wirings 720 record fibers 218 fibers with varying Z 0 nonempty profiles 5560
+  Z -> frequency [(16, 720)]
+S3 and C6 001122 rounds 3 wirings 720 record fibers 258 fibers with varying Z 60 nonempty profiles 558
+  Z -> frequency [(1, 288), (2, 432)]
+S3 and C6 001123 rounds 7 wirings 720 record fibers 314 fibers with varying Z 0 nonempty profiles 17052
+  Z -> frequency [(36, 720)]
+binary 001123 rounds 7 wirings 720 record fibers 314 fibers with varying Z 0 nonempty profiles 1428
+  Z -> frequency [(4, 720)]
+binary pairs 001123 rounds 7 wirings 720 record fibers 314 fibers with varying Z 0 nonempty profiles 6712
+  Z -> frequency [(16, 720)]
+S3 and C6 001122 rounds 7 wirings 720 record fibers 258 fibers with varying Z 60 nonempty profiles 558
+  Z -> frequency [(1, 288), (2, 432)]
+binary 000112233 rounds 1 wirings 362880 record fibers 84 fibers with varying Z 84 nonempty profiles 425
+  Z -> frequency [(0, 78624), (2, 248832), (4, 35424)]
+binary pairs 000112233 rounds 1 wirings 362880 record fibers 84 fibers with varying Z 84 nonempty profiles 2347
+  Z -> frequency [(0, 78624), (4, 248832), (16, 35424)]
+PASS exact record fibers, conditional products, entropy bounds and paired counts
