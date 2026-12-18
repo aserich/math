@@ -43,7 +43,7 @@ recursion from either extreme can miss the maximum.
 
 ### [The replica formula for irregular LDPC codes on symmetric channels](ldpc/ldpc.pdf)
 
-December 2026 · 22 pages · [Zenodo](https://doi.org/10.5281/zenodo.25387521) · [Proofs and reproduction guide](ldpc/README.md) · [Lean index](ldpc/lean/INDEX.tsv) · [Replay log](ldpc/VERIFICATION.txt)
+December 2026 · 29 pages · [Zenodo](https://doi.org/10.5281/zenodo.25395019) · [Proofs and reproduction guide](ldpc/README.md) · [Lean index](ldpc/lean/INDEX.tsv) · [Replay log](ldpc/VERIFICATION.txt)
 
 How much uncertainty remains about a codeword after transmission?
 For bounded-degree irregular binary LDPC ensembles with one uniform

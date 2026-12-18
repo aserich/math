@@ -6,7 +6,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 if not __debug__:
     raise SystemExit("Enable assertions for the checks.")
-for name in ("erasure_check", "update_check", "finite_codes", "rank_sample", "statements"):
+for name in ("erasure_check", "update_check", "finite_codes", "rank_sample", "curves", "statements"):
     cmd = [sys.executable, "-B", f"checks/{name}.py"]
     out = subprocess.check_output(cmd, cwd=root)
     if name in ("erasure_check", "update_check"):

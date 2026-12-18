@@ -17,11 +17,12 @@
 \usepackage[a4paper,hmargin=28mm,vmargin=26.5mm,headheight=14pt,footskip=29pt]{geometry}
 \usepackage{booktabs,array,tabularx}
 \usepackage{xcolor,xurl}
+\usepackage{tikz}
 \definecolor{ink}{RGB}{20,59,86}
 \usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={The replica formula for irregular LDPC codes on symmetric channels},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
 \urlstyle{tt}
-\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25387521}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25395019}
 \newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{ldpc-release}\else
   \href{\ArchiveURL}{\texttt{ldpc-release}}\fi}
 \newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
@@ -147,6 +148,37 @@ A symmetric law attains both maxima. Conditioning on the event of simplicity giv
 \end{theorem}
 
 \subsection{Why odd check degrees work}\label{sec:why}
+\emph{Two predictions for one channel.}
+Take five bits of degree three and three checks of degree five per
+list. Suppose the channel erases a bit with probability $\epsilon$
+and otherwise reveals it. Try a message which is erased with probability
+$x$ and otherwise perfect, with the two signs equally likely.
+A check can recover one input from its parity exactly when its other
+four inputs are known. Its outgoing erasure probability is
+$y=1-(1-x)^4$. A bit sends an erasure back to one check when its
+channel output and the other two check messages are erased.
+Thus the update sends $x$ to $\epsilon y^2$, whereas the site
+entropy is $\epsilon y^3$.
+
+At $\epsilon=128/225$, two of the fixed points are $x=0$ and $x=1/2$. The first
+gives Bethe entropy zero. At the second, $y=15/16$ and a parity of
+$j$ inputs has entropy $b_j=1-2^{-j}$. Hence
+\[
+ \mathcal B=\underbrace{15/32}_{\text{site}}
+       +\underbrace{\tfrac35\bigl(4\cdot31/32-5\cdot15/16\bigr)}
+                    _{\text{check correction}}
+       =-3/160 .
+\]
+This fixed point predicts a positive site entropy but a negative
+Bethe value. It cannot describe the conditional entropy of the code.
+Section~\ref{sec:odd} returns to this example and determines when
+a nonzero solution first wins.
+
+\emph{The role of pinning.}
+A parity of dependent bits need not behave like a parity of
+independent draws from their marginals. Revealing a small random
+sample of bits will let us use the following identity on the graph.
+
 For $j\ge1$ independent bits with biases $z_1,\ldots,z_j$, the
 bias of their parity is $z_1\cdots z_j$. The entropy expansion gives
 \begin{equation}\label{eq:even}
@@ -168,8 +200,7 @@ requires strictly positive weights. We turn the hard constraint
 into a public observation by translating each syndrome class to the
 code. This lets us compare experiments even at impossible outputs.
 
-Why is a product of independent draws legitimate on the finite graph?
-Pin a uniformly random number of bits up to a small linear fraction,
+We pin a uniformly random number of bits up to a small linear fraction,
 leaving some check positions vacant. A telescoping variance estimate
 makes the joint posterior at a bounded number of vacant positions
 close to a product. Their marginal biases are sampled from one common
@@ -182,10 +213,7 @@ For the opposite bound, inserting one copy of the degree lists
 costs at most the unrestricted maximum, up to errors that vanish in
 the limit. This argument never has to prove that the empirical law
 solves density evolution. We prove that a maximizer solves it by
-differentiating the potential separately. For the $(3,5)$-regular ensemble on the erasure channel there is
-an interval where density evolution predicts a positive residual BP
-erasure probability $\epsilon y(x_+)^3$, while optimal bit error tends
-to zero (Section~\ref{sec:odd}).
+differentiating the potential separately.
 
 \subsection{Scope and earlier results}
 No rank assumption is needed. An isolated bit keeps its local
@@ -249,6 +277,70 @@ Sections~\ref{sec:stationary} and~\ref{sec:designs} identify a fixed
 maximizer and pass to simple graphs and limiting proportions.
 Section~\ref{sec:noise} gives the threshold and erasure consequences.
 
+\clearpage
+\section*{Proof strategy}
+
+Theorem~\ref{thm:bms} contains two equalities. We first identify the
+entropy of the graph by optimizing over \emph{all} bias laws. Only
+after the graph has disappeared do we prove that the maximum is
+attained at a fixed point. The distinction matters because a list
+of posterior biases sampled on a finite graph need not satisfy
+density evolution.
+
+\subsection*{What does one check contribute?}
+Imagine starting with independent fair bits and reporting their
+syndrome to the receiver. By channel symmetry every possible syndrome
+leaves the same uncertainty as the zero syndrome. We can now remove
+a check by withholding an observation while keeping the input law
+unchanged. This remains true even if removing the check changes
+the rank of the parity matrix.
+
+Compare the reports with a reference experiment in which the
+syndrome bits are independent fair coins. If the observations so
+far predict a parity with bias $z$, reporting it increases output
+divergence by $1-h_2((1+z)/2)$. A redundant check is the extreme
+case. Its parity is predictable, so it adds one bit of divergence
+and removes no uncertainty. The one bit cancels the cost of the
+extra check in \eqref{eq:shift}. This is how the calculation accounts
+for rank deficiencies without locating dependent rows.
+
+\subsection*{How can the same trial work throughout the lower bound?}
+Leave a reserve of checks unobserved. The bits at their sockets
+supply an empirical law of biases. Pinning lets us evaluate a local
+change as if its inputs were independent samples from this law.
+It does not tell us what the law is, or how it will change when we
+reveal the next parity.
+
+Fix a trial $\mu$ once. At a check of degree five compare the actual
+parity with five separate messages. Each message uses four independent
+neighbors drawn from $\mu$. If $u$ is an even moment of the trial and
+$v$ the corresponding moment of the current empirical law, the
+comparison for that moment is
+\[
+              v^5-5u^4v\ \ge\ -4u^5.
+\]
+Only the left side sees the graph. The right side pays the same
+price at every replacement. Summing these prices produces the check
+correction to the site value.
+
+\subsection*{Why does insertion give the opposite bound?}
+Add one copy of both degree lists. A new bit socket can take the
+place of an old input at a check. That check now sends a message
+to the new bit. Several such messages can reach the same bit, so
+we must compute their joint gain. We arrange both matchings around
+one smaller experiment. Restoring the missing reports on each side
+leaves a difference involving only a bounded number of inputs.
+
+At full occupancy the resulting expression is the trial value
+evaluated at the sampled law. With vacancies there is a small
+one-sided error. We can bound each increment by the unrestricted
+maximum plus this error, even if successive empirical laws differ.
+The last step is variational. Moving a symmetric trial towards its
+update gives a derivative that is a sum of squares of moment
+differences. At a maximum these squares must vanish whenever their
+weights are positive. Section~\ref{sec:stationary} also treats the
+case where the weights vanish.
+
 \section{A parity observation and a single bit}\label{sec:star}
 
 \begin{center}
@@ -272,6 +364,12 @@ $h,U_s,\epsilon$ & Channel entropy, single-system potential, erasure probability
 \end{center}
 
 \subsection{The symmetric channel and the public syndrome}
+For a fixed code the transmitted bits are generally dependent before
+any channel outputs are seen. We will need to compare two graphs
+after deleting observations from each. The following change of
+experiment gives both graphs the same independent inputs, even
+when their code dimensions differ.
+
 Write the two input signs as $s=(-1)^x$. By symmetry we mean a
 measurable isomorphism of the output space exchanging the two
 conditional laws. With $Q_a=(W_a(\cdot\mid+)+W_a(\cdot\mid-))/2$
@@ -294,7 +392,13 @@ coordinates transforms the observation accordingly. Thus
 \begin{equation}\label{eq:coset}
  H(U\mid Y,e)=H(X\mid Y_X,S,e).
 \end{equation}
-This step uses no independence among the parity equations.
+For example, if two rows coincide, their two syndromes are either
+both zero or both one. The argument uses only the nonempty fibers
+of the syndrome map. More explicitly, each such fiber is a translate
+of the kernel, and the coordinate changes above are invertible once
+the syndrome is known. Its conditional entropy is therefore the
+same for every attainable syndrome. Averaging over them proves
+\eqref{eq:coset} without any independence among the equations.
 
 \subsection{Output divergence}
 Let $\mathcal D_n$ be the divergence of $(Y_X,S)$ from the product
@@ -305,8 +409,18 @@ divergence gives
 \begin{equation}\label{eq:shift}
  \frac1n H(U\mid Y,e)=d-\sum_a I_a-m+\frac{\mathcal D_n}n .
 \end{equation}
-Indeed, with $X$ known the observations are independent and every
-syndrome bit contributes one bit of divergence.
+To see the normalization, let $Q_e$ denote the product reference
+and put $O=(Y_X,S)$. At fixed $e$ the chain rule gives
+\[
+ \mathbb E_{X\mid e} D(P_{O\mid X,e}\|Q_e)
+   = I(X;O\mid e)+D(P_{O\mid e}\|Q_e),
+\]
+where the information on this line is computed at the given matching.
+The left side is $n\sum_a I_a+nm$. Given $X$, all channel uses are
+independent and the syndrome is a point mass against $nm$ fair
+coins, even for dependent checks. Subtract the information from
+the $nd$ bits of prior entropy, average over the matching and use
+\eqref{eq:coset}.
 
 For the site experiment in Section~\ref{sec:formula}, use $Q_a$ for
 the local reference. In every incoming message retain the chosen
@@ -354,8 +468,11 @@ reference $Q$, its gain at input law $p$ is
  \int \psi\left(\sum_x p_xv_x\right)\,dQ,\qquad
  \psi(u)=u\log_2 u,\quad \psi(0)=0.
 \end{equation}
-Every likelihood is bounded by $2^l$ for $l$ observations, so the
-gain has a common modulus of continuity in $p$ for fixed $l$.
+Each observation in our comparisons has likelihood at most two,
+so a list of $l$ has likelihood bounded by $2^l$. Changing $p$ to
+$p'$ changes the argument of $\psi$ by at most $2^l\|p-p'\|_1$
+pointwise. Uniform continuity of $\psi$ on $[0,2^l]$ gives a common
+modulus for the gain at fixed $l$.
 This also covers impossible syndromes and arbitrary BMS outputs.
 
 \subsubsection*{Continuity at the boundary}
@@ -388,6 +505,22 @@ Only the absolute values of the trial draws enter these integrands,
 so symmetrizing $\mu$ changes neither $J$ nor $B$.
 
 \section{The product approximation by pinning}\label{sec:pin}
+Two fair bits whose parity has been observed can each have zero
+posterior bias while their parity is known exactly. Multiplying
+their biases would give the wrong prediction. Pinning either bit
+resolves the dependence in this example. On a large graph we cannot
+choose which bits to reveal after seeing where the next check goes.
+Instead we use a test of dependence that pays for itself in
+posterior variance.
+
+Suppose that revealing a typical bit predicts a bounded statistic
+of a few other bits appreciably better. The squared posterior
+mean of that statistic must increase on average. Its total possible
+increase is bounded, so the improvement is small at a uniformly
+chosen stage of a long sequence of revelations. This explains both
+the random stopping rule and the order in which the indices will
+be sampled in the proof.
+
 We retain every local output. At the checks we allow three operations.
 An active check reports its parity. A vacant check reports nothing.
 Alternatively each of its incident bits may be observed separately,
@@ -403,6 +536,11 @@ to~\cite{pin,ckpz}.
 Let $q$ denote the posterior after pinning. For each vacant check
 position take the posterior bias of the incident bit. Their empirical
 distribution $\widehat\mu$ counts half-edges with multiplicity.
+If a bit owns three vacant sockets, its bias occurs three times.
+Even for a regular code the number of vacant sockets at a bit varies.
+Our sampling measure must reflect this variation, since a future
+check samples positions in the matching.
+
 
 \begin{lemma}[Sampling at vacant positions]\label{lem:pin}
 Fix $l\ge1$ and $\delta>0$. Suppose there are $V_0\ge\delta n$ vacant
@@ -416,6 +554,7 @@ separate channels. Additional independent fresh bits may also
 enter the new observations.
 \end{lemma}
 \begin{proof}
+\emph{From specified positions to random positions.}
 First replace the $l$ positions by independent uniform vacant
 positions. Conditional on distinct draws a permutation of the
 vacant positions takes the prescribed list to this list and leaves
@@ -423,6 +562,7 @@ every observation and $\widehat\mu$ unchanged. Uniformity of the
 matching therefore makes the expectations identical on distinct
 draws. The collision probability is at most $\binom l2/V_0$.
 
+\emph{A variance budget for one statistic.}
 Now fix the matching. Write $q_j$ for the posterior after $j$ pins
 and $q_j f$ for the posterior expectation of $f$. For any fixed
 $|f(X)|\le1$, revealing bit $a$ increases the
@@ -431,31 +571,59 @@ conditional expectation of $(q_j f)^2$ by
  \sum_{x=0,1}\frac{\operatorname{Cov}_{q_j}
         (f,\mathbf1_{\{X_a=x\}})^2}{q_j(X_a=x)} ,
 \]
-where a zero denominator contributes zero. This is the variance
-of the revised conditional mean. Average over a uniform index $a$
+where a zero denominator contributes zero. Indeed, conditional on
+$X_a=x$ the posterior mean changes by
+$\operatorname{Cov}_{q_j}(f,\mathbf1_{\{X_a=x\}})/q_j(X_a=x)$
+on each positive-mass cell. These changes have mean zero. Weighting
+their squares by the cell probabilities gives the stated increment.
+Average over a uniform index $a$
 and sum over $0\le j<N$. The left side telescopes to at most one.
 At the random stage $J_{\rm pin}$, for either value $x$, the squared
 covariance thus averages to at most $1/N$.
 
-For $l$ independent uniform bit indices, split a joint cell into
-its last bit and the remaining cell. The expected absolute error
-is at most $1/\sqrt N$ by the covariance bound, with $f$ the
-indicator of the remaining cell. The other indices can be fixed
+\emph{From a cell to a joint law.}
+For clarity, let $E$ specify values on the first $l-1$ sampled
+indices and $A$ the last value. At a fixed posterior $q$ the
+error splits into
+\[
+ q(E\cap A)-q(A)\prod_{i<l}q(A_i)
+ =\operatorname{Cov}_q(\mathbf1_E,\mathbf1_A)
+    +q(A)\Big(q(E)-\prod_{i<l}q(A_i)\Big),
+\]
+where $A_i$ is the single-bit event at index $i$.
+For independent uniform bit indices the first term has expected
+absolute value at most $1/\sqrt N$ by Cauchy--Schwarz and the
+covariance bound with $f=\mathbf1_E$. The other indices can be fixed
 first, since they are independent of the last. Repeat and sum over
 cells to bound the expected $\ell_1$ distance to the product of the
-marginals by $2^l(l-1)/\sqrt N$. The owner of a uniform vacant
+marginals by $2^l(l-1)/\sqrt N$.
+
+\emph{From bits to sockets.}
+The owner of a uniform vacant
 position has density at most $d\max_a \ell_a/\delta$ relative to a
 uniform bit. Thus the same bound multiplied by
 $(d\max_a \ell_a/\delta)^l$ suffices for the actual draws, even
 with repeated owners.
 
 Tensoring with an independent prior does not increase this distance.
-Apply the common modulus in \eqref{eq:gain}. Conditional on the
+For any $\tau>0$, on the event that the distance is at most $\tau$
+the gain error is at most the common modulus in \eqref{eq:gain}
+at $\tau$. The complement has probability bounded by the expected
+distance divided by $\tau$, and the gain is uniformly bounded there.
+First let $N,n$ grow and then let $\tau$ decrease to zero. Conditional on the
 observations and matching, sampling the marginal biases independently
 gives exactly $\widehat\mu^{\otimes l}$. This proves the assertion.
 \end{proof}
 
 \section{A lower bound for every message law}\label{sec:lower}
+At one end of the interpolation the bits can be handled separately.
+At the other end the receiver sees all the checks of the code. To get
+a lower bound we must control the loss in passing from the first
+experiment to the second. There are two laws in this comparison.
+The trial $\mu$ sets the messages that we remove. The current
+posterior supplies the biases to which we apply them, and hence
+determines their actual value to the receiver.
+
 Fix a candidate law $\mu$ in the variational formula. If a bit has bias $z$, an additional check
 message of degree $j$ has a sign with predicted bias $\beta z$.
 For $z\sim\nu$, averaging \eqref{eq:even} gives its gain
@@ -484,6 +652,7 @@ as arguments. There is no condition on the parity of $j$.
 For every law $\mu$, $\liminf_n\mathcal D_n/n\ge J(\mu)$.
 \end{proposition}
 \begin{proof}
+\emph{Starting experiment.}
 Choose $0<\alpha <1$ and set $N=\lceil \alpha n\rceil$. Leave $N$ checks of
 each type vacant. At every remaining degree-$j$ check, first give
 each incident bit a separate message made from $j-1$ draws from
@@ -499,6 +668,14 @@ $O(1/n)$, since the collision probability is $O(\ell_a^2/(nk))$ and
 the gain is bounded by $1+\ell_a$. Thus the starting divergence
 divided by $n$ is at least $F_{1-N/n}(\mu)-o(1)$.
 
+In particular, at a uniform position the probability of receiving
+a message of type $r$ is $(1-N/n)k_r/k$. Given its type, the other
+$j-1$ biases used in the message are fresh trial draws, with $j=k_r$.
+This is the thinning in $F_{1-N/n}$. Sampling without replacement
+can correlate the types seen at different bits. We only need the
+expectation of the sum of their individual divergences.
+
+\emph{Cost of one change.}
 For one replacement remove the observations at that check altogether.
 This gives a common posterior for comparing the two possible additions.
 At least $kN$ positions are vacant. By Lemma~\ref{lem:pin} the
@@ -511,6 +688,15 @@ In the product calculation the separate signs are independent
 conditional on the sampled biases, so their gains add. The
 empirical law can change at every step. The right side of
 \eqref{eq:tangent} is independent of it and the error is uniform.
+
+\emph{Summing without tracking the posterior.}
+At fixed $\alpha$ we may bound the magnitude of every approximation
+error above by the same $\eta_n(\alpha)\to0$. Indeed the degree list
+is finite, the pin range is fixed for the entire interpolation,
+and every comparison has at least $kN$ vacant positions. There
+are $m(n-N)$ replacements. After division by $n$ their combined
+error is at most $m\eta_n(\alpha)$. No independence between steps
+is used.
 
 Activate all remaining checks, which cannot decrease divergence,
 and remove the pins at a cost of at most $N$. Sum over the $n-N$
@@ -539,6 +725,51 @@ one active check of each type. Put
  L_t(\mu)=F_t(\mu)+\sum_r (1-t k_r)H_{k_r}(\mu).
 \]
 
+\subsection*{Following one new socket}
+The direction of the matching is useful here. A check position
+points to a bit socket. Label one new bit socket $u_s$ and one
+new check position $c_s$. If $u_s$ receives an active position
+$p_s$, the old bit socket at the end of $p_s$ must go somewhere.
+We move it to a vacant position $z_s$. The former destination
+of $z_s$ in turn goes to $c_s$. Their owners keep their channel observations. Only the parities at $p_s$ and $c_s$ can
+see this move.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.74cm,>=stealth,font=\small]
+\foreach \x/\name in {0/Before,7/After}{
+ \begin{scope}[xshift=\x cm]
+ \node[font=\small\bfseries] at (1.7,1.02) {\name};
+ \node[anchor=east] at (-.12,0) {$p_s$};
+ \node[anchor=east] at (-.12,-1) {$z_s$};
+ \node[anchor=west] at (3.52,0) {$\pi(p_s)$};
+ \node[anchor=west] at (3.52,-1) {$\pi(z_s)$};
+ \foreach \y in {0,-1}{
+   \fill (3.4,\y) circle (1.8pt);
+ }
+ \fill (-.06,-.08) rectangle (.06,.08);
+ \draw (-.06,-1.08) rectangle (.06,-.92);
+ \end{scope}
+}
+\draw[->,thick] (.09,0)--(3.29,0);
+\draw[->,dashed] (.09,-1)--(3.29,-1);
+\node[anchor=east,text=ink] at (6.88,-2) {$c_s$};
+\node[anchor=west,text=ink] at (10.52,-2) {$u_s$};
+\fill[ink] (6.94,-2.08) rectangle (7.06,-1.92);
+\fill[ink] (10.4,-2) circle (1.8pt);
+\draw[->,dashed] (7.09,-1)--(10.29,0);
+\draw[->,thick,ink] (7.09,-2)--(10.29,-1);
+\draw[->,thick,ink,preaction={draw=white,line width=3pt,-}] (7.09,0)--(10.29,-2);
+\node[align=center,font=\footnotesize] at (1.7,-2) {Solid arrows carry parity inputs.\\The dashed arrow is vacant.};
+\end{tikzpicture}
+\end{center}
+
+If $u_s$ receives a vacant position, take $p_s=z_s$. Then only two
+arrows are needed. The vacant position points to $u_s$, and $c_s$
+takes its former destination. These pictures explain the two rows
+of the table below. The issue is to perform these moves for all
+$k$ sockets with the right distribution.
+
+\subsection*{The common experiment}
 \begin{lemma}[One increment]\label{lem:insert}
 Fix $\delta,\alpha >0$. Uniformly for $r_0\ge\delta n$, $n-r_0\ge k$
 and $\alpha n\le N\le n$, there is an empirical law $\widehat\mu$ such that
@@ -548,6 +779,12 @@ and $\alpha n\le N\le n$, there is an empirical law $\widehat\mu$ such that
 The constant in the last error is independent of $\delta,\alpha $.
 \end{lemma}
 \begin{proof}
+There are two sources of dependence. Sampling the partners of
+the new bits uses a matching without replacement. Even after we
+fix those partners, the old bits have a joint posterior. We deal
+with the first dependence by relabeling checks and the second
+by sampling from the vacant positions of a common experiment.
+
 \emph{The partners of the new bits.}
 First restrict pins to old bits. Resample a pin if its index is
 new. This happens with probability $1/(n+1)$ per pin, and replacing
@@ -573,6 +810,11 @@ Conditional on distinct indices the two rules agree. On this event,
 permuting active checks within types and permuting vacant positions
 identifies any two choices with the same symbols.
 
+A collision bound alone would be insufficient. The divergences we
+compare are of order $n$, while we need an error tending to zero
+before dividing by the block length. The following coupling bounds
+the range of the conditional expectations independently of $n$.
+
 To control the error in \emph{total} divergence, fix an injection
 and average over its uniform completions. Any two injections can
 be aligned by at most $k$ transpositions of check positions, which
@@ -592,6 +834,12 @@ $k$ distinct old vacant positions $z_s$. Temporarily erase the
 observations of all reserved checks. The posterior in this smaller
 experiment supplies $\widehat\mu$ at all its vacant positions.
 Draw the symbols independently of this experiment.
+
+We reserve enough checks to allow every possible choice of partners. If we first drew the symbols and then erased just
+the checks they selected, the empirical law could depend on those
+symbols. By erasing the entire reserve we can average over all
+symbols with one and the same $\widehat\mu$. The reserved checks
+left untouched by the move will cancel.
 
 Think of the old matching $\pi$ as a bijection from check
 positions to bit sockets. Label the new check positions $c_s$ and
@@ -660,6 +908,27 @@ The common experiment cancels by the chain rule. The finite
 number of symbol lists gives uniformity.
 \end{proof}
 
+\subsection*{Counting the changes in the regular example}
+For the $(3,5)$ lists there are fifteen new bit sockets. An active
+hit displaces one five-input check. Its other four inputs now
+supply a message to the new bit. Each of the five new bits has
+three opportunities to receive such a message, so averaging their
+joint gains gives $F_t$. The three new checks use old bits and
+each earns $H_5$. The mean number of displaced checks is $15t$.
+Thus the increment in the product experiment is
+\[
+  F_t(\widehat\mu)+(3-15t)H_5(\widehat\mu).
+\]
+At $t=1$ the coefficient is $-12$, exactly the cost of the three
+degree-five checks in $J$. This is an evaluation of the formula
+at its endpoint. Lemma~\ref{lem:insert} itself requires a positive
+fraction of vacancies.
+
+\subsection*{From one increment to the limit}
+The reserve must persist while we sum the increments. We therefore
+choose its size using the final block length, start the summation
+at a positive fraction of that length, and only at the end shrink
+both fractions.
 \begin{proposition}[Pointwise upper bound]\label{prop:upper}
 We have $\limsup_n\mathcal D_n/n\le\max_\mu J(\mu)$.
 \end{proposition}
@@ -698,12 +967,29 @@ preserves the objective. The update always gives a symmetric law,
 since flipping the input exchanges the local outputs and reverses
 all incoming signs.
 
+Why should an unconstrained optimum satisfy the recursion?
+At a trial $\mu$ consider replacing a small fraction of the incoming
+bias draws by samples from $B(\mu)$. The gain at the affected site
+depends on its posterior \emph{before} the affected message arrives.
+That posterior is itself sampled by the update. The derivative of
+the check correction uses the old law instead. Subtraction will
+produce one difference of moments, and the chosen perturbation
+supplies a second copy of the same difference.
+
+For instance, in the $(3,5)$ ensemble there are $5\cdot3$ ways
+to choose the affected message and four choices of the changed
+neighbor. In the correction there are three checks, each with
+coefficient four and five choices of input. The counts agree,
+$5\cdot3\cdot4=3\cdot4\cdot5$. For irregular codes the edge
+weights in the update are precisely what preserves this agreement.
+
 \begin{proposition}[The direction of the update]\label{prop:stationary}
 If some check has degree at least two, every symmetric maximizer
 of $J$ is fixed by $B$. If all checks are unary, $J$ is constant
 and the update itself is constant, giving a fixed maximizer.
 \end{proposition}
 \begin{proof}
+\emph{First variation.}
 Write $\mu_s=(1-s)\mu+s\nu$, $a_i(s)=a_i(\mu_s)$ and
 $\Delta_i=a_i(\nu)-a_i(\mu)$. The following identity is useful
 also at $s=0$, where we use the right derivative.
@@ -725,6 +1011,7 @@ per neighbor. Its integrand is bounded by the number of
 observations. It is polynomial in $s$ after integration, and the
 derivative replaces one draw at a time by $\nu-\mu$.
 
+\emph{The omitted message.}
 At the affected bit, order the changed message last. The divergence
 of all earlier observations cancels because the signed measure has
 mass zero. Let $z$ be the posterior bias just before this message.
@@ -759,6 +1046,7 @@ derivatives converge uniformly since $|\Delta_i|\le1$, all moments
 are in $[0,1]$, the degrees are bounded and $\sum_i c_i=1$.
 This argument never differentiates a posterior at a zero likelihood.
 
+\emph{The ascent direction.}
 Let $\mu$ be a symmetric maximizer and take $\nu=B(\mu)$.
 The derivative at zero becomes
 \[
@@ -795,32 +1083,64 @@ Proposition~\ref{prop:stationary} gives the second and attainment.
 \end{proof}
 
 \section{Simple graphs and degree proportions}\label{sec:designs}
+Two changes of ensemble remain. Conditioning on simplicity can be
+handled without modifying any matching in the proof of the formula.
+The entropy concentrates, and simplicity has a positive limiting
+probability. Changing the degree counts calls for a different
+argument. We couple two matchings and delete the checks on which
+the experiments disagree. The public syndrome allows us to charge
+for these deletions one bit at a time.
+
 \begin{proof}[Proof of the simplicity assertion in Theorem~\ref{thm:bms}]
+\emph{Concentration.}
 At fixed matching, exchanging two partners changes at most two
 syndromes. Delete these before comparison in \eqref{eq:coset}.
 The change in conditional entropy is at most two bits. Expose the
 matching successively. Interchanging two partners couples any
 two choices at the next exposure, so the martingale of the entropy
 has variance at most $4nk$. Thus the entropy per bit concentrates
-in $L^2$. By Cauchy--Schwarz its conditional mean is unchanged in
-the limit on any event of probability bounded below.
+in $L^2$. More explicitly, for the entropy per bit $Z_e$ at matching $e$ and
+an event $E$ of positive matching probability,
+\[
+ \big|\mathbb E[Z_e\mid E]-\mathbb E Z_e\big|
+ \le\sqrt{\frac{\operatorname{Var}Z_e}{\Pr(E)}}
+ \le\frac{2\sqrt{nk}}{nd\sqrt{\Pr(E)}} .
+\]
+It suffices to bound the probability of simplicity away from zero.
 
-For completeness, count unordered pairs of parallel edges. Their
-limiting expected number is
+\emph{Counting obstructions to simplicity.}
+Let $N_{\parallel}$ count unordered pairs of parallel edges. A triple edge,
+for example, contributes three. Simplicity is the event $N_{\parallel}=0$. The expectation of $N_{\parallel}$ tends to
 \[
  \lambda_\ast=\frac{2}{k^2}
        \left(\sum_a\binom{\ell_a}2\right)\left(\sum_r\binom{k_r}2\right),
 \]
-since either matching of the two prescribed pairs of half-edges
-has probability $1/(nk(nk-1))$. For each fixed factorial moment of
-order $l$, vertex-disjoint pairs thus contribute
-$\lambda_\ast^l+o(1)$. An overlapping connected pattern on $v$
+since each of the two matchings of the prescribed pairs of
+half-edges has probability $1/(nk(nk-1))$ for $nk\ge2$.
+In the $l$th factorial moment, count ordered lists of $l$ distinct
+witnesses, each specifying both matched edges. For disjoint
+vertices the number of choices equals the $l$th power of the
+one-witness count up to $O_l(n^{2l-1})$. Requiring a repeated
+vertex loses a free choice among the $2l$ vertices and all degrees
+are bounded. Each disjoint choice has probability
+$1/[(nk)(nk-1)\cdots(nk-2l+1)]$, so the contribution tends to
+$\lambda_\ast^l$.
+
+In a compatible list with repeated vertices, consider a connected
+component of the union of its specified edges. Any adjacent
+vertices are joined at least twice. A component containing more
+than one witness on $v$
 vertices specifies at least three edges for $v=2$ and at least
 $2(v-1)$ for $v\ge3$. Both counts exceed $v$. With bounded degrees
 there are $O(n^v)$ placements and probability $O(n^{-e'})$ for
-$e'$ specified edges. Thus all overlaps contribute $o(1)$.
-Bonferroni bounds give limiting simplicity probability
-$e^{-\lambda_\ast}>0$. All simple graphs with the given degrees
+$e'$ specified edges. A component consisting of a single witness has
+two vertices and two edges. Thus every overlapping list has more
+edges than vertices in total. There are finitely many patterns
+for fixed $l$, so their combined contribution is $o(1)$.
+Bonferroni bounds now squeeze the limiting probability of $N_{\parallel}=0$
+between odd and even partial sums of
+$\sum_{l\ge0}(-\lambda_\ast)^l/l!$. Letting the truncation grow
+gives $e^{-\lambda_\ast}>0$. All simple graphs with the given degrees
 have the same number of half-edge orderings.
 \end{proof}
 
@@ -846,6 +1166,7 @@ are $q_r k_r/D$ and $p_a \ell_a/D$, respectively. A symmetric fixed
 point attains the maximum.
 \end{proposition}
 \begin{proof}
+\emph{A uniform comparison.}
 We first compare two balanced lists, with $b$ and $b'$ bits.
 Match as many vertices of each type as possible and let $L$ be the
 number of unmatched vertices on both sides of both lists. Identify
@@ -872,6 +1193,7 @@ by $O_{D_0}(L)$. Dividing by the respective block lengths costs
 at most a further $|b-b'|/b\le L/b$, since entropy per bit is
 at most one.
 
+\emph{Approximating the list.}
 Approximate $(p,q)$ within $\eta$ in $\ell^1$ by nonnegative rational
 proportions satisfying both linear equalities. This is possible
 because the feasible set is a bounded rational polytope, so one
@@ -885,10 +1207,19 @@ type probabilities depend continuously on the proportions near
 $(p,q)$ since the mean degree stays bounded away from zero.
 Section~\ref{sec:rule} gives joint continuity with the trial law.
 Compactness gives uniform convergence over laws as $\eta\downarrow0$,
-hence convergence of maxima. A weakly convergent subsequence of the
+hence convergence of maxima. To make the order of limits explicit,
+let $E_n$ be the expected entropy per bit on the given list,
+$V_\eta$ the maximum for the rational approximation and $V_0^\ast$
+the limiting maximum. The comparison and the repeated-list formula
+give
+\[
+ \limsup_n |E_n-V_0^\ast|\le C_{D_0}\eta+|V_\eta-V_0^\ast|.
+\]
+Sending $\eta$ to zero proves the limit. A weakly convergent subsequence of the
 symmetric maximizing fixed laws has a symmetric maximizing fixed
 limit by the same continuity of the update.
 
+\emph{Conditioning the growing lists.}
 Finally, the bounded-degree pair count above has a finite limiting
 mean with the two sums of binomial coefficients replaced by
 $\sum_a p_a\binom{\ell_a}2$ and $\sum_r q_r\binom{k_r}2$, and $k$ by $D$.
@@ -898,7 +1229,24 @@ has probability bounded below and the normalized variance is
 $O(1/b_n)$. This proves the conditional assertion as well.
 \end{proof}
 
+\clearpage
 \section{Noise, erasures and optimal decoding}\label{sec:noise}
+Three questions about a channel family involve different operations
+on the same entropy curve. At which noise level does its value become
+positive? When does a particular iteration cease to decode? What
+does its derivative tell us about the error of an optimal decoder?
+The first question is variational. The second requires following a
+trajectory, and the third requires control of slopes.
+
+We start with the uncoupled entropy threshold. The identification with
+the energy gap separates into two cases according to whether the
+perfect message is still locally stable at the transition.
+Section~\ref{sec:boundary} handles the boundary between the cases.
+Section~\ref{sec:window} then takes up the coupled iteration.
+Finally we return to the original ensemble. On the erasure channel
+the variational problem becomes scalar, and a finite-code identity
+relates its limiting slope to optimal bit error.
+
 \subsection{The MAP entropy threshold}
 \begin{corollary}[MAP and potential thresholds]\leavevmode\label{cor:threshold}%
 For every ensemble of Theorem~\ref{thm:bms} and every common BMS
@@ -920,6 +1268,11 @@ equals the potential threshold of~\cite[Definition~28(iii), p.~7396]{kymp}.
 \end{corollary}
 
 \begin{proof}
+We use both maxima in Theorem~\ref{thm:bms}, in opposite directions.
+To prove that the entropy vanishes we need to rule out positive
+values only at fixed points. To prove that it is positive we may
+exhibit a single trial law, whether fixed or not.
+
 Theorem~\ref{thm:bms} identifies the two sets pointwise. For the
 last assertion let $\mathcal V_h$ be the basin of the perfect message
 $\Delta_\infty$ under density evolution. The energy gap and its
@@ -952,6 +1305,17 @@ explains equality in special cases. We now settle the negativity
 question in their Remark~31 for a general BMS family.
 
 \subsection{The stability boundary}\label{sec:boundary}
+We need a trial of strictly negative potential just above the
+threshold. A variation away from the perfect law has no linear
+term. At second order the checks pay for a pair of uncertain inputs,
+and the only competing sites have degree two. We choose the uncertain
+messages so that the ratio of these two contributions detects the
+stability criterion. There are two small effects to keep separate.
+The frequency of uncertain messages controls the order of the
+variation. Their quality controls the sign of its coefficient.
+
+\smallskip\noindent\emph{The sign we need.}
+
 To finish Corollary~\ref{cor:threshold}, suppose $h>h_{\rm gap}=h_{\rm stab}$.
 Put $\kappa=\lambda'(0)\rho'(1)$ and let $\ell$ be the log-likelihood
 ratio of $c_h$ given input zero. Then $\kappa\,\mathbb E e^{-\ell/2}>1$
@@ -965,6 +1329,7 @@ Between $h_{\rm stab}$ and $h$ choose a third parameter, where the
 product with $\kappa$ is already at least one by definition. This
 gives strict inequality at $h$.
 
+\smallskip\noindent\emph{The trial and its expansion.}
 Use a Gaussian trial message $g_v=\mathcal N(v/2,v)$ given zero
 with probability $t$ and a perfect message otherwise. Two independent
 Gaussian messages add to $X_v\sim\mathcal N(v,2v)$. Write
@@ -1000,8 +1365,17 @@ $\sum_r\binom{k_r}2=k\rho'(1)/2$. Dividing by $d$ gives the display.
 For limiting profiles the same calculation uses $D$ in place of
 $k/d$.
 
+\smallskip\noindent\emph{Choosing the quality, then the frequency.}
+Since $\mathsf H(X_v)>0$ at finite $v$, it suffices to make the
+ratio $\mathsf H(X_v+\ell)/\mathsf H(X_v)$ greater than $1/\kappa$.
 Only the trial needs to be Gaussian. With
-$w(u)=e^{u/2}\log_2(1+e^{-u})$, completing the square gives
+$w(u)=e^{u/2}\log_2(1+e^{-u})$, write the density of $X_v$ at
+$u-\ell$ for finite $\ell$ as
+\[
+  \frac{e^{-v/4}}{\sqrt{4\pi v}}\,
+       e^{u/2} e^{-\ell/2}e^{-(u-\ell)^2/(4v)} .
+\]
+The prefactor cancels in the ratio. Thus
 \[
  \frac{\mathsf H(X_v+\ell)}{\mathsf H(X_v)}
  =\frac{\mathbb E\left[e^{-\ell/2}\int_{\mathbb R} w(u)
@@ -1018,6 +1392,13 @@ multiples of $(1+|u|)e^{-|u|/2}$. Thus the domination above applies
 also to channels with an atom at perfect information.
 
 \subsection{The coupled decoding threshold}\label{sec:window}
+Here there are three limits. We first run density evolution to
+convergence for a chain of fixed length and width. We then let the
+length grow at that width. Only in the last step does the width
+grow. At fixed width the boundary affects a bounded number of terms
+in the potential of a constant profile. This is why a negative
+uncoupled trial can obstruct decoding on long chains.
+
 We spell out the consequence for the uniform window in
 \cite[(3)--(5), pp.~7397--7398]{kymp}. It concerns density evolution,
 with the number of iterations sent to infinity at each length
@@ -1048,6 +1429,7 @@ Theorem~\ref{thm:bms},
 \]
 \end{corollary}
 \begin{proof}
+\emph{Existence of the length limit.}
 First fix $w$ and align the left ends of two chains. Initially
 the common check inputs are equal. Suppose the shorter chain has
 at least as informative check inputs on its whole range. Every common
@@ -1060,17 +1442,25 @@ This proves the comparison at every iteration. If the longer
 chain succeeds, the entropies in the shorter one tend to zero.
 Thus $b_{N,w}$ is nonincreasing in $N$ and the inner limit exists.
 
+\emph{The bounds supplied by the coupling theorem.}
 Put $T=h_{\rm gap}=h_{\rm MAP}$. At any fixed $h<T$, Theorem~44
 of~\cite[p.~7400]{kymp} gives success for every $N$ once $w$ is large enough.
 At any fixed $h>T$, their Theorem~47 (p.~7401) gives failure for every fixed
 $w$ once $N$ is large enough, provided $T<h_{\rm stab}$.
 
+\emph{The converse at the stability boundary.}
 We include the extension to $T=h_{\rm stab}$ because the strict
 inequality is a hypothesis of that converse. We follow its proof,
 replacing its appeal to Lemma~30 by the negative trial above.
 For $h>T$ choose a minimizing fixed law $a$ of $U_s$ by
 Theorem~\ref{thm:bms} and the sign convention in Section~\ref{sec:de}.
-Then $U_s(a;c_h)<0$. Start the check inputs instead at the constant
+Then $U_s(a;c_h)<0$. It is important here to use an actual fixed
+point. The Gaussian trial in Section~\ref{sec:boundary} gives the
+sign, but a general trial need not be comparable with its update.
+The fixed-point maximum supplies the same strict sign together
+with the needed order.
+
+Start the check inputs instead at the constant
 vector $\mathbf a$. The first update is at least as informative
 coordinatewise, since the interior variable response is $a$ and
 the exterior response is perfect. By Lemma~34(iii) the iterates improve
@@ -1089,10 +1479,17 @@ single-site entropy averaged with the node degrees,
  \le (2N+w-1)U_s(a;c_h)+w-1 .
 \]
 This is negative for all sufficiently large $N$ at fixed $w$.
-The perfect vector has potential zero. Hence the limit from
-$\mathbf a$ cannot be perfect. The limit from $\Delta_0$ is no
-more informative, so it too fails.
+The limit from $\mathbf a$ has potential no larger, by continuity
+and monotonicity. The perfect vector has potential zero, so this
+limit cannot be perfect. To return to the prescribed initialization,
+compare the two trajectories at each iteration. The all-$\Delta_0$
+vector is initially no more informative than $\mathbf a$, and the
+update preserves this order. The entropies along the prescribed
+trajectory are therefore at least those along the auxiliary one.
+At a position with positive limiting entropy the former cannot
+decode either.
 
+\emph{Taking the width limit.}
 Consequently, for each $\eta>0$, all sufficiently large widths
 and then all sufficiently large lengths at each such width give
 $|b_{N,w}-T|<\eta$. Indeed, test at $T\pm\eta/2$ whenever these
@@ -1129,6 +1526,15 @@ to a different fixed point. The example below exhibits an interval
 where the BP and MAP curves differ.
 
 \subsection{A scalar formula on the erasure channel}\label{sec:bec}
+
+We now leave the coupled chain. Even if the channel erases or
+reveals each bit, the optimization in Theorem~\ref{thm:bms}
+allows messages of every intermediate reliability. Restricting
+the trial to erasures gives the desired lower bound immediately.
+For the reverse inequality we will represent a general trial by a
+sequence of erasure probabilities, one for each even moment. The
+check correction then decomposes exactly. The work is to bound
+the site entropy by the same mixture.
 
 On the binary erasure channel (BEC), bit $a$ is erased independently with probability $\epsilon_a$ and is otherwise observed. Put
 \[
@@ -1194,7 +1600,14 @@ $(t^{i+1}-s^{i+1})/(i+1)$ to $(t^i-s^i)/i$ lies in $[s,t]$ when $t>s$, by integr
 \[
  \frac{\xi_{i+1}}{i+1}\le a^2\frac{\xi_i}{i}.
 \]
-Replacing each $q_i$ by the common value at the first nonpositive term of $\xi_i$ can only increase $\sum_i c_i q_i\xi_i$. The resulting sum is zero. If there were no such term then $\sum_i c_i\xi_i$ would be positive. This proves the claimed inequality, including deterministic observations.
+Thus if $i_0$ is the first nonpositive index, then
+$(q_i-q_{i_0})\xi_i\le0$ on both sides of $i_0$.
+In particular
+\[
+ \sum_i c_i q_i\xi_i
+ \le q_{i_0}\sum_i c_i\xi_i=0.
+\]
+If there were no such term then $\sum_i c_i\xi_i$ would be positive. This proves the claimed inequality, including deterministic observations.
 
 \smallskip\noindent\emph{Iterating the comparison.}
 An incoming message with random reliability $b$ satisfies $\mathbb E D_i(b)=y(x_i)$, by the product rule and uniform half-edge sampling. Its reliability is independent of the bit and of earlier messages. Averaging the inequality removes the last message at the price of replacing $q_i$ by $q_i y(x_i)$. This sequence is again nondecreasing in $i$ and bounded by one. Starting with $q_i=1$ and removing all $\ell_a$ messages leaves only the local erasure observation, whose absolute bias is zero with probability $\epsilon_a$ and one otherwise. Hence
@@ -1255,7 +1668,14 @@ A message law with erasure probability $x$ updates to
 \[
  g(x)=\frac1k\sum_{a:\ell_a>0} \ell_a\epsilon_a y(x)^{\ell_a-1}.
 \]
-Direct differentiation gives $f'(x)=(k/d)y'(x)(g(x)-x)$. If any check has degree at least two then $y'>0$ on $[0,1)$. Every interior maximizer is fixed. Near a nonfixed endpoint the derivative has the sign that excludes that endpoint. If all checks have degree zero or one, $f$ is constant and $g$ still has a fixed point by continuity.
+Direct differentiation gives $f'(x)=(k/d)y'(x)(g(x)-x)$. Suppose first that some check has degree at least two. Then
+$y'>0$ on $[0,1)$, so an interior maximizer must satisfy $g(x)=x$.
+If $g(0)>0$, the objective increases just to the right of zero.
+If $g(1)<1$, it decreases on a left neighborhood of one, even if
+$y'(1)=0$. Thus every maximizer in this case is fixed. If all
+nonempty checks are unary, $y$ vanishes identically. Then $f$ is
+constant and the constant map $g$ has just one fixed point, which
+is one of the maximizers.
 
 \subsubsection*{Comparison with the rank formula}
 Let $s=d^{-1}\sum_a\epsilon_a$ and $\theta=k^{-1}\sum_a \ell_a\epsilon_a$.
@@ -1279,12 +1699,29 @@ laws, the empirical counts still concentrate after conditioning:
 the admissibility event has probability at least of order
 $n^{-1/2}$ at allowed sizes by their Proposition~1.10,
 while fixed deviations have exponentially small probability.
-Thus our simple-graph limit for converging lists applies to that
-model too. Indeed any subsequence has a further one along which
-the profiles converge almost surely, and normalized nullities are
-bounded. The two formulas must agree at the limiting profiles.
-This also identifies the value for the residual uniform matching
-by Proposition~\ref{prop:profiles}.
+For the comparison take the field $\mathbb F_2$ and all nonzero
+entries equal to one. The two degree laws have bounded support and
+positive means. We may choose the number of columns in the rank
+model to be the nearest positive admissible multiple of the gcd
+of the row degrees to $nds$. This differs from the number of
+retained bits by $o(n)$ in probability.
+
+Here one needs only the list comparison and the estimate for
+conditioning on simplicity in Section~\ref{sec:designs}.
+Sample both sets of degree counts. Their normalized
+profiles tend in probability to the same limits, so the number
+of unmatched vertices is $o(n)$ in probability, ignoring empty
+rows. Conditional on the counts, compare first the two uniform
+matchings at full erasure. Their expected nullities differ by
+$o(n)$ in probability by the list comparison. On the rank side,
+conditioning the matching to be simple changes expected nullity
+by $o(n)$ in probability. Indeed every subsequence admits a further
+one with almost sure profile convergence, to which the variance
+and simplicity bounds apply. Both normalized nullities per column
+are bounded by one. We assign zero to the ratio if no column
+survives, an event of vanishing probability since $s>0$. Thus the
+comparison holds also in expectation. This transfers the rank limit without using the
+variational conclusion of Proposition~\ref{prop:profiles}.
 
 Specifically, the retained check-to-bit ratio is $m/(ds)$, including
 empty rows. Their nullity objective per retained bit is
@@ -1292,7 +1729,12 @@ empty rows. Their nullity objective per retained bit is
  \Phi(\alpha)=D_E\big(1-K_E'(\alpha)/K_E'(1)\big)
  -\frac{m}{ds}\big[1-K_E(\alpha)-(1-\alpha)K_E'(\alpha)\big].
 \]
-Substitution gives $s\Phi(\alpha)=f(\theta(1-\alpha))$.
+Put $x=\theta(1-\alpha)$. Then
+$K_E'(\alpha)/K_E'(1)=P'(1-x)/P'(1)=1-y(x)$ and
+$(1-\alpha)K_E'(\alpha)=xP'(1-x)$. Thus the first term of
+$s\Phi(\alpha)$ is $d^{-1}\sum_a\epsilon_a y(x)^{\ell_a}$ and
+the subtracted term is $d^{-1}\sum_r C_{k_r}(x)$. This gives
+$s\Phi(\alpha)=f(\theta(1-\alpha))$.
 The interval $0\le x\le\theta$ suffices for the maximum because
 $g(x)\le\theta$ and $f'(x)\le0$ for $x\ge\theta$.
 
@@ -1308,6 +1750,44 @@ the two decoding curves separate. Here
  f_\epsilon(x)=\epsilon y(x)^3-\tfrac35 C_5(x),\qquad
  x=\epsilon y(x)^2 \quad\text{at a fixed point}.
 \]
+The curves below show why following the largest solution of the
+recursion is insufficient. At $\epsilon=128/225$ the nonzero
+solution $x=1/2$ considered in Section~\ref{sec:why} gives a
+local maximum below zero. At $\epsilon=3/5$ even the trial $x=1/2$ gives
+$f_\epsilon(1/2)=141/20480>0$. This trial no longer solves the
+recursion, but it already proves positive entropy.
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=.73cm,font=\footnotesize]
+\foreach \h/\val in {-4/{-0.04},-2/{-0.02},0/0,1/{0.01}}{
+  \draw[black!16] (0,\h)--(1,\h);
+  \node[anchor=east] at (-.007,\h) {$\val$};
+}
+\draw[black!55] (0,1.1)--(0,-4.5)--(1,-4.5);
+\draw[black!60] (0,0)--(1,0);
+\foreach \u/\v in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+  \draw (\u,-4.5)--(\u,-4.6) node[below] {$\v$};
+\node[anchor=west] at (1.025,-4.5) {$x$};
+\node[anchor=west] at (0,1.52) {$f_\epsilon(x)$ in bits per variable};
+\draw[densely dotted] (.5,-4.5)--(.5,.8);
+\input{curves}
+\fill[ink] (.5,.6884765625) circle (1.8pt);
+\fill (.5,-1.875) circle (1.8pt);
+\node[above,ink] at (.67,1.08) {$\epsilon=3/5$};
+\node[below,fill=white,inner sep=1pt] at (.75,-3.40) {$\epsilon=128/225$};
+\end{tikzpicture}
+\end{center}
+
+To check the local maximum, differentiate to get
+$f_\epsilon'(x)=3y'(x)(\epsilon y(x)^2-x)$, and at the first
+channel the derivative of $\epsilon y(x)^2$ at $1/2$ is $8/15<1$. Thus the second derivative of $f_\epsilon$ there
+is negative since $y'(1/2)>0$. The intervening minimum on the
+dashed curve is also a fixed point. Indeed the derivative is
+negative just to the right of zero and positive just to the left
+of $1/2$, so the minimum on $[0,1/2]$ occurs in the interior.
+
+To locate the transition exactly, compare positive fixed points
+with the zero solution, which has value zero throughout.
 Substitution at a fixed point gives, for $u=1-x$,
 \[
  5 f_\epsilon(x)=5xy(x)-3C_5(x)
@@ -1361,8 +1841,14 @@ The public-syndrome average therefore differs from the code entropy.
 
 \smallskip\noindent\emph{Edge types.}
 With several edge types, the powers in \eqref{eq:even} become
-products of different moments. Which
-degree patterns still admit unrestricted maximization?
+products of different moments. Even for a check with two inputs,
+the function $(u,v)\mapsto uv$ lies on opposite sides of its
+tangent plane along the directions $(1,1)$ and $(1,-1)$ at an
+interior point. There is also a gap in the value itself. In a
+two-pool ensemble with three pairwise parity checks on two bits,
+the message-law maximum with only the means prescribed exceeds the fixed-point
+value by half a bit per variable~\cite[Theorem~2]{sockets}.
+Which degree patterns still admit unrestricted maximization?
 
 \smallskip\noindent\emph{Local decoding.}
 When can a local decoder on the original ensemble reach a maximizing
@@ -1387,6 +1873,7 @@ The accompanying archive \archive{} contains the manuscript,
 its \LaTeX{} source, the Lean sources, verification records,
 independent checks and file checksums. No external data are required.
 
+\clearpage
 \begin{thebibliography}{99}
 \small
 \raggedright
@@ -1445,5 +1932,7 @@ IEEE Inform. Theory Workshop (2013), 1--5, \doi{10.1109/ITW.2013.6691322}.
 \bibitem{ru} T.~Richardson and R.~Urbanke, \emph{Modern Coding Theory}, Cambridge University Press, Cambridge, 2008, \doi{10.1017/CBO9780511791338}.
 
 \bibitem{von} P.~O.~Vontobel, \emph{Counting in graph covers: a combinatorial characterization of the Bethe entropy function}, IEEE Trans. Inform. Theory \textbf{59} (2013), no.~9, 6018--6048, \doi{10.1109/TIT.2013.2264715}, \arxiv{1012.0065}.
+
+\bibitem{sockets} A.~S.~Erichsen, \emph{Bethe entropy on random lifts and factor graphs with prescribed degrees}, preprint, version 1.0.0 (2026), \doi{10.5281/zenodo.25394897}.
 \end{thebibliography}
 \end{document}

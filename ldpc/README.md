@@ -2,7 +2,9 @@
 
 Amund S. Erichsen · [amund.s.erichsen@proton.me](mailto:amund.s.erichsen@proton.me)
 
-[Paper](ldpc.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25387521) · [BibTeX](citation.bib) · [LaTeX](tex/ldpc.tex) · [Proof index](lean/INDEX.tsv) · [Verification log](VERIFICATION.txt) · [Checksums](SHA256SUMS)
+[Paper](ldpc.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25395019) · [BibTeX](citation.bib) · [LaTeX](tex/ldpc.tex) · [Proof index](lean/INDEX.tsv) · [Verification log](VERIFICATION.txt) · [Checksums](SHA256SUMS)
+
+**Version 1.1.0.** The new proof strategy separates the comparison on the graph from the argument that a maximizer satisfies density evolution. A running (3,5) example, a diagram of the matching and a plot of the erasure objective accompany expanded proofs. The scalar recursion now states the all-unary exception explicitly. The twelve numbered statements, Lean sources and replay record are unchanged from [version 1.0.0](https://doi.org/10.5281/zenodo.25387521).
 
 **Theorem 1** gives the limiting graph-averaged conditional entropy per bit for bounded-degree irregular binary parity-check codes at every noise level, including the MAP threshold. With one uniform matching and memoryless symmetric channels, the maximum over all bias laws agrees with the maximum over density-evolution fixed points. Section 8 gives the erasure formula and a regular example of odd check degree.
 
@@ -14,7 +16,7 @@ The proof of the replica formula is self-contained. Lemma 3 is the supporting in
 
 **Verification scope.** Two proofs give the uniform-matching limit. The [direct proof](lean/OnePool/Direct.lean) uses the one-pool sweep, sums the insertion estimates and constructs a symmetric maximizing fixed point. The [selection proof](lean/GeneralBMS.lean) starts from the general prescribed-degree result. The export also covers simple matchings, growing block lengths with converging degree proportions and the energy-gap identity. Lean pins whole copies in the insertion argument. The paper pins individual bits. For coupled BP the convergence and monotonicity of the actual window update are proved. The two cited results on saturation and the converse enter as hypotheses. This package builds independently of the companion paper.
 
-[Replica formula (p. 1)](ldpc.pdf#page=1) · [Supporting inequality (p. 6)](ldpc.pdf#page=6) · [Insertion (p. 7)](ldpc.pdf#page=7) · [Fixed maximizer (p. 9)](ldpc.pdf#page=9) · [Growing lists (p. 10)](ldpc.pdf#page=10) · [Thresholds (p. 11)](ldpc.pdf#page=11) · [Stability boundary (p. 12)](ldpc.pdf#page=12) · [Coupled decoding (p. 12)](ldpc.pdf#page=12) · [Erasure formula (p. 14)](ldpc.pdf#page=14) · [Odd checks (p. 16)](ldpc.pdf#page=16) · [Formal verification (p. 17)](ldpc.pdf#page=17)
+[Replica formula (p. 1)](ldpc.pdf#page=1) · [Proof strategy (p. 4)](ldpc.pdf#page=4) · [Pinning (p. 7)](ldpc.pdf#page=7) · [Supporting inequality (p. 8)](ldpc.pdf#page=8) · [Insertion (p. 9)](ldpc.pdf#page=9) · [Fixed maximizer (p. 12)](ldpc.pdf#page=12) · [Growing lists (p. 14)](ldpc.pdf#page=14) · [Thresholds (p. 16)](ldpc.pdf#page=16) · [Stability boundary (p. 16)](ldpc.pdf#page=16) · [Coupled decoding (p. 18)](ldpc.pdf#page=18) · [Erasure formula (p. 19)](ldpc.pdf#page=19) · [Odd checks (p. 22)](ldpc.pdf#page=22) · [Formal verification (p. 24)](ldpc.pdf#page=24)
 
 [Statement guide](#statement-guide) · [Traceability](#traceability) · [Verification record](#verification-record) · [Reproduction](#reproduction)
 
@@ -269,7 +271,7 @@ python3 -B checks/run.py
 
 The checks use Python 3.10 or later and the standard library. The runner includes a clean three-pass rebuild using pdfLaTeX via ./build.sh --check. Run ./build.sh without --check to regenerate the PDF after source changes.
 
-The reference build used TeX Live 2026, pdfTeX 1.40.29, LaTeX 2026-11-01, `amsart` 2.20.6 and Latin Modern. Matching the TeX distribution and fonts matters for byte identity. The bibliography is in the source. The archive link in the paper points to this version on Zenodo.
+The reference build used TeX Live 2026, pdfTeX 1.40.29, LaTeX 2026-11-01, `amsart` 2.20.6 with Latin Modern and TikZ. Matching the TeX distribution and fonts matters for byte identity. The bibliography is in the source. The archive link in the paper points to this version on Zenodo.
 
 **Build and audit.** Install Elan and Git. The first run needs network access to fetch the pinned dependencies. The script runs Lake and Lean, then checks the root list and fails on any axiom outside the allowlist. Omit `--cache` when dependencies are already built.
 
@@ -288,14 +290,15 @@ The [toolchain](lean/lean-toolchain) selects Lean 4.36.0 (`611c117bfaf7b7ae1cfcf
 **Independent checks.** The mathematical arguments in the paper are independent of these diagnostics.
 
 - [Erasure example](checks/erasure_check.py) checks the rational endpoints by substitution, the area polynomial by exact interpolation, and the comparison point 128/225. [Directional derivative](checks/update_check.py) checks the single-bit calculation including zero bias. The runner compares both outputs byte for byte with their accompanying text files.
+- [Erasure curves](checks/curves.py) checks all 402 vertices of the two curves in Section 8.6 against rational evaluations. Run `python3 -B checks/curves.py --write` to regenerate [the TikZ coordinates](tex/curves.tex).
 - [Small codes](checks/finite_codes.py) exhausts seven labelled matching profiles, tests the syndrome and divergence identities for BMS examples, enumerates BEC kernels over the rationals, checks the insertion bijection and tests moment inequalities at odd and even degrees. It also checks the residual rank substitution, a nonsymmetric example and the Gaussian ratio numerically. A fixed-size list illustrates why Proposition 8 requires growing lengths.
 - [Rank simulation](checks/rank_sample.py) compares normalized nullities for the (3,5) ensemble at lengths 500 and 2000 to the scalar maximum on a grid. The seed is fixed. Each row uses 48 samples. The reported standard errors quantify sampling uncertainty, excluding finite-size bias and grid error. No conclusion relies on a Monte Carlo tolerance.
 - [Statement checks](checks/statements.py) compare all 21 printed declaration excerpts against the Lean sources modulo whitespace and compare the replay metadata and digest with the log. [Reference checks](checks/references.py) compare the manuscript with the final TeX auxiliary file. The scripts do not replay kernels or authenticate external mathematical claims.
 
 ## Citation and rights
 
-Amund S. Erichsen, *The replica formula for irregular LDPC codes on symmetric channels*, preprint, version 1.0.0, December 2026.
-[doi:10.5281/zenodo.25387521](https://doi.org/10.5281/zenodo.25387521) · [GitHub release](https://github.com/aserich/math/releases/tag/ldpc-v1.0.0)
+Amund S. Erichsen, *The replica formula for irregular LDPC codes on symmetric channels*, preprint, version 1.1.0, December 2026.
+[doi:10.5281/zenodo.25395019](https://doi.org/10.5281/zenodo.25395019) · [GitHub release](https://github.com/aserich/math/releases/tag/ldpc-v1.1.0)
 
 Copyright © 2026 Amund S. Erichsen. All rights reserved in the manuscript and LaTeX sources.
 The [MIT license](LICENSE-MIT.txt) applies only to the author's Lean source files,
