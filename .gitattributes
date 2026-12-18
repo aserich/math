@@ -1,4 +1,5 @@
 # Preserve the bytes recorded in each paper's SHA256SUMS on checkout.
 cycles/** -text
 bethe/** -text
+selection/** -text
 *.pdf binary

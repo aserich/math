@@ -28,6 +28,19 @@ converges to a binary Bethe maximum on the limiting tree. Degrees may
 have infinite mean. For $1<q<2$, removing the lower bound $1/q$ on the
 distinguished color's marginal can give an incorrect answer.
 
+## Sparse inference
+
+### [Fixed-point selection for the Bethe free energy in sparse inference](selection/selection.pdf)
+
+December 2026 · 38 pages · [Zenodo](https://doi.org/10.5281/zenodo.25385661) · [Proofs and reproduction guide](selection/README.md) · [Lean index](selection/lean/INDEX.tsv) · [Replay log](selection/VERIFICATION.txt)
+
+How much does a sparse graph reveal about its hidden labels?
+For stochastic block models with a fixed symmetric nonnegative rate matrix
+and iid labels on a finite alphabet, the limiting conditional entropy per
+vertex is the largest Bethe entropy among belief-propagation fixed points.
+Maximizing over all trial laws can give too large a value. Starting the
+recursion from either extreme can miss the maximum.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -40,6 +53,7 @@ To check the files from the repository root, run
 ```sh
 (cd cycles && shasum -a 256 -c SHA256SUMS)
 (cd bethe && shasum -a 256 -c SHA256SUMS)
+(cd selection && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Citation and correspondence

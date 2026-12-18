@@ -1,0 +1,2339 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.05}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=28mm,vmargin=27mm,headheight=14pt,footskip=29pt]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Fixed-point selection for the Bethe free energy in sparse inference},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25385661}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{selection-release}\else
+  \href{\ArchiveURL}{\texttt{selection-release}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{fancyvrb}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\input{symbols}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title[Fixed-point selection in sparse inference]{Fixed-point selection for the Bethe free energy in~sparse~inference}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\subjclass[2020]{94A17, 60C05, 62H30}
+\date{}
+\keywords{Mutual information, Bethe functional, belief propagation, stochastic block model}
+\begin{document}
+\begin{abstract}
+For sparse stochastic block models with any fixed symmetric nonnegative
+rate matrix and any iid prior on finitely many labels, we prove that the
+conditional entropy per vertex converges to the largest Bethe entropy
+among belief-propagation fixed points. The unrestricted likelihood maximum can be too large
+even for two equal assortative communities. The formula covers ordered Poisson interactions of any
+fixed arity with asymmetric or vanishing rates and one-site Poisson
+observations. It gives the limit assumed by Dominguez and Mourrat
+in the binary model. For equal communities with distinct positive
+within- and between-class rates, positive fixed-point divergence
+implies consistent testing and weak recovery along the full sequence.
+With a theorem of Mossel, Sly and Sohn we identify the recovery
+threshold, leaving equality open. The formula selects a value without
+establishing convergence of posterior marginals.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:1}
+How much does a sparse graph reveal about its hidden labels?
+A typical neighborhood looks like a tree. On the tree, Bayes' rule
+combines messages from the branches into a posterior at the root.
+If the law of this posterior reproduces the incoming law, we have
+a belief-propagation (BP) fixed point. Several fixed points can give
+different predictions. \emph{Which one gives the graph limit?}
+
+The graph selects the largest Bethe entropy among the fixed points.
+Two shortcuts fail. In a binary graph the unrestricted likelihood maximum can be
+too large even when there is only one fixed point (Theorem~\ref{thm:dilute}).
+In a binary model of arity 15, iterating from complete ignorance and
+from full revelation misses every maximizer (Proposition~\ref{thm:extremes}).
+
+Dominguez and Mourrat~\cite[Theorem~1.1]{dm} identified the binary
+limit at \emph{some} fixed point assuming convergence. We prove
+convergence and specify the value (Theorem~\ref{thm:exposure}).
+
+\subsection*{The graph and its tree recursion}
+Draw labels $\sigma_1,\ldots,\sigma_n$ independently from a prior
+$\pi$ on $[q]$, $q\ge2$. Fix $k\ge2$ and $W:[q]^k\to[0,\infty)$.
+Given the labels, observe independent counts on all ordered
+$k$-tuples $I=(i_1,\ldots,i_k)$, including repeats,
+\begin{equation}\label{eq:1}
+ Y_I\sim\operatorname{Pois}\big(tn^{1-k}W(\sigma_{i_1},\ldots,\sigma_{i_k})\big),
+ \qquad t\ge0 .
+\end{equation}
+The order permits asymmetric interactions. For $k=2$ and symmetric
+$W$, a distinct pair $i,j$ has total count of mean
+$2tW(\sigma_i,\sigma_j)/n$ across its two orientations.
+
+Let $\Delta$ be the simplex on $[q]$ and $\mathcal M$ the laws on
+$\Delta$ with mean $\pi$. Given $\mu\in\mathcal M$, draw a root label
+$A\sim\pi$. Conditional on $A=a$, its observations in the $k$ slots
+are independent Poisson processes. In slot $j$ the mark is a list
+$p_{-j}$ of $k-1$ probability vectors. The intensity is
+\[
+ t\,v_j(a;p_{-j})\,\mu^{\otimes(k-1)}(\mathrm dp_{-j}),\qquad
+ v_j(a;p_{-j})=\sum_{c:\,c_j=a}W(c)\prod_{i\ne j}p_i(c_i).
+\]
+Write $B_{t,0}(\mu)$ for the law of the posterior of $A$ given these
+processes. Its mean is $\pi$. The zero denotes absence of side
+observations.
+
+\clearpage
+\subsection*{The maximum over fixed points}
+For independent $p_1,\ldots,p_k$ of law $\mu$, an observed interaction
+tilts the product distribution of their labels. Write
+\[
+ u(c)=W(c)\prod_{j=1}^k p_j(c_j),\qquad m=\sum_c u(c),\qquad P=u/m .
+\]
+Its total correlation is
+$\mathrm{TC}(P)=\sum_j\operatorname{Ent}(P_j)-\operatorname{Ent}(P)$,
+where $P_j$ are the marginals and $\operatorname{Ent}$ denotes Shannon
+entropy in nats. Set $m\,\mathrm{TC}(P)=0$ when $m=0$.
+
+\begin{theorem}[Selection]\label{thm:1}
+In \eqref{eq:1} the conditional entropy per vertex satisfies
+\begin{equation}\label{eq:entropy}
+\lim_{n\to\infty}\frac{\operatorname{Ent}(\sigma\mid Y)}{n}
+=\max_{\substack{\mu\in\mathcal M\\ B_{t,0}(\mu)=\mu}}
+  \left\{\mathbb E_{p\sim\mu}\operatorname{Ent}(p)
+              -t\,\mathbb E_{\mu^{\otimes k}}[m\,\mathrm{TC}(P)]\right\}.
+\end{equation}
+The maximum is attained. Subtracting the right side from $\operatorname{Ent}(\pi)$ gives the limiting mutual information per vertex.
+\end{theorem}
+
+\begin{corollary}[Bernoulli block models]\label{thm:sbm}
+For sufficiently large $n$, let $G$ have independent edges given the iid labels, with
+probabilities $A_{\sigma_i\sigma_j}/n$ for $i<j$, where $A$ is a fixed
+symmetric nonnegative matrix. Then $\lim_n n^{-1}I(\sigma;G)$ is
+$\operatorname{Ent}(\pi)$ minus the maximum in \eqref{eq:entropy} with
+$k=2$, $W=A$ and $t=1/2$.
+\end{corollary}
+
+\smallskip\noindent\emph{Graph divergence.}
+With $\Lambda(z)=z\log z-z+1$ and $0\log0=0$, put
+\[
+\begin{aligned}
+ J_{t,0}(\mu)
+ &=\mathbb E_{p\sim B_{t,0}(\mu)}\operatorname{Ent}(p)
+    -t\,\mathbb E_{\mu^{\otimes k}}[m\,\mathrm{TC}(P)]-a_t,\\
+ a_t&=\operatorname{Ent}(\pi)-t\,\mathbb E_{\pi^{\otimes k}}\Lambda(W).
+\end{aligned}
+\]
+At a fixed point $J_{t,0}$ is the expression in braces in \eqref{eq:entropy}
+minus $a_t$. Its maximum over fixed points is the limiting graph
+divergence per vertex relative to $W\equiv1$ (Section~\ref{sec:variational}).
+
+\begin{corollary}[Detection and weak recovery]\label{cor:threshold}
+In Corollary~\ref{thm:sbm} take uniform labels and $A=dW_\lambda$, where
+$W_\lambda(i,j)=1+\lambda(q\mathbf1_{\{i=j\}}-1)$,
+$-1/(q-1)<\lambda<1$ and $\lambda\ne0$.
+Use the mean-one table $W_\lambda$ in both functionals, with $k=2$,
+$t=d/2$ and $\inf\varnothing=+\infty$. Put
+\[
+ d^*(q,\lambda)=\inf\{d>0:\exists\,\mu\in\mathcal M,\;
+ B^{W_\lambda}_{d/2,0}(\mu)=\mu,\ J^{W_\lambda}_{d/2,0}(\mu)>0\}.
+\]
+For $0\le d<d^*$ weak recovery is impossible and the graph law is
+mutually contiguous with $G(n,d/n)$. For $d>d^*$ weak recovery
+and consistent detection against $G(n,d/n)$ are possible.
+There is no claim at equality. \textup{The lower-density conclusion uses
+\cite[Theorem~1.1]{mss}. Section~\ref{sec:threshold} proves the upper-density
+conclusion directly.}
+\end{corollary}
+
+\begin{theorem}[Two equal assortative communities]\label{thm:dilute}
+Take fair signs, $k=2$, $W(i,j)=1+\lambda ij$ with $0<\lambda<1$,
+and $t=d/2$, so the limiting mean degree is $d$.
+Write $\ell(z)=\Lambda(1+z)$. The interval
+\[
+ \frac{\ell(\lambda)}{\ell(\lambda^2)}<d\le\lambda^{-2}
+\]
+is nonempty. Throughout this interval the limiting graph divergence
+is zero and
+\[
+ \max_{\substack{\mu\in\mathcal M\\ B_{t,0}(\mu)=\mu}} J_{t,0}(\mu)
+ =0<\max_{\mu\in\mathcal M}J_{t,0}(\mu).
+\]
+In particular, take $\lambda=1/2$ and $d=63/16$. Define $\mu$ by
+requiring the posterior mean $X=p(+1)-p(-1)$ to satisfy
+\[
+ \Pr(X=1)=\frac{1}{1000},\qquad
+ \Pr(X=-1/999)=\frac{999}{1000}.
+\]
+Then $\mathbb EX=0$, so $\mu\in\mathcal M$, yet $J_{t,0}(\mu)>10^{-9}$.
+\end{theorem}
+
+\clearpage
+\subsection*{How the graph selects a value}
+The lower bound must account for \emph{every} fixed point, even one
+that iteration would miss. For the upper bound we must exclude
+values like the one in Theorem~\ref{thm:dilute}, even when the
+empirical distribution of the posteriors remains random. We prove
+both bounds for the marginal divergence of the observations.
+
+\smallskip\noindent\emph{Lower bound by Blackwell-ordered ascent.}
+Compare two experiments by asking whether one can be simulated from
+the other without knowing the hidden label. This is the Blackwell
+order. It compares only some pairs of posterior laws, but those pairs
+include the ones we need. Write $B$ for the update and $J$ for the
+likelihood functional, allowing additional observations at individual
+vertices. Lemma~\ref{thm:3} gives
+\[
+  \mu\text{ comparable with }B(\mu)
+  \quad\Longrightarrow\quad
+  J(\mu)\le J(B(\mu))\le\max_{B(\nu)=\nu}J(\nu).
+\]
+Why is the order useful? Comparing two refinements of the incoming
+messages gives a mixed difference equal to a mutual information
+times an observation rate (Lemma~\ref{thm:2}). Its sign gives precisely
+the convexity needed along the segment from $\mu$ to $B(\mu)$.
+
+Now hold an optimizing fixed law unchanged while reducing $t$ or adding
+a little information at each vertex. The new update is less informative
+in the first case and more informative in the second. Thus the old law
+still gives a lower bound at the new parameters. These two comparisons
+control the slopes of the proposed limit even when the optimizer jumps.
+
+We test those slopes where the proposed value exceeds the finite
+graph value by the most, allowing for a small linear penalty.
+Averaging over small amounts of extra information gives a uniform
+differential inequality for the graph (Lemma~\ref{thm:5}). At a
+positive maximum the slopes would contradict this inequality.
+This is the Hamilton--Jacobi comparison in Section~\ref{sec:6}.
+
+\smallskip\noindent\emph{Upper bound by single-vertex insertion.}
+Let $\nu$ be the empirical law of the old one-site posteriors. The
+tree predicts that the posterior at a new vertex has law $B(\nu)$.
+To compare this prediction with $\nu$, take a continuous test $G$,
+write $\nu G=\int G\,\mathrm d\nu$ and set
+\[
+   \Psi_G(\nu,p)=(\nu G-B(\nu)G)(\nu G-G(p)).
+\]
+Under $\nu$ its mean is zero. Under $B(\nu)$ its mean is the square
+$(\nu G-B(\nu)G)^2$. By compactness, Lemma~\ref{thm:center} combines
+finitely many such tests into one that detects every law whose value
+exceeds the fixed-point maximum by a prescribed amount.
+
+Exchangeability makes the centering exact on the graph. If
+$\nu^+$ is the empirical law \emph{after} insertion and $p_+$ the
+new posterior, then
+\[
+ \mathbb E\Psi_G(\nu^+,p_+)
+ =\mathbb E\int\Psi_G(\nu^+,p)\,\nu^+(\mathrm dp)=0.
+\]
+Section~\ref{sec:7} compares the new posterior and empirical law
+jointly with their tree predictions. The expected excess in the
+one-vertex bound is then at most the expectation of the centered
+test, up to errors that vanish after averaging. Summing the increments
+gives the upper bound. Section~\ref{sec:8} passes to zero rates.
+
+\smallskip\noindent\emph{When is the maximizer unique?}
+For strictly positive rates one maximizing law gives the largest
+first-order gain in divergence for every extra one-site observation.
+In the symmetric model with uniform prior and nonzero contrast,
+Theorem~\ref{thm:optimizers} shows that the maximizing law is unique
+exactly where the limiting divergence is differentiable in the
+density $t>0$. Hence ties can occur at only countably many
+densities. This concerns the law in the variational problem. In the
+graph itself, exact label symmetry can keep every one-vertex posterior
+uniform even when relative labels are recoverable.
+
+\smallskip\noindent\emph{Organization.}
+Section~\ref{sec:2} sets up the two entropy formulas.
+Sections~\ref{sec:3}--\ref{sec:6} give the lower bound,
+Sections~\ref{sec:7}--\ref{sec:8} finish the selection proof, and
+Sections~\ref{sec:9}--\ref{sec:10} study uniqueness, recovery and the
+two counterexamples.
+
+\clearpage
+\section{Setup and preliminaries}\label{sec:2}
+\subsection{The root experiment and the Bernoulli graph}\label{sec:setup}
+A \emph{trial} is a proposed distribution of posterior vectors.
+A \emph{fixed law} solves the distributional BP equation. We use
+the Bethe functional in two forms, the entropy in \eqref{eq:entropy}
+and the likelihood functional $J$ in \eqref{eq:7}. An individual
+\emph{probe} is a one-site observation channel. Its \emph{exposure}
+specifies the intensity of observations, and a dose scales that
+intensity. These noisy channels play the role of pinning in the
+independence argument. We order channels by Blackwell informativeness,
+also called the degradation order.
+
+In the root experiment of Section~\ref{sec:1}, let $N_j$ be the
+process in slot $j$. For clarity, the unnormalized weights and the
+update are
+\[
+ \begin{split}
+ L_a&=\pi_a\exp\!\left\{-t\sum_j\int v_j(a;p_{-j})\,
+                  \mathrm d\mu^{\otimes(k-1)}\right\}
+             \prod_j\prod_{p_{-j}\in N_j}v_j(a;p_{-j}),\\
+ B_{t,0}(\mu)&=\operatorname{Law}\left((L_a/\textstyle\sum_b L_b)_{a=1}^q\right).
+ \end{split}
+\]
+The exponential records the information in absent observations.
+The denominator is positive almost surely under the sampling law.
+
+The tower property gives every output mean $\pi$, even when some
+prior entries vanish.
+
+\begin{proof}[Proof of Corollary~\ref{thm:sbm}]
+Sum the counts in the two orientations of each pair. The split
+conditional on the sum is fair binomial, independently of the labels,
+so discarding the orientations costs no information. For a pair of
+mean $u=A_{\sigma_i\sigma_j}/n$, replace the Poisson count by
+its nonzero indicator. On a zero, switch to one with probability
+$1-(1-u)e^u$ to obtain a Bernoulli variable of mean $u$.
+Each operation costs $u-1+e^{-u}$ unit changes in expectation,
+for a total of $2(u-1+e^{-u})=O(n^{-2})$. Make these choices
+independently given the labels. Deleting the loops costs another
+$O(1)$ changes in expectation over the whole graph.
+
+Thus a list of expected length $O(1)$ converts the unordered
+counts, loops included, to $G$ or conversely. Encoding the length in unary and each location and
+sign in $O(\log n)$ bits bounds the entropy of the list by
+$O(\log n)$. The chain rule bounds the change in mutual information
+by this entropy. Divide by $n$ and apply Theorem~\ref{thm:1}.
+\end{proof}
+
+\smallskip
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbols & Meaning throughout the proof\\
+\midrule
+$n,q,k,\pi$ & Vertices, labels, ordered slots per observation, label prior\\
+$W,t,A$ & Poisson rate table, time, Bernoulli rate matrix ($A=2tW$ for symmetric pairs)\\
+$\Delta,\mathcal M,p,\mu$ & Label simplex, laws of mean $\pi$, posterior vector, trial law\\
+$v,x,D(\mu)$ & Probe, side exposure, sum of the $k$ slot measures\\
+$P(x),B_{t,x}(\mu)$ & Posterior laws at exposures $x$ and $x+tD(\mu)$\\
+$m,P,\mathrm{TC}$ & Interaction rate, tilted label law, total correlation in \eqref{eq:entropy}\\
+$f_n,F_0,g_v$ & Divergence per vertex, one-site divergence, probe derivative\\
+$H,J_{t,x},C$ & Interaction functional, trial value, largest fixed-point value\\
+$K,h,L$ & Extra probe measure, dose interval length, number of grid points\\
+$\hat\mu,\hat\mu^+,p_+$ & Old empirical law, enlarged empirical law, new vertex posterior\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Side observations and information}\label{sec:side}
+For the comparison proof first suppose $W$ takes values in $[a,b]$ with $0<a<1<b<\infty$.
+Section~\ref{sec:8} allows rate zero by approximation. Put $V=[a,b]^q$ and let $x$ be a finite nonnegative measure on $V$. At each vertex of label $c$ observe an independent Poisson process of intensity $v_c x(\mathrm dv)$. Each mark $v$ gives the vector of rate multipliers for one probe. The graph alone corresponds to $x=0$. We write $\|x\|=x(V)$.
+
+\subsubsection*{Information convention}
+Under the reference law $Q$, all rate multipliers are one and all observations independent. With $Y$ denoting all data, let
+\begin{equation}\label{eq:2}
+f_n(t,x) = \frac{1}{n}\operatorname{D}(\operatorname{Law}(Y)\| Q),\quad\Lambda(z) = z\log z - z + 1,
+\end{equation}
+where $\operatorname{D}$ is relative entropy with natural logarithms. Equivalently $nf_n$ is the expectation under the planted observation mixture of its log density relative to $Q$. The mutual information per vertex between $\sigma$ and $Y$ is
+\begin{equation}\label{eq:3}
+t\mathbb{E}\Lambda(W\left( c_1,\dots,c_k \right)) + \int_V\sum_{c = 1}^q\pi_c\Lambda(v_c)x\left( \mathrm{d}v \right) - f_n(t,x) + O\left( \frac{1}{n} \right),
+\end{equation}
+where the $c_j$ are iid with law $\pi$. This follows by averaging the conditional divergence to $Q$ and using its chain rule. The $O\left( \frac{1}{n} \right)$ accounts for repeated indices in the conditional term, uniformly for bounded $t$.
+
+Thus $f_n\to0$ is compatible with positive limiting mutual
+information per vertex. Theorem~\ref{thm:dilute} is one example.
+
+\subsection{The terminal experiment}\label{sec:s3}
+For a single label with prior $\pi$ and exposure $x$, denote the marginal divergence by $F_0(x)$ and the posterior law by $P(x) \in \mathcal{M}$. Under the reference point process define
+\begin{equation}\label{eq:4}
+R_c = \pi_c\exp( - \int_V(v_c - 1)x\left( \mathrm{d}v \right))\prod_{v\text{  observed}}v_c,\quad S = \sum_cR_c.
+\end{equation}
+Each mark appears with its multiplicity. Then $F_0(x) = \mathbb{E}_{\operatorname{ref}}S\log S$ and $P(x)$ is the distribution of $\frac{R}{S}$ weighted by $S$. In particular $\mathbb{E}_{\operatorname{ref}}S = 1$.
+To check continuity, test $P(x)$ against any continuous $G$ on
+$\Delta$. Its integral is $\mathbb E_{\rm ref} S G(R/S)$.
+For $l$ marks the reference integral has measure
+$e^{-\|x\|}x^{\otimes l}/l!$, and $\|x\|$ denotes total mass. On $\|x\|\le M$
+the compensators converge with $x$ and $0<S\le e^M b^l$.
+Both test integrands, $S G(R/S)$ and $S\log S$, are continuous
+at fixed $l$ and bounded in absolute value by $C(1+l)b^l$.
+Weak convergence of the finite products gives each term, and
+$\sum_l C(1+l)(bM)^l/l!<\infty$ controls the remainder uniformly.
+The same proof with a finite configuration space gives continuity
+of \eqref{eq:2} at fixed $n$.
+
+\subsubsection*{The derivative of a single probe}
+For a law $\mu$ of probability vectors put
+\begin{equation}\label{eq:5}
+g_v(\mu) = \int_{\Delta}\Lambda(v \cdot p)\mu(\mathrm{d}p),\quad\partial_vF_0(x) = g_v(P(x)).
+\end{equation}
+Here $\partial_v$ adds exposure in direction $\delta_v$. Conditional on the existing observations, the predicted multiplier is $v \cdot p$. An independent count of small base rate $h$ has probability $hv \cdot p + O(h^2)$ of one occurrence and probability $O(h^2)$ of at least two. Its conditional marginal divergence from $\operatorname{Pois}(h)$ is $h\Lambda(v \cdot p) + O(h^2)$ by this expansion and the uniform rate bounds. The chain rule proves \eqref{eq:5}.
+
+For a positive measure direction integrate \eqref{eq:5} over the new marks, or apply the same calculation to a marked arrival. Along a segment of positive measures the derivative is the integral against their signed difference. Indeed join two nearby measures via their common part and use the positive-direction formulas on both increments. For instance, on $x_\theta=(1-\theta)x_0+\theta x_1$, remove
+$h x_0$ and add $h x_1$ to pass from $\theta$ to $\theta+h$.
+Relative to the common measure $x_\theta-h x_0$, the two added
+lists have masses $h\|x_i\|$. The one-mark expansions have uniform
+$O(h^2)$ remainders for these fixed directions. After division by
+$h$ the difference tends to
+$\int g_v(P(x_\theta))\,(x_1-x_0)(\mathrm dv)$, since $g_v$
+is jointly continuous in $v$ and the law on the compact simplex.
+The same calculation from the left gives the interior derivative.
+
+The compensator in \eqref{eq:4} records the information in the absence
+of marks. Symmetry cancels it in some examples, but we need it for a
+general interaction.
+
+
+\subsection{Convexity along rays}\label{sec:rays}
+\noindent For any nonnegative finite measure $y$ on $V$, the map
+$r\mapsto F_0(x+ry)$ is convex on $[0,\infty)$. At fixed $n$,
+$f_n(t,x)$ is likewise convex in $t$ and along positive exposure rays.
+
+\begin{proof}
+Couple two times $r<r'$ by adding the independent observation
+increment conditional on the label. Its origin can be suppressed,
+since at any mark the relative intensities of the two sources are
+label independent. The later posterior therefore has conditional
+mean equal to the earlier one. Jensen's inequality for
+$p\mapsto\Lambda(v\cdot p)$ shows that every $g_v$ increases
+weakly. Integrating against $y$ shows by \eqref{eq:5} that the
+derivative is nondecreasing. For the graph take the finite hidden
+state to be the entire labeling. Increasing $t$ adds observations
+with multipliers $\sigma\mapsto W(\sigma_I)$ and nonnegative
+reference weights $n^{1-k}$, so the same proof applies.
+\end{proof}
+
+\subsection{The likelihood functional}\label{sec:variational}
+Extend $W$ multilinearly to probability vectors. Thus $W\left( p_1,\dots,p_k \right)$ is the conditional mean multiplier when the $k$ labels are independently distributed according to the $p_i$. Define
+\begin{equation}\label{eq:6}
+H(\mu) = \int\Lambda(W\left( p_1,\dots,p_k \right))\prod_{i = 1}^k\mu(\mathrm{d}p_i).
+\end{equation}
+For each position $j$, draw the other $k - 1$ vectors independently from $\mu$. Let $v$ have coordinates $v_c = W\left( p_1,\dots,p_{j - 1},e_c,p_{j + 1},\dots,p_k \right)$ with $e_c$ a vertex of $\Delta$. Sum the $k$ laws of $v$ to form a measure $D(\mu)$ of mass $k$. In particular the derivative of \eqref{eq:6} along a signed measure $\zeta$ is
+\[
+H'(\mu)\lbrack\zeta\rbrack = \int_Vg_v(\zeta)D(\mu)\left( \mathrm{d}v \right).
+\]
+
+\subsubsection*{The posterior update and its value}
+\begin{equation}\label{eq:7}
+B_{t,x}(\mu) = P\left( x + tD(\mu) \right),\quad J_{t,x}(\mu) = F_0\left( x + tD(\mu) \right) - (k - 1)tH(\mu).
+\end{equation}
+The one-label experiment includes all positions in which a root can appear. The second term in $J$ corrects for observations involving more than one vertex. Section~\ref{sec:7} derives its coefficient by adding one vertex while keeping the per-tuple rates on existing vertices fixed.
+
+\begin{samepage}
+\begin{theorem}[Selection with side observations]\label{thm:exposure}
+Fix $1<b<\infty$, $0\le W\le b$, and any finite nonnegative Borel
+measure $x$ on $[0,b]^q$. Observe \eqref{eq:1} together with the
+one-site processes of intensity $v_c x(\mathrm dv)$ at vertices of
+color $c$. Use $0\log0=0$ and give a posterior of zero total
+likelihood arbitrary value and zero weight in \eqref{eq:4}.
+For every $t\ge0$,
+\begin{equation}\label{eq:likelihood}
+\lim_{n\to\infty} f_n(t,x)= C(t,x)
+ :=\max_{\substack{\mu\in\mathcal M\\ B_{t,x}(\mu)=\mu}}J_{t,x}(\mu).
+\end{equation}
+The maximum is attained.
+\end{theorem}
+\end{samepage}
+
+Throughout Sections~\ref{sec:3}--\ref{sec:8} we keep $x$ fixed when
+we remove the auxiliary observations used to prove the bounds.
+
+\subsubsection*{From divergence to entropy at zero exposure}
+To check the conversion, let $v_j(c)$ denote the slot multiplier above. Expanding $m\,\mathrm{TC}(P)$ and averaging gives
+\[
+\mathbb E[m\,\mathrm{TC}(P)]
+=\mathbb E_{\pi^{\otimes k}}\Lambda(W)+(k-1)H(\mu)
+-\sum_j\mathbb E\sum_c \pi_c\Lambda(v_j(c)).
+\]
+Before averaging, a marginal log term uses $p_j(c)v_j(c)$.
+The $\log p_j(c)$ terms cancel between joint and marginal logs on their supports.
+Since $v_j$ depends only on the other reports, averaging over $p_j$ replaces
+$p_j(c)$ by $\pi_c$. The affine terms in $\Lambda$ now cancel.
+Applying the one-site version of \eqref{eq:3} to $tD(\mu)$ gives
+\[
+\mathbb E_{p\sim B_{t,0}(\mu)}\operatorname{Ent}(p)
+=\operatorname{Ent}(\pi)-t\sum_j\mathbb E\sum_c\pi_c\Lambda(v_j(c))
+                  +F_0(tD(\mu)).
+\]
+Subtracting the mark cost gives, for \emph{every} $\mu\in\mathcal M$,
+\begin{equation*}
+ \mathbb E_{p\sim B_{t,0}(\mu)}\operatorname{Ent}(p)
+ -t\mathbb E_{\mu^{\otimes k}}[m\,\mathrm{TC}(P)]
+ = a_t+J_{t,0}(\mu).
+\end{equation*}
+This is the formula used in Section~\ref{sec:1}. At a fixed point the
+left side is the expression in braces in \eqref{eq:entropy}. Appendix~\ref{app:extremes} uses the identity away from a fixed point.
+
+\subsubsection*{One immediate specialization}
+Take a uniform prior, $k = 2$, $x = 0$ and $W(i,j) = 1 + \lambda(q\mathbf{1}_{i = j} - 1)$. Then $t = \frac{d}{2}$ and the exposure in \eqref{eq:7} has mass $d$. Each probe is $v = (1 - \lambda)\mathbf{1} + q\lambda p$ for one draw $p \sim \mu$. Since $\mathbb{E}v_c = 1$ for every color, \eqref{eq:4} reduces to a product and a final weighting by its mean.
+
+We refer to the update equation in \eqref{eq:7} as a fixed-point equation. A critical point of the functional in a calculus of variations can have a different definition if its derivative has a kernel. The constraint here is exactly equality of the two probability laws.
+
+\subsection{Relation to earlier formulas}\label{sec:s5}
+\emph{The choice of a solution.}
+Dominguez and Mourrat~\cite[Theorem~1.1]{dm} assume pointwise
+convergence in their critical-point representation. At small times
+their Proposition~1.3 gives uniqueness. Theorem~\ref{thm:exposure}
+proves convergence and selects the value even when there are several
+solutions. Appendix~\ref{app:dm} supplies the change of normalization.
+
+For two communities with $A_{11}=A_{22}<A_{12}$ and equal priors,
+Abbe and Montanari~\cite[Corollary~6.13]{am} proved existence of the
+entropy limit. Dominguez and Mourrat~\cite[Theorem~1.2]{dm0} credit
+the equal-prior formula to Coja-Oghlan et al.~\cite{ckpz} and give
+the variational formula for general priors. For equal priors and
+$A_{11}=A_{22}$, the tree method of~\cite{acgp,yp} works for either
+sign of the contrast. See in particular \cite[Theorem~38(3)]{yp}.
+Gu and Polyanskiy~\cite[Theorem~3]{gp} give a Potts formula in regimes
+of boundary irrelevance. The question left by these results is how to
+evaluate the limit for a general fixed symmetric rate matrix at bounded
+mean degree, including assortative models outside uniqueness regimes.
+Corollary~\ref{thm:sbm} answers it for arbitrary iid priors.
+For growing degrees and connections to low-rank estimation
+see~\cite{dam,lm}.
+
+Decelle, Krzakala, Moore and Zdeborov\'a \cite{dkmz} propose choosing the lowest physical free energy among belief-propagation solutions. Our sign convention gives a maximum. A rigorous precedent in a dense Gaussian matrix model is Miolane's maximization over state-evolution fixed points \cite[Theorem~1, (11)--(12)]{miolane}. 
+
+In related random factor models, Coja-Oghlan and coauthors
+\cite{ckpz,coja} use an interpolation inequality. The full version
+of~\cite{coja} defines this hypothesis, POS, in Section~2.2
+and assumes it in Theorem~2.3. It concerns the
+interaction functional and differs from strict positivity of the
+rates. The inequality can fail for assortative community detection.
+In the ordered Poisson model we need convexity only along certain
+ordered changes of experiment. Section~\ref{sec:convex-check}
+recovers the unrestricted maximum when $H$ is convex on all of
+$\mathcal M$. For obstructions to concavity in related models
+see~\cite{kireeva}.
+
+Corollary~\ref{cor:threshold} uses the information criterion of
+Mossel, Sly and Sohn~\cite[Theorem~1.1]{mss} (Section~\ref{sec:threshold}).
+For two equal communities, weak recovery is impossible below
+$d\lambda^2=1$~\cite{mns15} and possible above it~\cite{mass,mns18}.
+For $q\ge3$ Coja-Oghlan and coauthors~\cite[Theorem~1.3]{ckpz}
+already characterize the disassortative threshold. Their within-class
+to between-class rate ratio $e^{-\beta}$ corresponds to
+$\lambda=(e^{-\beta}-1)/(q-1+e^{-\beta})$.
+Our criterion treats both signs of $\lambda$ and gives full-sequence
+tests and estimators above the onset.
+
+\section{Ordered changes of posterior law}\label{sec:3}
+For $\mu,\nu \in \mathcal{M}$ write $\mu \preccurlyeq \nu$ if they admit a coupling $(p,p')$ with
+\[
+\mathbb{E}\lbrack p' \mid p\rbrack = p.
+\]
+This is Blackwell's order on experiments at the given prior.
+On the simplex it is equivalent to comparison against all continuous
+convex functions by Jensen's inequality and \cite[Theorem~8]{blackwell}. Discarding data by a randomization independent of the hidden state gives this identity by conditioning. Conversely, first draw $p'$ and then a label with law $p'$. Sampling $p$ from the coupling conditional on $p'$ gives a coarsened report with posterior $p$. We use explicit couplings throughout. For related potential comparisons in coding theory see \cite{kymp} for binary memoryless symmetric channels and \cite{yedla} for scalar recursions.
+
+\par\smallskip\noindent\emph{Elementary properties.}
+The order is closed under weak limits. Pass to a convergent subsequence of couplings on the product of the two compact simplices, and test each coordinate of the martingale identity against bounded continuous functions of $p$. Composing couplings proves transitivity. Mixing ordered pairs gives an ordered pair of mixtures.
+
+The quadratic moment $A(\mu) = \int\left\| p \right\|_2^2\mu(\mathrm{d}p)$ is strictly increasing between distinct comparable laws. Indeed
+\begin{equation}\label{eq:8}
+A(\nu) - A(\mu) = \mathbb{E}\left\| {p' - p} \right\|_2^2.
+\end{equation}
+Hence $A$ is also a way of recognizing equality in an ordered pair.
+
+\begin{samepage}
+\begin{lemma}[Monotonicity of the posterior update]\label{thm:mono}
+If $\mu\preccurlyeq\nu$, $t\le t'$ and $x'-x$ is nonnegative, then
+$B_{t,x}(\mu)\preccurlyeq B_{t',x'}(\nu)$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Suppose $\mu \preccurlyeq \nu$. Couple the $k - 1$ input pairs for a slot independently. The two output marks $v,v'$ satisfy $\mathbb{E}\lbrack v' \mid v\rbrack = v$ by multilinearity. Choose the slot uniformly, which gives a coupling of the normalized measures $\frac{D(\mu)}{k},\frac{D(\nu)}{k}$ with this same identity. In the finer experiment, for each mark $v'$ draw a coarser mark using the reference conditional law of $v$ given $v'$. Discard $v'$.
+
+For a label $c$ the resulting intensity on any test set $E$ of marks equals
+\[
+kt\mathbb{E}\left\lbrack \mathbf{1}_{v \in E}v'_c \right\rbrack = kt\mathbb{E}\left\lbrack \mathbf{1}_{v \in E}v_c \right\rbrack.
+\]
+This is the intensity in the coarser experiment. To keep the
+base observations intact, first tag the points of $x+tD(\nu)$.
+At a point $v'$ use the probability
+$\mathrm dx/\mathrm d(x+tD(\nu))(v')$ for the base tag. The factor
+$v'_c$ cancels in this ratio. Retain the base points, coarsen only
+the others, then erase the tags. This implements the comparison
+without knowing $c$, even for diffuse or overlapping intensities.
+
+Finally, from exposure $x'+t'D(\nu)$ keep a point with probability
+$\mathrm d(x+tD(\nu))/\mathrm d(x'+t'D(\nu))$ at that point.
+The ratio belongs to $[0,1]$ and again the label multiplier cancels.
+Thinning gives the intermediate experiment at $t,x$ with input
+$\nu$. Composing these two randomizations proves the order.
+
+\end{proof}
+
+\subsection{A mixed difference of two experiments}\label{sec:s7}
+Take independent martingale couplings in two distinct slots of an interaction. Hold the other vectors fixed. Write $p,p'$ and $w,w'$ for coarse and fine vectors in the two slots. In this paragraph expectations are conditional on $p,w$. Put
+\[
+R = W(\dots,p',\dots,w',\dots),\quad r = \mathbb{E}R.
+\]
+Then $r$ equals the value at the two coarse vectors. The one-slot refinements are $R_1 = \mathbb{E}\lbrack R \mid p'\rbrack$ and $R_2 = \mathbb{E}\lbrack R \mid w'\rbrack$.
+
+\begin{samepage}
+\begin{lemma}[Mixed difference]\label{thm:2}
+The following alternating sum is nonnegative.
+\begin{equation}\label{eq:9}
+\mathbb{E}\left\lbrack \Lambda(R) - \Lambda(R_1) - \Lambda(R_2) + \Lambda(r) \right\rbrack \geq 0.
+\end{equation}
+This holds for distinct couplings in the two slots.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+If $r>0$, observing a mark tilts the two independent conditional laws of $p^\prime,w^\prime$ by $\frac{R}{r}$, with marginal densities $\frac{R_1}{r}$ and $\frac{R_2}{r}$. Thus \eqref{eq:9} equals
+\[
+\mathbb{E}\left\lbrack R\log\frac{Rr}{R_1R_2} \right\rbrack = r\,\operatorname{I}_{\text{ mark }}(p';w'),
+\]
+the mutual information between the refined vectors given a mark, multiplied by its rate. All affine terms in $\Lambda$ cancel. At zero rate define the term to be zero.
+\end{proof}
+
+\par\smallskip\noindent\emph{Two consequences.}
+For pairs $\mu \preccurlyeq \nu$ and $\mu' \preccurlyeq \nu'$ and any $\xi \in \mathcal{M}$, the second variation of the polynomial \eqref{eq:6} satisfies
+\begin{equation}\label{eq:10}
+H''(\xi)\lbrack\nu - \mu,\nu' - \mu'\rbrack \geq 0.
+\end{equation}
+It is a sum of \eqref{eq:9} over ordered pairs of distinct slots after averaging the remaining entries with law $\xi$. The same sign holds on reversing both differences. In particular $H$ is convex along the segment between any comparable laws.
+
+If $\mu_z$ is an increasing continuous chain of such laws and $z$ uniform on a finite interval, then
+\begin{equation}\label{eq:11}
+H\left( \mathbb{E}_z\mu_z \right) \leq \mathbb{E}_zH\left( \mu_z \right).
+\end{equation}
+For a finite ordered sequence its first several laws, mixed with any chosen weights, are below the next law. Apply segment convexity inductively, then pass to Riemann sums.
+
+Two posterior experiments with the same quadratic moment \eqref{eq:8} but different third moments are incomparable. Global convexity on all mean-preserving segments would be a stronger assertion.
+
+\section{A step toward the fixed laws}\label{sec:4}
+Keep $t,x$ fixed and abbreviate the maps in \eqref{eq:7} by $B,J$. Suppose $\mu$ is comparable to $\beta = B(\mu)$. The following estimate is the central deterministic step.
+\begin{samepage}
+\begin{lemma}[Ascent]\label{thm:3}
+For such a pair,
+\begin{equation}\label{eq:12}
+J(\beta) - J(\mu) \geq t\left( H(\beta) - H(\mu) - H'(\mu)\lbrack\beta - \mu\rbrack \right) \geq 0.
+\end{equation}
+Some fixed law has value at least $J(\mu)$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For $s \in \lbrack 0,1\rbrack$ consider the one-label experiment of exposure
+\[
+x_s = x + t\left\lbrack (1 - s)D(\mu) + sD(\beta) \right\rbrack,\quad p_s = P(x_s).
+\]
+The laws $p_s$ run from $\beta$ to $B(\beta)$, increasingly when $\mu\preccurlyeq\beta$ and decreasingly in the reverse case. Apply the marking construction of Section~\ref{sec:3} to just the portion of exposure which changes. The derivative of $F_0(x_s)$ equals
+\begin{equation}\label{eq:13}
+t\left( H'(\beta)\left\lbrack p_s \right\rbrack - H'(\mu)\left\lbrack p_s \right\rbrack \right).
+\end{equation}
+It is nondecreasing. Indeed subtract its value at an earlier parameter and integrate \eqref{eq:10} along the segment from $\mu$ to $\beta$ with second direction the matching change of $p_s$. Both directions have the same order.
+
+At the initial point $p_0=\beta$, the tangent bound and the identity
+$H'(\beta)[\beta]=kH(\beta)$ give
+\[
+\begin{aligned}
+J(\beta)-J(\mu)
+&\ge t\{kH(\beta)-H'(\mu)[\beta]\}
+      -(k-1)t\{H(\beta)-H(\mu)\}\\
+&=t\{H(\beta)-H(\mu)-H'(\mu)[\beta-\mu]\}.
+\end{aligned}
+\]
+The right side is nonnegative by convexity along this ordered segment.
+
+\emph{Finding a fixed law.}
+If $\mu \preccurlyeq B(\mu)$, the closed set of $\nu$ with $\nu \preccurlyeq B(\nu)$ and $J(\nu) \geq J(\mu)$ is nonempty, compact, and mapped into itself by monotonicity and \eqref{eq:12}. Maximize $A$ of \eqref{eq:8} there. A nonfixed maximizer would have strictly higher quadratic moment after one update, a contradiction. In the decreasing case maximize $- A$ with the reversed order. The same maximization works in any weakly closed subclass containing
+$\mu$ that $B$ maps into itself. For instance, for sign-symmetric laws
+the update must preserve sign symmetry. An asymmetric side channel can
+destroy that property.
+\end{proof}
+
+Starting from $\delta_{\pi}$ always gives an increasing pair by the mean restriction. Hence the fixed set is nonempty and closed, so the maximum defining $C$ is attained. All continuity statements used here follow from the compact simplex, the multilinear slot maps and the continuity following \eqref{eq:4}.
+
+\subsection{Two supporting values from the old law}\label{sec:s9}
+Let $\mu$ attain the maximum defining $C(t,x)$. Keep this particular law frozen. If $0 \leq s \leq t$ then $B_{t - s,x}(\mu) \preccurlyeq \mu$. For $s \geq 0$ and any probe $v$, we have $\mu \preccurlyeq B_{t,x + s\delta_v}(\mu)$. Lemma~\ref{thm:3} therefore applies in either of these new systems.
+
+\begin{samepage}
+\begin{corollary}[Supporting inequalities]\label{thm:4}
+If $\mu$ attains $C(t,x)$, then for $0\le s\le t$ in the first line and $s\ge0$, $v\in V$ in the second,
+\begin{equation}\label{eq:14}
+\begin{aligned}
+C(t - s,x) & \geq J_{t - s,x}(\mu) \geq C(t,x) - sH(\mu), \\
+C\left( t,x + s\delta_v \right) & \geq J_{t,x + s\delta_v}(\mu) \geq C(t,x) + sg_v(\mu).
+\end{aligned}
+\end{equation}
+\end{corollary}
+\end{samepage}
+\begin{proof}
+For the second inequalities use the lemma on convexity along rays in Section~\ref{sec:rays}. At the original parameters its posterior law in \eqref{eq:7} is exactly $\mu$. The derivative of $J$ for increasing $t$, holding the trial fixed, is therefore
+\[
+\int_Vg_v(\mu)D(\mu)\left( \mathrm{d}v \right) - (k - 1)H(\mu) = H(\mu).
+\]
+For the probe it is just $g_v(\mu)$.
+\end{proof}
+
+\begin{remark}[Slope at a regular time]
+For increasing time one also has $\mu\preccurlyeq B_{t+s,x}(\mu)$.
+The same proof gives $C(t+s,x)\ge C(t,x)+sH(\mu)$.
+Together the two time inequalities show that at any differentiability
+point $t>0$ all maximizing laws have the same $H(\mu)=\partial_t C(t,x)$.
+Once \eqref{eq:likelihood} is proved, it follows at such a point that $\partial_t f_n(t,x)$ tends to this value, by squeezing
+the derivatives of the convex functions $f_n$ between their two secant
+slopes and taking limits. This identifies a scalar even if
+the maximizing law is unknown.
+\end{remark}
+
+\begin{samepage}
+\begin{lemma}[Upper semicontinuity]\label{thm:usc}
+For fixed positive $W$ and $V=[a,b]^q$, $C(t,x)$ is upper
+semicontinuous in time and weak convergence of exposures of bounded mass.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Take $(t_j,x_j)\to(t,x)$ along the upper limit of the values.
+Choose a maximizing law $\mu_j$ for each pair and pass to a subsequence
+converging to $\mu$ in the compact set $\mathcal M$. The slot maps
+are continuous on a compact domain, so $D(\mu_j)\to D(\mu)$ weakly.
+By the continuity following \eqref{eq:4},
+\[
+ \mu=\lim_j B_{t_j,x_j}(\mu_j)=B_{t,x}(\mu),\qquad
+ \lim_j C(t_j,x_j)=J_{t,x}(\mu)\le C(t,x).
+\]
+\end{proof}
+
+\par\smallskip\noindent\emph{Why separate directions suffice.}
+At a maximum of $C - f$ for a differentiable test function $f$,
+\eqref{eq:14} compares the backward time derivative and all forward
+probe derivatives without differentiating a maximizing law.
+
+We shall use this together with a simple replacement bound. For any probability laws $\mu,\nu$ on $\Delta$, even with different means, if $g_v(\mu) \leq g_v(\nu) + \varepsilon$ for all $v \in V$, then
+\begin{equation}\label{eq:15}
+H(\mu) \leq H(\nu) + k\varepsilon.
+\end{equation}
+Replace the slots one at a time, each with the other vectors held fixed, and integrate. In that slot the rate is a linear form with coefficient vector in $V$. The laws in \eqref{eq:15} may be incomparable. This observation lets us use \eqref{eq:14} against an empirical law which need not belong to the same ordered family.
+
+In short, at the same fixed law we can decrease the graph intensity or increase a probe intensity. The first operation bounds the time slope and the second controls the change of a single input in \eqref{eq:15}.
+
+\section{A local estimate for the finite system}\label{sec:5}
+
+We need a differential inequality for the graph, at a point which
+will depend on its size. Two obstacles are dependence between labels
+on a random tuple and fluctuations of the empirical distribution of
+the one-vertex posteriors. We control both by adding a small random
+dose of one-site observations. The first ingredient is a noisy form
+of the pinning argument of~\cite{mont,ckpz}.
+
+Enlarge $b$ to at least $2$. Given $\varepsilon>0$, take a finite
+set $D_*\subset V$ such that each $v\in V$ has a representative
+$w\in D_*$ with $\sup_\nu|g_v(\nu)-g_w(\nu)|\le\varepsilon$.
+This holds for a sufficiently fine net in the sup norm, since
+$|(v-w)\cdot p|\le\|v-w\|_\infty$ and $\Lambda$ is Lipschitz on
+$[a,b]$. Define the extra exposure and its grid by
+\[
+ K=\sum_{c=1}^q\delta_{u_c}+\sum_{v\in D_*}\delta_v,\qquad
+ u_c(c')=1+\mathbf1_{\{c=c'\}},\qquad z_j=jh/L\quad(0\le j<L).
+\]
+Here $L$ counts doses and $n$ counts vertices. Write $\mathbb E_j$
+for the uniform grid average. In particular
+\[
+ \bar f_{n,L}(t,x)=\mathbb E_j f_n(t,x+z_jK),\qquad
+ 0\le\bar f_{n,L}(t,x)-f_n(t,x)\le h(q+|D_*|)B_*,
+ \quad B_*=\max_{[0,b]}\Lambda .
+\]
+Indeed, the divergence increases by at most $B_*$ per unit of
+additional exposure, by the derivative formula below.
+
+At dose $z$, let $\langle\cdot\rangle$ denote posterior expectation
+given all data $Y_z$. Write $p_i$ for the posterior vector at site
+$i$ and put
+\[
+ \hat\mu=\frac1n\sum_i\delta_{p_i},\qquad
+ \mu_z=\mathbb E\hat\mu,\qquad \nu_{\rm av}=\mathbb E_j\mu_{z_j}.
+\]
+The last two laws have mean $\pi$. Given the data, the true labeling
+and a posterior sample have the same law (the Nishimori identity).
+Thus \eqref{eq:5} applied to the configuration space gives, for an
+independent uniform ordered tuple $I$ sampled with replacement,
+\begin{equation}\label{eq:16}
+ \partial_t f_n(t,x+zK)=\mathbb E\Lambda(\langle W(\sigma_I)\rangle),
+ \qquad \partial_v f_n(t,x+zK)=g_v(\mu_z).
+\end{equation}
+Here $\partial_v$ adds exposure in direction $\delta_v$.
+
+\begin{samepage}
+\begin{lemma}[Uniform estimate after averaging]\label{thm:5}
+Fix $0<a<1$, $2\le b<\infty$, $a\le W\le b$, and bounds
+$T,M\ge0$. For every $\varepsilon>0$, every finite net $D_*$
+as above and every $h>0$, there exist integers $m\ge1$ and
+$n_0\ge1$ with the following property. For every $n\ge n_0$ set
+$L=mn$. Simultaneously for $t\in[0,T]$, all nonnegative Borel
+measures $x$ on $V$ of mass at most $M$, and every $v\in V$,
+\begin{equation}\label{eq:17}
+ \partial_t\bar f_{n,L}(t,x)\ge H(\nu_{\rm av})-(3k+1)\varepsilon,
+ \qquad
+ \partial_v\bar f_{n,L}(t,x)=g_v(\nu_{\rm av}).
+\end{equation}
+At $t=0$ the time derivative is taken from the right.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+\emph{Step 1. Conditional independence on a random tuple.}
+For this step alone, $L\ge n$ is arbitrary and the coordinate
+probes $u_c$ suffice. Couple successive doses by independent
+increments conditional on the true labels, retaining the sources
+of the marks. Conditional on the pooled observations, these tags
+are drawn with probabilities independent of the labels. Hence
+retaining them leaves the posterior unchanged.
+
+Fix any deterministic function $G$ of the labels with $|G|\le1$.
+Let $M_j=\mathbb E[G\mid Y_{z_j}]$, including the endpoint $z_L=h$.
+This is a martingale, so
+$\mathbb E M_{j+1}^2-\mathbb E M_j^2=\mathbb E(M_{j+1}-M_j)^2$.
+A lower bound results by first revealing only the new coordinate
+probes, since the remaining refinement adds a nonnegative variance.
+
+Put $\Delta_1=h/L$. The sum of the coordinate rates is $q+1$ at
+each vertex, whatever its label. Thus, conditional on $Y_{z_j}$,
+the event of exactly one new coordinate mark, at $(i,c)$, has
+probability $\Delta_1 e^{-\Delta_1 n(q+1)}(1+p_i(c))$. Its
+likelihood multiplies the old posterior by
+$(1+\mathbf1_{\{\sigma_i=c\}})/(1+p_i(c))$. The change of mean is
+therefore $\operatorname{Cov}(G,\mathbf1_{\{\sigma_i=c\}}\mid
+Y_{z_j})/(1+p_i(c))$. For each fixed $c$, summing over these
+disjoint events gives
+\[
+ \mathbb E M_{j+1}^2-\mathbb E M_j^2
+ \ge \tfrac12\Delta_1 e^{-h(q+1)}
+   \sum_i\mathbb E\operatorname{Cov}(G,\mathbf1_{\{\sigma_i=c\}}\mid Y_{z_j})^2 .
+\]
+The left side sums to at most one. For an independent uniform index
+$i$, using $L\Delta_1=h$ we obtain
+\[
+ \sup_{|G|\le1}\mathbb E_{j,i}\mathbb E
+ \operatorname{Cov}(G,\mathbf1_{\{\sigma_i=c\}}\mid Y_{z_j})^2
+ \le \eta_n^2,\qquad \eta_n^2=\frac{2e^{h(q+1)}}{hn}.
+\]
+The supremum is outside both averages. The bound is uniform over
+the base experiment, the grid length $L\ge n$ and all fixed tests.
+It permits a test chosen from independent indices, by conditioning
+on those indices first. It does not permit choosing $G$ after seeing
+the data, the dose, or the index being averaged.
+
+For a list $w$ of $d$ independent uniform indices and $y\in[q]^d$,
+we consequently have
+\begin{equation}\label{eq:18}
+ \mathbb E_{j,w}\mathbb E\left|
+ \langle G\mathbf1_{\{\sigma_w=y\}}\rangle
+  -\langle G\rangle\prod_{\ell=1}^dp_{w_\ell}(y_\ell)
+ \right|\le d\eta_n .
+\end{equation}
+Indeed, telescope by extracting the indicators in order. At step
+$\ell$ the test is $G$ times the indicators for the remaining
+indices. Hold those indices fixed, discard the already extracted
+factors using $p_i(c)\le1$, and average the absolute covariance
+over $w_\ell$, the grid and the data. Cauchy--Schwarz bounds it
+by $\eta_n$. No distinctness condition is imposed on the indices.
+
+For $G=1$ expand $W$ into its $q^k$ cells and apply
+\eqref{eq:18}. Sampling the $p_{I_j}$ independently from $\hat\mu$
+conditional on the data then gives
+\[
+ \left|\partial_t\bar f_{n,L}(t,x)-\mathbb E_j\mathbb E H(\hat\mu)\right|
+ \le b\,\operatorname{Lip}_{[a,b]}(\Lambda)\,q^k k\eta_n .
+\]
+It remains to pass from the random law $\hat\mu$ to $\nu_{\rm av}$
+inside the nonlinear functional $H$.
+
+\smallskip\noindent\emph{Step 2. A variance estimate uniform over the base measure.}
+Let $Z$ be the log marginal likelihood divided by $n$ under the planted law. Take $M'=M+2h(q+|D_*|)$
+to cover the extra doses in Step 3. Uniformly for $t\le T$ and total
+probe mass at most $M'$,
+\begin{equation}\label{eq:19}
+\operatorname{Var}(Z) \leq \frac{C_{\rm v}^2}{n},\quad\mathbb{E}\left| {Z - \mathbb{E}Z} \right| \leq \frac{C_{\rm v}}{\sqrt{n}}.
+\end{equation}
+Only the second bound will enter the comparison. Regard the whole graph as a Poisson list of marks on the space of likelihood vectors indexed by label configurations. Its reference intensity $R$ has mass at most $n(T + M')$. At true labeling $\tau$ the intensity is $v(\tau)R\left( \mathrm{d}v \right)$. Adding any mark changes $nZ$ by at most $L_{\circ} = \left| {\log a} \right| + \left| {\log b} \right|$.
+
+\par\smallskip\noindent\emph{First freeze the labels.}
+Write the conditional process as the superposition of $r$ independent pieces, each of mass $\frac{\lambda}{r} \leq 1$. For a piece, the conditional variance given the other pieces is bounded by the mean square difference from using the empty list there. By the Poisson second moment this is at most
+\[
+L_{\circ}^2\left( \frac{\lambda}{r} + \left( \frac{\lambda}{r} \right)^2 \right).
+\]
+Summing these bounds by the Efron--Stein inequality gives total
+conditional variance at most $2L_{\circ}^2bn(T+M')$. Here we use
+the conditional variance form, which bounds the variance by the sum
+of expected variances obtained by varying one independent input at a time.
+
+\par\smallskip\noindent\emph{Then change one true label.}
+For labelings $\tau,\tau'$ differing at one site, keep the common minimum of the two intensities and independently add the two residuals. The change in conditional mean is bounded by
+\[
+L_{\circ}\int\left| {v(\tau) - v(\tau')} \right|R\left( \mathrm{d}v \right) \leq L_{\circ}b(kT + M').
+\]
+Only incident tuples and that site's probes contribute. Applying Efron--Stein to the conditional mean
+as a function of the $n$ independent labels and using total variance
+therefore proves \eqref{eq:19} with
+\[
+ C_{\rm v}^2=L_\circ^2\{2b(T+M')+b^2(kT+M')^2\}.
+\]
+These estimates use the mass alone and apply to diffuse exposures.
+To check square integrability, let $N_R$ count all observed
+marks. The absolute value of every conditional log likelihood is
+bounded by $b\|R\|+L_\circ N_R$, so the same bound holds for
+$|nZ|$ after mixing. Given the
+labels, $N_R$ is Poisson of mean at most $b\|R\|$.
+
+\smallskip\noindent\emph{Step 3. From log likelihoods to individual probe gains.}
+At the current dose $z$, let $A_z = g_v\left( \hat{\mu} \right)$, $a_z = \mathbb{E}A_z$ for one $v \in D_{\ast}$. Add exposure $\Delta_2 = \frac{h}{m}$ of this probe alone at each site. Write $Z'$ for the resulting normalized log marginal likelihood. Conditional on the existing data $Y_z$, the chain rule and the tangent bound along this ray give
+\begin{equation}\label{eq:20}
+\Delta_2 A_z \leq \mathbb{E}\lbrack Z' - Z \mid Y_z\rbrack.
+\end{equation}
+Indeed, the conditional mean of the increment is the divergence of the new observation mixture per site. The derivative in the \emph{additional} dose at zero is $A_z$.
+
+A full dose $\Delta_2 K$ includes $\Delta_2 \delta_v$, so its posterior refines the one at the end of the single-probe experiment. Convexity on the probe ray and this refinement give
+\[
+ \Delta_2 a_z\le\mathbb E(Z'-Z)\le \Delta_2  a_{z+\Delta_2}.
+\]
+After subtracting $\Delta_2 a_z$ in \eqref{eq:20}, bound its right side by $\Delta_2 (a_{z+\Delta_2}-a_z)$ plus the conditional mean of
+$|Z'-\mathbb EZ'|+|Z-\mathbb EZ|$. Take positive parts and expectations. The mean absolute deviation of a centered variable is twice the mean of its positive part. Applying \eqref{eq:19} up to dose $2h$ gives
+\begin{equation}\label{eq:21}
+\mathbb{E}|{A_z - a_z}| \leq \frac{4C_{\rm v}}{\Delta_2 \sqrt{n}} + 2(a_{z + \Delta_2} - a_z).
+\end{equation}
+On the grid $L=mn$ the shift $\Delta_2$ is exactly $n$ steps.
+Continue the same progression beyond $h$. In summing
+$a_{z+\Delta_2}-a_z$, only the last $n$ and the first $n$ terms
+remain. Since $0\le a_z\le B_*$,
+\[
+ \mathbb E_j\mathbb E|A_{z_j}-a_{z_j}|
+ \le\frac{4C_{\rm v}m}{h\sqrt n}+\frac{2B_*}m .
+\]
+
+Choose $m$ so $2B_*|D_*|/m\le\varepsilon/2$. Next choose $n_0$
+so $4C_{\rm v}|D_*|m/(h\sqrt{n_0})\le\varepsilon/2$ and the last bound
+in Step~1 is at most $\varepsilon$. Then
+\[
+ \sum_{v\in D_*}\mathbb E_j\mathbb E
+ |g_v(\hat\mu)-g_v(\mu_{z_j})|\le\varepsilon
+\]
+for every admissible $t,x$ and every $n\ge n_0$.
+
+\smallskip\noindent\emph{Step 4. Replacing the empirical law.}
+At dose $z=z_j$, replace the slots of $H(\hat\mu)$ by
+$\mu_z$ one at a time. Whatever the laws in the other slots, the
+change in one slot is bounded by
+\[
+ \sup_{v\in V}|g_v(\hat\mu)-g_v(\mu_z)|
+ \le 2\varepsilon+\sum_{v\in D_*}|g_v(\hat\mu)-g_v(\mu_z)|.
+\]
+This pointwise bound allows the maximizing direction to depend on
+the data. The sum costs at most $\varepsilon$ on average by Step 3. Thus
+\[
+\mathbb{E}_jH\left( \mu_z \right) \leq \mathbb{E}_j\mathbb{E}H\left( \hat{\mu} \right) + 3k\varepsilon.
+\]
+Couple two doses by extra observations at the larger one and
+inspect the same independent uniform site in both experiments.
+Conditional expectation of its later posterior gives its earlier
+one, so the $\mu_z$ form an ordered chain. The finite form of
+\eqref{eq:11} gives $H(\nu_{\rm av})\le\mathbb E_jH(\mu_z)$.
+Together with Step~1 this proves the time estimate. Averaging the
+second identity in \eqref{eq:16} proves the probe formula.
+
+\end{proof}
+
+\section{Lower bound on the marginal divergence}\label{sec:6}
+\begin{samepage}
+\begin{proposition}[Lower bound]\label{thm:lower}
+Fix $T\ge0$, $0<a<1<b$, $a\le W\le b$ and a finite
+nonnegative measure $x_0$ on $[a,b]^q$. Then
+$\liminf_{n\to\infty}f_n(T,x_0)\ge C(T,x_0)$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Suppose the proposed value exceeds the finite-graph divergence.
+We will look for the largest excess, allowing the graph time to
+decrease and the one-site observations to increase. A small linear
+penalty keeps this comparison inside a bounded box.
+
+Fix $T,x_0$ and choose $\varepsilon>0$, its net $D_*$ and then
+$h>0$. Put $\xi_0=(6k+2)\varepsilon$ and choose
+$R_0>kTB_*/\varepsilon$. Apply Lemma~\ref{thm:5} with
+$M=\|x_0\|+R_0|D_*|$ to fix $m$ and $n_0$. For each $n\ge n_0$
+take $L=mn$ and maximize
+\begin{equation}\label{eq:22}
+C(t,x) - \bar f_{n,L}(t,x) - \varepsilon\sum_{v \in D_{\ast}}y_v - \xi_0 t
+\end{equation}
+over $0 \leq t \leq T$ and $x = x_0 + \sum_{v \in D_{\ast}}y_v\delta_v$ with $y_v \in [0,R_0]$. Lemma~\ref{thm:usc} and continuity of the finite experiment ensure that the maximum is attained.
+
+\smallskip\noindent\emph{The boundary of the box.}
+The averaged divergence dominates $F_0(x)$ by keeping just the base one-site observations. Since the interaction exposure in the terminal experiment has mass $kt$ and the correction is nonpositive, $C(t,x) \leq F_0(x) + ktB_{\ast}$. Thus a positive maximum would have $t > 0$ and $\sum_vy_v < R_0$. In particular every probe coordinate can increase.
+
+Although the maximizing $(t,x)$ can move with $n$, its exposure
+has mass at most $M$. The net, $m$ and $n_0$ have already been
+chosen for the whole box. Thus \eqref{eq:17} holds at this point
+with no interchange of an expectation and a supremum.
+
+\par\smallskip\noindent\emph{The two directional tests.}
+At a positive maximum, distinguish the fixed law $\mu$ attaining $C(t,x)$ from the grid-averaged posterior law $\nu_{\rm av}$ of Lemma~\ref{thm:5}. Apply \eqref{eq:14} backward in time and forward at each of the selected probes. For a small step $s>0$ the two comparisons at the maximum read
+\[
+\begin{aligned}
+ \bar f_{n,L}(t,x)-\bar f_{n,L}(t-s,x)+s\xi_0
+ &\le C(t,x)-C(t-s,x)\le sH(\mu),\\
+ sg_v(\mu)&\le C(t,x+s\delta_v)-C(t,x)\\
+ &\le \bar f_{n,L}(t,x+s\delta_v)-\bar f_{n,L}(t,x)+s\varepsilon.
+\end{aligned}
+\]
+Dividing by $s$ and taking the limit differentiates only the
+finite experiment. We obtain
+\begin{equation}\label{eq:23}
+\partial_t\bar f_{n,L} + \xi_0 \leq H(\mu),\quad g_v(\mu) \leq g_v\left( \nu_{\rm av} \right) + \varepsilon\quad\left( v \in D_{\ast} \right).
+\end{equation}
+The net costs $\varepsilon$ on each of the two laws, so
+$g_v(\mu)-g_v(\nu_{\rm av})\le3\varepsilon$ throughout $V$.
+Replacing the $k$ slots successively gives $H(\mu) \leq H\left( \nu_{\rm av} \right) + 3k\varepsilon$ by \eqref{eq:15}. Combining with \eqref{eq:17} forces $\xi_0 \leq (6k + 1)\varepsilon$, a contradiction.
+
+Evaluate \eqref{eq:22} at $T,x_0$. For fixed $\varepsilon,h$ and all sufficiently large $n$,
+\[
+C(T,x_0) \leq f_n(T,x_0) + h\left( q + |D_{\ast}| \right)B_{\ast} + (6k + 2)\varepsilon T.
+\]
+First let $n\to\infty$ with $m$ fixed, then $h\downarrow0$ at the
+chosen net, and finally $\varepsilon\downarrow0$. This proves the
+lower bound.
+
+The fixed law in this argument is allowed to jump when the maximizing parameters change. Only the supporting evaluations at the current maximizer were differentiated.
+\end{proof}
+
+\section{Upper bound by inserting one vertex}\label{sec:7}
+We use the size increment of the Aizenman--Sims--Starr method \cite{ass,coja}. The additional issue is how to evaluate the new experiment when its input law is random and might violate the fixed-point equation.
+The proof has two parts. We first replace the old vertices in the
+new observations by their marginal predictions. The error is measured
+before normalizing any posterior. We then compare the fresh posterior
+with an old one by a centered test. This will rule out excess value
+without having to prove that the empirical law converges.
+
+Fix $T\ge0$, $0<a<1$, $2\le b<\infty$, $a\le W\le b$, and a finite
+nonnegative measure $x$ on $[a,b]^q$. In this section reset
+$K=\sum_{c=1}^q\delta_{u_c}$, using only the coordinate probes. Write
+\[
+ x_z=x+zK,\quad \mathcal L_n(z)=nf_n(T,x_z),\quad
+ z_j=jh/L\quad(0\le j<L),\qquad 0<h\le1 .
+\]
+Our final graph will have $N$ vertices. We keep $L\ge N$ fixed
+while $n$ runs through the smaller sizes. This is possible because
+we only use Step~1 of Lemma~\ref{thm:5}, never the longer shift
+by $h/m$ in Step~3.
+
+Start with $n$ old vertices and add vertex $n + 1$. Take the old graph at time
+\begin{equation}\label{eq:24}
+s = T\left( \frac{n}{n + 1} \right)^{k - 1},\quad r=(n+1)T-ns-ks.
+\end{equation}
+All old tuple intensities now agree exactly with those in the
+enlarged graph. A uniform new tuple contains the fresh vertex at
+least twice with probability at most $\binom{k}{2}/(n+1)^2$.
+The total mass of such tuples is $r$. For the mass of all tuples
+meeting the fresh vertex use a union bound over the $k$ slots.
+Thus for every $n\ge1$,
+\[
+ 0\le r\le\binom{k}{2}\frac T{n+1},\qquad
+ ks+r=(n+1)T-ns\le kT .
+\] Denote the old posterior by $P$, its mean operation by $\langle \cdot \rangle$ and its empirical marginal law by $\hat{\mu}$. The fresh label has prior $\pi$. Conditional on the old data, use a common Poisson reference of intensity $R$ for the following two lists of multipliers.
+
+\subsubsection*{Actual and predicted experiments}
+\textbf{One-site probes.} Give the fresh site its exposure $x_z$ with identical multipliers on both lists.
+
+\textbf{One fresh slot.} For each position $l$, tuples with just this slot fresh have total reference rate $s$. Their remaining indices $w$ are independent uniform old indices. At fresh color $c$ the actual multiplier $g_{lw,c}(\sigma)$ uses $W$ at $e_c$ and the old labels. The prediction $m_{lw,c}$ uses $e_c$ and the corresponding marginals $p_i$, multiplied independently.
+
+\textbf{Repeated fresh site.} Tuples containing the fresh vertex more than once have total reference rate $r$. Keep their true multipliers in the actual list and use one in the predicted list.
+
+After ignoring marks with multiplier one, the predicted list at a fresh color uses exactly $x_z + sD(\hat{\mu})$. Indeed the old indices sample the empirical law with replacement.
+In the predicted experiment, any two indices producing the same
+multiplier vector can be merged. Conditional on such a mark the
+index distribution is independent of the fresh color. The merged
+list therefore gives both the same posterior and the same marginal
+divergence, conditional on \emph{each} realization of the old data.
+
+\subsection{The exact second moment of the coupling}\label{sec:s16}
+Identify a mark with its vector $v$ on the disjoint union of actual states $(c,\sigma)$ and predicted states $c^{\ast}$. For each index $u$ put
+\[
+V_u = \exp(\int(1 - v_u)\mathrm{d}R)\prod_{v\text{  observed}}v_u.
+\]
+In the product $V_uV_{u'}$ the point factors give the exponential of $\int(v_uv_{u'}-1)\,\mathrm dR$. The two compensators add $\int(2-v_u-v_{u'})\,\mathrm dR$ to its exponent. Thus $\mathbb E_R V_u=1$ and
+\begin{equation}\label{eq:25}
+\mathbb{E}_RV_uV_{u'} = \exp\Gamma(u,u'),\quad\Gamma(u,u') = \int(v_u - 1)(v_{u'} - 1)\mathrm{d}R.
+\end{equation}
+For $0\le z\le1$ and $n\ge1$ this gives
+\[
+ \|R\|=\|x\|+qz+ks+r\le M:=\|x\|+q+kT,\qquad
+ |\Gamma(u,u')|\le b^2M .
+\]
+
+\subsubsection*{Joint prediction errors}
+Put $d_{lw,c} = g_{lw,c} - m_{lw,c}$. To measure how often two predictions err together, use independent endpoint lists and put
+\[
+\chi(P) = \sum_{l,c}\mathbb{E}_{w,w'}\left| {\langle d_{lw,c}d_{lw',c}\rangle} \right|.
+\]
+For each $L\ge n$ the expectation over the old experiment and
+the grid satisfies
+\[
+ \mathbb E_j\mathbb E\chi(P)
+ \le 2kq\, b^2 q^{k-1}(k-1)\eta_n .
+\]
+Indeed the error $d_{lw,c}$ depends on the data, whereas the test
+$G$ in \eqref{eq:18} must be fixed in advance. Separate the two terms
+\[
+ \langle d_{lw,c}d_{lw',c}\rangle
+  =\langle g_{lw,c}d_{lw',c}\rangle
+       -m_{lw,c}\langle d_{lw',c}\rangle .
+\]
+At fixed $w$, use $G=g_{lw,c}/b$ and expand $g_{lw',c}$ over its
+$q^{k-1}$ cells. Its product prediction $m_{lw',c}$ uses the
+same coefficients. Hence \eqref{eq:18} bounds the mean absolute
+value of the first term by $b^2q^{k-1}(k-1)\eta_n$. For the second,
+bound $|m_{lw,c}|$ by $b$ and use $G=1$. Sum over $kq$ choices
+of slot and color. The two lists may overlap.
+
+\begin{samepage}
+\begin{lemma}[One actual state against one prediction]\label{thm:coupling}
+Use the two lists above with $n\ge1$, $0\le z\le1$, rates in
+$[a,b]$ and $s,r$ as in \eqref{eq:24}. Their common reference has
+mass at most $M=\|x\|+q+kT$. Conditional on the old data, for any
+fixed actual or predicted index $u$ and fresh color $c$,
+\begin{equation}\label{eq:26}
+\langle\left| {\Gamma(u,(c,\sigma)) - \Gamma(u,c^{\ast})} \right|\rangle \leq kTb\sqrt{\chi(P)} + b^2r.
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For every fixed index $u$ and color $c$ the side terms cancel, the repeated terms cost at most $b^2r$, and in each slot
+\[
+\langle\left( \mathbb{E}_w(v_u(l,w) - 1)d_{lw,c} \right)^2\rangle \leq b^2\chi(P).
+\]
+Indeed, expanding the square introduces independent $w,w'$.
+The coefficients $(v_u(l,w)-1)(v_u(l,w')-1)$ are fixed under the
+posterior average and bounded in absolute value by $b^2$. The
+remaining average is precisely $\langle d_{lw,c}d_{lw',c}\rangle$.
+Taking square roots and using Cauchy--Schwarz
+bounds the mean absolute error from one slot by $sb\sqrt{\chi(P)}$.
+The triangle inequality over the slots and $s\le T$ give the claim.
+\end{proof}
+In particular $u$ may come from a second independent posterior draw.
+
+\subsection{Comparing the costs before normalizing}\label{sec:s17}
+\begin{samepage}
+\begin{lemma}[Unnormalized posterior masses]\label{thm:masses}
+For $n\ge1$, $0\le z\le1$, multipliers in $[a,b]$ and
+$s,r$ as in \eqref{eq:24}, take $M=\|x\|+q+kT$. Conditional on
+the old data, for each color $c$ and every function $F$ of the
+old labels with $|F|\le1$ fixed before the new marks are sampled,
+\begin{equation}\label{eq:27}
+\begin{gathered}
+\mathbb{E}_R\left\lbrack \langle F(\sigma)\left( V_{c,\sigma} - V_{c^{\ast}} \right)\rangle^2 \right\rbrack \leq \omega(P), \\
+\omega(P) \coloneqq  2\exp(b^2M)\left( kTb\sqrt{\chi(P)} + b^2r \right).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Expand the square using independent posterior draws $\sigma,\tau$.
+For fixed $\tau$ put $u_1=(c,\tau)$ and $u_0=c^\ast$. By
+\eqref{eq:25} the integrand after averaging the new list is
+\[
+ F(\tau)F(\sigma)\sum_{j=0}^1(-1)^{1-j}
+ \left(e^{\Gamma(u_j,(c,\sigma))}-e^{\Gamma(u_j,c^\ast)}\right).
+\]
+On $[-b^2M,b^2M]$ the exponential is $e^{b^2M}$-Lipschitz. Bound
+$|F(\tau)F(\sigma)|$ by one, apply Lemma~\ref{thm:coupling} to
+the $\sigma$ average for \emph{each fixed} $u_j$, then integrate
+over $\tau$. The two choices of $j$ give the factor two.
+\end{proof}
+Consequently, uniformly in $L\ge n$,
+\[
+ \begin{split}
+ \mathbb E_j\mathbb E\sqrt{\omega(P)}
+ &\le \sqrt2 e^{b^2M/2}
+ \left(\sqrt{kTb}\,(\mathbb E_j\mathbb E\chi(P))^{1/4}+b\sqrt r\right)\\
+ &=O(\eta_n^{1/4}+n^{-1/2}).
+ \end{split}
+\]
+The fourth root comes from two square roots, first in the exponent
+comparison and then in passing from a second moment to a first.
+
+\subsubsection*{Mixture likelihoods}
+Write
+\[
+S = \sum_c\pi_c\langle V_{c,\sigma}\rangle,\quad S' = \sum_c\pi_cV_{c^{\ast}}.
+\]
+Both have reference mean one and second moment at most $\exp(b^2M)$. By \eqref{eq:27} with $F = 1$ and convexity of the square, $\mathbb{E}_R(S - S')^2 \leq \omega(P)$. For $u,v \geq 0$ and $\delta_0 > 0$, the tangent inequality for $v\log v$ at $u + \delta_0$ gives
+\[
+u\log u - v\log v \leq \delta_0 + \left( 1 + \left| {\log\delta_0} \right| + \delta_0 + u \right)|{u - v}|.
+\]
+Apply this to $S,S'$ and use Cauchy--Schwarz. The contribution of the insertion to total divergence conditional on the old data is bounded by
+\begin{equation}\label{eq:28}
+\mathbb{E}_RS\log S \leq F_0\left( x_z + sD(\hat{\mu}) \right) + \delta_0 + C_{\delta_0}\sqrt{\omega(P)}.
+\end{equation}
+Here $C_{\delta_0}=1+|\log\delta_0|+\delta_0+e^{b^2M/2}$
+suffices by the reference second moment of $S$. The old data retain
+their marginal law in the enlarged experiment. Hence the expectation of the left side is exactly $\mathcal L_{n + 1}(z) - nf_n(s,x_z)$ by the chain rule.
+
+The same comparison will be used with $F$ equal to an old color indicator. A likelihood multiplied by a posterior probability is an unnormalized mass. This identity allows the comparison to remain uniform even where a likelihood is small.
+
+\subsection{How the empirical state changes}\label{sec:s18}
+Write $p_{+}$ for the actual fresh posterior, $p_{\ast}$ for its predicted version, $p_i^{+}$ for an updated old marginal and $\hat{\mu}^{+}$ for the enlarged empirical law. Bayes' formula gives
+\[
+\begin{gathered}
+Sp_{+}(c) = \pi_c\langle V_{c,\sigma}\rangle,\quad S'p_{\ast}(c) = \pi_cV_{c^{\ast}}, \\
+Sp_i^{+}(d) = \sum_c\pi_c\langle\mathbf{1}_{\sigma_i = d}V_{c,\sigma}\rangle.
+\end{gathered}
+\]
+Subtract the ideal unnormalized mass in each comparison, using $S'p_i(d)$ for an old site. Apply \eqref{eq:27} with $F = 1$ or the indicated old indicator. Replacing $S'$ by $S$ in the result costs at most $\sqrt{\omega(P)}$ in reference mean. Thus
+\begin{equation}\label{eq:29}
+\begin{aligned}
+\mathbb{E}_RS\left| {p_{+}(c) - p_{\ast}(c)} \right| & \leq 2\sqrt{\omega(P)}, \\
+\mathbb{E}_RS|{p_i^{+}(d) - p_i(d)}| & \leq 2\sqrt{\omega(P)}.
+\end{aligned}
+\end{equation}
+These are bounds in the actual conditional sampling law. They hold for every old site. We never divide an error estimate by a likelihood.
+
+\subsubsection*{Continuous tests of both arguments}
+\begin{samepage}
+\begin{lemma}[Joint test after insertion]\label{thm:joint}
+Take $n\ge1$, $0\le z\le1$, multipliers in $[a,b]$, and
+$s,r$ as in \eqref{eq:24}. Use $\omega(P)$ of
+\eqref{eq:27} with $M=\|x\|+q+kT$. For a continuous test
+$\Psi$ on $\mathcal P(\Delta)\times\Delta$ and $\delta_0>0$,
+choose $\rho>0$ so a displacement smaller than $\rho$ in the sum
+of $W_1$ and $\ell^1$ changes $\Psi$ by at most $\delta_0$.
+With $C_{\delta_0,\Psi}=\|\Psi\|_\infty(1+8q/\rho)$, conditional
+on the old data,
+\begin{equation}\label{eq:30}
+\begin{gathered}
+\left| {\mathbb{E}_RS\Psi(\hat{\mu}^{+},p_{+}) - \int\Psi(\hat{\mu},p)B_{s,x_z}(\hat{\mu})\left( \mathrm{d}p \right)} \right| \\
+ \leq \delta_0 + C_{\delta_0,\Psi}\left( (n + 1)^{- 1} + \sqrt{\omega(P)} \right).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+The integral is $\mathbb E_RS'\Psi(\hat{\mu},p_\ast)$. Replacing $S'$ by $S$ costs at most $\|\Psi\|_\infty\sqrt{\omega(P)}$. It remains to change both arguments under the \emph{actual}
+weight $S$. Use the $\ell^1$ distance on $\Delta$ and the induced
+Wasserstein distance $W_1$ on its laws. These give the usual and weak
+topologies respectively since $\Delta$ is compact. Of the mass $1/n$ at each old site, send $1/(n+1)$
+to its updated posterior and $1/(n(n+1))$ to the fresh one. These
+parts sum to the required marginals, even when atoms coincide. The diameter is two, so
+\[
+ W_1(\hat{\mu}^+,\hat{\mu})\le \frac{2}{n+1}
+     +\frac1{n+1}\sum_{i=1}^n\|p_i^+-p_i\|_1 .
+\]
+By \eqref{eq:29} the $S$-weighted mean of this distance plus
+$\|p_+-p_\ast\|_1$ is at most $2/(n+1)+4q\sqrt{\omega(P)}$.
+Under the probability law $S\,\mathrm dQ_R$ (where $Q_R$ is the
+reference list law), Markov's inequality bounds the probability
+of displacement at least $\rho$ by this mean divided by $\rho$.
+The change of the test there is at most $2\|\Psi\|_\infty$ and
+on the complement at most $\delta_0$.
+
+This proves \eqref{eq:30}.
+\end{proof}
+
+\subsection{One centered test for all competing laws}\label{sec:s19}
+Abbreviate $B = B_{T,x}$ and $J = J_{T,x}$ on the compact space of \textbf{all} probability laws on $\Delta$. This includes empirical laws whose means differ from $\pi$. Every solution $B(\nu) = \nu$ has mean $\pi$ by the posterior expectation identity.
+
+\begin{samepage}
+\begin{lemma}[One centered test]\label{thm:center}
+For any $\delta_0 > 0$ there is a continuous statistic $\Psi$ such that throughout this space
+\begin{equation}\label{eq:31}
+\begin{aligned}
+\int\Psi(\nu,p)\nu(\mathrm{d}p) & = 0, \\
+J(\nu) & \leq C(T,x) + \delta_0 + \int\Psi(\nu,p)B(\nu)\left( \mathrm{d}p \right).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Consider the compact set where $J(\nu) \geq C(T,x) + \delta_0$. Every law there differs from its update. Choose a continuous $G$ with $\nu G \neq B(\nu)G$, writing $\nu G$ for its integral. For that witness use a positive multiple of
+\[
+\left( \nu G - B(\nu)G \right)\left( \nu G - G(p) \right).
+\]
+It is centered and its update expectation is a nonnegative square everywhere, strictly positive near the chosen law. If the excess set is empty take $\Psi=0$. Otherwise a finite
+subcover supplies witnesses $G_1,\ldots,G_m$. The sum of their
+squares $(\nu G_i-B(\nu)G_i)^2$ has a strictly positive minimum
+$\kappa$ on that set. Multiply the sum of the corresponding tests
+by $\max_\nu (J(\nu)-C(T,x))_+/\kappa$. Off the set, nonnegativity
+of the integrated test suffices.
+\end{proof}
+
+Fix this test before varying either parameter. The map
+\[
+ (s,y,\nu)\longmapsto J_{s,y}(\nu)-
+      \int\Psi(\nu,p)\,B_{s,y}(\nu)(\mathrm dp)
+\]
+is continuous by the finite-list argument of Section~\ref{sec:s3}.
+Restrict to $0\le s\le T$ and $y=x+zK$, $0\le z\le1$.
+Compactness gives one modulus valid for \emph{all} $\nu$.
+Consequently we can choose $h$ small and then $n$ large so the
+display is at most $C(T,x)+2\delta_0$ whenever $z\le h$ and $s$
+is given by \eqref{eq:24}. This step uses no continuity of a
+maximizing law.
+
+\subsubsection*{Where exchangeability enters}
+Exchangeability is used under the full law of the enlarged system.
+We do not condition on the old graph at this step. The first expectation
+inside the absolute value in \eqref{eq:30} vanishes after averaging over
+the old data. Indeed, after averaging the old data, weighting the reference by $S$ gives the enlarged planted law. A permutation of vertices preserves the order of the slots in each tuple, even for asymmetric $W$. Thus the fresh site is exchangeable with every other site and $\hat{\mu}^+$ is permutation invariant. Averaging the fresh index uniformly gives
+\[
+\mathbb{E}\mathbb{E}_RS\Psi(\hat{\mu}^{+},p_{+}) = \mathbb{E}\int\Psi(\hat{\mu}^{+},p)\hat{\mu}^{+}\left( \mathrm{d}p \right) = 0.
+\]
+The constraint in the maximum is therefore enforced even if the empirical law remains random in the limit. The calculation uses neither uniqueness of a solution nor independence of a macroscopic list of posteriors.
+
+\subsection{Correcting the old time and summing}\label{sec:s20}
+\begin{samepage}
+\begin{proposition}[Upper bound]\label{thm:upper}
+For $T\ge0$, $a\le W\le b$, $0<a<1<b$, and any finite
+nonnegative measure $x$ on $[a,b]^q$,
+$\limsup_{n\to\infty} f_n(T,x)\le C(T,x)$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Fix $\delta_0>0$, then the centered test of
+Lemma~\ref{thm:center}, and only then $h\in(0,1]$ as in the
+compactness argument above. Use one grid $z_j=jh/L$ for all sizes
+up to $N$, with $L\ge N$. In the step from $n$ to $n+1$ the old
+time $s$ changes with $n$, but the coordinate experiment does not.
+In particular $(h/L)n\le h$ and the martingale telescopes over a
+total dose $h$ at \emph{every} size. These are the only grid
+conditions in \eqref{eq:18}, whose bound is uniform in $s$.
+The choice $L=mn$ used for concentration in the lower bound is
+unnecessary here.
+
+Increasing the old graph time from $s$ to $T$ costs at least
+\[
+ n(T-s)\mathbb E\Lambda(\langle W(\sigma_I)\rangle)
+\]
+by the tangent bound at $s$. After averaging over the grid, Step~1
+of Lemma~\ref{thm:5} replaces this derivative by the average of
+$H(\hat\mu)$ with error $O(\eta_n)$. Indeed, with $y=n/(n+1)$,
+\[
+ n(T-s)=T\sum_{j=1}^{k-1}y^j\in[(k-1)s,(k-1)T].
+\]
+Write $\mathbb E_\circ$ for expectation over the grid and the old data.
+
+Subtracting the time correction from \eqref{eq:28} gives
+\[
+ \begin{split}
+ \mathbb E_j[\mathcal L_{n+1}(z)-\mathcal L_n(z)]
+ &\le \mathbb E_\circ J_{s,x_z}(\hat{\mu})+\delta_0+o(1)\\
+ &\le C(T,x)+3\delta_0+
+  \mathbb E_\circ \int\Psi(\hat{\mu},p)\,B_{s,x_z}(\hat{\mu})(\mathrm dp)+o(1).
+ \end{split}
+\]
+The first line uses $H\ge0$. The second uses the same fixed test at
+every dose. By \eqref{eq:30} the remaining integral differs in
+expectation from the exchangeable expression above by at most
+$\delta_0+o(1)$. Since that expression has mean zero,
+\begin{equation}\label{eq:32}
+\mathbb{E}_j\left\lbrack \mathcal L_{n + 1}(z) - \mathcal L_n(z) \right\rbrack \leq C(T,x) + 4\delta_0 + o(1).
+\end{equation}
+More precisely, for fixed $\delta_0,\Psi,h$ the remainder is
+bounded above by a sequence $e_n=O(\eta_n+\eta_n^{1/4}+n^{-1/2})$
+independent of $L,N$. This follows from \eqref{eq:28},
+\eqref{eq:30} and the average bound following \eqref{eq:27}.
+Choose the starting size $n_0$ from the compactness argument,
+also independently of $L,N$. Since successive increments use
+the same $x_{z_j}$, their sum telescopes for each $j$. Thus
+\[
+ f_N(T,x)\le \frac{\mathbb E_j\mathcal L_{n_0}(z_j)}N+
+ \frac{N-n_0}N\big(C(T,x)+4\delta_0\big)
+ +\frac1N\sum_{n=n_0}^{N-1}e_n .
+\]
+Here extra observations can only raise divergence, and
+$\mathcal L_{n_0}(z_j)\le n_0 B_*(T+\|x\|+q)$ by conditioning on
+the labels. The first and last terms vanish as $N\to\infty$.
+Now take $\delta_0\downarrow0$.
+
+\end{proof}
+
+\section{Vanishing rates and completion of the proof}\label{sec:8}
+Propositions~\ref{thm:lower} and~\ref{thm:upper} give
+\eqref{eq:likelihood} when all rates are bounded away from zero.
+We must control both sides as this lower bound disappears.
+Approximating the observation law controls the graph side.
+On the tree side we also have to approximate the value of a
+\emph{constrained} maximum, since smoothing can change the fixed laws.
+
+Now take $0 \leq W \leq b$ and probes in $\lbrack 0,b\rbrack^q$. Use $0\log 0 = 0$, $\Lambda(0) = 1$. At $S = 0$ in \eqref{eq:4} assign an arbitrary posterior, which is given zero weight. The map $SG\left( \frac{R}{S} \right)$ extends continuously there by zero for each bounded continuous $G$. Thus the continuity argument for the one-label experiment remains valid, including for moving laws and vanishing positive perturbations.
+
+Apply $u \mapsto u_{\varepsilon} = (1 - \varepsilon)u + \varepsilon$ to every multiplier, for $0 < \varepsilon < 1$. This thins the original list, adds independent reference observations and forgets the split. Original and perturbed superscripts are 0 and $\varepsilon$. For $\omega(\varepsilon) = \max_{0 \leq u \leq b}\left| {\Lambda(u_{\varepsilon}) - \Lambda(u)} \right|$ we have
+\begin{equation}\label{eq:34}
+\left| {f_n^{\varepsilon}(t,x) - f_n^0(t,x)} \right| \leq \left( t + \left\| x \right\| \right)\omega(\varepsilon).
+\end{equation}
+The modulus tends to zero by uniform continuity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:exposure}]
+To prove \eqref{eq:34}, split the original reference intensity $R$
+in the proportions $1-s,s$, $0\le s\le1$. Use the original
+multiplier in the first part and its affine perturbation in the
+second, keeping the parts distinguishable. At either endpoint only
+one list remains. Given the observations at $s$, let $\hat u$ be
+the predictive multiplier of a proposed original mark. Under the
+same posterior its perturbed multiplier has prediction
+$(1-\varepsilon)\hat u+\varepsilon$. Thus the derivative of the
+total divergence along the segment is
+\[
+ \int\mathbb E[\Lambda((1-\varepsilon)\hat u+\varepsilon)
+              -\Lambda(\hat u)]\,\mathrm dR .
+\]
+Since $\|R\|=n(t+\|x\|)$, integration proves \eqref{eq:34}.
+
+The insertion derivative used here holds even when some multipliers vanish. At a small exposure $s$, the no-event term is first order by the exponential compensator. In the one-event term the likelihood converges uniformly to the predicted multiplier. Continuity of $u\log u$ at zero suffices after multiplying by the reference probability of one mark. Two or more marks cost $O(s^2)$ by the uniform upper bound and exponential series. This also proves the endpoint formula at zero intensity.
+
+\smallskip\noindent\emph{The value over fixed laws.}
+Along any vanishing sequence of perturbations take a convergent subsequence of maximizing laws. Its limit is fixed for the original update by continuity. In particular a fixed law exists and $\limsup_{\varepsilon \downarrow 0}C^{\varepsilon} \leq C^0$.
+
+Conversely, take \emph{any} original fixed law $\nu$. At fixed trial the generated slot multipliers change by exactly the same affine rule, so thinning and adding reference noise give
+\[
+B^{\varepsilon}(\nu) \preccurlyeq B^0(\nu) = \nu.
+\]
+Lemma~\ref{thm:3} at positive rates gives $C^{\varepsilon} \geq J^{\varepsilon}(\nu)$. Pass to the limit and maximize over $\nu$. Hence the two maxima converge. At fixed $\varepsilon>0$ the two
+positive-rate bounds apply, so
+\[
+ \limsup_n |f_n^0(t,x)-C^0(t,x)|
+ \le (t+\|x\|)\omega(\varepsilon)+|C^\varepsilon(t,x)-C^0(t,x)|.
+\]
+Sending $\varepsilon$ to zero proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Take $x=0$ in Theorem~\ref{thm:exposure}. By the divergence chain
+rule \eqref{eq:3} and independence of the prior labels,
+\[
+ \lim_n n^{-1}\operatorname{Ent}(\sigma\mid Y)=
+ \operatorname{Ent}(\pi)-t\mathbb E_{\pi^{\otimes k}}\Lambda(W)+C(t,0).
+\]
+By Section~\ref{sec:variational} this is the attained maximum in
+\eqref{eq:entropy}. Impossible marks have weight zero, so the conversion
+holds also at vanishing rates. The mutual information follows by
+subtraction from $\operatorname{Ent}(\pi)$.
+\end{proof}
+
+
+\subsection{Recovering known cases}\label{sec:convex-check}
+Suppose $W$ is strictly positive and $H$ is convex on $\mathcal M$.
+First assume the exposure is supported on $[a,b]^q$ for some $a>0$.
+Reduce $a$ and enlarge $b$ if needed so that $0<a<1$, $b\ge2$
+and $a\le W\le b$.
+For any $\nu\in\mathcal M$ set $x_s=x+(t-s)D(\nu)$, $0\le s\le t$.
+With mass bound $\|x\|+kt$ and $\rho=\nu_{\rm av}$ at $(s,x_s)$,
+Lemma~\ref{thm:5} gives
+\[
+ \frac{\mathrm d}{\mathrm ds}\bar f_{n,L}(s,x_s)
+ \ge H(\rho)-H'(\nu)[\rho]-(3k+1)\varepsilon
+ \ge -(k-1)H(\nu)-(3k+1)\varepsilon .
+\]
+The last step uses the tangent inequality and $H'(\nu)[\nu]=kH(\nu)$.
+Keeping just the base one-site observations gives
+\[
+ \bar f_{n,L}(0,x+tD(\nu))\ge F_0(x+tD(\nu)).
+\]
+Integrating to $s=t$ and taking the limits of Section~\ref{sec:6}
+gives $C(t,x)\ge J_{t,x}(\nu)$. Thus $C(t,x)=\max_{\nu\in\mathcal M}J_{t,x}(\nu)$.
+
+For general $x$, smooth only the probes by
+$v\mapsto(1-\delta)v+\delta\mathbf1$, $0<\delta<1$, preserving convexity
+of $H$. Splitting just the side observations in \eqref{eq:34} bounds
+the change of $f_n$ and hence of $C$ by $\|x\|\omega(\delta)$.
+Pass to the limit for each trial by continuity of $J$.
+
+Set $\zeta=B_{t,x}(\nu)-\nu$.
+The product law makes $D(\nu+h\zeta)$ polynomial in $h$ in total
+variation. Integrate the derivative of $F_0$ along the segment joining
+the exposures at $0$ and $h$, then divide by $h$. Joint continuity on
+the compact probe box gives uniform convergence of the gains as
+$h\downarrow0$, even at zero rates by Section~\ref{sec:8}.
+Thus differentiating \eqref{eq:7}
+and using $H''(\nu)[\zeta,\nu]=(k-1)H'(\nu)[\zeta]$ gives
+\[
+ J'_{t,x}(\nu)[\zeta]
+ = tH''(\nu)[\zeta,B_{t,x}(\nu)]-(k-1)tH'(\nu)[\zeta]
+ = tH''(\nu)[\zeta,\zeta].
+\]
+At an unrestricted maximizer this right derivative
+is nonpositive, forcing $\zeta=0$ if $t>0$ and $H''$ is positive definite
+on differences of laws in $\mathcal M$. For binary rates
+$c+\Delta_0 ij$ with $-c<\Delta_0<0$, every squared moment difference
+of order at least two has positive coefficient (Appendix~\ref{app:dm}).
+For constant $W$, however, $H$ is convex and every law maximizes
+$J$, though only one law is fixed.
+
+\subsection{A zero-rate example}\label{sec:components}
+Take uniform labels, $k=2$, $d\ge0$, $t=d/2$ and
+$W(i,j)=q\mathbf1_{\{i=j\}}$. Write $\rho$ for the largest solution
+in $[0,1]$ of $\rho=1-e^{-d\rho}$. Then
+\[
+ \lim_n n^{-1}\operatorname{Ent}(\sigma\mid Y)
+ =(\log q)(1-\rho)\bigl(1-\tfrac d2(1-\rho)\bigr).
+\]
+Revealing the label with probability $\rho$ and otherwise reporting
+the prior gives a fixed law. Indeed, the Poisson$(d\rho)$ informative
+reports each identify the root. Only two unrevealed endpoints contribute
+to the mean weighted total correlation $(1-\rho)^2\log q$.
+Apply Theorem~\ref{thm:1} for the lower bound.
+
+Conversely each component is monochromatic and costs at most $\log q$
+nats. The expected number of components per vertex is
+$\mathbb E[1/|C_o|]$ for a uniform root $o$, including isolates.
+Given the labels, all classes have size $n/q+o(n)$ almost surely and
+within-class edges occur independently with probability $1-e^{-dq/n}$.
+Stop exploring $C_o$ after $M$ discoveries. At each step before stopping,
+the number of new neighbors before capping is conditionally binomial
+with $n/q+o(n)-O(M)$ trials and that probability. For fixed $M$ these
+transition laws converge to the Poisson$(d)$ offspring law. Since sizes
+at least $M$ contribute at most $1/M$, the limit is $\mathbb E[1/S]$
+for total progeny $S$ of the corresponding branching process, with
+$1/\infty=0$.
+
+For $0<z<1$, $u(z)=\mathbb E z^S$ satisfies $u=ze^{d(u-1)}$ by
+branch independence. The extinction probability $u(1-)=1-\rho$ is
+the smallest fixed point of the offspring generating function, by
+iteration from zero. Integrating the series and substituting
+$z=u e^{d(1-u)}$ gives
+$\mathbb E[1/S]=\int_0^1u(z)\,\mathrm dz/z
+=\int_0^{1-\rho}(1-d u)\,\mathrm du$, as claimed.
+See Section~\ref{sec:alternative} for a proof by side information.
+
+\section{Uniqueness and the recovery threshold}\label{sec:9}
+The proofs of Theorems~\ref{thm:1} and~\ref{thm:exposure} are
+independent of this section.
+We set $x=0$, write $F(t)=C(t,0)$ and ask when more than one fixed
+law attains $F(t)$. A comparison valid for any positive table
+singles out one optimizer. To rule out ties at differentiability
+points we use the uniform prior and the symmetric table
+\begin{equation}\label{eq:35}
+ W(c_1,\ldots,c_k)=1+\lambda
+   \bigl(q^{k-1}\mathbf1_{\{c_1=\cdots=c_k\}}-1\bigr),
+ \qquad -\frac1{q^{k-1}-1}<\lambda<1,\quad \lambda\ne0 .
+\end{equation}
+The limiting mean degree is $d=kt$. The case $k=2$ includes
+any number $q$ of equal communities.
+
+\begin{theorem}[Selection among ties]\label{thm:optimizers}
+Take $k\ge2$ in the ordered Poisson model without side observations.
+
+\smallskip\noindent\textup{(i) Arbitrary positive table and any prior.}
+At each $t\ge0$ exactly one maximizer $\beta$ satisfies
+\[
+  g_v(\alpha)\le g_v(\beta)\qquad
+  \text{for every maximizer $\alpha$ and every $v\in[0,\infty)^q$.}
+\]
+Here $g_v$ is defined by \eqref{eq:5}, with $\Lambda(0)=1$.
+
+\smallskip\noindent\textup{(ii) Symmetric model.}
+For the uniform prior and \eqref{eq:35}, the maximizer at $t>0$
+is unique if and only if $F$ is differentiable at $t$. The set of
+positive times with more than one maximizer is at most countable.
+\end{theorem}
+
+\subsection{One optimizer for all probes}\label{sec:probes}
+\begin{proof}[Proof of Theorem~\ref{thm:optimizers}\textup{(i)}]
+For a finite list of strictly positive probes, enlarge the rate
+box to contain the list and the table with $\mathbf1$ in the
+interior. The box may depend on the list. We bound the gain from
+adding all the probes at once. The lower bound allows a separate
+optimizer for each probe, while the upper bound uses a single law.
+
+Fix $v_1,\ldots,v_m>0$ and let $y=\sum_j\delta_{v_j}$.
+For each $j$, compactness gives an optimizer $\alpha_j$ at $(t,0)$
+with largest $g_{v_j}$.
+Let $\beta_s$ be any optimizer at $(t,sy)$, $s>0$. We claim
+\[
+  s\sum_j g_{v_j}(\alpha_j)
+  \ \le\ C(t,sy)-C(t,0)
+  \ \le\ s\sum_j g_{v_j}(\beta_s).
+\]
+For the upper bound remove the probes, keeping $\beta_s$ frozen.
+Its new update lies below it. Use Lemma~\ref{thm:3} and bound
+the difference of the one-site values by the final derivative along the ray.
+
+For the lower bound add the probes one at a time in the finite graph.
+Adding a given probe after some of the others increases the divergence
+at least as much as adding it first. Indeed, call the graph data $Y$,
+the earlier probes $A$ and the new probes $D$. Their reference laws
+are independent, so the difference between the two gains is
+$I(A;D\mid Y)/n$. If two intensities overlap, the tags of their
+superposition have conditional probabilities given by their reference
+proportions and add no information. Summing and taking limits gives
+\[
+  C(t,sy)-C(t,0)\ge
+  \sum_j\bigl[C(t,s\delta_{v_j})-C(t,0)\bigr].
+\]
+Now apply \eqref{eq:14} separately at each $\alpha_j$.
+As $s\downarrow0$ a subsequential limit of $\beta_s$ is optimal at
+$(t,0)$ by continuity of the update and Bethe value and the displayed bounds.
+It maximizes every one of the $m$ gains, since the sum has reached the
+sum of the individual maxima. The closed maximizing sets have the finite
+intersection property. Compactness gives a simultaneous optimizer $\beta$
+for every positive probe, and continuity includes zero coordinates.
+
+The probe gains near $\mathbf1$ determine a law of given mean.
+Indeed, for $v=\mathbf1+z w$ the coefficient of $z^j$ in $g_v$ is
+$(-1)^j\mathbb E[(w\cdot p)^j]/(j(j-1))$ for $j\ge2$.
+The expansion converges uniformly for small $|z|$ at fixed $w$.
+Vary $w$ to recover the mixed moments and use polynomial approximation
+on the simplex. This proves uniqueness of $\beta$. The comparison
+is for the gains $g_v$ and makes no assertion of Blackwell dominance.
+\end{proof}
+
+\subsection{Uniqueness in the symmetric model}\label{sec:symmetric}
+At a point of differentiability, Corollary~\ref{thm:4} gives
+all optimizers the same slope $H(\alpha)$. We use symmetry to
+deduce that they agree on every probe.
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimizers}\textup{(ii)}]
+Every permutation of the law $\beta$ from part~\textup{(i)}
+has its defining property by \eqref{eq:35}, so $\beta$ is
+permutation invariant. Put $u=\mathbf1/q$. We show that
+either $\beta=\delta_u$ or $\beta$ has full support.
+The empty list gives $u$ since the mean of every slot multiplier is
+$\mathbf1$. For any $p$ in the support, a single report with one
+neighbor $p$ and all others $u$ has multiplier
+\[
+             v(p)=\mathbf1+\lambda(qp-\mathbf1)
+\]
+and posterior $u+\lambda(p-u)$. To interpret this when $p$ has no atom,
+take neighborhoods of all the inputs. The Poisson event of one such
+report and no others has positive probability. All likelihood weights
+are strictly positive and the posterior is continuous. The same reasoning
+applies to any specified finite list.
+
+Suppose $p\ne u$. A posterior made from several reports is
+proportional to the product of their likelihood vectors. In log
+coordinates multiplication becomes addition, and a common additive
+constant has no effect after normalization. Take the closed additive
+semigroup generated by the logs of possible reports and all constant
+vectors. Every $z$ in this semigroup gives a support point
+$(e^{z_i}/\sum_j e^{z_j})_i$. We first produce arbitrarily small
+increments in a single direction and then show that their permutations
+supply all directions.
+Iterating the single report gives $\log(\mathbf1+x_n(qp-\mathbf1))$ in
+the semigroup for $x_n=\lambda^{2n}$, $n\ge1$. Using even powers handles
+negative $\lambda$ as well. For $r\ge0$, take $\lfloor r/x_n\rfloor$
+copies and let $n\to\infty$. This gives the ray $r(qp-\mathbf1)$
+and by symmetry all its permutations. The sum over all permutations
+is zero, so the negative of any one member is the sum of the others.
+Subtracting a transposition of two unequal entries now gives a nonzero
+multiple of a coordinate difference. Permuting these differences and
+adding constants gives all of $\mathbb R^q$. Thus every interior
+point belongs to the support, and the support is closed.
+
+\emph{From one slope to all probes.}
+The point of full support is that a nonnegative continuous gain
+with zero average must then vanish pointwise. To obtain such a gain
+we compare the slope one input at a time.
+By the two time comparisons in Section~\ref{sec:s9}, every active
+$H(\alpha)$ supports $F$ at $t$. Hence $F$ is convex, and at
+differentiability $H(\alpha)=H(\beta)$ for every optimizer $\alpha$.
+If $\beta=\delta_u$, Jensen's inequality gives $g_v(\alpha)\ge g_v(\beta)$.
+Equality follows for every $v$, and hence $\alpha=\beta$.
+
+Otherwise replace the inputs of $H(\alpha)$ by $\beta$ one slot at a time.
+Every change is an average of $g_v(\beta)-g_v(\alpha)\ge0$ for the slice
+$v$ obtained by fixing the other inputs. Their sum is zero.
+In the last replacement those inputs have law $\beta^{\otimes(k-1)}$.
+Continuity and full support force equality for every choice, including
+one $p$ and all others $u$. Thus the gains agree on all $v(p)$.
+For $v$ near $\mathbf1$ put $c=q^{-1}\sum_i v_i$ and
+$p_i=q^{-1}(1+(v_i/c-1)/\lambda)$. Then $p\in\Delta$ and $v=cv(p)$.
+The identity
+\[
+          \Lambda(cy)=c\Lambda(y)+c(\log c)y+1-c
+\]
+shows that the correction depends only on the common mean. The probe gains
+agree near $\mathbf1$, proving $\alpha=\beta$.
+
+Conversely, if the optimizer at $t$ is unique, every optimizer at a
+nearby time converges to it as the time tends to $t$, by compactness
+and continuity. The secant slopes are between the supporting slopes
+at the endpoints, so $F$ is differentiable there. The disjoint open
+intervals between unequal left and right derivatives of a convex
+function each contain a rational number. This gives countability.
+\end{proof}
+
+\smallskip\noindent\emph{Ties on graphs.}
+For two equal communities the maximizer is always unique
+(Section~\ref{sec:binary-gap}). Recovery below the Kesten--Stigum bound is known in particular
+regimes~\cite{bmnn,absa}, including assortative examples for
+$q\ge11$~\cite{bmnn}. This alone does not establish a tie.
+For $q\ge5$, the predicted discontinuous assortative transition~\cite[Section~IV.A]{dkmz} suggests a tie
+when the informative and uninformative branches cross.
+
+\subsection{Detection and weak recovery in the symmetric graph}\label{sec:threshold}
+Here only the maximum value matters, even if several laws attain it.
+Consistent detection means distinguishing the graph from $G(n,d/n)$
+with both error probabilities tending to zero. For weak recovery we
+measure the fraction of correct labels after the best permutation.
+Above the threshold an estimator achieves expected agreement at least
+$1/q+\varepsilon$ for some $\varepsilon>0$ and all large $n$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+At $d=0$ both graphs are empty and independent of the labels.
+Take $d>0$ and write $P_n$ for the graph law and $Q_n$ for $G(n,d/n)$.
+Throughout this proof $W=W_\lambda$ and $C(d/2,0)$ uses this table.
+The within- and between-class rates in Mossel, Sly and Sohn~\cite{mss}
+are $a=d(1+(q-1)\lambda)$ and $b=d(1-\lambda)$, both positive.
+Thus $(a+(q-1)b)/q=d$ and $(a-b)/(a+(q-1)b)=\lambda$.
+Their one-edge information is
+$I_0(q,\lambda)=\mathbb E_{\pi^{\otimes2}}[W\log W]=\mathbb E_{\pi^{\otimes2}}\Lambda(W)$
+since $\mathbb EW=1$. Replacing $(1/2,dW)$ by $(d/2,W)$ preserves
+the slot intensities and the product $tm$ in \eqref{eq:entropy}.
+Thus Corollary~\ref{thm:sbm} and the divergence chain rule give
+\[
+ \lim_{n\to\infty}\frac1n\operatorname D(P_n\|Q_n)
+ =\frac d2 I_0(q,\lambda)-\lim_{n\to\infty}\frac1n I(\sigma;G)
+ =C(d/2,0).
+\]
+Indeed, the chain rule subtracts $I(\sigma;G)$ from the
+mean conditional divergence. Each pair contributes
+$(d/n)\mathbb E\Lambda(W)+O(n^{-2})$ to the latter by expanding
+the Bernoulli divergence.
+
+The reference law matters. Since
+$\mathbb E\Lambda(dW)=d\mathbb E\Lambda(W)+\Lambda(d)$, the change
+of parameters shifts the divergence functional by a constant,
+\[
+ J^{dW}_{1/2,0}(\mu)=J^W_{d/2,0}(\mu)+\tfrac12\Lambda(d).
+\]
+\emph{From the infimum to positive divergence.}
+For $0<d_1<d_2$, retaining each edge independently with probability
+$d_1/d_2$ takes the planted and null laws at $d_2$ to their respective
+laws at $d_1$. Data processing and the limit above show that
+$C(d/2,0)$ is nondecreasing. By attainment in
+\eqref{eq:likelihood}, it is positive exactly when some fixed law has
+positive value. This set of degrees is nonempty since
+$C(d/2,0)\ge dI_0(q,\lambda)/2-\log q$ and $I_0(q,\lambda)>0$
+by strict convexity. Thus $c=C(d/2,0)>0$ for every $d>d^*$.
+We first prove success along the full sequence at each such $d$,
+strengthening the subsequence conclusion discussed in
+\cite[Remark~2.9]{mss}.
+
+\emph{Detection.} Under $P_n$
+the log likelihood ratio $\ell_n=\log(\mathrm dP_n/\mathrm dQ_n)$
+has mean $nc+o(n)$ and variance $O(n)$. Indeed, conditional on all
+other edges, the probability of one edge lies between $d\min W/n$
+and $d\max W/n$. As $\min W>0$, the log odds differ from the
+null log odds by $O(1)$, so flipping one edge changes $\ell_n$ by $O(1)$.
+Generate the graph from independent labels and one independent
+uniform variable per pair. Resampling one such variable
+changes its edge with probability $O(1/n)$. Resampling one label
+changes a number of incident edges with bounded second moment,
+since conditional on the old and new labels the changes are independent
+with probabilities $O(1/n)$. The Efron--Stein inequality gives the
+claim. Thus $\ell_n>nc/2$ with $P_n$-probability tending to one,
+whereas its $Q_n$-probability is at most $e^{-nc/2}$.
+
+\emph{Weak recovery.} Put $r_{ij}=q\Pr(\sigma_i=\sigma_j\mid G)-1$.
+Expose edges in any order. Given the preceding edges, the next
+edge has probability $(d/n)(1+\lambda\mathbb E[r_{ij}\mid\text{past}])$.
+Bounding its divergence from $\operatorname{Bern}(d/n)$ by
+$\chi^2$ and applying Jensen's inequality gives
+\[
+ \operatorname D(P_n\|Q_n)
+ \le \frac{d\lambda^2}{n(1-d/n)}
+       \sum_{i<j}\mathbb E r_{ij}^2 .
+\]
+Thus the mean square for a uniform pair stays bounded away from zero.
+As our estimator, draw a labeling independently of the truth given
+$G$ from the same posterior. To bound its score, match the two labels
+at a uniform vertex $i$ and permute the remaining labels uniformly.
+For $j\ne i$ each labeling independently puts $j$ in the class of
+$i$ with conditional probability $p=(1+r_{ij})/q$. Thus the chance
+of agreement at $j$ given $G,i,j$ is
+\[
+ p^2+(1-p)^2/(q-1)=1/q+r_{ij}^2/(q(q-1)).
+\]
+Averaging over $i,j$ gives a positive advantage for the best
+permutation. For each $n$ some fixed seed does at least as well
+as the randomized estimator in expectation.
+
+\emph{Identification and impossibility.}
+By \cite[Theorem~1.1(2) and (4)]{mss} the limiting divergence vanishes
+below the weak-recovery threshold of Mossel, Sly and Sohn and is
+strictly positive above it. Corollary~\ref{thm:sbm} turns their information
+liminf into a limit. This identifies their threshold with $d^*$,
+regardless of the value at equality.
+
+For $0<d<d^*$ mutual contiguity~\cite[Theorem~1.1(1)]{mss} rules out
+consistent detection. By the definition of their threshold, expected
+agreement cannot beat $1/q$ even along a subsequence. Indeed, replacing
+equal class weights in \cite[Definition~2.3]{mss} by empirical weights
+changes any permutation score by at most $\sum_a|n_a/n-1/q|$,
+where $n_a$ counts label $a$ and empty classes may have any score in
+$[0,1]$. The bound survives maximization and tends to zero in mean.
+\end{proof}
+
+\section{Why the domain of the maximum matters}\label{sec:10}
+\subsection{Two equal assortative communities}\label{sec:binary-gap}
+Theorem~\ref{thm:dilute} separates the two maxima in the simplest
+assortative graph. Take fair signs, $W(i,j)=1+\lambda ij$,
+$0<\lambda<1$, $t=d/2$ and $x=0$. In mean coordinates a law
+$\mu$ describes $X=p(+1)-p(-1)$ and the constraint in
+\cite[(1.5)]{dm} is just $\mathbb EX=0$. It permits a law that
+rarely reports certainty about one sign and otherwise gives a slight
+bias toward the other.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dilute}]
+Recall that $\ell(z)=\Lambda(1+z)$. First evaluate the fixed laws.
+Write $\phi(x)=(\ell(x)+\ell(-x))/2$, the relative entropy of a sign of mean $x$
+from a fair sign. For $|x|<1$,
+\[
+ \frac{d^2}{dx^2}\big[\lambda^2 \phi(x)-\phi(\lambda x)\big]
+ =\lambda^2\left(\frac1{1-x^2}-\frac1{1-\lambda^2 x^2}\right)\ge0 .
+\]
+The difference and its derivative vanish at zero. Thus
+$\phi(\lambda x)\le\lambda^2 \phi(x)$. The inequality is strict off zero,
+including the endpoints, since the difference strictly increases
+with $|x|$ away from zero.
+A report $X$ gives multipliers $1\pm\lambda X$ at the two signs.
+At a fixed law the average entropy drop is $\mathbb E \phi(X)$, so the
+one-site identity in Section~\ref{sec:2} gives
+\[
+ F_0(tD(\mu))=d\,\mathbb E \phi(\lambda X)-\mathbb E \phi(X)
+ \le (d\lambda^2-1)\mathbb E \phi(X)\le0 .
+\]
+The site divergence $F_0$ is nonnegative. Thus strictness forces
+$X=0$ almost surely at every fixed point, even at $d\lambda^2=1$.
+This uninformative law is fixed by symmetry. Its site and pair
+terms both vanish, so \eqref{eq:likelihood} gives the graph limit
+zero. Continuity of $J_{t,0}$ on the compact set $\mathcal M$
+also gives attainment of the unrestricted maximum.
+
+\emph{A law with rare certain reports.}
+For $0<r\le1/2$ take $X=1$ with probability $r$ and $X=-\alpha$ otherwise,
+where $\alpha=r/(1-r)$. The pair term in \eqref{eq:6} is
+\[
+ H(\mu)=r^2\ell(\lambda)+2r(1-r)\ell(-\lambda \alpha)
+                  +(1-r)^2\ell(\lambda \alpha^2).
+\]
+To bound the site value from below, keep only the number of reports
+of the first kind. This loses information by the divergence chain rule.
+Writing $s=dr$, the reference count is Poisson of mean $s$ and the
+planted law is the equal mixture with means $s(1\pm\lambda)$.
+The likelihood at count two satisfies
+\[
+  \tfrac12\big[(1+\lambda)^2e^{-s\lambda}
+           +(1-\lambda)^2e^{s\lambda}\big]
+  \ge 1+\lambda^2(1-2s),
+\]
+by the tangent bound for the exponential. Each count contributes a
+nonnegative term to the reference expectation of $\Lambda$ of the
+likelihood. For $s\le1/2$ keep just this term, use monotonicity on
+$[1,\infty)$ and $e^{-s}\ge1-s$. Since $\ell(z)\le z^2$ for $z>-1$,
+\[
+ \frac{2J_{d/2,0}(\mu)}{dr^2}
+ \ge d(1-s)\ell\big(\lambda^2(1-2s)\big)-\ell(\lambda)
+   -\frac{2r\lambda^2}{1-r}-\frac{r^2\lambda^2}{(1-r)^2}.
+\]
+As $r\downarrow0$ the right side tends to
+$d\ell(\lambda^2)-\ell(\lambda)>0$, proving the strict gap.
+The interval has positive length because
+$\ell(\lambda x)-\lambda^2\ell(x)$ vanishes at zero and has positive
+derivative for $x>0$ by strict concavity of the logarithm. Take
+$x=\lambda$. For $\lambda=1/2$, $d=63/16$ and $r=1/1000$,
+substitution in the last bound gives $J_{d/2,0}>1.55\cdot10^{-9}$ using
+\[
+ z^2/2-z^3/6\le\ell(z)\le z^2/2-z^3/6+z^4/12\qquad (z\ge0).
+\]
+These two bounds follow by integrating the quadratic and cubic bounds
+for $\log(1+z)$ obtained by dividing $1$ by $1+z$ with remainder.
+\end{proof}
+
+The lower endpoint comes from the leading coefficient as $r\downarrow0$.
+Other trials could work at smaller degrees.
+
+\subsubsection*{What the comparison rules out}
+Set $c=1$, $\Delta_0=\lambda$, $u=d$ and $\xi=0$ in
+Appendix~\ref{app:dm}. In the notation of \cite[(1.26), (7.1)]{dm},
+the true limit is $-d/2$ and the supremum in (7.1) is strictly
+larger. This rules out the unrestricted candidate (7.1) in a
+single population. Dominguez and Mourrat~\cite[after (1.52)]{dm0}
+asked whether such counterexamples also defeat maximization over
+fixed points. Here the only fixed law reports the prior. Their disassortative theorem concerns the other sign
+of the contrast. Appendix~\ref{app:dm} compares the setting with
+their four-community example.
+
+\subsubsection*{Why the witness breaks sign symmetry}
+If the trial laws must be invariant under $X\mapsto-X$, then every
+maximizer for $d>0$ is fixed. Indeed, the update preserves this
+symmetry. At a maximizer $\mu$, let $\zeta=B_{t,0}(\mu)-\mu$ in mean
+coordinates. By \eqref{eq:5}--\eqref{eq:7} the right derivative toward
+the update is
+\[
+ d\iint \ell(\lambda xy)\,\zeta(dx)\zeta(dy)
+ =d\sum_{\substack{j\ge2\\j\ {\rm even}}}
+       \frac{\lambda^j}{j(j-1)}\left(\int x^j\,\zeta(dx)\right)^2 .
+\]
+Without symmetry the odd powers would have negative coefficients.
+Here they vanish, and the series converges uniformly for the stated
+contrast. The derivative must be nonpositive, forcing all even
+moments to agree. Odd moments
+vanish by symmetry and polynomials are dense on $[-1,1]$. Thus
+$\zeta=0$. The distinguished optimizer of Theorem~\ref{thm:optimizers} is
+symmetric, so this restricted maximum equals the graph limit.
+
+\subsubsection*{Why there is no tie for two communities}
+For $k=q=2$ in \eqref{eq:35} we use two external results.
+For $d\lambda^2\le1$ the entropy contraction above uses only
+$\lambda^2$ and leaves only the trivial fixed law. Above
+this point $C(d/2,0)>0$ by \cite[Theorem~1.1(4) and Corollary~1.4]{mss},
+Corollary~\ref{thm:sbm} and \eqref{eq:3}, since the one-edge
+information in that comparison is $\mathbb E\Lambda(W)$. The trivial
+law gives zero, and Yu and Polyanskiy~\cite[Corollary~3]{yp} allow
+at most one nontrivial law, even without imposing symmetry on the
+reports.
+
+To see the correspondence, let $\nu$ be the unconditional fixed law of
+the posterior mean $X$. Its conditional laws under the two signs are
+$(1\pm x)\nu(\mathrm dx)$ by Bayes' rule. Given a positive root, each
+of its $\operatorname{Pois}(d)$ reports has law
+$(1+\lambda x)\nu(\mathrm dx)$, the mixture of these laws with weights
+$1-\delta,\delta$ for $\delta=(1-\lambda)/2$. It adds
+$\log((1+\lambda x)/(1-\lambda x))$ to the log odds. This is precisely
+\cite[(5)]{yp} in the coordinate $2\operatorname{arctanh}x$.
+Each update has finite log odds almost surely, so the positive-sign
+law determines $\nu$ by division by $1+x$. The exceptional deterministic
+one-child case does not arise. Thus at every $d>0$
+exactly one law attains the maximum. Theorem~\ref{thm:optimizers}(ii)
+then gives differentiability throughout this range.
+
+\begin{remark}
+For $q=3,4$ we need only the graph result. With $k=2$ in
+\eqref{eq:35}, the graph value is zero
+for small $\lambda>0$ and $d$ just below $\lambda^{-2}$
+by~\cite[Theorem~1.1(2) and Corollary~1.4]{mss}, yet even an
+invariant trial can exceed it.
+With $u=\mathbf1/q$ and trial $(1-r)\delta_u+\tfrac rq\sum_i
+\delta_{(u+e_i)/2}$, keeping only the site event of exactly two
+informative reports (likelihood $1+\lambda^2(q\mathbf1_{i=j}-1)/4$)
+gives
+\[
+ \begin{aligned}
+ D_q(z)&=\tfrac1q[\ell((q-1)z)+(q-1)\ell(-z)],\\
+ J_{d/2,0}&\ge\tfrac{dr^2}{2}\big[e^{-dr}dD_q(\lambda^2/4)-D_q(\lambda/4)\big]>0
+ \end{aligned}
+\]
+for small $r>0$, since $D_q''(z)=(q-1)/[(1-z)(1+(q-1)z)]$
+and hence $D_q(z)/z^2$ decrease strictly on $(0,1/4)$.
+
+\end{remark}
+
+\subsection{Why the two extreme starts can both lose}\label{sec:extremes}
+Theorem~\ref{thm:dilute} rules out enlarging the domain. Can we shrink
+it to the two fixed laws obtained by iterating from no information and
+from full revelation? Even a strictly positive binary interaction can
+defeat both starts.
+
+\begin{samepage}
+\begin{proposition}[Two suboptimal initializations]\label{thm:extremes}
+Take fair signs, $t=1/3$, $k=15$, $\eta=10^{-6}$, $\theta=1-2\eta$, and
+\[
+  W(\sigma)=(1+\theta\sigma_1\sigma_2)(1+\theta\sigma_3\sigma_4)
+             \left(1+\theta\prod_{i=5}^{15}\sigma_i\right).
+\]
+In bits per site, the least fixed law has Bethe entropy below $0.000022$
+and the greatest below $0.011$. The maximum, equal to the limiting
+conditional entropy, exceeds $0.01353$.
+\end{proposition}
+\end{samepage}
+
+\noindent\emph{Why both starts miss.}
+Draw the first two pairs of each observed tuple as graph edges.
+Without noise, the pair constraints alone leave one unknown sign
+per connected component. Even with noise, the pair factors on the observed tuples are invariant
+under flipping all signs in one component. The eleven-way parity
+behaves differently. If the sign in slot 5 is $a$ and the other ten posterior means are
+$m_6,\ldots,m_{15}$, its likelihood multiplier, up to factors
+independent of $a$, is
+\[
+  1+\theta a\prod_{i=6}^{15}m_i .
+\]
+A single erasure makes the product zero and kills the message.
+
+Starting from ignorance leaves every message uninformative. There
+is a full bit of site entropy, but the three noisy parities together
+cost almost all of it at $t=1/3$. Iterating from full revelation
+leaves very little site entropy in the first place.
+
+Now reveal each sign with probability $1/2$ and otherwise erase it.
+An edge transmits information whenever its other endpoint is revealed.
+The eleven-way parity needs all ten other signs, an event of
+probability $2^{-10}$ under this trial. The update is less informative
+than the half-revelation law. In the entropy identity of
+Section~\ref{sec:variational} the updated site
+retains more than $0.511582$ bits, while the interaction costs less
+than $0.498047$ bits. Lemma~\ref{thm:3} then gives a fixed point
+with at least the difference. Appendix~\ref{app:extremes} proves
+the comparison and all three bounds.
+
+\subsection{Scope and open questions}
+We select a value for one ordered Poisson table of fixed arity on a
+fixed finite alphabet, with bounded rates and finite side exposure.
+Corollary~\ref{thm:sbm} transfers the formula to undirected Bernoulli
+pairs. The argument here does not treat directed Bernoulli edges,
+Bernoulli hyperedges of higher arity, prescribed degrees, general
+multiple observation types, unbounded channels or growing alphabets.
+Corollary~\ref{cor:threshold} leaves the critical density undecided.
+
+What symmetry-breaking observations, if any, force the empirical
+posterior law to converge to the distinguished maximizer? Can one then
+identify the limiting overlaps of independent posterior samples?
+
+
+Does the limiting free energy equal the Hamilton--Jacobi viscosity
+solution of Dominguez and Mourrat at their graph parameters $(1,0)$?
+Appendix~\ref{app:dm} gives the known one-sided bound. For $q\ge5$
+equal communities, at which densities do distinct maximizing laws tie?
+Coexistence of fixed points alone does not imply equality of their
+values. Finally, is there an efficient algorithm to find a maximizing
+fixed point even when both extreme iterations miss it?
+
+\appendix
+\section{The binary block model in the normalization of Dominguez and Mourrat}\label{app:dm}
+We use the equation numbers of version~2 of~\cite{dm}. To apply
+Theorem~\ref{thm:exposure} to their Theorem~1.1 we first convert
+the tree experiment, then the finite observation model. The same
+constant must be subtracted on both sides. The selection question
+appears after (1.52) of~\cite{dm0}, where the proposed alternative
+restricts the functional in (1.48) to solutions of (1.52).
+
+\subsection*{From posterior vectors to posterior means}
+Use signs $i=\pm1$ with prior mean $\bar m$. Write $u,\xi$ for their
+time and finite measure on $[-1,1]$. Take
+\[
+ \begin{gathered}
+ 0<|\Delta_0|<c,\qquad W(i,j)=c+\Delta_0ij,\qquad t=u/2,\\
+ v(z)=(c+\Delta_0 iz)_{i=\pm1},\qquad x=v_\#\xi .
+ \end{gathered}
+\]
+Here $\#$ denotes image measure. Send a trial law $\mu$ to the law
+$\nu$ of $p(+1)-p(-1)$ for $p\sim\mu$. The inverse maps $z$ to
+the probability vector $((1+z)/2,(1-z)/2)$, so the mean constraint
+becomes $\int z\,\nu(\mathrm dz)=\bar m$. Both slots give $v(z)$.
+Thus $x+tD(\mu)=v_\#\eta$, where $\eta=\xi+u\nu$.
+
+Given root sign $i$, the observed points have intensity
+$(c+\Delta_0 iz)\eta(\mathrm dz)$. By \eqref{eq:4} the unnormalized
+posterior weight at $i$ relative to the reference is
+\[
+ \pi_i\exp\!\left((1-c)|\eta|-\Delta_0 i\int z\,\eta(\mathrm dz)\right)
+       \prod_{z\ {\rm observed}}(c+\Delta_0 iz).
+\]
+Call the law of the resulting posterior mean $\Gamma(\nu)$.
+This gives an exact correspondence between $B_{t,x}(\mu)=\mu$ and
+$\Gamma(\nu)=\nu$. In particular the sign-dependent exponential is
+$\exp[-\Delta_0 i(\int z\,\xi(\mathrm dz)+u\bar m)]$.
+This is the posterior obtained by substituting $\eta$ into the
+single-site experiment in (1.27) and (5.2) of~\cite{dm}.
+
+\subsection*{The additive constant and the critical-point equation}
+Let $g(z)=(c+\Delta_0 z)(\log(c+\Delta_0 z)-1)$ and
+$G_\nu(y)=\int g(yz)\nu(\mathrm dz)$. The one-site logarithm in
+their (1.27) includes $-c|\eta|$ in place of $(1-c)|\eta|$. The common
+factor $e^{|\eta|}$ adds $|\eta|$ to the log marginal likelihood
+without changing the posterior. Also $\Lambda(c+\Delta_0 z)=1+g(z)$.
+Consequently
+\[
+ F_0(v_\#\eta)=\psi(\eta)+|\eta|,\qquad
+ H(\mu)=1+\int G_\nu\,\mathrm d\nu .
+\]
+Since $|\eta|=|\xi|+u$, substitution in \eqref{eq:7} gives
+\[
+ J_{t,x}(\mu)
+ =\underbrace{\psi(\xi+u\nu)-\tfrac u2\int G_\nu\,\mathrm d\nu}
+              _{\mathcal P_{u,\xi}(\nu)\ \text{in their (1.26)}}
+      +|\xi|+u/2.
+\]
+
+Dominguez and Mourrat state Theorem~1.1 in terms of a fixed
+point. Their Lemma~5.6 identifies the corresponding critical-point
+equation for a probability $\nu$ of mean $\bar m$. In our notation
+it is
+\[
+ G_\nu(y)=D\psi(\xi+u\nu,y),\qquad -1\le y\le1,
+\]
+where $D\psi(\eta,y)$ is the derivative density for adding mass
+at $y$. By their (5.1) and (5.12) the right side is
+$\mathbb E\,g(yZ)=G_{\Gamma(\nu)}(y)$, with $Z$ the posterior
+mean computed above. Thus their equation says exactly that the
+two transforms agree.
+
+We can also test stationarity using only variations that preserve
+the prescribed mean. For $u>0$ the derivative of $\mathcal P$ along the segment from
+$\nu$ to any other probability $\nu'$ of mean $\bar m$ is, at its start,
+\[
+ u\int (G_{\Gamma(\nu)}-G_\nu)\,\mathrm d(\nu'-\nu).
+\]
+Indeed \eqref{eq:5} differentiates the site term, and symmetry of
+$g(yz)$ gives the two equal contributions of the pair term.
+A fixed law therefore makes all these derivatives zero.
+Conversely, suppose they all vanish and $|\bar m|<1$. A continuous
+function integrating to the same value against all probabilities
+of this mean must be affine. To see this, compare $\delta_{\bar m}$
+with the two-point laws supported on $a<\bar m<b$. The slopes from
+$\bar m$ to $a$ and $b$ must agree for every such pair.
+Apply this to $G_{\Gamma(\nu)}-G_\nu$. For each $j\ge2$ its coefficient
+of $y^j$ is
+\[
+ \frac{c(-\Delta_0/c)^j}{j(j-1)}
+       \int z^j\,\mathrm d(\Gamma(\nu)-\nu)(z).
+\]
+The series converges uniformly since $|\Delta_0|<c$. All these
+moments agree, and the zeroth and first agree by construction.
+Polynomial approximation gives $\Gamma(\nu)=\nu$. This proves
+equivalence for stationarity in every such direction, a stronger
+condition than a one-sided optimality inequality. A degenerate prior
+leaves only one candidate. At $u=0$ the functional is constant
+in $\nu$, so directional stationarity is automatic. The transform
+equation still selects the unique law of the posterior given $\xi$,
+by the same moment argument.
+
+\subsection*{The finite observations}
+In (1.14)--(1.22) of~\cite{dm}, keep the Poisson numbers and
+locations of the trials and use success probability $1/n$ as
+reference for every trial. Take $n>\max(1,c+|\Delta_0|)$. Splitting the Poisson lists into
+successes and failures gives independent lists conditional on the
+labels. At a site of sign $i$ the probe list of intensity $n\xi$
+gives a success process of intensity $(c+\Delta_0 iz)\xi(\mathrm dz)$,
+as required by $x=v_\#\xi$.
+The graph list has mean $u\binom n2$ and samples ordered pairs
+uniformly among $n^2$ choices. For the ordered pair $(i,j)$, the
+mean count of successes is
+\[
+ u\binom n2 n^{-2}\frac{W(\sigma_i,\sigma_j)}n
+ =\frac{u(1-1/n)}{2n}W(\sigma_i,\sigma_j).
+\]
+Thus the graph time is $u(1-1/n)/2$. Replacing this by $u/2$ costs $O(u/n)$ per vertex by
+the bounded derivative in \eqref{eq:16}.
+
+For either sort of trial with multiplier $w$, the failure intensity
+relative to its reference is
+$(1-w/n)/(1-1/n)=1+O(n^{-1})$. As $\Lambda(1+y)=O(y^2)$
+and the total reference mass is $O(n^2)$, the conditional failure
+divergence is $O(1)$ in total. Convexity preserves this upper bound
+after averaging the labels conditional on the successes. The chain
+rule thus gives $f_n(t,x)+O(n^{-1})$ for the full divergence per
+vertex at fixed $u,\xi$.
+
+Their Hamiltonian assigns $\log w$ to a success and $\log(1-w/n)$
+to a failure. The latter equals the corresponding log likelihood
+ratio plus $\log(1-1/n)$, independent of the proposed
+labels. The two proposal lists together have expected
+length $n^2|\xi|+u\binom n2$ and only $O(n)$ successes. Thus the
+number $N_-$ of failures satisfies
+$\mathbb E N_-=n^2(|\xi|+u/2)+O(n)$. Their free energy consequently
+satisfies
+\[
+ F_n^{\rm DM}(u,\xi)
+ = f_n(t,x)+n^{-1}\mathbb E N_-\log(1-1/n)+O(n^{-1})
+ \longrightarrow C(t,x)-|\xi|-u/2 .
+\]
+This proves pointwise convergence for every $u\ge0$ and every
+finite nonnegative $\xi$. The limit is the maximum of
+$\mathcal P_{u,\xi}$ over fixed laws. The enriched experiment
+in \cite[(1.23)--(1.35)]{dm0} gives the same lists by writing $\xi$
+as its mass times a probability law. Hence \cite[Theorem~1.1]{dm0}
+gives, for the viscosity solution $f_{\rm HJ}$ of~\cite{dmhj},
+\[
+ C(u/2,v_\#\xi)-|\xi|-u/2\le f_{\rm HJ}(u,\xi).
+\]
+
+At the graph parameters $(u,\xi)=(1,0)$ the question is whether
+$C(1/2,0)-1/2=f_{\rm HJ}(1,0)$, as in \cite[Conjecture~1]{dm0}.
+
+\subsection*{Comparison with the four-community example}
+In \cite[Proposition~7.1]{dm} each vertex lies on a known side
+of a bipartite graph and has a hidden sign. This gives two communities
+on each side and two trial laws in their (7.23).
+Theorem~\ref{thm:dilute} concerns their single-population
+candidate (7.1). There is just one trial law, the prior is uniform
+on two signs, and the pair rates are symmetric.
+
+If instead the vertices have iid hidden side labels, one may take the pair
+(side, sign) as a single four-valued label, with zero rate on same-side
+pairs. Theorems~\ref{thm:1} and~\ref{thm:exposure} apply to this
+experiment, including side information from finite one-site Poisson
+exposures. They do not identify its value with that of a prescribed,
+observed bipartition.
+
+\section{Estimates for the two extreme initializations}\label{app:extremes}
+\begin{proof}[Proof of Proposition~\ref{thm:extremes}]
+Iteration from ignorance and full revelation gives monotone sequences
+bounding every fixed law by Lemma~\ref{thm:mono}. Their quadratic
+moments converge. By \eqref{eq:8} the mean squared distance between
+two iterates in either sequence under a martingale coupling tends
+to zero, so both sequences converge weakly. Continuity gives the
+least and greatest fixed laws.
+
+Write $m$ for a posterior mean sign and set
+\[
+ \alpha=\mathbb E|m|,\qquad z=\mathbb E\sqrt{1-m^2},\qquad
+ D(y)=\tfrac13(4y+11y^{10}).
+\]
+Primes denote one update. We need two estimates,
+\[
+  1-\alpha'\ge e^{-\theta D(\alpha)},\qquad
+  z'\le e^{-(1-\sqrt{1-\theta^2})D(1-z)} .
+\]
+To see these, observe that $1-\alpha$ and $z$ integrate respectively the
+minimum and the geometric mean of the two conditional data densities.
+This follows by writing the posterior mean as the difference of the
+densities divided by their sum. Each group uses disjoint slots. In a
+group of size $j$, the single-report density given sign $\sigma$ is
+$1+\theta\sigma\prod_{i=1}^{j-1}m_i$ times ancillary multipliers from
+the other groups. Those multipliers are independent and have mean one.
+At either sign each slot has total rate $1/3$.
+
+The integrated minimum for one such report is $1-\theta \alpha^{j-1}$.
+The minimum of products is at least the product of the minima.
+The geometric mean multiplies exactly. For $a,b\in[0,1]$,
+\[
+  1-\sqrt{1-ab}\ \ge\ (1-\sqrt{1-a})(1-\sqrt{1-b}),
+\]
+as is seen by squaring. Applied successively to $\theta^2$ and the
+$m_i^2$, this bounds the integrated geometric mean from above by
+$1-(1-\sqrt{1-\theta^2})(1-z)^{j-1}$. Average products of these
+bounds over the independent Poisson counts. The two pairs contribute
+four slots and the last group contributes eleven, giving $D$.
+
+\emph{The two ends.}
+Complete ignorance stays fixed by the first estimate. Each group then
+costs $1-h_2(\eta)$ bits in total correlation, where $h_2$ is binary
+entropy in bits. The score is $h_2(\eta)<0.000022$.
+At the other end full revelation starts at $z=0$. Since
+$1-\sqrt{1-\theta^2}\ge0.998$ and $0.998 D(0.99)>4.62$, the second
+estimate maps $z\le0.01$ back into this interval. In nats a binary
+posterior has entropy at most $\tfrac34\sqrt{1-m^2}$. Indeed
+$-x\log x\le(1-x)\sqrt{x}$ follows from $\sinh u\ge u$ at
+$u=-\tfrac12\log x$ and continuity. Apply it to the two masses
+$x,1-x$, using $\sqrt x+\sqrt{1-x}\le3/2$.
+The greatest fixed law therefore has score at most
+$0.0075/\log 2<0.011$ bits, since total correlation is nonnegative.
+
+\emph{A comparable trial.}
+Reveal the sign with probability $1/2$ and otherwise erase it.
+This trial has $\alpha=1/2$, so its update satisfies
+\[
+  1-\alpha'\ge e^{-\theta D(1/2)}>0.511582.
+\]
+For the last inequality, put $u=\theta(2+11/1024)/3$.
+The alternating sum $\sum_{j=0}^{9}(-u)^j/j!$ already exceeds
+$0.511582$ and bounds $e^{-u}$ from below.
+To couple the update to the trial, draw its posterior mean $m'$.
+Report its sign with probability $|m'|$, and zero otherwise. Split a
+fraction $(1/2-\alpha')/(1-\alpha')$ of the zeros into equally likely signs.
+The conditional mean remains $m'$ and the output has the trial law,
+since $\mathbb E m'=0$. Thus the update lies below the trial.
+Its site entropy in bits is at least $1-\alpha'$ by concavity. In the
+identity of Section~\ref{sec:variational} the interaction cost still
+uses the original trial.
+
+A group with zero or one erasure has no total correlation. With at
+least two, the noisy parity removes $1-h_2(\eta)$ bits of joint entropy
+and each unknown marginal remains fair. Other groups integrate to one.
+The sum of the three costs times $t$ is therefore at most
+\[
+ \tfrac13\bigl[2\cdot 2^{-2}+1-2^{-11}-11\cdot 2^{-11}\bigr].
+\]
+Subtracting this from $0.511582$ gives more than $0.013535$ bits.
+Lemma~\ref{thm:3} gives a fixed law with at least this score, and
+Theorem~\ref{thm:1} identifies the maximum.
+\end{proof}
+
+\clearpage
+\input{certificate}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini
+(Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2) assisted
+with mathematical review and suggested improvements to the exposition.
+The author thanks the developers of
+Lean~4~\cite{lean}, Mathlib~\cite{mathlib}, Lean4Lean~\cite{lean4lean}
+and Nanoda~\cite{nanoda}. The author takes full responsibility for
+the content of this manuscript.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript,
+its \LaTeX{} source, the Lean sources, verification records,
+numerical checks and file checksums. No external data are required.
+
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{0pt}
+\bibitem{acgp} E.~Abbe, E.~Cornacchia, Y.~Gu and Y.~Polyanskiy, \emph{Stochastic block model entropy and broadcasting on trees with survey}, Proc. COLT, Proc. Mach. Learn. Res. \textbf{134} (2021), 1--25.
+
+\bibitem{am} E.~Abbe and A.~Montanari, \emph{Conditional random fields, planted constraint satisfaction, and entropy concentration}, Theory Comput. \textbf{11} (2015), no.~17, 413--443, \doi{10.4086/toc.2015.v011a017}.
+
+\bibitem{absa} E.~Abbe and C.~Sandon, \emph{Proof of the achievability conjectures for the general stochastic block model}, Comm. Pure Appl. Math. \textbf{71} (2018), no.~7, 1334--1406, \doi{10.1002/cpa.21719}.
+
+\bibitem{ass} M.~Aizenman, R.~Sims and S.~L.~Starr, \emph{Extended variational principle for the Sherrington--Kirkpatrick spin-glass model}, Phys. Rev. B \textbf{68} (2003), 214403, \doi{10.1103/PhysRevB.68.214403}.
+
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \mbox{\href{https://github.com/ammkrn/nanoda_lib}{\nolinkurl{https://github.com/ammkrn/nanoda_lib}}}.
+
+\bibitem{bmnn} J.~Banks, C.~Moore, J.~Neeman and P.~Netrapalli, \emph{Information-theoretic thresholds for community detection in sparse networks}, Proc. COLT, Proc. Mach. Learn. Res. \textbf{49} (2016), \href{https://proceedings.mlr.press/v49/banks16.html}{383--416}.
+
+\bibitem{blackwell} D.~Blackwell, \emph{Equivalent comparisons of experiments}, Ann. Math. Statist. \textbf{24} (1953), no.~2, 265--272, \doi{10.1214/aoms/1177729032}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}, \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}. \mbox{\href{https://github.com/digama0/lean4lean}{\nolinkurl{https://github.com/digama0/lean4lean}}}.
+
+\bibitem{coja} A.~Coja-Oghlan, M.~Hahn-Klimroth, P.~Loick, N.~M\"uller, K.~Panagiotou and M.~Pasch, \emph{Inference and mutual information on random factor graphs}, STACS, LIPIcs \textbf{187} (2021), 24:1--24:15, \doi{10.4230/LIPIcs.STACS.2021.24}. Full version \arxiv{2007.07494}.
+
+\bibitem{ckpz} A.~Coja-Oghlan, F.~Krzakala, W.~Perkins and L.~Zdeborov\'a, \emph{Information-theoretic thresholds from the cavity method}, Adv. Math. \textbf{333} (2018), 694--795, \doi{10.1016/j.aim.2018.05.029}.
+
+\bibitem{dkmz} A.~Decelle, F.~Krzakala, C.~Moore and L.~Zdeborov\'a, \emph{Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications}, Phys. Rev. E \textbf{84} (2011), 066106, \doi{10.1103/PhysRevE.84.066106}.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}. \mbox{\href{https://github.com/leanprover/lean4}{\nolinkurl{https://github.com/leanprover/lean4}}}.
+
+\bibitem{dam} Y.~Deshpande, E.~Abbe and A.~Montanari, \emph{Asymptotic mutual information for the balanced binary stochastic block model}, Inform. Inference \textbf{6} (2017), no.~2, 125--170, \doi{10.1093/imaiai/iaw017}.
+
+\bibitem{dm0} T.~Dominguez and J.-C.~Mourrat, \emph{Mutual information for the sparse stochastic block model}, Ann. Probab. \textbf{52} (2024), no.~2, 434--501, \doi{10.1214/23-AOP1665}.
+
+\bibitem{dmhj} T.~Dominguez and J.-C.~Mourrat, \emph{Infinite-dimensional Hamilton--Jacobi equations for statistical inference on sparse graphs}, SIAM J. Math. Anal. \textbf{56} (2024), no.~4, 4530--4593, \doi{10.1137/22M1527696}.
+
+\bibitem{dm} T.~Dominguez and J.-C.~Mourrat, \emph{Critical point representation of the mutual information in the sparse stochastic block model}, Ann. Appl. Probab. \textbf{36} (2026), no.~5, 3904--3950, \doi{10.1214/26-AAP2320}, \arxiv{2406.15233v2}.
+
+\bibitem{gp} Y.~Gu and Y.~Polyanskiy, \emph{Uniqueness of BP fixed point for the Potts model and applications to community detection}, Proc. COLT, Proc. Mach. Learn. Res. \textbf{195} (2023), 837--884, \arxiv{2303.14688}.
+
+\bibitem{kireeva} A.~Kireeva and J.-C.~Mourrat, \emph{Breakdown of a concavity property of mutual information for non-Gaussian channels}, Inform. Inference \textbf{13} (2024), no.~2, iaae008, \doi{10.1093/imaiai/iaae008}.
+
+\bibitem{kymp} S.~Kumar, A.~J.~Young, N.~Macris and H.~D.~Pfister, \emph{Threshold saturation for spatially coupled LDPC and LDGM codes on BMS channels}, IEEE Trans. Inform. Theory \textbf{60} (2014), no.~12, 7389--7415, \doi{10.1109/TIT.2014.2360692}.
+
+\bibitem{lm} M.~Lelarge and L.~Miolane, \emph{Fundamental limits of symmetric low-rank matrix estimation}, Probab. Theory Related Fields \textbf{173} (2019), nos.~3--4, 859--929, \doi{10.1007/s00440-018-0845-x}.
+
+\bibitem{mass} L.~Massouli\'e, \emph{Community detection thresholds and the weak Ramanujan property}, Proc. 46th ACM Sympos. Theory Comput. (2014), 694--703, \doi{10.1145/2591796.2591857}.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \doi{10.1145/3372885.3373824}. \mbox{\href{https://github.com/leanprover-community/mathlib4}{\nolinkurl{https://github.com/leanprover-community/mathlib4}}}.
+
+\bibitem{miolane} L.~Miolane, \emph{Fundamental limits of low-rank matrix estimation: the non-symmetric case}, preprint (2017), \arxiv{1702.00473}.
+
+\bibitem{mont} A.~Montanari, \emph{Estimating random variables from random sparse observations}, Eur. Trans. Telecommun. \textbf{19} (2008), no.~4, 385--403, \doi{10.1002/ett.1289}, \arxiv{0709.0145}.
+
+\bibitem{mns15} E.~Mossel, J.~Neeman and A.~Sly, \emph{Reconstruction and estimation in the planted partition model}, Probab. Theory Related Fields \textbf{162} (2015), nos.~3--4, 431--461, \doi{10.1007/s00440-014-0576-6}.
+
+\bibitem{mns18} E.~Mossel, J.~Neeman and A.~Sly, \emph{A proof of the block model threshold conjecture}, Combinatorica \textbf{38} (2018), no.~3, 665--708, \doi{10.1007/s00493-016-3238-8}.
+
+\bibitem{mss} E.~Mossel, A.~Sly and Y.~Sohn, \emph{Weak recovery, hypothesis testing, and mutual information in stochastic block models and planted factor graphs}, Proc. 57th ACM Sympos. Theory Comput. (2025), 2062--2073, \doi{10.1145/3717823.3718292}. Numbering follows the full version, \arxiv{2406.15957v2}.
+
+\bibitem{yedla} A.~Yedla, Y.-Y.~Jian, P.~S.~Nguyen and H.~D.~Pfister, \emph{A simple proof of Maxwell saturation for coupled scalar recursions}, IEEE Trans. Inform. Theory \textbf{60} (2014), no.~11, 6943--6965, \doi{10.1109/TIT.2014.2352296}.
+
+\bibitem{yp} Q.~Yu and Y.~Polyanskiy, \emph{Ising model on locally tree-like graphs: uniqueness of solutions to cavity equations}, IEEE Trans. Inform. Theory \textbf{70} (2024), no.~3, 1913--1938, \doi{10.1109/TIT.2023.3316795}. Preprint (2022), \arxiv{2211.15242}.
+\end{thebibliography}
+\end{document}

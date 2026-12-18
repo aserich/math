@@ -1,0 +1,465 @@
+\section{Formal verification}\label{app:scope}
+
+The written proofs can be read independently of the certificate.
+The Lean kernel, Lean4Lean and Nanoda accepted the same export of
+1,034 theorem roots and their dependencies (50,825 declarations).
+The roots include supporting results and structure projections.
+The only axioms used are \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound}. The revisions and SHA-256 digest are
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+Lean 4.36.0 & \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+Export & \texttt{de5bb16469a01a8ae99d0c7107ad3c197fdaf19f15720d1d6d7306acbed87892}
+\end{tabular}
+\end{center}
+
+\noindent
+\textbf{D} means the conclusion appears directly in Lean.
+\textbf{C} requires combining or specializing results.
+\textbf{A} marks a different proof or an estimate sufficient for the
+application. \textbf{H} indicates a theorem with an external hypothesis.
+\textbf{W} marks a written argument only.
+The archive gives the source locations. We give short names here.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lcl>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Status & Lean entry or step & Scope\\
+\midrule
+Theorem~\ref{thm:1} & D & {\scriptsize\texttt{\detokenize{conditional_selection}}} & Entropy and count information limits, with attainment\\
+Corollary~\ref{thm:sbm} & D, A & {\scriptsize\texttt{\detokenize{bernoulli_sbm}}} & Bernoulli information limit by hybrid replacement\\
+Corollary~\ref{cor:threshold} & H, D & {\scriptsize\texttt{\detokenize{threshold, success}}} & Threshold given the graph input. Positive value implies success directly.\\
+Theorem~\ref{thm:dilute} & C & {\scriptsize\texttt{\detokenize{interval, sharp_witness}}} & Zero graph limit and a positive trial. See the two maxima below.\\
+Theorem~\ref{thm:exposure} & D & {\scriptsize\texttt{\detokenize{selection, marked_limit}}} & Selection and relative entropy for lists of marked points\\
+Lemma~\ref{thm:mono} & C & {\scriptsize\texttt{\detokenize{Below.response_le}}} & Compare inputs, then increase exposure and time.\\
+Lemma~\ref{thm:2} & A & {\scriptsize\texttt{\detokenize{c_slot_diff}}} & Finite information identity and general convex-test argument\\
+Lemma~\ref{thm:3} & C & {\scriptsize\texttt{\detokenize{comparable_fixed}}} & Split the gain and iterate from comparable laws.\\
+Corollary~\ref{thm:4} & C & {\scriptsize\texttt{\detokenize{Optimum.comparable}}} & Use the old trial at each of the two new parameters.\\
+Lemma~\ref{thm:usc} & C & {\scriptsize\texttt{\detokenize{optimum_usc}}} & Specialize continuity of integrals to bounded masses.\\
+Lemma~\ref{thm:5} & C & {\scriptsize\texttt{\detokenize{Mesh.energy_time}}} & Uniform deviations, time estimate and secants\\
+Proposition~\ref{thm:lower} & D & {\scriptsize\texttt{\detokenize{Sparse.Side.lower}}} & Eventual lower bound for every fixed law\\
+Lemma~\ref{thm:coupling} & C & {\scriptsize\texttt{\detokenize{paired_gram_bound}}} & Pointwise estimate plus the mass calculation below\\
+Lemma~\ref{thm:masses} & D & {\scriptsize\texttt{\detokenize{Window.bridge}}} & Second moment given a mass bound\\
+Lemma~\ref{thm:joint} & D, A & {\scriptsize\texttt{\detokenize{Bridge.wasserstein_bound}}} & Two-sided estimate given mass and modulus. One side suffices for the limit.\\
+Lemma~\ref{thm:center} & D & {\scriptsize\texttt{\detokenize{center_bound}}} & A common centered test for all laws\\
+Proposition~\ref{thm:upper} & D & {\scriptsize\texttt{\detokenize{Sparse.Side.upper}}} & Eventual upper bound by summing on a single grid\\
+Theorem~\ref{thm:optimizers}(i) & D & {\scriptsize\texttt{\detokenize{all_probes}}} & One maximizer dominates for every probe.\\
+Theorem~\ref{thm:optimizers}(ii) & D & {\scriptsize\texttt{\detokenize{uniqueness}}} & Uniqueness criterion and countability of ties\\
+Proposition~\ref{thm:extremes} & D & {\scriptsize\texttt{\detokenize{neither}}} & Both extreme starts lose, in convex order.\\
+\midrule
+\S\ref{sec:rays} & D & {\scriptsize\texttt{\detokenize{finite_time_convex}}} & Convexity on the closed half-line\\
+\S\ref{sec:convex-check} & D & {\scriptsize\texttt{\detokenize{Sparse.Side.unrestricted}}} & Unrestricted maximum for convex interaction energy\\
+\S\ref{sec:components} & D, A & {\scriptsize\texttt{\detokenize{component_entropy}}} & Entropy limit via vanishing side information\\
+\S\ref{sec:threshold} & D, A & {\scriptsize\texttt{\detokenize{above_onset}}} & Unconditional success for every $d>d^*$\\
+\S\ref{sec:binary-gap} & H & {\scriptsize\texttt{\detokenize{binary_unique}}} & Binary uniqueness for $d>0$\\
+\S\ref{sec:binary-gap} & H & {\scriptsize\texttt{\detokenize{invariant_gap}}} & Invariant trials for $q=3,4$\\
+Appendix~\ref{app:dm} & D & {\scriptsize\texttt{\detokenize{enriched_limit}}} & Change of coordinates, stationarity and proposal limit\\
+Appendix~\ref{app:dm} & W & --- & Cited viscosity bound, external to Lean\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent
+The numerical checks are separate from the proof export.
+
+\clearpage
+\subsection{Entropy and simple graphs}
+The excerpts reproduce the source headers, with mathematical glyphs for
+Unicode symbols. We include the section variable commands where used.
+Only variables needed by the declaration enter its type.
+The script \texttt{checks/statements.py} compares the excerpts with the
+indexed sources. Here \lean{Q} is the alphabet, \lean{p} is $\pi$,
+\lean{Prob} and \lean{Dist} denote the probability simplex, and
+\lean{Law Q} and \lean{Trial Q} denote probability measures on it.
+
+\begingroup
+\setlength{\topsep}{2pt}
+\smallskip\noindent\emph{Theorem~\ref{thm:1}.}
+The predicate \lean{fixed} requires mean $p$ and equality with the
+posterior update on every continuous test. The term \lean{uncertainty}
+is the expression in braces in \eqref{eq:entropy}.
+For $n\ge1$, \lean{Sparse.Counts.series_bridge} identifies the Poisson
+series with conditional entropy per vertex given the independent counts.
+\par\smallskip\noindent{\color{ink}\lean{Selection.Statement.conditional_selection}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {X Q : Type} [Fintype X] [Fintype Q] {k : ℕ}
+theorem conditional_selection (p : Prob Q) (W : (Fin k → Q) → ℝ) (t : ℝ)
+    (hW : ∀ z, 0 ≤ W z) (ht : 0 ≤ t) :
+    ∃ μ : Law Q, fixed p W t μ ∧
+      (∀ ν : Law Q, fixed p W t ν → uncertainty W t ν ≤ uncertainty W t μ) ∧
+      Tendsto (conditional p W t) atTop (𝓝 (uncertainty W t μ))
+\end{Verbatim}
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Counts.information_limit}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {Q : Type} [Fintype Q] {k : ℕ}
+theorem information_limit (p : Selection.Dist Q) (W : Config Q k → ℝ) (t : ℝ)
+    (hw : 0 ≤ W) (ht : 0 ≤ t) :
+    ∃ μ, Statement.fixed p W t μ ∧
+      (∀ ν, Statement.fixed p W t ν → Statement.uncertainty W t ν ≤ Statement.uncertainty W t μ) ∧
+      Tendsto (fun n : ℕ => mutualInformation p W t n / n) atTop
+        (𝓝 (entropy p - Statement.uncertainty W t μ))
+\end{Verbatim}
+
+\smallskip\noindent\emph{Corollary~\ref{thm:sbm}.}
+The experiment in \lean{simpleInfo} has one Bernoulli observation
+per pair $i<j$. Combining the two Poisson orientations gives time $1/2$
+for the table $A$.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Edges.bernoulli_sbm}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {Q : Type} [Fintype Q] (p : Selection.Dist Q) (A : Q → Q → ℝ)
+theorem bernoulli_sbm (hs : ∀ i j, A i j = A j i) (ha : ∀ i j, 0 ≤ A i j) :
+    ∃ μ, Statement.fixed p (table A) (1/2) μ ∧
+      (∀ ν, Statement.fixed p (table A) (1/2) ν →
+        Statement.uncertainty (table A) (1/2) ν ≤ Statement.uncertainty (table A) (1/2) μ) ∧
+      Tendsto (fun n : ℕ => simpleInfo p A n / n) atTop
+        (𝓝 (entropy p - Statement.uncertainty (table A) (1/2) μ))
+\end{Verbatim}
+
+\smallskip\noindent\emph{Corollary~\ref{cor:threshold}.}
+Here $\theta=\lambda$ and \lean{Parameters} collects the size and
+contrast bounds. The premise \lean{MosselSlySohn} concerns positive
+degrees and the threshold defined by a limsup of expected class-normalized
+agreement. Below it the premise gives mutual contiguity and convergence
+of information per vertex to $dI_0/2$. Above it the liminf is strictly
+smaller~\cite[Theorem~1.1]{mss}. Neither conclusion concerns equality.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.SBM.threshold}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem threshold (Q : Type) [Fintype Q] [Nonempty Q] [DecidableEq Q] (θ : ℝ)
+    (hq : 2 ≤ Fintype.card Q) (hl : -1 / ((Fintype.card Q:ℝ)-1) < θ)
+    (hu : θ < 1) (hz : θ ≠ 0) (external : MosselSlySohn Q θ) :
+    critical Q θ = mssThreshold Q θ ∧
+    (∀ d, 0 ≤ d → d < critical Q θ → NoRecovery Q θ d ∧
+      Contiguous (graphLaw Q θ d) (nullLaw d) ∧ ¬ Detection (graphLaw Q θ d) (nullLaw d)) ∧
+    (∀ d, critical Q θ < d → Recovery Q θ d ∧ Detection (graphLaw Q θ d) (nullLaw d))
+\end{Verbatim}
+\par\smallskip\noindent{\color{ink}\lean{Sparse.SBM.success}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {Q : Type} [Fintype Q] [Nonempty Q] [DecidableEq Q] {θ d : ℝ} {n : ℕ}
+theorem success (h : Parameters Q θ) (hd : 0 < d) (hp : positiveFixed Q θ d) :
+    Recovery Q θ d ∧ Detection (graphLaw Q θ d) (nullLaw d)
+\end{Verbatim}
+\noindent
+The premise of \lean{success} follows from $d>d^*$ without any
+external input, as shown next.
+
+\clearpage
+\subsection{Two alternative proofs}\label{sec:alternative}
+\emph{Success above the variational onset.}
+The next statement eliminates the positive-value hypothesis in
+\lean{success}. As in Section~\ref{sec:threshold}, the information
+bound $\log q$ and $I_0>0$ give a nonempty set in the definition
+of $d^*$. For monotonicity one can work directly in the Poisson
+experiment. Split the observations at degree $d$ into independent
+batches of degrees $d'$ and $d-d'$ conditional on the labels,
+where $0<d'<d$. Given their sum, the split of each count is
+binomial with parameter $d'/d$ under both the planted and reference
+laws. Thus recording the split leaves divergence unchanged.
+Dropping the second batch can only decrease it. Pass to the limit
+and choose $d'<d$ in the defining set for $d^*$. This gives the
+positive value at $d$ without the external graph theorem.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.SBM.above_onset}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem above_onset (Q : Type) [Fintype Q] [Nonempty Q] [DecidableEq Q]
+    (θ d : ℝ) (h : Parameters Q θ) (hd : critical Q θ < d) :
+    positiveFixed Q θ d ∧ Recovery Q θ d ∧
+      Detection (graphLaw Q θ d) (nullLaw d)
+\end{Verbatim}
+
+\medskip\noindent\emph{The zero-rate example of Section~\ref{sec:components}.}
+The certificate proves the same entropy limit without estimating
+component sizes. Let $E_r$ reveal the label with probability $r$,
+and add side reports at rate $s>0$ that each reveal the label
+(the mark $q e_i$ has reference rate $s/q$). Denote this exposure
+by $x_s$. The update sends $E_r$ to $E_{F_s(r)}$, where
+$F_s(r)=1-\exp(-s-dr)$, since the total informative rate is $s+dr$.
+As $F_s(0)>0$ and $F_s(1)<1$, concavity gives a unique fixed
+point $r_s$ in $[0,1]$.
+
+In fact every fixed law $\mu$ equals $E_{r_s}$. Its mean is the
+prior, so $E_0\preccurlyeq\mu\preccurlyeq E_1$ by Jensen's inequality.
+Take the largest $a$ with $E_a\preccurlyeq\mu$ and smallest $b$ with
+$\mu\preccurlyeq E_b$. Both exist by closedness. Lemma~\ref{thm:mono} applies at zero rates by smoothing
+all multipliers as in Section~\ref{sec:8} and using closedness of the
+order. It gives $F_s(a)\le a$ and $F_s(b)\ge b$.
+Hence $b\le r_s\le a$. The laws $E_r$ increase in $r$ by independent
+erasure, proving the claim. Every root of $F_0(r)=r$ lies below
+$r_s$, so every limit point as $s\downarrow0$ is the largest root
+$\rho$.
+
+Dropping the side reports can only decrease divergence, so
+Theorem~\ref{thm:exposure} gives
+$C(d/2,0)\le C(d/2,x_s)=J_{d/2,x_s}(E_{r_s})$.
+Lean obtains this comparison at the trial level. An unperturbed
+fixed law lies below its perturbed update, and adding reports
+cannot decrease its site divergence. Apply Lemma~\ref{thm:3}
+in the perturbed system. Its proof extends to zero rates by the
+insertion derivative in Section~\ref{sec:8} and continuity of the
+ordered segment inequality for each fixed comparable pair.
+At $r=r_s$ the perturbed value is $(s+dr-r-dr^2/2)\log q$. Indeed the site
+divergence conditional on the label is $(s+dr)\log q$, of which
+$r\log q$ is mutual information, and $H(E_r)=r^2\log q$ since only
+two revealed inputs contribute. Letting $s\downarrow0$ gives precisely
+the value of the unperturbed fixed law $E_\rho$. Adding
+$a_{d/2}=(1-d/2)\log q$ gives the stated entropy.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Potts.component_entropy}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem component_entropy (Q : Type) [Fintype Q] [Nonempty Q] [DecidableEq Q]
+    (d : ℝ) (hd : 0 ≤ d) :
+    let W := fun z : Fin 2 → Q => if z 0 = z 1 then (Fintype.card Q : ℝ) else 0
+    ∃ r ∈ Set.Icc (0:ℝ) 1, r = 1 - exp (-(d*r)) ∧
+      (∀ x ∈ Set.Icc (0:ℝ) 1, x = 1 - exp (-(d*x)) → x ≤ r) ∧
+      Tendsto (Statement.conditional (Dist.uniform Q) W (d/2)) atTop
+        (𝓝 (log (Fintype.card Q) * (1-r) * (1-d/2*(1-r))))
+\end{Verbatim}
+
+\clearpage
+\subsection{The domain of the maximum and side observations}
+\emph{Theorems~\ref{thm:dilute} and~\ref{thm:exposure}.}
+At zero side exposure, \lean{graph} is the marginal divergence per
+vertex and \lean{J} is $J_{t,0}$. The first header applies also when
+some entries of the prior or interaction table vanish.
+\par\smallskip\noindent{\color{ink}\lean{Selection.Statement.selection}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {X Q : Type} [Fintype X] [Fintype Q] {k : ℕ}
+theorem selection (p : Prob Q) (W : (Fin k → Q) → ℝ) (t : ℝ)
+    (hW : ∀ z, 0 ≤ W z) (ht : 0 ≤ t) :
+    ∃ μ : Law Q, fixed p W t μ ∧
+      (∀ ν : Law Q, fixed p W t ν → J p W t ν ≤ J p W t μ) ∧
+      Tendsto (graph p W t) atTop (𝓝 (J p W t μ))
+\end{Verbatim}
+
+\noindent
+In the next two headers $a=\lambda$ and \lean{phi} is $\Lambda$.
+The strict inequality between the endpoints is
+\lean{Selection.Dilute.nonempty_interval}.
+\par\smallskip\noindent{\color{ink}\lean{Selection.Dilute.interval}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem interval {a d : ℝ} (ha : a ∈ Set.Ioo (0:ℝ) 1)
+    (hd : phi (1+a) / phi (1+a^2) < d) (hu : d ≤ 1/a^2) :
+    Tendsto (Statement.graph prior (W a) (d/2)) atTop (𝓝 0) ∧
+    ∃ μ : Statement.Law Bool, (∀ c, Statement.mean μ (fun x => x c) = (1:ℝ)/2) ∧
+      0 < Statement.J prior (W a) (d/2) μ
+\end{Verbatim}
+\par\smallskip\noindent{\color{ink}\lean{Selection.Dilute.sharp_witness}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem sharp_witness :
+    Tendsto (Statement.graph prior (W (1/2)) (63/32)) atTop (𝓝 0) ∧
+    ∃ μ : Statement.Law Bool, (∀ c, Statement.mean μ (fun x => x c) = (1:ℝ)/2) ∧
+      (∀ f : ℝ → ℝ, Continuous f → Statement.mean μ (fun x => f (x true - x false)) =
+        1/1000 * f 1 + 999/1000 * f (-1/999)) ∧
+      155/10^11 < Statement.J prior (W (1/2)) (63/32) μ
+\end{Verbatim}
+
+\noindent
+Uniqueness of the graph limit in \lean{interval} and \lean{selection}
+gives an attained fixed-point maximum of zero. For the other maximum,
+\lean{compact_bary} gives compactness of the mean slice and
+\lean{value_ct} with \lean{Optimizers.value_J} gives continuity there.
+Apply the extreme-value theorem to this nonempty slice.
+The explicit trial has $d=63/16$ and value above $1.55\cdot10^{-9}$.
+
+\smallskip\noindent\emph{Theorem~\ref{thm:exposure}.}
+Here $\xi=x$. The functional $L$ integrates tests of the one-site
+intensity vectors. The predicate \lean{Optimum} supplies a fixed law
+of value $c$ and bounds every fixed law by $c$. The response has mean
+$p$ automatically. The first limit uses the likelihood series.
+The second header gives the divergence and information limits for the
+law on lists of graph tuples and tagged side observations. The random
+ordering conveys no information about the labels.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Side.borel}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {Q : Type} [Fintype Q] {n k : ℕ} {a b s t c ε : ℝ} {p : Selection.Dist Q}
+    {W : (Fin k → Q) → ℝ} {X : Rate Q}
+theorem borel (hb : 1 < b) (ξ : Measure (box Q 0 b)) [IsFiniteMeasure ξ]
+    (hw : ∀ i, W i ∈ Set.Icc 0 b) (hk : 1 ≤ k) (p : Selection.Dist Q) (ht : 0 ≤ t) :
+    ∃ (L : Rate Q) (c : ℝ), Valid L b ∧
+        (∀ f, Continuous f → L f = ∫ v, f v.val ∂ξ) ∧ Optimum p W t L c ∧
+        Tendsto (fun n : ℕ => free p n W t L / n) atTop (𝓝 c)
+\end{Verbatim}
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Side.marked_limit}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem marked_limit {Q : Type} [Fintype Q] {b t : ℝ} {k : ℕ} {W : (Fin k → Q) → ℝ}
+    (hb : 1 < b) (ξ : Measure (box Q 0 b)) [IsFiniteMeasure ξ]
+    (hw : ∀ i, W i ∈ Set.Icc 0 b) (hk : 1 ≤ k) (p : Selection.Dist Q) (ht : 0 ≤ t) :
+    ∃ (L : Rate Q) (c : ℝ), Valid L b ∧
+        Realizes ξ Subtype.val L ∧ Optimum p W t L c ∧
+        Tendsto (fun n => (klDiv (data p W t ξ Subtype.val n)
+          (poisson (intensity ξ n k t))).toReal / n) atTop (𝓝 c) ∧
+        Tendsto (fun n => (entropy (iid p n) - residual p W t ξ Subtype.val L n) / n)
+          atTop (𝓝 (t * truth p W + known p L - c))
+\end{Verbatim}
+
+\clearpage
+\subsection{Steps in the selection proof}
+We omit the prefix \lean{Selection} here. Some of the following
+lemmas are used inside proofs and have no separate entry in the export
+index.
+
+\smallskip\noindent\emph{Order and ascent.}
+The relation \lean{Below} tests continuous convex functions. The
+identification with martingale couplings uses the theorem cited in
+Section~\ref{sec:3}. For Lemma~\ref{thm:mono}, apply
+\lean{Below.response_le} at common parameters, then
+\lean{Valid.below_add} to the extra exposure and extra messages
+at the finer law. For Lemma~\ref{thm:2},
+\lean{conditional_identity} and \lean{mixedDetail_nonneg} treat
+independent finite refinements.
+For general laws \lean{c_slot_diff} gives a convex test of the second
+slot after taking the first difference. Apply the second ordered pair
+to that test. Conditionally on the coarse vectors, the two coarse laws
+are point masses at the respective means.
+
+For Lemma~\ref{thm:3}, \lean{Bethe.split} with \lean{poisson_bethe}
+gives the gain decomposition. Use \lean{cross_self} and
+\lean{energy_secant} to identify the tangent term,
+\lean{cross_tangent} for its sign and \lean{comparable_fixed}
+for the fixed law. For Corollary~\ref{thm:4}, apply
+\lean{Optimum.comparable} to \lean{backward_trial} and
+\lean{forward_trial} at the new parameters. In Lemma~\ref{thm:usc},
+\lean{optimum_usc} uses the criterion \lean{Varies}. Joint continuity
+gives uniform control of the integrand on the compact box. Bounded mass
+controls the resulting error, leaving weak convergence for a fixed test.
+
+\smallskip\noindent\emph{Averaging and the lower bound.}
+For Lemma~\ref{thm:5}, take $\delta=\varepsilon$ in
+\lean{Mesh.uniform_deviation}. The error in \lean{Mesh.energy_time}
+is at most $\varepsilon+k(\delta+2\varepsilon)$ for all sufficiently
+large $n$. Squeeze the derivatives in \eqref{eq:17} using
+\lean{pin_secant} and continuity, from the right at zero.
+The variance estimate \eqref{eq:19} is \lean{Sparse.Process.variance_bound}.
+In Proposition~\ref{thm:lower}, evaluate \lean{Sparse.Side.lower}
+at an optimizer. The bound holds eventually for each positive tolerance.
+Here and in the upper bound we may enlarge $b$ to $\max(b,2)$.
+
+\smallskip\noindent\emph{Insertion.}
+For Lemma~\ref{thm:coupling} use \lean{paired_gram_bound} and
+$ks+r=(n+1)T[1-(n/(n+1))^k]\le kT$.
+This last calculation supplies the mass bound for \lean{Window.bridge}
+in Lemma~\ref{thm:masses} and \lean{Bridge.wasserstein_bound}
+in Lemma~\ref{thm:joint}. The latter gives both signs of
+\eqref{eq:30} once a modulus is supplied. The limit proof uses
+\lean{test_transport}, a one-sided comparison, with the larger mass
+bound $\|x\|+q+kT+1$ once $r\le1$. It also allows the weaker vanishing
+factor $q^kk\eta$ in the fluctuation estimate.
+For Lemma~\ref{thm:center}, \lean{center_bound} and
+\lean{Centered.cancel} give the common test and its cancellation.
+For Proposition~\ref{thm:upper}, \lean{Sparse.Side.upper} gives the
+eventual inequality after summing increments on one grid.
+
+\smallskip\noindent\emph{Vanishing rates and convexity.}
+The passage to zero rates uses \lean{Sparse.Side.finite_close}
+for the finite systems and \lean{Sparse.Side.near} for the optimum.
+The conclusion is \lean{Sparse.Side.exposure}.
+
+The ray statements in Section~\ref{sec:rays} are
+\lean{Valid.ray_convex}, \lean{finite_time_convex} and
+\lean{finite_exposure_convex}. In Section~\ref{sec:convex-check},
+\lean{Sparse.Side.unrestricted} assumes positive interaction rates
+and convexity on the full mean slice. It allows zero side rates.
+The fixed-point test \lean{strict_second_fixed} separately requires
+positive time and strict positivity of the second variation from
+the maximizer toward every other admissible law.
+The binary case with $-c<\Delta_0<0$ is covered by
+\lean{Sparse.Binary.disassortative_convex} and
+\lean{Sparse.Binary.disassortative_fixed}.
+
+\clearpage
+\subsection{Ties and extreme initializations}
+\emph{Theorem~\ref{thm:optimizers}.}
+The predicate \lean{Maximizes} compares $J$ over fixed laws.
+The first uniqueness assertion concerns simultaneous dominance only.
+The second concerns all maximizers. Here \lean{profile} is the graph
+limit by \lean{Selection.Optimizers.Statement.regular} and the table
+is \eqref{eq:35} with $\theta=\lambda$.
+\par\smallskip\noindent{\color{ink}\lean{Selection.Optimizers.Statement.all_probes}}
+\begin{Verbatim}[fontsize=\scriptsize]
+variable {Q : Type} [Fintype Q] {k : ℕ}
+theorem all_probes (p : Dist Q) (W : Config Q k → ℝ) (t : ℝ)
+    (hw : ∀ i, 0 < W i) (hk : 1 ≤ k) (ht : 0 ≤ t) :
+    ∃! μ, Maximizes p W t μ ∧ ∀ ν, Maximizes p W t ν →
+      ∀ v : Q → ℝ, 0 ≤ v → probe ν v ≤ probe μ v
+\end{Verbatim}
+\par\smallskip\noindent{\color{ink}\lean{Selection.Optimizers.Statement.uniqueness}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem uniqueness (Q : Type) [Fintype Q] [Nonempty Q] [DecidableEq Q]
+    (k : ℕ) (θ : ℝ) (hq : 2 ≤ Fintype.card Q) (hk : 2 ≤ k)
+    (hl : -1 / ((Fintype.card Q:ℝ)^(k-1)-1) < θ) (hu : θ < 1) (hz : θ ≠ 0) :
+    let p := Dist.uniform Q
+    let W := table Q k θ
+    (∀ t, 0 < t → (DifferentiableAt ℝ (profile p W) t ↔
+      ∃! μ, Maximizes p W t μ)) ∧
+    {t | 0 < t ∧ ¬ ∃! μ, Maximizes p W t μ}.Countable
+\end{Verbatim}
+
+\noindent
+For two communities at positive degree, \lean{Selection.Dilute.fixed_trivial}
+applies when $d\lambda^2\le1$. The general binary conclusion
+\lean{Sparse.SBM.binary_unique} uses the graph premise above,
+the threshold identity $d_{\rm MSS}=\lambda^{-2}$ and uniqueness
+of the nontrivial broadcast law at crossover $(1-\lambda)/2$,
+allowing asymmetric reports~\cite[Corollary~3]{yp}.
+For $q=3,4$, \lean{Sparse.Potts.invariant_gap} takes the graph
+premise and the same threshold identity. The cited parameter ranges
+come from~\cite[Corollary~1.4]{mss}. First choose $d$ sufficiently
+close to $\lambda^{-2}$ from below, then $r>0$ sufficiently small
+depending on $d$. The suggested tie for $q\ge5$ is conjectural.
+
+\smallskip\noindent\emph{Proposition~\ref{thm:extremes}.}
+The laws \lean{pureLaw prior} and \lean{reveal} represent ignorance
+and full revelation. The iterates from revelation converge to $\nu$.
+The inequalities use nats, so each bound in bits carries a factor
+$\log 2$. The formal proof needs only $0.51158$ in the intermediate
+estimate of Appendix~\ref{app:extremes}.
+\par\smallskip\noindent{\color{ink}\lean{Selection.Extremes.Statement.neither}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem neither :
+    (∀ i, prior i = 1/2) ∧ (∀ x, 0 < rates x) ∧
+    (∀ x, rates x = (1 + (499999/500000) * (spin (x 0) * spin (x 1))) *
+        (1 + (499999/500000) * (spin (x 2) * spin (x 3))) *
+        (1 + (499999/500000) * ∏ j ∈ ({4,5,6,7,8,9,10,11,12,13,14} : Finset (Fin 15)),
+          spin (x j))) ∧
+    fixed prior rates (1/3) (pureLaw prior) ∧
+    uncertainty rates (1/3) (pureLaw prior) < 0.000022 * log 2 ∧
+    ∃ ν μ : Law Bool, fixed prior rates (1/3) ν ∧
+      Tendsto (fun n : ℕ => nextLaw^[n] reveal) atTop (𝓝 ν) ∧
+      uncertainty rates (1/3) ν < 0.011 * log 2 ∧
+      fixed prior rates (1/3) μ ∧ 0.01353 * log 2 < uncertainty rates (1/3) μ ∧
+      (∀ ξ, fixed prior rates (1/3) ξ → Below (pureLaw prior) ξ ∧ Below ξ ν ∧
+        uncertainty rates (1/3) ξ ≤ uncertainty rates (1/3) μ) ∧
+      Tendsto (conditional prior rates (1/3)) atTop (𝓝 (uncertainty rates (1/3) μ))
+\end{Verbatim}
+
+\clearpage
+\subsection{Binary side observations}
+In Appendix~\ref{app:dm}, \lean{image} sends the posterior vector to
+its mean and $\delta=\Delta_0$. The functional $a$ integrates tests
+against the finite measure $\xi$ on $[-1,1]$. The proposal model
+\lean{enriched} includes rejected observations.
+\par\smallskip\noindent{\color{ink}\lean{Sparse.Binary.enriched_limit}}
+\begin{Verbatim}[fontsize=\scriptsize]
+theorem enriched_limit {c δ u : ℝ} (p : Law) (ξ : Measure Interval) [IsFiniteMeasure ξ]
+    (hd : |δ| < c) (hu : 0 ≤ u) :
+    ∃ (a : Eval ℝ) (μ : Trial Bool), Regular a ∧
+      (∀ g, Continuous g → a g = ∫ z, g z.val ∂ξ) ∧ image μ id = mean p ∧
+      gamma p c δ u a (image μ) = image μ ∧
+      Tendsto (enriched p c δ u ξ) atTop (𝓝 (potential p c δ u a (image μ))) ∧
+      ∀ ν, gamma p c δ u a (image ν) = image ν →
+        potential p c δ u a (image ν) ≤ potential p c δ u a (image μ)
+\end{Verbatim}
+\endgroup
+
+\noindent
+In \lean{Sparse.Binary}, \lean{fixed_iff} gives the change of
+coordinates and \lean{normalization} gives
+$J=\mathcal P+u/2+\|\xi\|$. The finite comparison and offset limit
+in \lean{Sparse.Proposals} account for the same shift in the proposal
+experiment. For $\delta\ne0$, \lean{critical_iff} identifies equality
+of transforms with the fixed-point equation at all $u\ge0$.
+The chord criterion \lean{stationary_iff} applies for $u>0$.
+At zero time every chord derivative vanishes by \lean{stationary_zero}.
+The comparison with the notation of~\cite{dm} and the cited viscosity
+bound are outside the certificate.
