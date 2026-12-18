@@ -56,7 +56,8 @@ To check the files from the repository root, run
 (cd selection && shasum -a 256 -c SHA256SUMS)
 ```
 
-## Citation and correspondence
+## Versions and citations
 
-Please cite the [individual papers](papers.bib). See [rights and permissions](LICENSE.md) for reuse terms. For questions or corrections,
-contact [Amund S. Erichsen](mailto:amund.s.erichsen@proton.me).
+Each paper is released as a tagged version with its own DOI on Zenodo. Corrections and revisions are published as new versions, and earlier versions remain available.
+
+To cite a paper, use the BibTeX entry in its directory. To report an error, open an issue.
