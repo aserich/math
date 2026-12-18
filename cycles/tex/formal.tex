@@ -1,0 +1,188 @@
+\clearpage
+\appendix
+\section{Formal verification}\label{sec:formal}
+
+The written proofs are independent of the certificate. The accompanying
+project uses Lean 4.36.0 and Mathlib revision
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The Lean kernel, Lean4Lean and Nanoda accepted the same export of 764
+theorem roots and their dependencies. The only axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lll@{}}
+\hline
+Statement & Entry points in \texttt{Cycles} & Status\\
+\hline
+Theorem~\ref{th:rc} & \texttt{Graph.locality} & Verified\\
+Theorem~\ref{th:finite}, finite & \texttt{OrderRule.finite\_power} & Verified\\
+Theorem~\ref{th:finite}, limit & \texttt{Graph.formula}, \texttt{OrderRule.formula} & Verified$^*$\\
+Corollary~\ref{cor:sofic} & \texttt{Graph.independent} and Theorem~\ref{th:finite} & Verified$^*$\\
+Corollary~\ref{cor:density} & \texttt{Graph.edge\_density} & Verified\\
+Lemma~\ref{lem:projection} & \texttt{ScanLaw.finite\_comparison}, \texttt{Policy.upper} & By composition\\
+Theorem~\ref{th:local} & \texttt{System} and \texttt{System.PortTrial} below & Verified\\
+Proposition~\ref{prop:ui} & \texttt{Graph.ui\_locality}, \texttt{Ising.ui\_locality} & Verified\\
+Corollary~\ref{cor:random} & Random sequences and the multigraph remark & Prose\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent $^*$The frequency formula requires only convergence of rooted
+ball frequencies and a degree bound. The expectation formula takes a
+measurable random rooted graph \texttt{L} realizing the law as input
+(\texttt{Indexed.Law.approximates} for the sequence \texttt{A}).
+Section~\ref{sec:components} constructs this realization in prose.
+The sofic group application and the examples in Section~\ref{sec:scope}
+are written arguments. The integer Potts expansion is also verified
+(\texttt{Graph.potts\_expansion}).
+
+\subsection{Random clusters}
+The following are source headers, omitting proof bodies and using
+mathematical glyphs for Unicode symbols. Shared variables are described
+in the text. A graph is finite, simple and nonempty. For graph sequences
+\texttt{G,H}, \texttt{Locally} denotes convergence to ball frequencies
+$\mu$ and \texttt{Sofic} adds a common degree bound for that sequence.
+At fixed graph \texttt{G}, \texttt{G.m} counts edges, the parameter
+\texttt{m} below is $M$ and \texttt{costBound} is $L$ in Theorem~\ref{th:finite}.
+\begingroup
+\setlength{\topsep}{1pt}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Graph.locality}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem locality (h : Locally G μ) (hd : ∀ j, (G j).bounded d) (hq : 1 < q) (hw : 0 ≤ w) :
+    Tendsto (fun j => (G j).P q w) atTop (𝓝 (pressure μ q w))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Graph.approximate\_scan}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem approximate_scan (hq : 1 < q) (hw : 0 < w) (hK : 0 < K)
+    (s m : ℕ) (hm : 0 < m) (hs : (2*K+1)*(m-1) ≤ 2*s+1) :
+    ∃ L : ScanLaw G.E Bool, G.net.frame.Causal (2*s+1) L.θ ∧
+    log (G.Z q w) ≤ L.value (G.energy q w) +
+      2 * G.m * (1+(costBound q w)^2) / √(m:ℝ) + G.n / K * log q
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{OrderRule.finite\_power}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite_power {q w : ℝ} (hq : 1 < q) (hw : 0 < w)
+    {d : ℕ} (hd : G.bounded d) (s : ℕ) (hs : 1 ≤ s) :
+    0 ≤ G.P q w - optimum G q w s ∧
+    G.P q w - optimum G q w s ≤
+      (√(3/2) * d * (1 + Graph.costBound q w ^ 2) + 2 * log q) /
+        (s:ℝ) ^ (1/3:ℝ)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Graph.formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem formula (h : Locally G μ) (hd : ∀ j, (G j).bounded d) (hq : 1 < q) (hw : 0 < w) :
+    Tendsto (fun j => (G j).P q w) atTop (𝓝 (⨆ s, ⨆ p : EdgeRule s, Vμ μ q w p))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{OrderRule.formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem formula {q w : ℝ} (h : L.approximates A) (hq : 1 < q) (hw : 0 < w) :
+    Tendsto (fun j => (A j).P q w) atTop (𝓝 (⨆ s, ⨆ p : OrderRule s, p.V q w L))
+\end{Verbatim}
+
+\noindent The two rule spaces use incidence balls and edge balls,
+respectively. Their finite optima agree by
+\texttt{OrderRule.finite\_supremum}. The separate
+\texttt{OrderRule.finite} retains a weaker logarithmic bound.
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Graph.independent}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem independent (hg : Sofic G μ) (hh : Sofic H μ) (hq : 1 < q) (hw : 0 ≤ w) :
+    Tendsto (fun j => (G j).P q w) atTop (𝓝 (pressure μ q w)) ∧
+    Tendsto (fun j => (H j).P q w) atTop (𝓝 (pressure μ q w))
+\end{Verbatim}
+\newpage
+\noindent{\footnotesize\color{ink}\texttt{Graph.edge\_density}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem edge_density (h : Sofic G μ) (hq : 1 < q) :
+    ConvexOn ℝ Set.univ (logActivity μ q) ∧
+    ∀ t v, HasDerivAt (logActivity μ q) v t →
+      Tendsto (fun j => (G j).density q (exp t)) atTop (𝓝 v) ∧
+      (Tendsto (fun j => (G j).n) atTop atTop → ∀ ε > 0,
+        Tendsto (fun j => (G j).deviation q (exp t) v ε) atTop (𝓝 0))
+\end{Verbatim}
+
+\noindent Here \texttt{logActivity} is $F$, \texttt{density} is the
+expected number of open edges per vertex and \texttt{deviation} is
+the probability of an absolute error at least $\epsilon$.
+\subsection{Comparison and ordered spins}
+In Lemma~\ref{lem:projection}, \texttt{I} is finite, \texttt{X} is a
+finite linear order with a least element, and \texttt{F} describes
+marked observations. The parameters \texttt{K,H,k,D,s,m} stand for
+$J,\mathcal E,r,L,R,M$. A finite causal sampler lifts to uniform
+labels and extends to a common ball rule with the same value
+(\texttt{ScanLaw.lift\_value}, \texttt{Rule.extend\_value}).
+The second header bounds every admissible policy \texttt{P}.
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{ScanLaw.finite\_comparison}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite_comparison (hc : LocalCost F K k D) (hs : Attractive K)
+    {C : ℝ} (hlo : ∀ y, K y ≤ H y) (hup : ∀ y, H y ≤ K y + C)
+    (s m : ℕ) (hm : 0 < m) (hr : k*(m-1) ≤ s) :
+    ∃ L : ScanLaw I X, F.Causal s L.θ ∧
+      log (partition H) ≤ L.value H + (Fintype.card X:ℝ) * Fintype.card I *
+        (1+D^2) / √(m:ℝ) + C
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Policy.upper}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem upper : P.value H ≤ log (partition H)
+\end{Verbatim}
+
+\noindent For a fixed alphabet $\{0,\ldots,b\}$,
+\texttt{Admissible} imposes the degree, arity, log-weight and
+supermodularity conditions of Theorem~\ref{th:local}.
+The constant is $2(b+1)[1+(2dD)^2]$.
+In each namespace \texttt{pressure} is the limiting trial supremum.
+\texttt{Marked} tests bounded uniformly continuous functions of a
+fixed marked ball. The port formula assigns shares per slot.
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.finite}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite (h : G.Admissible d D) (s : ℕ) (hs : 1 ≤ s) :
+    0 ≤ G.P - G.optimum s ∧ G.P - G.optimum s ≤ constant b d D / √(s:ℝ)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem formula (h : ∀ j, (Gs j).Admissible d D) (ht : FiniteTables Gs) (hc : Locally Gs μ) :
+    Tendsto (fun j => (Gs j).P) atTop (𝓝 (pressure μ))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.continuous\_formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem continuous_formula (h : Marked Gs) (hd : ∀ j, (Gs j).Admissible d D) :
+    ∃ S μ p, Discretization Gs d D S μ ∧ Tendsto (fun k => pressure (μ k)) atTop (𝓝 p) ∧
+      Tendsto (fun j => (Gs j).P) atTop (𝓝 p)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.PortTrial.finite}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite (h : G.Admissible d D) (s : ℕ) (hs : 1 ≤ s) :
+    0 ≤ G.P - optimum G s ∧ G.P - optimum G s ≤ constant b d D / √(s:ℝ)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.PortTrial.formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem formula (h : ∀ j, (Gs j).Admissible d D) (ht : FiniteTables Gs) (hc : Locally Gs μ) :
+    Tendsto (fun j => (Gs j).P) atTop (𝓝 (pressure μ))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{System.PortTrial.continuous\_formula}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem PortTrial.continuous_formula (h : Marked G) (hd : ∀ j, (G j).Admissible d D) :
+    ∃ S μ p, Discretization G d D S μ ∧ Tendsto (fun k => PortTrial.pressure (μ k)) atTop (𝓝 p) ∧
+      Tendsto (fun j => (G j).P) atTop (𝓝 p)
+\end{Verbatim}
+
+\newpage\subsection{Cutoffs}
+For a graph sequence \texttt{Gs}, \texttt{Weak} includes total mass
+one at each radius, and \texttt{DegreeUI} is the tail condition in
+Proposition~\ref{prop:ui}. The \texttt{limUnder} terms are limits
+along increasing cutoffs, whose convergence follows from
+\texttt{Graph.via\_cutoff}. The model \texttt{M} has real parameters
+$\beta,h,k$.
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Graph.ui\_locality}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem ui_locality (h : Weak Gs μ) (hu : DegreeUI Gs) (hq : 1 < q) (hw : 0 ≤ w) :
+    Tendsto (fun j => (Gs j).P q w) atTop
+      (𝓝 (limUnder atTop (fun d => pressure (cutLaw μ d) q w)))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\texttt{Ising.ui\_locality}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem ui_locality (h : Weak Gs μ) (hu : DegreeUI Gs) (hβ : 0 ≤ M.β) :
+    Tendsto (fun j => pressure M (Gs j)) atTop
+      (𝓝 (limUnder atTop (fun d => System.pressure (markedLaw M (cutLaw μ d)))))
+\end{Verbatim}
+\endgroup

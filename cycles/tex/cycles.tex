@@ -1,0 +1,328 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype,xcolor,fancyvrb}
+\DeclareMicrotypeSet[expansion]{bodytext}{encoding=T1,family=rm*,size={10}}
+\UseMicrotypeSet[expansion]{bodytext}
+\input{symbols}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{RGB}{19,69,92}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The random-cluster pressure is local},
+  pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}},
+  pdfsubject={Pressure on Benjamini--Schramm convergent graphs},
+  pdfkeywords={random-cluster model, local convergence, ferromagnetic Potts model, supermodularity}}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{\pdfmdfivesum{\pdfmdfivesum file{cycles.tex}%
+  \pdfmdfivesum file{projection.tex}\pdfmdfivesum file{components.tex}%
+  \pdfmdfivesum file{causal.tex}\pdfmdfivesum file{formal.tex}%
+  \pdfmdfivesum file{scope.tex}\pdfmdfivesum file{symbols.tex}}}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25382784}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{cycles}\else
+  \href{\ArchiveURL}{\texttt{cycles}}\fi}
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{{\mathbb E}}
+\newcommand{\PP}{{\mathbb P}}
+\newcommand{\ind}{{\mathbf 1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\title[The random-cluster pressure is local]{The random-cluster pressure is local}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{December 2026}
+\subjclass[2020]{82B20, 82B43, 05C80, 60K35}
+\keywords{Random-cluster model, local convergence, ferromagnetic Potts model,
+supermodularity}
+\begin{document}
+\raggedbottom
+\pagestyle{plain}
+\begin{abstract}
+For every real cluster weight $q>1$ and edge activity $w\ge0$,
+the random-cluster pressure converges along every bounded-degree
+Benjamini--Schramm convergent sequence of finite simple graphs.
+Any two sequences with the same limiting rooted law have the same
+pressure limit, even when the law gives positive probability to cycles.
+For $w>0$ we characterize this limit by a supremum over local rules
+that decide which edges to open in a random order. On every graph of
+maximum degree $d$, the optimum at radius $s$ differs from the pressure
+by at most $C_{q,w,d}s^{-1/3}$. For spins in a fixed finite ordered alphabet,
+with bounded factor arities, variable degrees and supermodular log
+weights, the corresponding error is $O(s^{-1/2})$. Uniform integrability of degrees suffices
+for convergence of the random-cluster pressure and of the ferromagnetic
+Ising pressure with fields $h+k\deg(v)$ of either sign.
+The variational formula leaves an optimization problem on the limiting
+law. At differentiability points in log activity the open-edge count
+per vertex concentrates along growing sequences. Convergence of the
+Gibbs measures is a separate question.
+\end{abstract}
+\maketitle
+
+\section{Statement and local formula}
+
+A local observer can tell how many edges touch the root. Even on a
+bounded-degree graph, no fixed neighborhood tells the observer whether
+the two ends of a missing edge are already connected. Yet that decision
+determines the change in the random-cluster weight on adding the edge.
+We show that the pressure can be recovered from local observations
+without deciding all such connections.
+
+For a nonempty finite simple graph $G=(V,E)$ let $n=|V|$, $m=|E|$, and
+write $\kappa(A)$ for the number of connected components of $(V,A)$,
+isolated vertices included. We use natural logarithms. Set
+\[
+  Z_G(q,w)=\sum_{A\subseteq E} q^{\kappa(A)}w^{|A|},
+  \qquad P_G(q,w)=n^{-1}\log Z_G(q,w).
+\]
+A sequence is locally convergent if, for every finite radius,
+the distribution of the induced ball about a uniform vertex converges.
+These distributions specify its Benjamini--Schramm limit $\mu$ \cite{BS,AL}.
+
+\begin{theorem}\label{th:rc}
+Let $(G_j)$ be a locally convergent sequence of nonempty finite simple
+graphs of maximum degree at most $d$. For every real $q>1$ and
+$w\ge0$, the limit of $P_{G_j}(q,w)$ exists and depends only on
+$\mu,q,w$.
+\end{theorem}
+
+This answers Problem~10.1 of Bencs, Borb\'enyi and Csikv\'ari
+\cite{BBC}. They prove convergence for all positive $q$ on
+regular graphs converging to the regular tree and for $0<q\le1$
+on general bounded-degree locally convergent sequences.
+After Problem~10.1 they say that the general $q=2$ case
+\textquotedblleft can be proved\textquotedblright{} for every
+$w\ge0$, pointing to \cite{BBC22} (their reference~[4]).
+They also point out that, for fixed $w,d$, sufficiently large $q$
+is accessible by the bounded-root and local-moment methods of
+Csikv\'ari--Frenkel and Regts \cite{CF,Regts}.
+For $w>0$, write $q_0(w,d)$ for such a sufficient cutoff. The range left by
+these observations is $1<q<q_0(w,d)$, $q\ne2$. Theorem~\ref{th:rc}
+allows any bounded degree distribution and cycles in the limiting
+neighborhoods. For integer $q$, expanding
+$\prod_{uv\in E}(1+w\ind_{\{\sigma_u=\sigma_v\}})$ and summing
+over $q$ colors gives $Z_G(q,w)$, the ferromagnetic Potts partition
+function. Each open component has one free color, giving the factor
+$q^{\kappa(A)}$.
+
+\subsection{Related work}
+Dembo--Montanari \cite{DM} treat Ising pressure on locally tree-like
+graphs. Dembo--Montanari--Sun \cite{DMS} study factor models on
+such graphs, including Potts models. For regular tree limits see
+Dembo--Montanari--Sly--Sun \cite{DMSS} on the Potts free energy
+and Basak--Dembo--Sly \cite{BDS} on local limits of Potts and
+random-cluster measures. For general bounded-degree limits,
+Borgs--Chayes--Kahn--Lov\'asz \cite{BCKL} relate local convergence
+to convergence of normalized log partition functions for targets
+close to the constant interaction. Our random order is related to
+the percolative entropy of Austin--Podder \cite{AP}. Ruozzi
+\cite{Ruozzi} gives a Bethe lower bound for binary log-supermodular
+models. Here we optimize over probabilities computed from labeled
+balls, with a uniform estimate on the error at each radius.
+
+\subsection{The trials}
+Take $w>0$, since $P_G(q,0)=\log q$. At each edge $e$ place two
+independent uniforms $T_e,U_e$ on $[0,1]$, independently across
+edges. The $T$'s specify an order. An edge ball of radius $s$
+consists of the edges at distance at most $s$ in the line graph,
+with all their incidences in $G$, rooted at the specified edge.
+An order rule of radius $s$ assigns a probability $p_e$ using
+this ball, its priorities $T$, and the $U_f$ there with $T_f<T_e$.
+It is the same measurable function of the rooted labeled ball at
+each edge, invariant under rooted isomorphisms. Include the edge if
+\[
+                        U_e\le p_e .
+\]
+Write $A_p$ for the resulting set and
+$h_2(x)=-x\log x-(1-x)\log(1-x)$, with $0\log0=0$. The value is
+\begin{equation}\label{eq:trial}
+ V_G(p)=\frac1n\E\left[
+       \sum_{e\in E}\big(h_2(p_e)+p_e\log w\big)
+                  +(\log q) \kappa(A_p)\right].
+\end{equation}
+For integer $s\ge1$ write $V_s(G)=\sup_p V_G(p)$ at radius $s$. At a limiting rooted
+graph $(G,o)$ define
+\[
+ V_\mu(p)=\E\left[
+   \tfrac12\sum_{e\ni o}\big(h_2(p_e)+p_e\log w\big)
+          +(\log q)|C_o(A_p)|^{-1}\right],
+\]
+where $C_o$ is the open component of $o$ and $1/\infty=0$.
+
+\begin{theorem}[Finite comparison]\label{th:finite}
+Let $G$ be a nonempty finite simple graph of maximum degree at most $d$.
+For $q>1$, $w>0$ and $L=\log q+|\log w|$, put
+$C_{q,w,d}=\sqrt{3/2}\,d(1+L^2)+2\log q$. Then
+\begin{equation}\label{eq:finite}
+           0\le P_G(q,w)-V_s(G)\le C_{q,w,d}\,s^{-1/3}
+              \qquad(s\ge1).
+\end{equation}
+For $w>0$ the limit in Theorem~\ref{th:rc} is $\sup_{s,p} V_\mu(p)$.
+\end{theorem}
+
+\subsection{Two consequences}
+A rooted law is \emph{sofic} here if it is the local limit of
+nonempty finite simple graphs of uniformly bounded degree. A sequence realizing
+the law with such a bound is a sofic approximation.
+
+\begin{corollary}[Independence of the sofic approximation]\label{cor:sofic}
+For $q>1$ and $w\ge0$, any two sofic approximations $(G_j)$ and
+$(G'_j)$ of the same rooted law $\mu$ satisfy
+\[
+  \lim_j P_{G_j}(q,w)=\lim_j P_{G'_j}(q,w)=:P_\mu(q,w).
+\]
+For $w>0$ this common value is $\sup_{s,p}V_\mu(p)$.
+\end{corollary}
+\begin{proof}
+Interleave the sequences, taking the larger degree bound.
+Apply Theorems~\ref{th:rc} and~\ref{th:finite}.
+\end{proof}
+
+For example, take a finite symmetric generating set of a sofic group.
+In a map-based sofic approximation, the permutation identities and
+separations for words through length $2r+2$ hold at a fraction $1-o(1)$
+of points, by a finite union bound. Thus after forgetting labels and
+orientations and suppressing loops and duplicates, almost all radius-$r$
+balls are the corresponding simple Cayley ball. The degrees remain
+bounded by twice the size of the generating set. The pressure is
+therefore independent of the choice of these maps.
+
+\begin{corollary}[Open-edge density]\label{cor:density}
+Fix a sofic law $\mu$ and $q>1$. Set $F(t)=P_\mu(q,e^t)$. The function $F$ is
+convex. At every differentiability point $t$, along any sofic
+approximation,
+\[
+      \lim_j \frac{\E_{G_j,q,e^t}|A|}{|V(G_j)|}=F'(t).
+\]
+Here $A$ has law $q^{\kappa(A)}e^{t|A|}/Z_{G_j}(q,e^t)$. If $|V(G_j)|\to\infty$, the random density $|A|/|V(G_j)|$
+also converges in probability to $F'(t)$.
+\end{corollary}
+\begin{proof}
+Write $F_j(t)=P_{G_j}(q,e^t)$ and $n_j=|V(G_j)|$.
+Differentiating the finite sum gives $F'_j(t)=\E|A|/n_j$
+and $F''_j(t)=\Var(|A|)/n_j\ge0$. Convexity passes to the
+limit. The derivatives lie between the two secant slopes with
+increments $-\delta$ and $\delta$. Send $j\to\infty$ and then
+$\delta\downarrow0$. For the upper tail the exponential moment at
+$\delta>0$ gives
+\[
+ \PP(|A|/n_j\ge F'(t)+\epsilon)
+ \le \exp\{n_j(F_j(t+\delta)-F_j(t)-\delta(F'(t)+\epsilon))\}.
+\]
+For fixed sufficiently small $\delta>0$ the expression multiplying
+$n_j$ is eventually at most $-\delta\epsilon/2$. Use $-\delta$ for
+the lower tail.
+\end{proof}
+
+\subsection{Strategy}
+An exact sampler in random order sees the whole graph. What can
+a variable infer about its output from a labeled ball? The mean
+squared prediction error decreases by a bounded amount in total
+as the radius grows. At some scale, enlarging the ball enough to
+compute a local energy change therefore improves the prediction only slightly. A common
+quantile turns the predictions into an admissible rule at that scale.
+The key is a linear upper bound on the energy that is exact
+for every outcome of the common cut. Section~\ref{sec:projection}
+proves the comparison, Section~\ref{sec:components} applies it to
+components, Section~\ref{sec:local} treats ordered spins and degree
+cutoffs, and Section~\ref{sec:scope} explores the hypotheses through
+examples.
+
+\input{projection}
+\input{components}
+\input{causal}
+\input{scope}
+\input{formal}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini
+(Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2) assisted
+with mathematical review and suggested improvements to the exposition.
+The author takes full responsibility for the content of this manuscript.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript,
+its \LaTeX{} sources, the Lean project, the replay log, independent
+finite checks and file checksums.
+No external data are required.
+
+\begin{thebibliography}{99}
+\bibitem{AL}
+D. Aldous and R. Lyons, \emph{Processes on unimodular random networks},
+Electron. J. Probab. \textbf{12} (2007), no.~54, 1454--1508.
+\bibitem{AP}
+T. Austin and M. Podder, \emph{Gibbs measures over locally tree-like
+graphs and percolative entropy over infinite regular trees},
+J. Stat. Phys. \textbf{170} (2018), 932--951, \arxiv{1705.03589}.
+\bibitem{BDS}
+A. Basak, A. Dembo and A. Sly, \emph{Potts and random cluster
+measures on locally regular-tree-like graphs}, Comm. Math. Phys. \textbf{406} (2025), article 168, \arxiv{2312.16008}.
+\bibitem{BBC22}
+F. Bencs, M. Borb\'enyi and P. Csikv\'ari, \emph{Random cluster
+model on regular graphs}, Comm. Math. Phys. \textbf{399} (2023),
+203--248, \arxiv{2205.06565}.
+\bibitem{BBC}
+F. Bencs, M. Borb\'enyi and P. Csikv\'ari, \emph{Random cluster model
+on locally tree-like graphs for all non-negative q, w},
+\arxiv{2612.19358}v1 (2026).
+\bibitem{BS}
+I. Benjamini and O. Schramm, \emph{Recurrence of distributional limits
+of finite planar graphs}, Electron. J. Probab. \textbf{6} (2001),
+no.~23, 1--13.
+\bibitem{BCG}
+C. Borgs, J. Chayes and D. Gamarnik, \emph{Convergent sequences of
+sparse graphs: A large deviations approach}, Random Structures
+Algorithms \textbf{51} (2017), 52--89, \arxiv{1302.4615}.
+\bibitem{BCKL}
+C. Borgs, J. Chayes, J. Kahn and L. Lov\'asz, \emph{Left and right
+convergence of graphs with bounded degree}, Random Structures Algorithms \textbf{42} (2013), 1--28, \arxiv{1002.0115}.
+\bibitem{CH}
+V. H. Can and R. van der Hofstad, \emph{Random cluster models
+on random graphs}, \arxiv{2503.17636}v1 (2025).
+\bibitem{CF}
+P. Csikv\'ari and P. E. Frenkel, \emph{Benjamini--Schramm continuity
+of root moments of graph polynomials}, European J. Combin.
+\textbf{52} (2016), 302--320.
+\bibitem{DM}
+A. Dembo and A. Montanari, \emph{Ising models on locally tree-like
+graphs}, Ann. Appl. Probab. \textbf{20} (2010), 565--592.
+\bibitem{DMSS}
+A. Dembo, A. Montanari, A. Sly and N. Sun, \emph{The replica symmetric
+solution for Potts models on d-regular graphs}, Comm. Math. Phys.
+\textbf{327} (2014), 551--575.
+\bibitem{DMS}
+A. Dembo, A. Montanari and N. Sun, \emph{Factor models on locally
+tree-like graphs}, Ann. Probab. \textbf{41} (2013), 4162--4213.
+\bibitem{Lorentz}
+G. G. Lorentz, \emph{An inequality for rearrangements},
+Amer. Math. Monthly \textbf{60} (1953), 176--179.
+\bibitem{Regts}
+G. Regts, \emph{Zero-free regions of partition functions with
+applications to algorithms and graph limits}, Combinatorica
+\textbf{38} (2018), 987--1015.
+\bibitem{Ruozzi}
+N. Ruozzi, \emph{The Bethe partition function of log-supermodular
+graphical models}, Adv. Neural Inf. Process. Syst. \textbf{25} (2012), 117--125, \arxiv{1202.6035}.
+\bibitem{Tchen}
+A. H. Tchen, \emph{Inequalities for distributions with given marginals},
+Ann. Probab. \textbf{8} (1980), 814--827.
+\end{thebibliography}
+\end{document}

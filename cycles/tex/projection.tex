@@ -1,0 +1,196 @@
+\clearpage\section{Projecting a random-order sampler}\label{sec:projection}
+
+We first treat a finite marked incidence graph with variable set $I$,
+$N=|I|$ and spins in $\{0,\ldots,b\}$. Distances count incidence
+edges. An order rule at a variable $i$ sees its rooted marked ball,
+the priorities of the variables there and the uniforms of those
+strictly earlier than $i$. It returns a probability vector $p_i$.
+With independent labels as in Section~1, define the output $X$ by
+\[
+  \ind_{\{X_i\ge a\}}=\ind_{\{U_i\le p_i([a,b])\}},
+                      \qquad 1\le a\le b .
+\]
+For a real log weight $\mathcal E$ on configurations write
+\[
+  Z(\mathcal E)=\sum_x e^{\mathcal E(x)},\qquad
+  W(p;\mathcal E)=\E\Big[\sum_{i\in I}H(p_i)+\mathcal E(X)\Big],
+\]
+where $H$ is Shannon entropy. A function $J$ is supermodular if
+$J(x)+J(y)\le J(x\wedge y)+J(x\vee y)$ for coordinatewise
+minimum and maximum.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+\multicolumn{2}{@{}l}{\emph{Notation for the comparison and its application}}\\
+$N,b$ & number of variables and largest spin ($m,1$ for edge variables)\\
+$\mathcal E,J,C_0$ & log weight, local-increment approximation and uniform error\\
+$r,R,M$ & increment radius, allowed observation radius and number of scales\\
+$T_i,U_i$ & priority and sampling uniform at $i$\\
+$Y,\theta_i$ & exact sample and its conditional spin law at $i$\\
+$\mathcal O_\ell,\mathcal B_\ell$ & full and past observations at radius $\ell$\\
+$\rho^\ell_{ia},\xi$ & predicted tail probability and common quantile\\
+$K,s$ & component cutoff and line-graph radius in Section~\ref{sec:components}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{lemma}[Local comparison]\label{lem:projection}
+Suppose $J$ is supermodular and $J\le\mathcal E\le J+C_0$ pointwise.
+Assume that changing a single spin changes $J$ by at most $L$ in
+absolute value and that the signed change is determined by the
+rooted marked radius-$r$ ball at that variable with its old and
+new spin configurations, up to isomorphism. For integers $M\ge1$
+and $R\ge r(M-1)$,
+\begin{equation}\label{eq:project}
+ 0\le \log Z(\mathcal E)-\sup_{p:\,\mathrm{radius}\le R}W(p;\mathcal E)
+ \le (b+1)N(1+L^2)/\sqrt M+C_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We couple an exact Gibbs sample to a local sample. At each radius
+we predict the exact spins from labeled balls. A single random
+quantile converts those predictions into a causal rule and preserves
+enough entropy. To control energy we order all spin increases by
+their predicted probabilities. This gives a linear upper bound on
+$J$ that is exact on every quantile sample. The coefficients of
+this bound need only $r$ more layers of observations.
+
+\smallskip\noindent\emph{The entropy bound.}
+Condition on all priorities $T$. By the entropy chain rule in
+priority order,
+\[
+ H(X\mid T)=\sum_i H(X_i\mid T,(X_j)_{T_j<T_i})
+       \ge\sum_i H(X_i\mid T,(U_j)_{T_j<T_i})=\sum_i\E H(p_i).
+\]
+Indeed, the earlier outputs are determined by the earlier uniforms
+and the order labels. For each fixed priority vector the relative
+entropy of the conditional output law with respect to the Gibbs
+law is nonnegative. Thus $H(X\mid T)+\E\mathcal E(X)\le
+\log Z(\mathcal E)$, proving the left side of \eqref{eq:project}. We may assume $N,b\ge1$, as the
+other cases have only one configuration.
+
+\smallskip\noindent\emph{The exact sampler.}
+Sample $Y$ from the Gibbs law proportional to $e^{\mathcal E}$
+in increasing priority order. At $i$ use its true conditional law
+$\theta_i$ given the order and all earlier spins, with the same tail
+test against $U_i$ as above. The chain rule now gives equality,
+\begin{equation}\label{eq:exact}
+ \log Z(\mathcal E)=\E\Big[\sum_i H(\theta_i)+\mathcal E(Y)\Big].
+\end{equation}
+Only the relative order matters. There are finitely many orders
+and histories. Collect all possible tails $v_{ia}=\theta_i([a,b])$
+in a grid containing $0,1$. Round each $U_i$ up to the nearest grid
+point $\bar U_i$. This preserves every test almost surely and makes
+all subsequent conditioning finite.
+
+\smallskip\noindent\emph{Full and past observations.}
+Choose an independent uniform root $o$ in $I$. Let $\mathcal O_\ell$
+be the isomorphism type of its marked radius-$\ell$ ball with the
+relative order and all rounded uniforms there. Let $\mathcal B_\ell$
+omit the uniforms at the root and its successors, retaining the
+relative order of all variables in the ball. Conditional
+expectations below average over the root as well as the labels.
+For $1\le a\le b$ put
+\[
+ \rho^\ell_{oa}=\E[\ind_{\{Y_o\ge a\}}\mid\mathcal O_\ell],
+ \qquad Q^\ell_{oa}(u)=\PP(v_{oa}\ge u\mid\mathcal B_\ell).
+\]
+Subscripts $i$ in place of $o$ mean evaluation of these same
+functions of ball types at $i$. In particular,
+\begin{equation}\label{eq:score}
+ \rho^\ell_{ia}=Q^\ell_{ia}(\bar U_i).
+\end{equation}
+Indeed, for each root and full order, $v_{oa}$ uses only earlier
+uniforms. The additional uniforms revealed by $\mathcal O_\ell$ are
+independent draws with a law determined by their number and order
+in the ball. Thus revealing them leaves the conditional distribution
+of $v_{oa}$ unchanged, even after averaging over possible roots
+and orders. The test for $Y_o$ then gives \eqref{eq:score}.
+
+\smallskip\noindent\emph{One quantile for the whole graph.}
+Take an independent $\xi$ uniform on $(0,1)$ and set
+\[
+ p_i^\xi([a,b])=\max\{u\text{ in the grid}: Q^\ell_{ia}(u)\ge \xi\}.
+\]
+These tails decrease with $a$ and specify a probability vector.
+For each fixed $\xi$ this is a radius-$\ell$ order rule. It uses
+only past observations, with a fixed default on unseen types and
+priority ties. The finite comparisons of labels make it measurable.
+Write $X^\xi$ for its output. By \eqref{eq:score},
+\begin{equation}\label{eq:cut}
+             \ind_{\{X_i^\xi\ge a\}}=\ind_{\{\xi\le \rho^\ell_{ia}\}} .
+\end{equation}
+Thus a single cut of the scores produces all spins simultaneously.
+
+Given $\mathcal B_\ell$, the event $p_o^\xi([a,b])\ge u$ at a
+grid point $u$ is precisely $\{\xi\le Q^\ell_{oa}(u)\}$.
+Thus each new tail at $o$ has the conditional marginal law of $v_{oa}$. Sorting all tails together gives
+\begin{equation}\label{eq:sortedH}
+             \E\sum_i H(p_i^\xi)\ge\E\sum_i H(\theta_i).
+\end{equation}
+Here is the finite rearrangement argument \cite{Lorentz,Tchen}.
+For ordered tails $1=v_0\ge v_1\ge\cdots\ge v_b\ge v_{b+1}=0$,
+entropy is $\sum_{a=0}^b \eta(v_a-v_{a+1})$, where
+$\eta(u)=-u\log u$. Replacing two rows of tails by their
+coordinatewise minimum and maximum preserves the tail order.
+For each adjacent pair of columns the two new differences lie
+between the two old differences and have the same sum. Concavity
+of $\eta$ therefore increases or preserves total entropy.
+For equally weighted rows, successive adjacent comparisons sort
+every column in the same order. Approximate arbitrary finite
+weights by rational weights and repeat rows. The sorted averages
+converge since only finitely many quantile breakpoints move.
+This proves the conditional inequality at the uniform root.
+Multiplying by $N$ gives \eqref{eq:sortedH}. For binary spins
+there is just one tail and equality holds.
+
+
+\smallskip\noindent\emph{An upper bound exact on every cut.}
+Fix the labels and list all pairs $(i,a)$ in decreasing order of
+$\rho^\ell_{ia}$, breaking ties by smaller $a$ and then by earlier
+priority. Since the scores decrease weakly in $a$, every prefix
+describes a configuration starting from zero and raising one spin
+by one at each step. Let $\Delta_{ia}$ be the increment of $J$
+at this step. Then
+\begin{equation}\label{eq:linear}
+ J(x)\le J(0)+\sum_{i,a}\Delta_{ia}\ind_{\{x_i\ge a\}},
+ \qquad\text{with equality for }x=X^\xi .
+\end{equation}
+To get $x$, perform only the steps selected by its indicators.
+At a retained step the current spin at $i$ is still $a-1$ and
+all other spins are at most their values in the full list.
+Supermodularity bounds the retained increment above by $\Delta_{ia}$.
+For $X^\xi$ the retained steps form a prefix by \eqref{eq:cut}.
+
+Crucially, $\Delta_{oa}$ is measurable with respect to
+$\mathcal O_{\ell+r}$. To compute the increment one needs only
+the spins just before the step within distance $r$ of $o$.
+For each such variable its radius-$\ell$ ball lies in the observed
+ball, which also records all priority comparisons needed to decide
+which of its levels precede $(o,a)$. This is where locality of the
+increments enters.
+
+\smallskip\noindent\emph{Choosing the radius.}
+Set $\mathcal I_\ell=N\sum_{a=1}^b\E[(\rho^\ell_{oa})^2]\in[0,bN]$.
+The observations are nested, so orthogonality of conditional
+expectations gives
+\[
+ N\sum_a\E[(\rho^{\ell+r}_{oa}-\rho^\ell_{oa})^2]=\mathcal I_{\ell+r}-\mathcal I_\ell.
+\]
+Summing over $\ell=0,r,\ldots,(M-1)r$ gives some $\ell\le R$
+with difference at most $bN/M$ (zero if $r=0$).
+Apply \eqref{eq:linear} to $Y$ and $X^\xi$, average the cut over
+$\xi$, and condition the first term on $\mathcal O_{\ell+r}$.
+Cauchy--Schwarz and $|\Delta_{oa}|\le L$ give
+\[
+ \E[J(Y)-J(X^\xi)]
+ \le N\sum_a \E[\Delta_{oa}(\rho^{\ell+r}_{oa}-\rho^\ell_{oa})]
+ \le bNL/\sqrt M .
+\]
+Replacing $J$ by $\mathcal E$ costs at most $C_0$ in this difference.
+Combine \eqref{eq:exact} and \eqref{eq:sortedH} and fix one $\xi$
+whose trial value is at least the average. Since
+$bL\le(b+1)(1+L^2)$, this proves \eqref{eq:project}.
+\end{proof}

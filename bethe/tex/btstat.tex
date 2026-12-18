@@ -1,0 +1,244 @@
+\subsection{Ordered maximizers}
+For interior arguments the optimizer in \eqref{eq:btK} is positive.
+If a cell vanishes, mixing with the product law gives an entropy
+gain of order $\epsilon\log(1/\epsilon)$ and bounded linear cost.
+The stationary equations therefore give
+\begin{equation}\label{eq:btfields}
+ \pi(s,t)\ \propto\ W_w(s,t)\,l_u(s)l_v(t),\qquad
+                       l_u(+) = e^u,\quad l_u(-)=c .
+\end{equation}
+Let $\lambda(x)=\log(cx/(1-x))$. Summing over one spin gives
+\[
+         \lambda(x)=u+g_w(v),\qquad \lambda(y)=v+g_w(u).
+\]
+The parameters are unique, by ratios of the positive cells,
+and smooth in the interior. Indeed the derivative of the
+marginals with respect to $(u,v)$ is the positive definite
+covariance matrix of the two plus indicators. Its off-diagonal
+entry is nonnegative by the odds ratio of $W_w$. Differentiating
+the entropy maximum, or using its two multipliers, gives
+\begin{equation}\label{eq:Kprime}
+           \partial_x K_w(x,y)=\lambda(x)-u=g_w(v).
+\end{equation}
+For fixed $x$, $v$ increases with $y$ by the diagonal entry of
+the inverse covariance. As $g_w$ is increasing, $K_w$ has increasing
+differences. This extends to the closed square by continuity.
+The first derivatives are bounded by a constant depending on
+the weight bound and $q$.
+
+The following arguments work also for $\E d_o<\infty$.
+A maximizing decoration exists by compactness. Indeed marked
+laws are tight, since the tree law is fixed and the extra marks
+are compact. The transport identities pass to limits by testing
+first at bounded radii with bounded neighborhood sizes. The
+objective passes by truncating the root degree and using
+\eqref{eq:nonpositive}.
+
+One can take a deterministic function of the rooted tree
+as maximizer. Given a maximizing decoration, take the conditional
+law of $x_o$ given the underlying rooted marked tree. At each
+vertex use the same quantile $z\in(0,1)$ of this kernel,
+rerooted at that vertex. Integrating in $z$ preserves the
+vertex objective and can only increase the edge objective.
+Indeed at an oriented edge sampled by counting incidences the two
+conditional marginal laws given the entire oriented tree are
+these kernels at its two ends. At the first end this follows
+by choosing an independent uniform neighbor after biasing by
+degree. At the other end use transport. For two fixed marginals
+the common quantile maximizes the integral of a function with
+increasing differences. For finite supports this follows by
+sorting paired lists, and approximation gives the continuous
+case. Thus almost every quantile is a deterministic optimizer.
+In case of zero mean degree the statement is purely a vertex
+calculation.
+
+Add a common field $t$ to all $b_i$ and denote the maximum by
+$B(t)$. This is convex and $1$-Lipschitz. If $x,y$ are
+deterministic optimizers at $t<t'$, respectively, assign their
+pointwise minimum to $t$ and maximum to $t'$. The sum of the
+two values increases by at least $(t'-t)\E(x_o-y_o)_+$.
+Consequently $x\le y$ almost surely. At a common $t$, the minimum
+and maximum of two optimizers are again optimizers. At a
+differentiability point their root means must both equal $B'(t)$.
+Thus the deterministic optimizer is unique almost surely.
+The quantile argument then implies conditional degeneracy for
+every maximizing decoration. Root statements hold simultaneously
+at all vertices almost surely, by transport along finite paths.
+
+\subsection{The nonnegative cavity equation}
+In the next formulas include the extra field in the notation
+$b_i$. A maximizing deterministic decoration has $x_i<1$.
+On sites with $x_i=1$ and bounded degree decrease it by
+$\epsilon$. The entropy gain dominates all other changes by
+the derivative bound above. Exhaust the degrees. The derivative
+of \eqref{eq:btvalue} at a vertex is
+\[
+           b_i-\lambda(x_i)+\sum_{j\sim i}\partial_x K_{w_{ij}}(x_i,x_j).
+\]
+For the derivative take bounded measurable vertex variations
+supported on sites of bounded degree with $x_i$ bounded away
+from $1$. For two-sided variations also stay uniformly above
+$a$, and at $a$ take nonnegative variations. These restrictions
+give a common feasible step. Differentiation under the integral
+and transport at the second endpoint give the expectation of the
+displayed expression times the variation. Exhaust these sets. Thus the derivative vanishes at
+interior sites and is nonpositive at the lower endpoint.
+At $x_i=a$ it is also nonnegative, since
+$\partial_xK_w(a,a)=0$ and all neighbors have $x_j\ge a$.
+Hence in all cases it vanishes.
+
+Use the field $u$ in \eqref{eq:btfields} at $i$ as $u_{i\to j}$
+and $v$ at $j$ as $u_{j\to i}$. Equations \eqref{eq:Kprime}
+and stationarity give \eqref{eq:btbp}. A nonnegative total
+field $H_i=\lambda(x_i)$ does not by itself give nonnegative
+cavity fields. The following transport supplies the missing sign.
+
+\begin{lemma}[No negative flow]\label{lem:flow}
+Let a unimodular tree have $\E d_o<\infty$ and uniformly bounded
+nonnegative bond weights. In a jointly unimodular real solution
+of \eqref{eq:btbp} with $H_i\ge0$ and $b_i\ge0$,
+all $u_{i\to j}$ are nonnegative. For two jointly unimodular solutions on the same weighted tree with both
+site fields and total fields ordered, the directed fields
+are ordered in the same direction.
+\end{lemma}
+\begin{proof}
+Put $z_j=g_{w_{ij}}(u_{j\to i})$. The negative parts of the
+outgoing fields sum to
+\[
+             \sum_{j\sim i}(z_j-H_i)_+\le\sum_{j\sim i}(-z_j)_+.
+\]
+If there is a positive summand on the left, subtract at least
+one $H_i=b_i+\sum_j z_j$ from the sum of positive $z_j$.
+Otherwise the inequality is immediate. Now $g_w(0)=0$ and
+$0\le g'_w<1$ for finite $w$. Thus every strictly negative
+incoming message loses a strictly positive part of its magnitude.
+Transport the incoming sum to outgoing edges and take expectations.
+Both sums are integrable since $g_w$ is uniformly bounded and
+$\E d_o<\infty$. This excludes any strictly negative field.
+For two solutions use the same argument for the differences,
+replacing $z_j$ by the difference of the two incoming responses.
+The strict contraction of each nonzero difference is unchanged.
+On any finite graph the identical inequality holds at each vertex
+with one summand per incidence. Reversal permutes the directed
+incidences, including the two ends of each loop, so summation
+replaces transport and requires no acyclicity.
+\end{proof}
+
+Conversely any nonnegative solution defines admissible marks.
+The edge law \eqref{eq:btfields} has exactly their marginals and
+attains \eqref{eq:btK}. This proves the maximum assertion in the
+finite mean case.
+
+For $1<q\le2$, $g_w$ is concave on $[0,\infty)$. For $w>0$
+the sign of its second derivative is that of
+$c(c+w)-(1+w)e^{2u}$, which is strictly negative for $u>0$.
+If $b_i\ge t>0$, the response map is a strict uniform contraction
+in the supremum distance of \emph{logarithms} of positive messages.
+Indeed
+\[
+        \sup_{0<w\le w_{\max},\,u\ge t}u g'_w(u)/g_w(u)<1.
+\]
+Strict concavity gives the pointwise inequality, the continuous
+limit at $w=0$ follows by dividing $g_w$ by $w$ and using
+$(e^u-1)/(e^u+c)$, and the ratio decays uniformly at infinity.
+Sums with a common nonnegative term preserve the contraction
+bound on log ratios. After one update of inputs in $[t,\infty]$
+all such ratios are bounded, even at unbounded degrees, since
+$g_w(\infty)/g_w(t)$ is uniformly bounded for $w>0$.
+Iteration from above and below therefore gives the unique
+solution. As the additional $t$ decreases to zero these
+solutions decrease to the largest nonnegative solution, by
+monotonicity and finite degrees. At finite mean the values
+pass by dominated convergence. At $q>2$ the concavity test
+fails already near zero and at zero field the zero solution
+can have strictly smaller value, for example on a regular tree
+of degree at least three at large $w$. There its normalized value
+$\log q+(d/2)\log((1+w/q)/(1+w))$ becomes negative, whereas
+the all-plus trial has value zero.
+
+\subsection{The probability law on one tree}
+For a deterministic maximizer, put the edge couplings
+\eqref{eq:btfields} on the tree and the specified one-site laws
+at vertices. Sample a root spin, then its children independently
+given it using the edge conditional laws, and continue.
+This defines a tree Markov chain independent of the rooting,
+by the agreement of the marginals. Add the edge bits conditionally
+independently as in \eqref{eq:btedge}. Write $\Pi$ for this joint
+law, $S_i=\ind_{\{X_i=+\}}$ and $A_e$ for its bits. Every finite
+connected subtree has the binary weight with factors $W_w$ and
+fields
+\begin{equation}\label{eq:bteffective}
+             b_i+\sum_{j\text{ outside},\ j\sim i}
+                          g_{w_{ij}}(u_{j\to i})\ge b_i .
+\end{equation}
+Indeed multiply the joint edge densities and divide by each site
+density to the power of its internal degree minus one.
+The open expansion on this finite tree gives \eqref{eq:btZ} with
+these fields. The power of $c$ on each minus component is one.
+Conditional on the internal bits of this subtree, component
+colors are independent with plus probabilities $r_C$ using those
+effective fields.
+
+We record facts for this law and for finite random-cluster graphs.
+In the latter case color the components of \eqref{eq:btZ}
+independently using $r_C$, including cyclic components.
+The bits are log-supermodular. Given the other bits the opening
+odds of $e$ are $w_e$ if already connected and otherwise
+\begin{equation}\label{eq:btodds}
+           w_e\,\frac{uv+c}{(u+c)(v+c)},\qquad
+           u=e^{b(C_1)},\quad v=e^{b(C_2)}
+\end{equation}
+for the two components. The fraction is increasing in both
+arguments on $[1,\infty)$ and lies in $[1/q,1]$.
+Thus the bit law is associated even after conditioning on any
+finite collection of bits, by the FKG inequality \cite{FKG}
+proved in Appendix~\ref{sec:btcube} for this setting. Conditional means
+of other bits increase with the specified bits, by the increasing
+likelihood ratio when changing one bit. The same holds for the
+conditional mean of $S_i$, since its mean given all bits is
+increasing. On the infinite tree these finite assertions follow
+by taking a finite subtree containing the observations and using
+\eqref{eq:bteffective}. Zero-weight bits are constant.
+
+\subsection{Summable correlations at suitable fields}
+Restore the notation $b_i+t$ for the fields. Use deterministic
+maximizers at a countable dense set of $t>0$ and take increasing
+or decreasing limits by monotonicity. At a differentiability point
+both give the unique optimizer by continuity of the value and
+dominated convergence. We may therefore compare any fixed such
+point to a sequence of larger fields, with their site and directed
+fields ordered almost surely.
+
+\begin{lemma}\label{lem:btsusc}
+For almost every $t>0$ the optimizing chain satisfies
+\[
+                    \E\sum_v\Cov_\Pi(S_o,S_v)<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Choose $t$ where $B$ is differentiable and its monotone right
+derivative has finite derivative. On a finite ball compare the
+optimizing law at $t$ to that at $t+\epsilon$ along differentiability
+points. Lemma~\ref{lem:flow} says that all boundary contributions
+to the effective fields increase weakly. Every internal field
+increases by at least $\epsilon$. The spin law on the ball is
+ferromagnetic, since the two-by-two determinant of $W_w$ is
+nonnegative. Increasing only the internal fields by $\epsilon$
+with the boundary held fixed thus gives a lower bound for the
+new root mean. Its derivative at zero is the sum of covariances
+over the ball, by differentiating the finite sum. To spell out
+the limiting step, write $m_r(s)$ for the root mean on this ball
+with the boundary contributions at $t$ fixed and the internal
+fields increased by $s$. Then
+\[
+ 0\le\frac{m_r(\epsilon)-m_r(0)}{\epsilon}
+ \le\frac{x_o(t+\epsilon)-x_o(t)}{\epsilon}.
+\]
+At the two differentiability points the averages of the optimal
+root marginals are $B'(t)$
+and $B'(t+\epsilon)$. Take expectations and apply Fatou's
+lemma to the left side as $\epsilon\downarrow0$. The resulting
+expected sum of covariances over the ball is bounded by
+$(B'_+)'(t)$, independently of its radius. Nonnegativity permits
+monotone convergence as the balls exhaust the tree.
+\end{proof}

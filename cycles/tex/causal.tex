@@ -1,0 +1,208 @@
+\section{Ordered spins and arbitrary fields}\label{sec:local}
+
+The component count required a cutoff $K$ growing with $s$, giving
+an $O(s^{-1/3})$ error. For local interactions the increment radius
+stays fixed. We can take $M$ proportional to $s$ and obtain
+$O(s^{-1/2})$.
+
+Consider a marked incidence graph with $n\ge1$ variables, spins
+in $\{0,\ldots,b\}$ and factors $a$. Take $b\ge1$, the case $b=0$
+being trivial. Factor $a$ has an ordered tuple $\partial a$ of
+$r_a$ variable slots, with repetitions allowed. Write $S_a$ for
+the set of distinct variables in that tuple. Assume
+$1\le r_a\le d$ and that each variable belongs to at most $d$
+distinct factors. The marks record the slot labels and log weights
+$\phi_a$ on spin tuples. Assume $|\phi_a|\le D$ and
+\[
+         \phi_a(x)+\phi_a(y)\le\phi_a(x\vee y)+\phi_a(x\wedge y).
+\]
+Unary log weights of either sign are allowed. With
+$\mathcal E(\sigma)=\sum_a\phi_a(\sigma_{\partial a})$, put
+$P_G=n^{-1}\log Z(\mathcal E)$ and $V_G(p)=n^{-1}W(p;\mathcal E)$
+as in Section~\ref{sec:projection}. Optionally give each variable
+a uniform ordering of its incident slots, independently over
+variables and independently of the other labels. The rule may
+read these port numbers on the observed incidences.
+
+\begin{theorem}[Ordered spins]\label{th:local}
+For the systems above with $n\ge1$, with or without random ports,
+\[
+  0\le P_G-\sup_{p:\,\mathrm{radius}\le s}V_G(p)
+      \le 2(b+1)\big[1+(2dD)^2\big]s^{-1/2}
+                      \qquad(s\ge1).
+\]
+Consequently the pressure converges along any sequence with
+a fixed alphabet $\{0,\ldots,b\}$ and common bounds $d,D$ whose marked incidence balls at a uniform
+variable converge in law at every radius. For a finite set of
+tables the limit is the supremum over finite-radius order rules of
+\begin{equation}\label{eq:shares}
+ \E\left[H(p_o)+\sum_{a:\,o\in S_a}
+                \frac{\phi_a(\sigma_{\partial a})}{|S_a|}\right],
+\end{equation}
+where $\sigma$ is the rule output. For continuously marked tables
+the limit is obtained by increasingly fine finite quantizations.
+\end{theorem}
+
+\begin{proof}
+The finite estimate reduces the limit problem to fixed radii, where
+the trial value is an average of a bounded local score.
+
+\smallskip\noindent\emph{Finite comparison.}
+Restriction to ordered slots preserves meets and joins, even for
+repeated variables. Thus $\mathcal E$ is supermodular. A single
+change costs at most $2dD$ and uses only the radius-two ball.
+Apply Lemma~\ref{lem:projection} with $J=\mathcal E$, $C_0=0$,
+$R=s$, $r=2$ and $M=\lfloor s/2\rfloor+1$. Then $2(M-1)\le s$
+and $1/\sqrt M\le 2/\sqrt s$. Write $\Pi$ for the
+extra port orders. Conditional on $(T,\Pi)$ the uniforms remain independent and uniform.
+Thus the entropy argument of Lemma~\ref{lem:projection} gives
+$\E\sum_i H(p_i)\le H(X\mid T,\Pi)\le\log Z(\mathcal E)-\E\mathcal E(X)$.
+For the opposite bound the approximating rule may ignore the ports.
+
+\smallskip\noindent\emph{Averaging at a variable.}
+In \eqref{eq:shares} each of the $|S_a|$ distinct variables receives
+$\phi_a/|S_a|$. Alternatively give each slot $\phi_a/r_a$, counting
+repetitions. Either way, summing over all choices of the root returns
+$\mathcal E$ for every configuration. Taking expectations and dividing
+by $n$ therefore gives $V_G(p)$ for either convention.
+
+Fix $s$ and a finite set of tables. The spins in factors incident to
+the root are outputs at distance at most two. Their rules use balls
+contained in the radius-$(s+2)$ ball. One further layer lists all
+incident slots at the variables whose port numbers can be seen, so
+independent uniform permutations of those lists give the correct
+joint law. After averaging over all labels, including these
+permutations, the root score is a function $f_p$ of the underlying
+marked radius-$(s+3)$ ball. Its absolute value is bounded by
+$C=\log(b+1)+dD$ under either convention. If $\nu_j,\nu$ are the
+laws of that ball before and after taking the limit, then
+\[
+ \sup_p\left|\sum_\tau f_p(\tau)(\nu_j(\tau)-\nu(\tau))\right|
+ \le C\sum_\tau|\nu_j(\tau)-\nu(\tau)|\longrightarrow0,
+\]
+since there are only finitely many types $\tau$. This also proves
+that the two allocations agree in limiting expectation. Thus the
+radius-$s$ optima converge to $v_s=\sup_p\sum_\tau f_p(\tau)\nu(\tau)$.
+Writing $C'=2(b+1)[1+(2dD)^2]$, we have
+\[
+ v_s\le\liminf_j P_{G_j}\le\limsup_j P_{G_j}\le v_s+C'/\sqrt s.
+\]
+Since $v_s$ increases with $s$, the limit is $\sup_s v_s$.
+
+\smallskip\noindent\emph{General marks.}
+For continuous marks use weak convergence on each finite ball
+shape, with the usual Euclidean topology on table entries.
+Each arity has a compact set of admissible tables. Partition
+these sets by coordinate cuts into cells of sup-norm diameter at
+most $\epsilon$. Choose each cut to avoid atoms of the limiting
+entry distributions at all factor positions in all ball shapes
+and radii. There are only countably many forbidden values, as
+one sees by averaging over the finitely many positions in each
+shape. Each rounded ball event then has null boundary, so its
+frequency converges. Choose an admissible representative in each
+nonempty cell. There are at most $nd$ factors, so rounding changes
+every log weight of a configuration by at most $nd\epsilon$.
+If $v_\epsilon$ denotes the limit for the rounded sequence, then
+$\limsup_j |P_{G_j}-v_\epsilon|\le d\epsilon$. In particular the
+limsup and liminf differ by at most $2d\epsilon$, and every such
+choice of quantizations yields the same limit as $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{Unbounded degrees and the extended Ising model}
+
+\begin{proposition}[Uniformly integrable degrees]\label{prop:ui}
+Let $G_j$ be nonempty finite simple graphs with $n_j$ vertices.
+Suppose the frequency of each rooted ball type converges, with
+limiting total mass one at every radius, and
+\[
+ \lim_{\Delta\to\infty}\sup_j
+   \frac1{n_j}\sum_{v:\,\deg_{G_j}v>\Delta}\deg_{G_j}v=0 .
+\]
+Then $P_{G_j}(q,w)$ converges for $q>1$, $w\ge0$. For
+$\beta\ge0$ and $h,k\in\mathbb R$ the same holds for
+\[
+ P^{\rm Is}_G(\beta,k,h)=\frac1n\log
+ \sum_{\sigma\in\{-1,1\}^{V}}
+ \exp\left(\beta\sum_{uv\in E}\sigma_u\sigma_v+
+            \sum_{v\in V}(h+k\deg_G v)\sigma_v\right).
+\]
+Each limit depends only on the rooted law and the parameters.
+\end{proposition}
+
+\begin{proof}
+At bounded degree use Theorem~\ref{th:rc} for random clusters.
+For Ising spins use the table $\phi(x,y)=hx$ on a repeated pair of
+slots, giving exactly the unary field. Use the supermodular edge term $\beta xy+k(x+y)$. Represent each edge by both ordered
+orientations with half the weight each, so no orientation choice
+affects local convergence. Theorem~\ref{th:local} applies.
+
+Retain all vertices and delete edges incident to a vertex of
+degree above $\Delta$. The new radius-$r$ ball is determined by
+the old radius-$(r+1)$ ball. Total mass one gives convergence in
+total variation on this countable set of types, hence convergence
+after the cutoff. Each deletion changes the log partition function
+by at most $\log(1+w)$ for random clusters, since adding the edge
+multiplies the sum by a factor between $1$ and $1+w$. For Ising
+the cost is at most $\beta+2|k|$, including both field changes.
+The number of deletions divided by $n_j$ is bounded by the
+displayed degree tail. Thus the cutoff pressures approximate the
+original ones uniformly in $j$, and their limits form a Cauchy
+family as $\Delta\to\infty$.
+\end{proof}
+
+Can and van der Hofstad \cite[Theorem~1.16]{CH} treat locally
+tree-like graphs with $k\ge0$ and $k d_{\min}+h>0$, where
+$d_{\min}$ is the minimum degree across the sequence, and the
+spin-reversed case. The following consequence gives the convergence
+in their Conjecture~1.18 under the finite-mean sparsity assumption
+of \cite[Conditions~1.2--1.3]{CH}, including fields of mixed signs.
+The limiting law need not be supported on trees.
+
+\begin{corollary}[Random graphs]\label{cor:random}
+Let $G_j$ be random finite simple graphs on $n_j\ge1$ vertices.
+Assume that at every radius the empirical ball frequencies converge
+in probability to those of a fixed law $\mu$ on locally finite rooted
+graphs. Let $D_j$ be the degree of a vertex sampled uniformly given
+$G_j$, and $D_o$ the root degree under $\mu$. Assume
+$\E D_j\to\E D_o<\infty$, with expectation over both graph and root.
+Then for $\beta\ge0$ and $h,k\in\mathbb R$ the extended Ising pressure
+converges in probability to a constant depending only on $\mu,\beta,k,h$.
+The same holds for $P_{G_j}(q,w)$ when $q>1$, $w\ge0$.
+\end{corollary}
+
+\begin{proof}
+Write $Y_j$ for either pressure and $Y_{j,\Delta}$ for its value
+after the degree cutoff of Proposition~\ref{prop:ui}. At fixed
+$\Delta$ every subsequence has a further subsequence along which
+all ball frequencies converge almost surely. Indeed, enumerate the
+countably many ball events and at step $i$ choose an index for
+which the probability of any error above $1/i$ in the first $i$
+frequencies is below $2^{-i}$. The cutoff law is a deterministic
+function of $\mu$ by the extra-layer observation in
+Proposition~\ref{prop:ui}. The bounded-degree result along that
+subsequence therefore gives the same constant $p_\Delta$ almost
+surely. This proves $Y_{j,\Delta}\to p_\Delta$ in probability.
+
+Taking expectations of bounded frequencies gives $D_j\Rightarrow D_o$.
+For fixed $a$, subtracting the expectations of $D_j\wedge a$ from
+the means gives $\E(D_j-a)_+\to\E(D_o-a)_+$. The right side tends
+to zero with $a$. By increasing $a$ further to handle the finitely
+many initial indices and using $x\ind_{\{x>2a\}}\le2(x-a)_+$ we get
+\[
+ \sup_j \E|Y_j-Y_{j,\Delta}|
+ \le e_\Delta:=c\sup_j \E[D_j\ind_{\{D_j>\Delta\}}]\longrightarrow0,
+\]
+where $c=\beta+2|k|$ or $\log(1+w)$ by the deletion bounds.
+For any two cutoffs, extract joint almost sure convergence and
+apply Fatou's lemma to the absolute difference. This gives
+$|p_\Delta-p_{\Delta'}|\le e_\Delta+e_{\Delta'}$. Write $p$ for
+the limit. When $|p-p_\Delta|<\epsilon$, the triangle inequality
+and Markov's inequality yield
+$\limsup_j\PP(|Y_j-p|>3\epsilon)\le e_\Delta/\epsilon$.
+Let $\Delta\to\infty$.
+\end{proof}
+
+For multigraphs whose simplifications satisfy the corollary, removing
+$o_{\PP}(n_j)$ loops and excess parallel edges changes the extended
+Ising pressure by at most $(\beta+2|k|)o_{\PP}(1)$, counting a loop
+twice in the degree.

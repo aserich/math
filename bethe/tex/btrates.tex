@@ -1,0 +1,136 @@
+\subsection{Sharper bounds from the entropy and field comparisons}
+
+Two losses in the estimates above can be avoided. In the entropy
+comparison, only the curvature of binary entropy near the endpoints
+is troublesome. In the field comparison, the common field reduces
+relative errors each time we add the incoming messages, even when
+the bond response is nearly linear.
+
+\begin{proposition}[Improved rates]\label{prop:rates}
+For every positive integer $R$ the following bounds hold with the
+cycle counts of Propositions~\ref{prop:finiteupper} and~\ref{prop:btsqueeze}.
+At maximum degree at most $d$,
+\[
+ 0\le P_G-B_G\le C_{d,q}(R^{-1/4}+m_R/n)\qquad(q>1).
+\]
+For $1<q\le2$ let $\gamma=1$ below two and $\gamma=2$ at two.
+Without any degree restriction,
+\[
+ 0\le P_G-B_G\le C_{q,w_{\max}}(R^{-1-1/\gamma}+m'_R/n).
+\]
+For girth $\mathfrak g\ge3$ finite, the respective errors are
+$O_{d,q}(\mathfrak g^{-1/4})$ and
+$O_{q,w_{\max}}(\mathfrak g^{-1-1/\gamma})$.
+\end{proposition}
+
+\begin{proof}
+\emph{Bounded degree.}
+Keep the tilt and order of Proposition~\ref{prop:finiteupper}.
+Replace the noisy-spin step by the following truncation of entropy.
+For $0<\delta<1/2$, let $h_\delta$ equal $h$ on
+$[\delta,1-\delta]$ and continue by the tangent lines outside.
+Its derivative is Lipschitz with constant $1/(\delta(1-\delta))$.
+The remainder $h-h_\delta$ is concave, since its derivative is
+nonincreasing on each piece and continuous at both joins. It
+takes values between $\log(1-\delta)$ and zero.
+
+At each site, the conditional plus probabilities through successive
+reveals form a martingale. Write $p$ for its current value and $p'$
+for its value after revealing $A_f$. Conditional on the past,
+$I(A_f;S_i)=h(p)-\E h(p')$. The part of this drop due to
+$h-h_\delta$ is nonnegative. The expected sum of these parts
+over any subset of steps is at most $-\log(1-\delta)\le2\delta$
+by telescoping over all steps. For the other part the derivative
+bound and $\E p'=p$ give
+\[
+ h_\delta(p)-\E h_\delta(p')
+ \le\frac{\E(p'-p)^2}{2\delta(1-\delta)}
+ =\frac{\Cov(A_f,S_i)^2}{2\delta(1-\delta)v_f}.
+\]
+The equality follows by regressing on the binary variable $A_f$,
+with zero contribution for a constant bit. On distant sites apply
+\eqref{eq:btshell} to one covariance factor and sum the other
+using $\sum_i\Cov(A_f,S_i)\le\chi_f$. Summing over reveals by
+\eqref{eq:btbudget} gives the same last term as in
+\eqref{eq:btbudgetend}, while $nh(\delta)$ is replaced by $O(n\delta)$.
+The residual component count and the cost of restoring the tilt
+are unchanged. Thus the error is at most
+\[
+ C_{d,q}\bigl(m_R/n+\eta+\delta+1/(\delta\eta^2R)+e^{-\eta R/2}\bigr).
+\]
+Take $\eta=\delta=R^{-1/4}$ for large $R$ and use $P_G-B_G\le\log q$
+for bounded $R$.
+
+\smallskip\noindent\emph{A field comparison independent of degree.}
+We compare incoming contributions by a squared ratio. The common
+field improves this ratio at small inputs, while strict concavity
+improves it at larger inputs.
+
+Fix $0<t\le1$, put $\alpha=\gamma/(1+\gamma)$ and $\sigma=t^\alpha$.
+Write $g=g_w$ for $0<w\le w_{\max}$. There is a constant
+$\lambda\in(0,1)$ depending only on $q,w_{\max}$ such that
+for $0\le u\le1$ and $x,y\ge0$,
+\begin{equation}\label{eq:squaregain}
+ x\ge u^2y+(1-u^2)t
+ \quad\Longrightarrow\quad
+ g(x)\ge \big(u+\lambda\sigma(1-u)\big)^2g(y).
+\end{equation}
+The conclusion is automatic if $w=0$ or $y=0$.
+
+To prove this, set $Y=\min(y,1)$. The bounds in
+Proposition~\ref{prop:btsqueeze} give $g(t)\ge a_1wt$ and
+$g(y)\le wY$ (use $g'(0)=w/(q+w)$ and $g(\infty)\le w$).
+At the midpoint the tangent bound and the uniform deficit
+proved at \eqref{eq:bttaylor} give
+\[
+ g(y)\le g(y/2)+(y/2)g'(y/2)
+       \le (2-c_0(Y/2)^\gamma)g(y/2).
+\]
+Since $g(y/2)\ge g(y)/2$, the midpoint excess over $g(y)/2$
+is at least $a_2Y^\gamma g(y)$ for some $a_2>0$.
+The concave function $r\mapsto g(ry)-rg(y)$ vanishes at zero
+and one. Its value at $r$ is at least $2\min(r,1-r)$ times
+its midpoint value, by the chords on the two halves.
+
+Put $r=u^2$. Concavity gives $g(x)-rg(y)\ge(1-r)g(t)$.
+Also $x\ge ry$, so the chord bound applies with
+$2\min(r,1-r)\ge2r(1-r)$. For some $a_3>0$ we thus have
+\[
+ g(x)-rg(y)\ge a_3(1-r)g(y)\max\{t/Y,u^2Y^\gamma\}.
+\]
+The maximum is at least $t\ge\sigma^2$ and, by the weighted
+geometric mean with weights $\alpha,1-\alpha$, at least
+$\sigma u^{2/(1+\gamma)}\ge\sigma u$. Now
+\[
+ (u+\lambda\sigma(1-u))^2-u^2
+ \le(1-u^2)(2\lambda\sigma u+\lambda^2\sigma^2).
+\]
+Choosing $2\lambda+\lambda^2\le a_3$ proves \eqref{eq:squaregain}.
+
+In the free and wired recursions on a good ball start at depth
+$R$ with the trivial comparison of incoming contributions
+$g^-\ge u_0^2g^+$, where $u_0=0$ and $g^+$ may equal $g(\infty)$.
+When this comparison holds with $u_j$ on all child bonds,
+summing and adding the same field $b_i+t$ gives fields $x,y$
+satisfying the hypothesis of \eqref{eq:squaregain} with $u=u_j$.
+Thus one can iterate with $u_{j+1}=u_j+\lambda\sigma(1-u_j)$.
+Shorter branches give identical contributions. At the root the
+ratio of the lower to the upper field is at least $u_{R-1}^2$.
+If $u_{R-1}\ge1/2$ the log distance is at most $4(1-u_{R-1})$.
+Otherwise use the probability bound one. The bounded derivative
+in log field and the bracket in Proposition~\ref{prop:btsqueeze} give
+\[
+ |x_o(t)-p_o(t)|\le C(1-u_{R-1})\le C' e^{-\lambda R t^\alpha}.
+\]
+Integration from zero to one with $v=Rt^\alpha$ costs at most
+\[
+ \frac{C'}{\alpha R^{1/\alpha}}
+     \int_0^\infty e^{-\lambda v} v^{1/\alpha-1}\dd v .
+\]
+The part above one is exponentially small in $R$ by
+Proposition~\ref{prop:btsqueeze}. Add its bad-vertex cost $cm'_R/n$.
+Since $1/\alpha=1+1/\gamma$, this proves the second bound.
+For the girth estimates take the radius of
+Corollary~\ref{cor:btgirth}, proportional to the girth for large
+girth and making both cycle counts zero.
+\end{proof}

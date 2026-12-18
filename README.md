@@ -1,0 +1,46 @@
+# Mathematics · Amund S. Erichsen
+
+## Random-cluster models
+
+How much of a large graph do we need to see to determine its pressure?
+The first paper shows that the distributions of finite neighborhoods suffice
+under a degree condition. The second gives an explicit variational formula
+when those neighborhoods converge to a tree. The papers can be read independently.
+
+### [The random-cluster pressure is local](cycles/cycles.pdf)
+
+December 2026 · 11 pages · [Zenodo](https://doi.org/10.5281/zenodo.25382784) · [Proofs and reproduction guide](cycles/README.md) · [Lean index](cycles/lean/INDEX.tsv) · [Replay log](cycles/VERIFICATION.txt)
+
+For every real $q>1$ and edge activity $w\ge 0$, bounded-degree graph
+sequences with the same local limit have the same limiting pressure,
+even when the limit contains cycles. At positive activity, local rules
+that open edges in random order approximate the pressure with error
+$O(s^{-1/3})$ at radius $s$.
+
+### [A Bethe formula for random clusters on locally tree-like graphs](bethe/bethe.pdf)
+
+December 2026 · 36 pages · [Zenodo](https://doi.org/10.5281/zenodo.25382786) · [Proofs and reproduction guide](bethe/README.md) · [Lean index](bethe/lean/INDEX.tsv) · [Replay log](bethe/VERIFICATION.txt)
+
+For every real $q>1$, the normalized pressure on locally tree-like graphs
+converges to a binary Bethe maximum on the limiting tree. Degrees may
+have infinite mean. For $1<q<2$, removing the lower bound $1/q$ on the
+distinguished color's marginal can give an incorrect answer.
+
+## Verification
+
+Each directory is a standalone package with a manuscript, LaTeX sources,
+a Lean 4.36.0 project, replay logs, computational checks and a SHA-256 manifest.
+The formal appendices describe the exact statements checked by Lean, Lean4Lean
+and Nanoda, including where the written argument takes a different route.
+
+To check the files from the repository root, run
+
+```sh
+(cd cycles && shasum -a 256 -c SHA256SUMS)
+(cd bethe && shasum -a 256 -c SHA256SUMS)
+```
+
+## Citation and correspondence
+
+Please cite the [individual papers](papers.bib). See [rights and permissions](LICENSE.md) for reuse terms. For questions or corrections,
+contact [Amund S. Erichsen](mailto:amund.s.erichsen@proton.me).

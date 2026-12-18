@@ -1,0 +1,73 @@
+\section{Boolean inequalities and the Potts comparison}\label{sec:btcube}
+The first two subsections supply the finite forms of positive association \cite{FKG}
+and Ruozzi's summation inequality \cite[Theorem~3.8]{R}.
+It suffices to consider positive weights. A weight $F$ on a Boolean
+cube is log-supermodular if
+\[
+           F(x)F(y)\le F(x\wedge y)F(x\vee y).
+\]
+Equivalently the odds for changing one bit from zero to one are
+increasing in the other bits. Indeed one obtains the full
+inequality by multiplying successive odds for adding the bits
+of $x\setminus y$ to $x\wedge y$ and to $y$.
+
+\subsection{Positive association}
+Under the probability law proportional to $F$, increasing functions
+have nonnegative covariance. Induct on the number of bits, the
+one-bit case following from the sign of the two increments.
+Condition on the last bit. Both conditional laws inherit
+log-supermodularity, and the likelihood ratio of the law at one
+to the law at zero is increasing. By association at zero, tilting
+by this ratio raises the expectation of any increasing function of
+the remaining bits. Thus both conditional means increase with
+the last bit, and the law of total covariance proves the claim.
+The argument also applies with any other bits fixed.
+
+In particular, summing over any subset of the bits preserves
+log-supermodularity. Fix all but two of the retained bits.
+Their covariance is nonnegative by the preceding argument, so
+the determinant of the resulting two-by-two table is nonnegative.
+These are exactly the one-bit comparisons of odds.
+
+\subsection{Summing over sheets}
+Write $X$ for an $m$-by-$N$ bit matrix. Sort each column in
+decreasing order and denote the resulting rows by $z_1(X),\ldots,z_m(X)$.
+Suppose $F$ is log-supermodular in all $mN$ bits and
+$f_1,\ldots,f_m$ are positive weights on $\{0,1\}^N$. Then
+\begin{equation}\label{eq:cubesum}
+  F(X)\le\prod_{j=1}^m f_j(z_j(X))\ \text{ for all } X
+  \quad\Longrightarrow\quad
+  \sum_X F(X)\le\prod_{j=1}^m\sum_{x\in\{0,1\}^N}f_j(x).
+\end{equation}
+
+First take $N=1$ and put $H(x)=\prod_j f_j(x_j)$.
+Choose any $L$ distinct $m$-bit vectors as rows of an auxiliary
+matrix. Sort its columns downwards using the same sequence of
+adjacent row comparisons in every column, placing the join above
+the meet at each comparison. The product of $F$ over the rows
+can only increase. The hypothesis now bounds it by the product
+of $H$ after sorting each row from left to right, ones first.
+
+If the original column counts were $n_1,\ldots,n_m$, row $i$
+after the first sort has a one precisely in the columns with
+$n_j\ge i$. Thus the final column counts are the $n_j$ in
+decreasing order. The product of $H$ depends only on these counts.
+It is therefore the product of $H$ on the original $L$ rows
+after one common permutation of the columns. Those rows remain
+distinct. Consequently the product of the largest $L$ values of
+$F$ is at most the product of the largest $L$ values of $H$.
+Taking logarithms, subtracting $Lt$ and maximizing over $L$
+(including zero) gives
+\[
+       \sum_x(\log F(x)-t)_+\le\sum_x(\log H(x)-t)_+ .
+\]
+Integration against $e^t\dd t$ on the real line proves
+\eqref{eq:cubesum} for one column.
+
+For general $N$, fix the first $N-1$ columns and apply the
+one-column result to the last. Each $f_j$ is evaluated with
+its first $N-1$ bits fixed at the corresponding sorted row.
+The result is the same pointwise hypothesis with the last column
+summed out of $F$ and the last bit summed out of each $f_j$.
+The new left side is log-supermodular by the preceding subsection.
+Induction proves \eqref{eq:cubesum}.

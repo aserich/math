@@ -1,0 +1,160 @@
+\subsection{Selection for \texorpdfstring{$q>2$}{q > 2} and the Ising case}\label{sec:selection}
+At zero field $g'_w(0)=\theta=w/(q+w)$. Thus the linearization
+of \eqref{eq:btbp} sums incoming perturbations with exactly the
+weights of the linearized percolation recursion. At constant $w$
+on $\mu_D$, the mean multiplier is $\nu\theta$, where
+$\nu=\E[D(D-1)]/\bar d$ is assumed finite for this linearization.
+For independent branch perturbations with finite first moment,
+the linearized recursion for the mean changes from contraction
+to expansion as $\nu\theta$ passes through one. This criterion
+concerns the mean and does not assert uniform contraction on
+all branches. For $1<q<2$ this is the pressure threshold of
+Corollary~\ref{cor:btconfig}. For $q>2$ an ordered solution can
+already have larger pressure while $\nu\theta<1$.
+
+\smallskip\noindent
+\textit{Regular trees.}
+Take $D=d\ge2$ and write $\rho=e^u\ge1$. For every $q>1$ we recover
+the scalar formula of Bencs, Borb\'enyi and Csikv\'ari
+\cite[(1.5), Theorem 1.1]{BBC},
+\begin{equation}\label{eq:btregular}
+ \begin{aligned}
+ B_{\mu_d}+\tfrac d2\log(1+w)&=\max_{u\ge0}\Phi_w(e^u),\\
+ \Phi_w(\rho)&=\tfrac d2\log A_w(\rho)
+         -(d-1)\log(\rho^{d/(d-1)}+c),\\
+ A_w(\rho)&=(\rho+c)^2+w(\rho^2+c).
+ \end{aligned}
+\end{equation}
+Indeed, Theorem~\ref{th:bt} gives a deterministic maximizing
+marginal, necessarily constant. Uniqueness in \eqref{eq:btfields}
+gives a common directed message $u=(d-1)g_w(u)$.
+Writing $z=\rho^{1/(d-1)}$, this says
+\[
+             (1+w)\rho+c=z(\rho+c+w).
+\]
+At such a point $A_w(\rho)=(\rho+c+w)(\rho z+c)$, so substitution
+in \eqref{eq:btJ} gives $J(\delta_u)=\Phi_w(\rho)$.
+Conversely, $\Phi'_w(\rho)$ has the sign of
+\[
+          (1+w)\rho+c-z(\rho+c+w)
+          =-z^d+(1+w)z^{d-1}-(c+w)z+c .
+\]
+It is negative for large $\rho$, and $\rho=1$ is itself a
+solution. Thus every scalar maximum comes from a fixed point,
+as required by Theorem~\ref{th:rde}. For $d=2$ the maximum
+is $\log(q+w)$ at $\rho=1$.
+
+For $q>2$ and $d\ge3$ the first-order transition occurs at
+\begin{equation}\label{eq:btregcrit}
+       w_c(q,d)=\frac{q-2}{(q-1)^{1-2/d}-1}-1
+                         <\frac{q}{d-2}=w_{\rm lin}
+\end{equation}
+as in \cite{BB,BBCreg}. To see the crossing put $r=c^{(d-1)/d}$.
+At the value in \eqref{eq:btregcrit}, $(1+w)r^2=c(c+w)$, so
+$\Phi_w(r^2/\rho)=\Phi_w(\rho)$. Hence $1,r,r^2$ are stationary.
+The polynomial in $z$ has at most three positive roots counting
+multiplicity, since its second derivative is
+$(d-1)z^{d-3}((d-2)(1+w)-dz)$. All three roots are simple,
+and the sign at infinity makes $1$ and $r^2$ the two maxima. The negative slope of the polynomial at $1$ gives
+$(d-2)w_c<q$. For each $\rho>1$ the difference
+$\Phi_w(\rho)-\Phi_w(1)$ increases strictly in $w$ since
+\[
+             q(\rho^2+c)-(\rho+c)^2=c(\rho-1)^2>0 .
+\]
+Thus $\rho=1$ maximizes below $w_c$ and is suboptimal above it.
+At coexistence the two maximizing branches have distinct
+$w$-derivatives, giving a jump in the derivative of the pressure. Indeed simplicity
+continues the ordered stationary point smoothly, with negative
+second derivative there. The strict gap off neighborhoods of
+the two maxima persists locally in $w$, since the polynomial
+is negative beyond a common compact interval. The two one-sided
+derivatives are therefore the partial derivatives on the two
+branches.
+
+\smallskip\noindent
+\textit{The Ising normalization.}
+For $q=2$ allow all the marks of Theorem~\ref{th:bt}. Put
+$J_e=\frac12\log(1+w_e)$ and $H_i^{\rm I}=b_i/2$.
+Writing $Z_G^{\rm I}$ for the spin sum with exponent
+$\sum_{ij}J_{ij}\sigma_i\sigma_j+\sum_i H_i^{\rm I}\sigma_i$,
+$\sigma_i\in\{-1,1\}$, gives
+$Z_G=\exp(\sum_e J_e+\sum_i H_i^{\rm I})Z_G^{\rm I}$.
+With $m_{i\to j}=\tanh(u_{i\to j}/2)$ and $\tau_e=\tanh J_e$,
+\eqref{eq:btbp} becomes
+\[
+ m_{i\to j}=\tanh\!\left(H_i^{\rm I}+
+     \sum_{k\sim i,\ k\ne j}\operatorname{arctanh}
+                    (\tau_{ik}m_{k\to i})\right).
+\]
+At finite mean degree take the largest nonnegative solution.
+Each incoming Ising factor is
+$\cosh J_{ik}(1+\sigma_i\tau_{ik}m_{k\to i})$.
+The site and edge identity of Section~\ref{sec:btrde} therefore
+gives the usual Ising Bethe pressure \cite{DM,DMS}
+\begin{align*}
+ B_\mu+[J_e]_e-\E H_o^{\rm I}
+  &=\E\log\sum_{\sigma=\pm1} e^{H_o^{\rm I}\sigma}
+       \prod_{k\sim o}\cosh J_{ok}(1+\sigma\tau_{ok}m_{k\to o})\\
+  &\quad-\left[\log\{\cosh J_{ij}
+       (1+\tau_{ij}m_{i\to j}m_{j\to i})\}\right]_{ij}.
+\end{align*}
+On a regular tree with $d\ge3$ the zero-field threshold is
+$(d-1)\tanh J=1$, or $w=2/(d-2)$, by concavity of $g_w$ and
+the regular-tree calculation. This agrees with the tree Ising
+threshold of Lyons \cite{Ly}.
+
+\smallskip\noindent
+\textit{Configuration models.}
+Return to $q>2$, zero field and constant $w$.
+Write $R_w,J_w$ for \eqref{eq:btrde}--\eqref{eq:btJ} and put
+\[
+  M(w)=\sup_{\substack{\xi=R_w(\xi)\\ \xi\ne\delta_0}}J_w(\xi),
+  \qquad J_w(\delta_0)=B_0+\tfrac{\bar d}{2}\log(1+w).
+\]
+With $\sup\varnothing=-\infty$ and $\inf\varnothing=\infty$,
+Theorem~\ref{th:rde} gives
+\begin{equation}\label{eq:btcross}
+ B_{\mu_D}-B_0=\max\{0,M(w)-J_w(\delta_0)\},\qquad
+ w_c=\inf\{w>0:M(w)>J_w(\delta_0)\}.
+\end{equation}
+A positive excess is attained by a nonzero fixed law.
+The excess is continuous and nondecreasing. Indeed, on finite
+graphs the derivative in $\log w$ of the excess over the
+zero-message value is
+$n^{-1}\sum_e(\PP(A_e=1)-\theta)\ge0$ by \eqref{eq:btodds}.
+The derivative in $w$ is bounded by $|E|/n$ since the opening
+probability is at most $w/(1+w)$. Pass to a configuration model
+as in Theorem~\ref{th:rde}. The definition allows a continuous
+onset as well as coexistence.
+
+For a concrete comparison take $q=3$ and
+$\PP(D=4)=15/16$, $\PP(D=5)=1/16$.
+Then $\bar d=65/16$, $\nu=40/13$, and $w_{\rm lin}=13/9$.
+At $w=43/30$ the degree-four equation has $z=3/2$,
+$\rho=27/8$ and site probability $x=81/113$. In \eqref{eq:btregular}
+this gives $\Phi_w(\rho)-\Phi_w(1)=\log(5547/5537)$.
+Use the same constant $x$ on the mixed-degree tree.
+The site excess is $-I$, where
+$I=x\log(3x)+(1-x)\log(3(1-x)/2)$, and the edge excess
+per vertex scales by $\bar d/4=65/64$. Hence
+\begin{equation}\label{eq:btmixed}
+ B_{\mu_D}-B_0\ \ge\ \frac{65}{64}\log\frac{5547}{5537}
+                   +\frac{I}{64}>0.00661,\qquad
+ \nu\theta=\frac{1720}{1729}<1 .
+\end{equation}
+For the decimal bound, expand each $\log y$ as
+$2\sum_{k\ge0}t^{2k+1}/(2k+1)$, $t=(y-1)/(y+1)$.
+Here $|t|<1/2$, so ten terms have error below $10^{-7}$ per
+logarithm by a geometric tail bound. The constant $x$ is a trial
+in \eqref{eq:btvalue}. Equation~\eqref{eq:btcross} then supplies
+a nonzero maximizing fixed law.
+For a lower bound on $w_c$ note that
+$\sup_{u\ge0}g'_w(u)=(a_w-1)/(a_w+1)$ with
+$a_w=\sqrt{(1+w)(2+w)/2}$, by direct differentiation.
+For $w\le33/25$ this supremum times $\nu$ is strictly below one.
+Taking expectations in the bounded-message recursion forces
+$\xi=\delta_0$. By continuity and \eqref{eq:btmixed},
+\[
+                \frac{33}{25}\le w_c<\frac{43}{30}
+                                     <\frac{13}{9}.
+\]

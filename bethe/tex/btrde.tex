@@ -1,0 +1,363 @@
+\subsection{One distributional equation}
+Let $D$ be any nonnegative integer law with
+$0<\bar d=\E D<\infty$. Use the size-biased degree $\widehat D$,
+with probabilities $k\PP(D=k)/\bar d$. Let $b$ be a bounded
+nonnegative random field with a law depending on the degree,
+sampled independently at the sites given the degrees. Use
+independent copies of a bounded nonnegative edge weight $w$.
+Denote by $\mu_D$ the tree with root degree $D$ and independent
+descendant branches with $\widehat D-1$ children at each new
+vertex. All fields use the total degree there.
+For a nonnegative message $u$ put
+\[
+              l(u)=\frac{e^u}{e^u+c},\qquad
+              k(u)=\frac{1}{e^u+c}.
+\]
+For a probability law $\xi$ on $[0,\infty)$ define
+\begin{align}
+ R(\xi)&=\operatorname{Law}\left(
+      b_{\widehat D}+\sum_{j=1}^{\widehat D-1}g_{w_j}(U_j)\right),
+                                                        \label{eq:btrde}\\
+ J(\xi)&=\E\log\left\{
+    e^{b_D}\prod_{j=1}^D(1+w_j l(U_j))
+             +c\prod_{j=1}^D(1+w_j k(U_j))\right\}\nonumber\\
+    &\quad-\frac{\bar d}2\,\E\log\left\{1+w
+               \big(l(U)l(V)+c k(U)k(V)\big)\right\}.    \label{eq:btJ}
+\end{align}
+All $U_j,U,V$ are independent with law $\xi$ and independent of
+the degrees, fields and weights. Subscripts on $b$ specify its
+conditional law.
+
+\begin{theorem}[Prescribed degrees]\label{th:rde}
+With the original, unnormalized edge convention,
+\begin{equation}\label{eq:btanswer}
+       B_{\mu_D}+\frac{\bar d}{2}\E\log(1+w)
+                         =\max_{\xi=R(\xi)} J(\xi).
+\end{equation}
+In a uniform configuration model, suppose the number of vertices
+tends to infinity and the deterministic degrees converge empirically
+and in first moment to $D$. Then the log partition function per
+vertex converges to this value in probability and in $L^1$.
+The same limit holds on every locally convergent sequence with
+this marked limit and uniformly integrable degrees. If $\bar d=0$
+the answer under the same moment condition is $\E\log(e^{b_0}+c)$.
+\end{theorem}
+
+The issue in \eqref{eq:btanswer} is independence. A function of
+the entire tree at an oriented edge could use the opposite
+half-tree. The equations alone have made no independence
+assumption at that edge.
+
+\subsection{The easy inequality}
+Each fixed law gives an admissible decoration. On a finite
+exploration from the root, sample independent outgoing messages
+from the unexplored branches with law $\xi$, and calculate the
+other messages on the explored tree using \eqref{eq:btbp}.
+When expanding a frontier vertex use its size-biased degree,
+field, child edge weights and new independent incoming messages.
+Its message towards the explored tree has law $\xi$, independent
+of the connecting weight, the primitive samples on the explored
+side and the other frontier inputs. Messages on the explored
+tree are then recomputed from these inputs.
+This gives consistency in distribution and hence a law on the
+whole tree. The law is unimodular. On a typical directed edge,
+counting by incidence, its two halves have independent identical
+branch laws and the independent connecting weight. More explicitly
+the transport identity at distance $r$ follows by distinguishing
+a path of $r$ edges in the exploration. The endpoint degree
+factors are $k\PP(D=k)$ and $k\PP(D=k)/\bar d$, and each
+intermediate vertex has factor $k(k-1)\PP(D=k)/\bar d$.
+Side branches are independent with the same frontier law in
+either orientation and the messages on the path are computed
+from the two sides. The products are invariant under reversal.
+Truncating the path degrees first also covers an infinite
+second moment.
+
+For a fixed decorated solution, use normalized two-spin cavity
+weights $(l(u),c k(u))$ on each side of an edge. On multiplying
+one of these by $W_w$ one obtains
+$(1+w l(u),1+w k(u))$. The normalizing constant for the two
+inputs of the edge is the quantity in braces on the second
+line of \eqref{eq:btJ}. The site normalizer is the first brace.
+Thus the sum of site log normalizers minus the edge log
+normalizers gives \eqref{eq:btvalue} with the subtraction
+$\log(1+w)$ undone. In detail, the site log is the site entropy
+plus the expected log site weight plus the expectations of
+the log incoming factors. By consistency the latter expectations
+can be taken under edge beliefs. In the edge log identity
+$\log Z_{ij}=H(\pi)+\langle\pi,\log W_w+\log P_{i\to j}+
+\log P_{j\to i}\rangle$, use
+$P_{i\to j}(s)(W_w P_{j\to i})(s)=Z_{ij}P_i(s)$ at both
+ends. This cancels the incoming factors and leaves exactly
+\eqref{eq:btK}. All cancellations may be made edge by edge
+using bounded incoming log factors and bounded site entropies.
+The final site term is bounded by $C(1+D)$. Taking expectations
+proves that the left side of \eqref{eq:btanswer} dominates every
+fixed-law value.
+
+\subsection{Cavity probabilities in finite graphs}
+To find a maximizing fixed law, we must first identify the limit
+of a cavity observation that can be measured on a finite graph.
+Closing an edge removes its interaction. We will show that the
+resulting endpoint color probability recovers the corresponding
+directed message, and that closing a second typical edge has
+vanishing effect. The first step uses the actual beliefs in
+Proposition~\ref{prop:finiteupper}, while the second uses convexity
+in a common field.
+
+First take degrees bounded and $w\ge w_*>0$. Add a strictly
+positive common field $t$ where the limit maximum is
+differentiable. Write $p_i(G)$ for the true plus probability
+of vertex $i$ under the colored cluster law. For an incident edge
+$e=ij$, we claim that under local convergence to the tree,
+the marks
+\begin{equation}\label{eq:btdeleted}
+                     p_i(G-e)=\PP_G(X_i=+\mid A_e=0)
+\end{equation}
+converge jointly in rooted law to $l(u_{i\to j})$ of the
+unique optimizing decoration.
+
+Indeed use Proposition~\ref{prop:finiteupper} with $R$ increasing
+slowly enough that $m_R/n\to0$. At the resulting shifted weights
+and fields the true local beliefs have asymptotically maximal
+value by Theorem~\ref{th:bt}. Take any subsequential marked
+limit.  The vertex beliefs must maximize $\cB$ and the
+nonnegative slack in \eqref{eq:btedge} must be zero on every
+edge almost surely. Thus the limiting edge beliefs are precisely
+the optimal binary couplings with their conditional bits.
+To justify the zero slack, subtract the tilted local objective
+from the tilted binary maximum. The difference is the sum of
+the vertex trial deficit and the mean edge slack, both nonnegative.
+It tends to zero since the tilt is $o(1)$ and the log tables
+vary uniformly by $o(1)$. Both terms pass to any rooted limit
+by continuity on the compact mark spaces, using $w\ge w_*$
+for the bit energy. Zero expected total slack incident to the
+root forces equality on every edge by transport.
+Given a closed edge, \eqref{eq:btfields} then gives the product
+of the two normalized cavity weights. Indeed the closing probability given the spins is
+$1/W_w(X_i,X_j)$, cancelling the interaction. The probability
+of closing is at least $1/(1+w'_e)$, so taking the conditional
+marginal is a continuous operation with uniformly positive
+denominator. This proves the claim at the shifted parameters.
+
+To remove the tilt we will use the following elementary bound.
+If $G'$ is obtained by increasing weights or fields on the
+same set of vertices, with zero weights allowed for missing
+bonds, then
+\begin{equation}\label{eq:btmonoclose}
+ 0\le \PP_{G'}(A_e=0)\{p_i(G'-e)-p_i(G-e)\}
+                                      \le p_i(G')-p_i(G).
+\end{equation}
+We use this with the specified edge present in both graphs.
+To see this, write $a_0,a_1$ for the two conditional means and
+$r$ for the opening probability, with primes in the larger graph.
+The difference of the means is
+\[
+ (1-r')(a'_0-a_0)+r'(a'_1-a_1)+(r'-r)(a_1-a_0).
+\]
+If $r=0$, interpret $a_1$ by forcing the bond open, equivalently
+by contracting its endpoints before coloring. Both conditional means
+increase by the bit order, the one for an open edge is larger,
+and the probability of opening increases. For field increases
+this order follows as well from \eqref{eq:btodds}, since
+the component exponentials and the color means increase. This proves the
+bound. The empirical mean of the $p_i$ is the derivative of
+$P_G$ in $t$. On any two sequences with the same limiting pressure
+function near $t$, these derivatives converge to the same number
+at the given differentiability point by convexity, using the
+left and right secant bounds. Apply this to the original and
+shifted graphs. For this comparison keep the chosen tilt fixed as the
+common field varies near $t$. Both the edge logs and the fields
+then differ uniformly by $o(1)$, so the secant bounds apply
+to the same limit.
+Equation \eqref{eq:btmonoclose} and the bounded degrees show that
+the average error on directed edges vanishes. A bounded-radius
+neighborhood contains only boundedly many such edges, proving
+\eqref{eq:btdeleted} in the claimed sense.
+
+We also need a second deletion. Uniformly over choices of a
+single bond $f$,
+\begin{equation}\label{eq:btuniform}
+ \frac1n\sum_i\{p_i(G)-p_i(G-f)\}\longrightarrow0 .
+\end{equation}
+The same secants prove this since the log per vertex changes
+by only $O(1/n)$ at every field. In particular if $f$ is fixed
+first and $e$ another uniform oriented edge, the mean difference
+between $p_i(G-e)$ and $p_i(G-e-f)$ at the first endpoint of
+$e$ vanishes by \eqref{eq:btmonoclose}, \eqref{eq:btuniform}
+and the positive limiting mean degree. Explicitly, with degree
+bound $d$ and $m=|E|$, averaging over $e\ne f$ in both orientations
+gives the bound
+\[
+ \frac{(1+w_{\max})d}{2(m-1)}
+          \sum_v\{p_v(G)-p_v(G-f)\}=o(1),
+\]
+uniformly in $f$. The uniformity in \eqref{eq:btuniform}
+follows by first taking secant widths fixed, for which the
+pressure errors are at most $\log(1+w_{\max})/n$ for every
+$f$, and then shrinking the widths. Here \eqref{eq:btmonoclose} was applied to
+$G-f\subseteq G$ at the tested edge $e$.
+These deterministic
+statements hold in probability for graph sequences with local
+convergence in probability, by applying them to almost surely
+converging subsequences.
+
+\subsection{Switching the opposite branch}
+Imagine leaving four half-edges unpaired. We can attach the
+first to any of the other three, and pair the two left over.
+After removing both new edges, the observation at the first
+half-edge is identical in all three experiments. The second
+deletion estimate shows that the three single-deletion observations
+therefore agree in the limit. Each sees the same first half-tree
+and an independent choice of opposite branch. Their agreement
+forces the dependence on the opposite branch to disappear.
+The formal proof of this independence uses a limiting coupling
+in place of the three completions below (Appendix~\ref{sec:formal}).
+
+We first work at bounded degrees and at the differentiability
+point just used. For any bounded degree law of positive mean we
+can choose deterministic degree counts converging to it, by
+rounding the counts and duplicating the list to ensure even
+total degree. Sample a uniform pairing of the half-edges. Root
+fields are drawn for the prescribed degrees once and for all.
+
+\smallskip\noindent\emph{The local experiment.}
+For a fixed exploration radius the number of pairing queries
+is bounded in terms of that radius and the degree bound. Given
+the answers so far the next partner is uniform among the remaining
+eligible half-edges. With $2m$ half-edges, the chance of hitting
+a seen vertex at one step is $O(1/m)$. Otherwise the discovered
+degree has the empirical size-biased distribution up to
+$O(1/m)$ in total variation, since only boundedly many stubs
+have been excluded. The identical argument for two uniform roots
+jointly gives two independent limiting trees. Independent field
+and edge marks are sampled as each new vertex and edge is seen.
+For each bounded continuous ball test the one-root calculation
+gives the limiting mean and the two-root calculation the square
+of that mean for the second moment. A countable determining class
+therefore gives local convergence in probability to $\mu_D$.
+Rooting at a uniform directed edge instead biases the vertex
+law by degree and chooses one of its ports uniformly. Bounded
+degrees and $\bar d>0$ justify this change of measure also for
+the extra marks in \eqref{eq:btdeleted}.
+
+\smallskip\noindent\emph{Three completions in one coupling.}
+Choose an ordered list of four distinct uniform half-edges,
+numbered $1,2,3,4$. Pair the remainder uniformly, giving a
+partial graph $G^\circ$. Independently assign a weight $w_{ij}$
+to every candidate pair of holes. Keep the same partial pairing,
+fields and other weights in the completions
+$(12)(34),(13)(24),(14)(23)$. For each fixed completion the
+full pairing is uniform with two ordered, uniformly oriented
+distinct marked edges. Indeed each completed pairing admits
+exactly $m(m-1)2^2$ such markings and each marked pairing
+determines one ordered list and one residual pairing. Thus the
+estimates for two deletions apply separately to all three
+completions.
+
+Write $v_i$ for the vertex of hole $i$ and $Q_i=p_{v_i}(G^\circ)$.
+The exploration above, now started at the four holes, gives
+independent limiting half-trees $\mathcal T_i$ with size-biased
+total root degree and one missing port. Repeated starting vertices
+have probability $O(1/m)$ and the explorations stay disjoint
+at each fixed radius with probability tending to one.
+The weight array is independent of these limits. Take a joint
+subsequential limit including $Q_1$ and the three single-deletion
+means at $v_1$. This is possible by tightness of the marked balls
+and compactness of the four probabilities. No independence of
+$Q_1$ from the half-trees is assumed.
+
+In the completion pairing $1$ to $j$, let $e$ be this edge and
+$f$ the other new edge. The previous uniform estimate gives
+\[
+  \E\big|p_{v_1}(G-e)-Q_1\big|
+     =\E\big[p_{v_1}(G-e)-p_{v_1}(G-e-f)\big]\longrightarrow0.
+\]
+Indeed the error averaged over distinguished edges tends to
+zero in probability and is bounded by one. The completed
+neighborhood at $e$ converges jointly to the two half-trees
+$\mathcal T_1,\mathcal T_j$ joined by $w_{1j}$. On each finite
+radius this joining is determined by the two explored balls
+except on the vanishing collision event. By \eqref{eq:btdeleted}
+the joint law of this oriented tree and its single-deletion mean
+is supported on the graph of a measurable function $F$ giving
+$l(u_{1\to j})$. Determinism follows from uniqueness of the
+optimizer and of the edge parameters in \eqref{eq:btfields}.
+This identifies the marginal law of each pair in the joint
+limit, without applying a continuous mapping theorem to $F$.
+The three limiting means all coincide with the limit of $Q_1$.
+Consequently
+\[
+ F(\mathcal T_1,\mathcal T_2,w_{12})=
+ F(\mathcal T_1,\mathcal T_3,w_{13})=
+ F(\mathcal T_1,\mathcal T_4,w_{14})\quad\text{a.s.}
+\]
+
+\smallskip\noindent\emph{From equality to independence.}
+Conditional on $\mathcal T_1$, the first two displayed variables
+are independent copies. Their conditional squared difference
+has mean twice their conditional variance, hence that variance
+is zero. Their common value equals its conditional mean given
+$\mathcal T_1$. Applying $l^{-1}$ gives a message determined by
+that half-tree alone. Reversal gives the same function on the
+other side. The statement holds at incidence-almost every edge,
+hence simultaneously on all edges at a uniform root and throughout
+the tree by transport. Under the directed-edge law the two
+halves and the central weight are independent. In the root law,
+conditional on the root degree and field, the incoming half-trees
+and the incident weights are mutually independent. Denote the
+law of the message from a fresh half-tree by $\xi$. At its root
+there are $\widehat D-1$ incoming child messages of this law,
+independent of the degree and field. Thus \eqref{eq:btbp}
+gives $\xi=R(\xi)$. The site and edge normalizers of
+\eqref{eq:btJ} now have exactly the specified product laws.
+Their value is the optimizing value by Section~6.2.
+\subsection{Limits of the degree, field and bond laws}
+At bounded degrees, decrease the additional field to zero along
+differentiability points. Compactness of the message laws and
+continuity of \eqref{eq:btrde}--\eqref{eq:btJ} preserve a
+maximizing fixed law. The same argument replaces $w+\epsilon$
+by $w$ when there is no positive lower cutoff.
+
+For general $D$ truncate degrees, for example using $D\wedge k$
+and the original conditional field law below the cutoff, with
+the mixture of remaining fields at the cutoff. To see convergence in total variation of the joint size-biased
+degree and field laws, their unnormalized parts agree for
+degrees below $k$ and both remaining masses are bounded by
+$\E[D\ind_{\{D\ge k\}}]$. The normalizers converge to $\bar d>0$. The marked tree
+laws converge locally by coupling finite explorations, and their
+mean degrees converge. The maxima converge as well. Indeed the
+bounded-cutoff comparisons in Section~\ref{sec:btfinite} give
+continuity of $B_\mu$ under local convergence of tree laws.
+For a fixed cutoff, the upper bound follows by compactness and
+the lower bound by approximating deterministic optimizers by
+local functions as before. The truncation error for $B_\mu$ is
+bounded by $\log q$ times the probability that the root or a
+neighbor exceeds the cutoff, from the tree order comparison.
+This tends to zero in successive limits, since at every fixed
+cutoff the touching event is a radius-two event and the limiting
+tree is locally finite.
+
+The corresponding maximizing laws are tight, since each message
+is at most a constant times one plus its finite size-biased
+degree. Truncate the number of children first in the distributional
+recursion. For the value use the integrable site bound
+$C(1+D)$ and the bounded edge term. Passing to any subsequential
+limit proves the claimed maximum. Finally the same pairing
+exploration proves local convergence in probability for every
+prescribed degree sequence in the theorem. At any fixed radius
+first stop upon discovering a degree above a large cutoff or
+exposing too many sites. The stopped experiment converges by
+size-biased convergence and sampling without replacement. The
+limiting exploration is almost surely finite at fixed radius,
+so the stopping probability can be made arbitrarily small.
+Use two roots as before. The edge contribution omitted in
+\eqref{eq:btP} converges in $L^1$ by the first moment assumption
+and independence. More explicitly its variance is bounded
+by $|E|\log^2(1+w_{\max})/n^2$ and its mean tends to
+$\bar d\,\E\log(1+w)/2$. If $\bar d=0$, only $o(n)$ vertices
+are incident to edges. Isolated vertices give the asserted
+one-site average by independence and boundedness, and the
+remaining log contribution is bounded by a constant times
+the number of remaining vertices plus edges, hence $o(n)$.
+This proves Theorem~\ref{th:rde}.

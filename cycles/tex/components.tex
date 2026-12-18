@@ -1,0 +1,104 @@
+\section{Local increments for the component count}\label{sec:components}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}, finite comparison]
+Take the edges of $G$ as binary variables. The other nodes of the
+incidence graph are the vertices of $G$, joined to their incident
+edges. A radius-$(2s+1)$ ball about an edge records exactly its
+line-graph radius-$s$ ball with all endpoints. The log weight is
+\[
+             \mathcal E(A)=|A|\log w+\kappa(A)\log q .
+\]
+For an order rule $p$, $\E|A_p|=\sum_e\E p_e$ by independence
+of each current uniform from the past. Thus $W(p;\mathcal E)=nV_G(p)$.
+
+\smallskip\noindent\emph{Soft truncation.}
+For an integer $K\ge1$ put $g_K(u)=(1-u/K)_+$ and set
+\[
+ \kappa_K(A)=\sum_{C}g_K(|C|),\qquad
+ J_K(A)=|A|\log w+\kappa_K(A)\log q ,
+\]
+where the sum includes all components of $(V,A)$. Since each
+component loses at most $|C|/K$, we have
+\[
+       0\le \mathcal E(A)-J_K(A)\le (n/K)\log q .
+\]
+Adding an edge within a component leaves $\kappa_K$ unchanged.
+For distinct endpoint components of sizes $u,v$ the increment is
+\[
+              g_K(u+v)-g_K(u)-g_K(v).
+\]
+It is nonpositive since $g_K$ is nonnegative and decreasing.
+By convexity of $g_K$ it is nondecreasing in each argument and
+hence at least its value $-1$ at $u=v=0$. Enlarging $A$ either
+increases the component sizes or joins the endpoints, in which
+case the increment becomes zero. These increasing differences
+give supermodularity of $J_K$ by adding the edges of one set
+outside another successively. Every single-edge change costs
+at most $L=\log q+|\log w|$ in absolute value.
+
+Test an edge with that edge absent. From each endpoint explore
+open edges until the component is exhausted or $K$ vertices
+have been found. This takes incidence radius at most $2K+1$
+from the edge, including the endpoints of every edge inspected.
+An exhausted component of size below $K$ reveals whether it
+contains the other endpoint. Otherwise a size known only to be
+at least $K$ already gives $g_K=0$. If both searches reach $K$,
+the increment is zero regardless of connectivity. Thus the
+signed change is local even when deciding connectivity itself
+would require the whole graph.
+
+\smallskip
+\noindent\emph{The two scales.}
+Apply Lemma~\ref{lem:projection} with $N=m$, $b=1$, $r=2K+1$
+and $R=2s+1$. For every positive integer $M$ with $(2K+1)(M-1)\le2s+1$ we get
+\begin{equation}\label{eq:twoscale}
+ 0\le P_G(q,w)-V_s(G)
+ \le \frac{2m}{n}\frac{1+L^2}{\sqrt M}+\frac{\log q}{K}.
+\end{equation}
+The two errors have different scales. Balancing $M^{-1/2}$ and
+$K^{-1}$ under the radius constraint suggests $M$ of order $K^2$.
+Put $t=s^{1/3}$ and take
+\[
+     K=\lfloor t\rfloor,\qquad M=1+\lfloor 2t^2/3\rfloor .
+\]
+Since $t\ge1$, both parameters are positive and
+$(2K+1)(M-1)\le 3t\cdot 2t^2/3=2s$.
+Also $K\ge t/2$ and $M>2t^2/3$. Substituting in
+\eqref{eq:twoscale} and using $2m\le nd$ gives
+\[
+ P_G(q,w)-V_s(G)
+ \le \big[\sqrt{3/2}\,d(1+L^2)+2\log q\big]s^{-1/3}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of the limit formula and Theorem~\ref{th:rc}]
+At bounded degree each radius has only finitely many ball types.
+Restriction sends the law at each radius to the preceding law, since
+this holds before taking limits. Starting at radius zero, use the
+finite conditional probabilities of the next ball given its restriction.
+Types of zero probability are never reached. The extension theorem
+for countable products gives a random compatible sequence of balls. Glue representatives
+by a fixed choice of rooted identification for each compatible pair,
+numbering new vertices successively. The increasing union has the
+sampled balls. Each finite stage uses only finitely many choices, so
+the ball events are measurable. Assign independent labels to unordered
+pairs of vertices and use those on edges.
+
+On finite graphs $\kappa(A)=\sum_v |C_v(A)|^{-1}$. On both the
+finite and limiting graphs, replace the reciprocal by zero for
+sizes above an integer $B$. Exploring until exhaustion or discovery
+of $B+1$ vertices shows that the resulting root score uses only
+the labeled vertex ball of radius $B+s+2$. The full score is
+therefore measurable, with truncation error at most $(\log q)/B$
+even for an infinite component.
+
+For fixed $B,s$, the expected truncated score given the unmarked
+ball is uniformly bounded over rules. There are finitely many
+ball types, so convergence of their frequencies gives uniform
+convergence of the truncated values. Letting $B$ increase gives
+$\lim_j V_s(G_j)=\sup_p V_\mu(p)$ at each radius $s$. These
+suprema increase with $s$. By \eqref{eq:finite}, the lower and
+upper limits of the pressures lie between the radius-$s$ supremum
+and that supremum plus $C_{q,w,d}s^{-1/3}$. Let $s$ tend to
+infinity. The case $w=0$ follows directly from the empty edge set.
+\end{proof}

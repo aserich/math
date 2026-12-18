@@ -1,0 +1,175 @@
+\clearpage
+\subsection{Comparison with the full Potts functional}\label{sec:potts}
+
+For an integer $q\ge2$ let $p_i$ be probability vectors on the
+colors $1,\ldots,q$ and let $\pi_{ij}$ be edge tables with marginals
+$p_i,p_j$, transposed on reversal. A loop has two ports, with the
+same prescribed marginal at each. On a tree we require these beliefs
+to be a jointly unimodular decoration. Write
+$I(\pi_{ij})=H(p_i)+H(p_j)-H(\pi_{ij})$ and put
+\[
+ \mathcal P(p,\pi)=\E\{H(p_o)+b_o p_o(1)\}
+ +\left[\sum_{\alpha=1}^q\pi_{ij}(\alpha,\alpha)\log(1+w_{ij})
+                 -I(\pi_{ij})-\log(1+w_{ij})\right]_{ij}.
+\]
+For a finite graph use uniform vertex averages. Each normalized edge
+term is nonpositive, so the definition also makes sense at infinite
+mean degree.
+
+\begin{proposition}[Full Potts maximum]\label{prop:potts}
+For integer $q\ge2$ with the marks of Theorem~\ref{th:bt},
+the maximum of $\mathcal P$ is $B_G$ on a finite graph and $B_\mu$
+on a unimodular tree. On the tree a maximum is attained by beliefs
+from Potts belief propagation with messages proportional to
+$(e^{u_{i\to j}},1,\ldots,1)$. No color symmetry is imposed on the
+competing beliefs.
+\end{proposition}
+
+\begin{proof}
+We first realize every binary trial inside the full functional.
+To bound arbitrary beliefs in the opposite direction we count
+assignments in finite covers. The last step approximates a tree
+carrying the beliefs, including any asymmetry among colors.
+
+\smallskip\noindent\emph{Splitting the second state.}
+Give color 1 mass $x_i$ and split the remaining mass uniformly
+among the $c=q-1$ other colors. Start with a maximizing binary
+coupling in \eqref{eq:btK}. Within each of its four cells let
+$\nu$ be uniform on the compatible ordered color pairs and
+replace it by $\rho=f\nu/\E_\nu f$, where
+$f(\alpha,\gamma)=1+w_{ij}\ind_{\{\alpha=\gamma\}}$.
+The marginals in each cell are uniform by permutation symmetry.
+Consequently the resulting edge tables have the prescribed marginals.
+The relative entropy of a table with respect to $p_i\otimes p_j$
+is the binary mutual information plus the cell-mass-weighted sum of
+$D(\rho\Vert\nu)$, by factoring each density into its cell mass
+and its conditional density. Ignore cells of mass zero.
+Since $\E_\rho\log f-D(\rho\Vert\nu)=\log\E_\nu f$ and the
+four means are $1+w_{ij},1,1,1+w_{ij}/c$, the resulting edge term
+is exactly $K_{w_{ij}}(x_i,x_j)$. Also
+$H(p_i)=h(x_i)+(1-x_i)\log c$. This proves the lower bound in both
+cases. On the tree choose the maximizing solution of
+Theorem~\ref{th:bt}. The ratio of incoming factors for color 1
+and another color is $((1+w)e^u+c)/(e^u+c+w)=e^{g_w(u)}$.
+Hence the indicated messages solve the Potts recursion, and the
+edge law obtained by multiplying the two messages by $f$ is
+precisely the split of \eqref{eq:btfields} just constructed.
+
+\smallskip\noindent\emph{Counting assignments in a lift.}
+Fix a base graph with $n$ vertices and rational consistent beliefs.
+For $m$ divisible by all denominators take the uniform $m$-lift
+of Section~\ref{sec:btcovers}. There are
+$(m!)^n/\prod_{i,\alpha}(mp_i(\alpha))!$ assignments with
+the prescribed counts in every fiber. For each such assignment,
+the probability that a given edge has the required table is
+\[
+ \frac{\prod_\alpha (mp_i(\alpha))!\prod_\gamma(mp_j(\gamma))!}
+      {m!\prod_{\alpha,\gamma}(m\pi_{ij}(\alpha,\gamma))!}.
+\]
+Indeed partition the first fiber within each row into the required
+column classes, then biject their unions to the corresponding
+columns of the other fiber. Divide by the $m!$ possible matchings.
+For a loop the two port lists are copies of the same fiber, and
+the relative permutation is still uniform. Conditional on the
+assignment the edge permutations are independent.
+
+Let $Y_m$ be the weight of assignments with all these counts.
+Its expectation is the count above times the product of the
+probabilities and the common Boltzmann weight
+\[
+ \exp\left\{m\sum_i b_i p_i(1)
+       +m\sum_{ij}\sum_\alpha\pi_{ij}(\alpha,\alpha)\log(1+w_{ij})\right\}.
+\]
+The edge sum counts each edge once. By Stirling's formula the log
+assignment count is $m\sum_i H(p_i)+O_G(\log m)$ and the log
+probability at each edge is $-m I(\pi_{ij})+O_q(\log m)$, with
+$0!=1$. For every lift,
+$Y_m\le Z_{\widetilde G}\le Z_G^m$ by \eqref{eq:btcover}.
+Averaging first gives $\E Y_m\le\E Z_{\widetilde G}\le Z_G^m$.
+Taking logarithms, dividing by $mn$ and subtracting
+$n^{-1}\sum_e\log(1+w_e)$ yields $\mathcal P(p,\pi)\le P_G$
+in the limit. The consistency polytope has rational vertices,
+since its defining equations and inequalities have rational
+coefficients. Approximating the convex coefficients of any point
+by rational ones proves the inequality for all beliefs by continuity.
+
+Pull the same beliefs back to any finite cover $H$ of $G$.
+Every normalized term is unchanged on average, so the preceding
+bound applied to $H$ gives $\mathcal P(p,\pi)\le P_H$.
+Taking the infimum in Corollary~\ref{cor:btcovers} proves the
+finite assertion.
+
+\smallskip\noindent\emph{Approximating decorated trees.}
+Suppose degrees are at most $d$. Fix a radius $r\ge1$ and
+$\delta>0$. Give each vertex a finite label recording the physical
+field, its probability vector and its local contribution to
+$\mathcal P$ (the site term plus half the sum of incident edge
+terms), each to within cells of diameter at most $\delta$ in
+the sup norm. The contribution is bounded at bounded degree.
+Give the weights finite labels of the same accuracy. Keep the
+original data for use after sampling.
+
+Let the code of depth zero be the vertex label and degree. At
+depth $k+1$ retain the depth-$k$ code and the multiset of pairs
+of incident edge label and neighbor's depth-$k$ code. At a port
+record the triple consisting of the depth-$r$ code here, the
+edge label and the depth-$r$ code across the edge. The counts
+of the triples at a vertex are determined by its depth-$(r+1)$
+code. By mass transport the expected count of each triple equals
+that of its reverse (interchange the two codes). There are only
+finitely many codes. Approximate their probabilities in total
+variation to within $\delta$ by rational frequencies with these
+exact balance equations, keeping zero frequencies zero. This is
+the rational-polytope argument above. Clear denominators and take
+a list of rooted representatives with the prescribed frequencies,
+including their original data. The mean local contribution on
+the list differs from $\mathcal P$ by $O(\delta)$, by the label
+diameter and boundedness.
+
+Make a left and a right copy of the list. Match each left port
+to a right port of reverse triple by any bijection in each class.
+Use the field of each representative and the weight at the left
+port. In this finite bipartite graph the codes agree through depth
+$r+1$ with the prescribed ones. Indeed the depth-zero data agree
+and at each step the matching gives the prescribed edge label
+and neighboring code at the previous depth. On unfolding the graph
+to a tree, these codes determine the corresponding labeled balls.
+To recover a forward branch, remove from the multiset the entry
+for the returning edge, whose lower-depth code at the parent is
+known. Equal copies of this entry are interchangeable. Repeating
+with one less level gives the ball.
+
+The match need only preserve the \emph{labels} of the probability
+vectors. To restore exact marginals replace every $p$ by
+$p^\delta=(p+\delta\mathbf 1)/(1+q\delta)$. For a left port let
+$\pi$ be its original table with marginals $p,p'$ and let $z$
+be the actual right vector before smoothing. Use the table
+\[
+ \pi^\delta_{ab}=
+ \frac{\pi_{ab}+(z_b-p'_b+\delta)/q}{1+q\delta}.
+\]
+It is nonnegative since $|z_b-p'_b|\le\delta$. Summing along
+rows and columns gives $p^\delta,z^\delta$ exactly. All changes
+of entries are $O_q(\delta)$. Uniform continuity of entropy and
+the bounded marks give a total error $o(1)$ per vertex as
+$\delta\downarrow0$. Indeed the vertices occur twice and each
+original port occurs once as a left port, giving precisely the
+factor $1/2$ in the edge average.
+
+Take $r\to\infty$ and $\delta\downarrow0$. For each graph take
+a finite lift whose radius-$r$ balls are trees except at a fraction
+at most $\delta$ of the vertices, possible by the lift exploration
+in Section~\ref{sec:btcovers}. The pulled-back score is unchanged.
+At every good root the ball agrees with the unfolding, hence with
+the prescribed physical ball up to mark errors at most $\delta$.
+Thus the lifts converge locally to $\mu$ and their scores tend to
+$\mathcal P$. The finite bound and Theorem~\ref{th:bt} give
+$\mathcal P\le B_\mu$. The formal proof uses continuity of the
+binary value on the unfoldings directly.
+
+At unbounded degree restrict the decoration to each cut component
+of Section~\ref{sec:cut}. The site average is unchanged and all
+deleted edge terms are nonpositive. The original score is thus
+at most $B_{\mu^{(\Delta)}}$ for every cutoff $\Delta$.
+These maxima decrease to $B_\mu$, proving the claim.
+\end{proof}

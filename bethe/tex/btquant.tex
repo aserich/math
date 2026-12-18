@@ -1,0 +1,209 @@
+\subsection{A quantitative finite upper bound}
+Write $n=|V|$ and let $m_R$ be the number of vertices whose
+radius-$(2R+6)$ ball contains a cycle. Loops and parallel pairs
+count as cycles. Write
+\[
+                  \epsilon_R=\left(\frac{\log(2+R)}{R}\right)^{1/4}.
+\]
+For the true colored law defined after \eqref{eq:bteffective},
+let $\mathcal B_{\rm loc}$ denote \eqref{eq:btvalue} evaluated
+at its site probabilities, using the left side of
+\eqref{eq:btedge} at its actual edge beliefs in place of $K_w$.
+All these site probabilities are at least $a$.
+
+\begin{proposition}[Finite-graph upper bound]\label{prop:finiteupper}
+If the maximum degree is at most $d$, then
+\begin{equation}\label{eq:btrate}
+                 P_G\le B_G+C(\epsilon_R+m_R/n)
+                 \qquad (R\ge1).
+\end{equation}
+More precisely there is $0\le s\le 2\epsilon_R$ such that
+at the weights $w'_e=e^s w_e$, $b'_i=b_i+s$ the actual
+$\mathcal B_{\rm loc}$ is at least $P_G-C(\epsilon_R+m_R/n)$.
+The constant depends only on $d,q$, uniformly in the edge weights.
+\end{proposition}
+
+We tilt the law slightly to bound the total variance of the number
+of open edges plus the number of plus spins. As we reveal the bits,
+the drops in conditional variance will control the information
+lost at distant sites. We first control
+a distant information term after arbitrary earlier observations.
+The argument uses the size of a component reaching across a
+shell and applies even when the component runs through a cycle.
+
+\begin{lemma}[A separator estimate]\label{lem:btshell}
+Suppose the fields are at least $\eta$, where $0<\eta\le1$.
+Condition on any realizable values of any set of the edge bits.
+Use this conditional law for all the following covariances.
+For an unrevealed edge $f$ put
+\[
+        \chi_f=\Cov\bigg(A_f,\sum_g A_g+\sum_i S_i\bigg).
+\]
+Fix either endpoint $v$ of $f$. If $R\ge1$ and
+$\dist(i,v)>R+1$, then
+\begin{equation}\label{eq:btshell}
+                0\le\Cov(A_f,S_i)\le \frac{C_q}{\eta R}\chi_f .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $1\le r\le R$ specify all bits in the line-graph ball of
+radius $r$ about $f$. As a function of these specifications,
+the conditional plus probability at $i$ changes by at most
+\begin{equation}\label{eq:btsensitivity}
+                 C_q e^{-\eta(r-l)}
+\end{equation}
+on changing a single free bit $g$ at line-graph distance $l\le r$.
+Here all the original pins remain in force.
+
+To prove this fix all the specified bits other than $g$.
+In the graph without $g$ consider the components of its endpoints
+as the remaining exterior bits vary. The endpoints are at vertex
+distance at most $l+1$ from $v$, and at most $l$ from the
+set of endpoints of $f$, by following a shortest chain of edges. Before reaching
+an unspecified edge, any path from either endpoint must reach
+distance at least $r$ from $f$. Thus each component is either
+fixed of size less than $r-l+1$, or always has size at least
+$r-l+1$. This follows by inspecting the components formed by
+the already specified open edges. Earlier open pins outside
+the ball do not shorten this distance in the original graph.
+
+The likelihood ratio for the two conditional exterior laws is
+the opening factor of \eqref{eq:btodds} divided by its mean,
+using factor one for already connected endpoints and omitting
+$w_g$. If both components are large this factor is within
+$C_q e^{-\eta(r-l)}$ of one, whether they coincide or not.
+If one is fixed small with weight exponential $u$ and the other
+large, the factor is within that error of $u/(u+c)$.
+If both are fixed it is constant. Since the factor is at least
+$1/q$, the two exterior laws have total variation distance at
+most the displayed order. For the same exterior bits a change
+of $g$ can affect the color probability at $i$ only if its
+component reaches an endpoint of $g$. Their distance is at least
+$(R+2)-(l+1)\ge r-l+1$, so that component is already large. Its minus probability is then at most $c e^{-\eta(r-l)}$.
+These two estimates give \eqref{eq:btsensitivity}.
+
+Subtract this conditional probability function from the sum of
+the specified bits weighted by their respective bounds
+\eqref{eq:btsensitivity}. The difference is increasing.
+By conditional FKG its covariance with $A_f$ is nonnegative.
+Since $f$ is specified in the ball, it follows that
+\[
+ \Cov(A_f,S_i)\le
+     C_q\sum_{l=0}^r e^{-\eta(r-l)}
+                   \sum_{g:\,\dist_{\rm line}(g,f)=l}\Cov(A_f,A_g).
+\]
+All bit and bit--spin covariances are nonnegative by
+\eqref{eq:btodds} and the increasing color mean. Sum over $r$
+and note that each covariance occurs with total coefficient
+at most $C_q/(1-e^{-\eta})\le2C_q/\eta$. Dividing by $R$
+gives \eqref{eq:btshell}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finiteupper}]
+In the colored law tilt by $e^{s \mathcal T}$ where
+$\mathcal T=\sum_g A_g+\sum_i S_i$. This gives exactly the primed weights.
+Since the derivative of $\E_s\mathcal T$ is $\Var_s\mathcal T$ and $0\le\mathcal T\le n+|E|$,
+there is $s\in[\eta,2\eta]$ with
+$\Var_s\mathcal T\le (n+|E|)/\eta$. Work at this field.
+
+Reveal the edge bits in any fixed order. In the conditional law
+just before revealing $f$ write $v_f=\Var(A_f)$ and use $\chi_f$
+of Lemma~\ref{lem:btshell}. The law of total variance gives
+\begin{equation}\label{eq:btbudget}
+     \sum_f\E_s \frac{\chi_f^2}{v_f}\le\Var_s\mathcal T.
+\end{equation}
+Indeed the conditional expectation of $\mathcal T$ given the next bit is
+affine in that bit, with slope $\chi_f/v_f$. The summand is
+exactly the expected drop in conditional variance. Constant bits
+have zero cost.
+
+Let $\cH_G$ denote the extensive Bethe entropy
+$\sum_e H(Y_e)-\sum_i(d_i-1)H(S_i)$. Dropping conditioning on
+the earlier bits from the notation, its expected decrease
+at $f$ is
+\[
+       \sum_e I(A_f;Y_e)-\sum_i(d_i-1)I(A_f;S_i).
+\]
+Its own edge term equals $H(A_f)$. If the radius-$(R+3)$ ball
+at one specified endpoint of $f$ is a tree, orient away from
+$f$. For each vertex at distance at most $R+1$ from $f$, the
+$d_i-1$ child edges supply at least its entire information
+subtraction. Indeed every such child edge, including its endpoints, lies
+in this ball and is charged just once. For a bad $f$ any such
+nearby vertex has a nontree ball of radius $2R+6$, since it
+is within $R+2$ of the specified endpoint. Over all bad steps their total expected
+subtraction is at most $d m_R\log 2$, by the chain rule at
+each vertex.
+
+It remains to bound the distant subtractions. For this estimate
+only, let $S_i^\delta$ be $S_i$ flipped with independent
+probability $0<\delta<1/2$. The expected sum over any selection
+of steps of the information lost by this replacement is at most
+$h(\delta)$ at each site. Every loss is nonnegative by conditional
+data processing. Their full sum is
+$I(S_i;A)-I(S_i^\delta;A)\le H(S_i\mid S_i^\delta)\le h(\delta)$.
+For the noisy spins the four differences between joint and
+product probabilities equal $\pm(1-2\delta)\Cov(A_f,S_i)$.
+Summing their squares divided by the product probabilities
+and using $\log z\le z-1$ gives the binary chi-squared bound
+\[
+       I(A_f;S_i^\delta)\le
+          \frac{\Cov(A_f,S_i)^2}{v_f\,\delta(1-\delta)} .
+\]
+By \eqref{eq:btshell} and $\sum_i\Cov(A_f,S_i)\le\chi_f$,
+the sum over distant sites is at most
+$C_q\chi_f^2/(\delta\eta R v_f)$. Using \eqref{eq:btbudget}
+and summing all steps yields
+\begin{equation}\label{eq:btbudgetend}
+ \cH_G\ge H(A)+\cH_G(\,\cdot\mid A)
+       - C\bigg(m_R+n h(\delta)+\frac{n}{\delta\eta^2 R}\bigg).
+\end{equation}
+
+Given $A$, a component $C$ contributes
+$(|C|-|E(G[C])|)h(r_C)$ to the residual Bethe entropy.
+Indeed even a closed edge within that component sees a single
+color. The true residual entropy is $h(r_C)$. The local energy
+count for $\log c$ gives $(|C|-|A\cap E(G[C])|)(1-r_C)\log c$
+in place of $(1-r_C)\log c$. Both errors vanish for an induced
+tree. In components of size at most $R$ with a cycle in the
+induced graph every vertex is exceptional. On larger components
+$h(r_C)+1-r_C\le C_q e^{-\eta R/2}$. Thus the total absolute
+error is at most $C(m_R+n e^{-\eta R/2})$. Combining with the
+colored Gibbs identity and \eqref{eq:btbudgetend} shows that the
+actual local objective at the shifted weights is at least
+\[
+        P_G-C\bigg(\eta+h(\delta)+\frac1{\delta\eta^2 R}
+                            +e^{-\eta R/2}+\frac{m_R}{n}\bigg).
+\]
+Indeed the true colored entropy is $H(A)+\E\sum_C h(r_C)$.
+Its expected log weight after normalization contains one $\log c$
+per minus component. The preceding counts thus compare like terms
+with the actual local objective. Restoring the original pressure
+costs $O_d(\eta)$ since both the log weight and the subtracted
+normalizer change by at most $2\eta(n+|E|)$. The finite maximum
+also changes by $O_d(\eta)$, since each log table entry in
+\eqref{eq:btK} and its normalizer changes by at most $2\eta$.
+The local objective at the tilted parameters is at most that
+maximum by \eqref{eq:btedge}.
+
+Choose $\eta=\epsilon_R$, $\delta=\eta/\log(2+R)$ for large
+$R$. Then $1/(\delta\eta^2R)=\eta$ and
+$h(\delta)\le\delta\log(e/\delta)=O(\eta)$, while
+$e^{-\eta R/2}=O(\eta)$. For bounded $R$ take $s=0$.
+The site field loss is bounded by $c b_i e^{-b_i}$.
+Writing $p=\PP(A_e=1)$, for $0<w_e\le1$ use
+$p\le w_e/(1+w_e)$ to bound $-p\log w_e$. For $w_e\ge1$ use
+$1-p\le q/(q+w_e)$ to bound
+$\log(1+w_e)-p\log w_e=\log(1+1/w_e)+(1-p)\log w_e$.
+The other entropy and $\log c$ terms are bounded per incidence.
+Since $P_G\le n^{-1}\sum_i b_i+\log q$, this proves the uniform
+small-radius assertion as well.
+\end{proof}
+
+For a bounded-degree sequence converging to a tree, $m_R/n\to0$
+at each fixed $R$. Take the upper limit in \eqref{eq:btrate},
+then $R\to\infty$. The finite lower bound \eqref{eq:partial}
+and convergence of the binary maxima prove \eqref{eq:btlimit}.
+In particular the finite order-rule bound \eqref{eq:bteasy} is
+consistent with the tree identity without any lower cutoff on
+positive weights.

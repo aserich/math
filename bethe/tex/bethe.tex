@@ -1,0 +1,130 @@
+% Compile from this directory with pdfLaTeX, or run ../build.sh.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype,xcolor,fancyvrb}
+\DeclareMicrotypeSet[expansion]{bodytext}{encoding=T1,family=rm*,size={10}}
+\UseMicrotypeSet[expansion]{bodytext}
+\input{symbols}
+\usepackage[a4paper,hmargin=24mm,vmargin=24mm,headheight=14pt]{geometry}
+\definecolor{ink}{RGB}{19,69,92}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={A Bethe formula for random clusters on locally tree-like graphs},
+  pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}},
+  pdfsubject={Random-cluster pressure on graphs with a local tree limit},
+  pdfkeywords={random-cluster model, Bethe formula, local convergence, percolation, graph covers}}
+% Reproducible PDF metadata and a file identifier derived from the sources.
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{\pdfmdfivesum{\pdfmdfivesum file{bethe.tex}%
+  \pdfmdfivesum file{btmodel.tex}\pdfmdfivesum file{btupper.tex}%
+  \pdfmdfivesum file{btstat.tex}\pdfmdfivesum file{btsampler.tex}%
+  \pdfmdfivesum file{btfinite.tex}\pdfmdfivesum file{btquant.tex}%
+  \pdfmdfivesum file{btrde.tex}\pdfmdfivesum file{btzero.tex}%
+  \pdfmdfivesum file{bttransition.tex}\pdfmdfivesum file{btcube.tex}%
+  \pdfmdfivesum file{btrates.tex}\pdfmdfivesum file{btpotts.tex}\pdfmdfivesum file{symbols.tex}%
+  \pdfmdfivesum file{btformal.tex}\pdfmdfivesum file{btbib.tex}}}
+
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25382786}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{bethe-release}\else
+  \href{\ArchiveURL}{\texttt{bethe-release}}\fi}
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{{\mathbb E}}
+\newcommand{\PP}{{\mathbb P}}
+\newcommand{\ind}{{\mathbf 1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\title[Random clusters on locally tree-like graphs]{A Bethe formula for random clusters\\ on locally tree-like graphs}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{December 2026}
+\subjclass[2020]{82B20, 82B43, 05C80, 60K35}
+\keywords{Random-cluster model, Bethe free energy, local convergence,
+unimodular trees, graph covers, configuration model}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+For every real $q>1$, the normalized random-cluster pressure of a
+locally tree-like graph sequence converges to a binary Bethe maximum
+on the limiting tree. Degrees may have infinite mean and may be
+correlated with the bounded nonnegative fields and bond weights.
+The distinguished color must have probability at least $1/q$ at
+every vertex. Dropping this constraint gives a false formula for
+$1<q<2$. On a finite graph the same maximum equals the infimum of
+the pressures of finite covers, approached by random lifts.
+For graphs of girth $g$ and bounded maximum degree, the gap between
+pressure and the Bethe maximum is $O(g^{-1/4})$ for every $q>1$.
+In the range $1<q\le2$, we obtain stronger bounds independently of
+degree, namely $O(g^{-2})$ for $1<q<2$ and $O(g^{-3/2})$ for $q=2$.
+On unimodular trees the maximum also equals a supremum over local
+rules for opening bonds. For $1<q<2$ at zero field and finite mean
+degree, pressure exceeds the zero-message value exactly when
+independent bonds of probabilities $w_e/(q+w_e)$ percolate.
+For configuration models of finite mean degree the answer is a
+maximum over the fixed laws of one distributional recursion.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+\input{btmodel}
+
+\section{From a local rule to binary beliefs}\label{sec:btup}
+\input{btupper}
+
+\section{Maximizers and their tree laws}\label{sec:btstat}
+\input{btstat}
+
+\section{From maximizing beliefs to local rules}\label{sec:btlow}
+\input{btsampler}
+
+\section{Finite graphs and limits}\label{sec:btfinite}
+\input{btfinite}
+
+\section{Independent branches in configuration models}\label{sec:btrde}
+\input{btrde}
+
+\clearpage
+\input{btzero}
+
+\clearpage
+\appendix
+\input{btcube}
+\input{btpotts}
+\input{btformal}
+
+\section*{Acknowledgments and AI use}
+The author used OpenAI Codex (GPT-6.3 Astra) for proof development,
+Lean formalization, computations and drafting. Google Gemini
+(Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2) assisted
+with mathematical review and suggested improvements to the exposition.
+The author takes full responsibility for the content of this manuscript.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript, its
+\LaTeX{} sources, the Lean project and verification logs, the Python
+checks of finite graphs, examples, Taylor coefficients and printed statements, and file checksums.
+No external data are required.
+\clearpage
+\input{btbib}
+\end{document}

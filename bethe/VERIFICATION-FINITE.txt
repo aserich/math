@@ -1,0 +1,108 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [4714/4764] Built Bethe.Calibration (3.8s)
+✔ [4716/4764] Built Bethe.TreeBound (3.0s)
+✔ [4718/4764] Built Bethe.Continuous (1.2s)
+✔ [4720/4764] Built Bethe.LiftLimit (1.2s)
+✔ [4722/4764] Built Bethe.Maximum (888ms)
+✔ [4724/4764] Built Bethe.Odds (971ms)
+✔ [4726/4764] Built Bethe.Ports (1.2s)
+✔ [4728/4764] Built Bethe.Variation (1.1s)
+✔ [4730/4764] Built Bethe.Response (1.0s)
+✔ [4732/4764] Built Bethe.Message (1.2s)
+✔ [4734/4764] Built Bethe.Derivative (1.3s)
+✔ [4736/4764] Built Bethe.Separate (1.2s)
+✔ [4738/4764] Built Bethe.Curvature (1.4s)
+✔ [4740/4764] Built Bethe.Bridge (1.2s)
+✔ [4742/4764] Built Bethe.LogDistance (1.1s)
+✔ [4744/4764] Built Bethe.CutTree (1.1s)
+✔ [4746/4764] Built Bethe.Spread (1.2s)
+✔ [4748/4764] Built Bethe.TreeBP (922ms)
+✔ [4750/4764] Built Bethe.Bracket (1.0s)
+✔ [4752/4764] Built Bethe.Envelope (1.1s)
+✔ [4754/4764] Built Bethe.FieldIntegral (1.1s)
+✔ [4756/4764] Built Bethe.Radius (1.2s)
+✔ [4758/4764] Built Bethe.DegreeFree (1.2s)
+✔ [4760/4764] Built Bethe.Conditioning (1.1s)
+✔ [4762/4764] Built Release (7.5s)
+Build completed successfully (4764 jobs).
+Bethe.Graph.finite_lower uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.insertion uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.lower_partial uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.fields_comparison uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.colors_fkg uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.weight_lsm uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.Z_pos uses [propext, Classical.choice, Quot.sound]
+Bethe.Channel.support uses [propext, Classical.choice, Quot.sound]
+Bethe.Channel.shared uses [propext, Classical.choice, Quot.sound]
+Bethe.Channel.det uses [propext, Classical.choice, Quot.sound]
+Bethe.K_bounds uses [propext, Classical.choice, Quot.sound]
+Bethe.K_one uses [propext, Classical.choice, Quot.sound]
+Bethe.site_bound uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.k_root uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.lift_B uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.cover_lower uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.mean_bad uses [propext, Classical.choice, Quot.sound]
+Bethe.Switch.probability uses [propext, Classical.choice, Quot.sound]
+Bethe.K_monge uses [propext, Classical.choice, Quot.sound]
+Bethe.Fit.maximum uses [propext, Classical.choice, Quot.sound]
+Bethe.Fit.exists_fit uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.clear_of_girth uses [propext, Classical.choice, Quot.sound]
+Bethe.Graph.gap_bounds uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.separator uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.pin_influence uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.law_assoc uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.choose_tilt uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.belief_mix uses [propext, Classical.choice, Quot.sound]
+Bethe.opening uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.actual_expression uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.actual_le uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.residual_bound uses [propext, Classical.choice, Quot.sound]
+Bethe.Step.budget uses [propext, Classical.choice, Quot.sound]
+Bethe.Step.entropy_step uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.budget_bound uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.finite_upper uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.upperC_pos uses [propext, Classical.choice, Quot.sound]
+Bethe.cost_scale uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.finite_tree uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.girth_bound uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.finite_covers uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.cover_inf uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.cover_probability uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.cover_L1 uses [propext, Classical.choice, Quot.sound]
+Bethe.K_sorted uses [propext, Classical.choice, Quot.sound]
+Bethe.K_symm uses [propext, Classical.choice, Quot.sound]
+Bethe.Fit.unique uses [propext, Classical.choice, Quot.sound]
+Bethe.tendsto_K uses [propext, Classical.choice, Quot.sound]
+Bethe.tendsto_send uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.maximum uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.Optimizer.stationary uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.Optimizer.interior uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.Optimizer.bp uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.Optimizer.spin uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.independent uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.bridge_field uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.exact_star uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.conditional_law uses [propext, Classical.choice, Quot.sound]
+Bethe.Step.separator_cov uses [propext, Classical.choice, Quot.sound]
+Bethe.g_diff uses [propext, Classical.choice, Quot.sound]
+Bethe.g_strict uses [propext, Classical.choice, Quot.sound]
+Bethe.g_elastic uses [propext, Classical.choice, Quot.sound]
+Bethe.g_contract uses [propext, Classical.choice, Quot.sound]
+Bethe.spread_limit uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.good_mean uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.mean_bracket uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.Pcurve_diff uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.integrated uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.degree_free uses [propext, Classical.choice, Quot.sound]
+Bethe.Model.girth_free uses [propext, Classical.choice, Quot.sound]
+Theorem roots passed
+Exporting 70 audited declarations
+Export format 3.1.0 using Lean 4.36.0
+Matched 70 theorem records with proof terms
+Exported axioms Classical.choice, Quot.sound, propext
+Export SHA-256 f2b02abbec62ccfb54b07ed56e7ae4eec8b2c5d835a9184997425aea0101865e
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 29695 declarations
+Lean4Lean replay passed
+Nanoda replay passed

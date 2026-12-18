@@ -1,0 +1,390 @@
+\section{Percolation, phase selection and finite-graph bounds}\label{sec:btzero}
+
+\subsection{The zero-field test}\label{sec:test}
+
+For the classical free and wired laws on a homogeneous tree see
+H\"aggstr\"om \cite{Hagg}. Here we compare pressure values on
+unimodular trees. Assume finite mean degree, $b_i=0$ and set
+$\theta_e=w_e/(q+w_e)$. The zero-message value in the
+normalization \eqref{eq:btP} is
+\[
+          B_0=\log q+
+            \left[\log\frac{1+w_e/q}{1+w_e}\right]_e .
+\]
+Consider independent percolation with edge probabilities
+$\theta_e$, conditional on the tree. Let $N_o$ be the number
+of incident open branches reaching infinity without returning
+to $o$.
+
+\begin{corollary}\label{cor:btperco}
+At every $q>1$ the independent rule $p_e=\theta_e$ gives
+\begin{equation}\label{eq:btexcess}
+          \cV_\mu(\theta)=B_0+
+              \frac{\log q}{2}\E (N_o-2)_+ .
+\end{equation}
+The correction is strictly positive if the root has a positive
+probability to percolate. For $1<q<2$ we have the equivalence
+\[
+                B_\mu=B_0
+           \quad\Longleftrightarrow\quad
+                \PP(|C_o(A_\theta)|=\infty)=0 .
+\]
+\end{corollary}
+
+\begin{proof}
+On finite components distribute one minus half the open degree
+per vertex to get their count. Writing $D_o^A$ for the open
+degree,
+\[
+ \E |C_o|^{-1}=1-[\theta_e]_e
+       +\tfrac12\E\big[(D_o^A-2)\ind_{\{N_o\ge1\}}\big].
+\]
+At a vertex of an infinite component, each edge into a finite
+side points back to a unique infinite side at its other endpoint.
+By transport
+$\E[(D_o^A-N_o)\ind_{\{N_o\ge1\}}]=\PP(N_o=1)$.
+Finally $L_w(\theta)=\log((1+w/q)/(1+w))+\theta\log q$.
+These equalities give \eqref{eq:btexcess}.
+
+To see strictness, fix a tree on which survival has positive
+probability. Orient it from the root. Call a child branch viable
+if reaching infinity through it has positive probability.
+Some descendant reachable along viable edges must have two
+viable children. Otherwise survival requires a single ray to
+be open, an event of probability zero since $\sup_e\theta_e<1$.
+The same reasoning in one of those two branches gives a second
+split. At that split the two forward branches and the backward
+branch through the first split have positive probabilities of
+infinite continuation. The three events are independent. Thus
+some vertex has positive probability of at least three infinite
+branches. If the root had zero such probability, unimodularity
+would give the same at every vertex almost surely. This proves
+strictness.
+
+For the converse use the largest messages of \eqref{eq:btbp}.
+Here is a direct comparison with tree percolation, related to
+the concave recursions of \cite{AVB}. For $u\ge0$ put
+\[
+ m(u)=\frac{e^u-1}{e^u+c},\qquad
+ F_\alpha(z)=1-\left(\frac{1-z}{1+cz}\right)^\alpha .
+\]
+Then $m(g_w(u))=\theta\,m(u)$ and
+$F_\alpha(m(u))=1-e^{-\alpha u}$.
+For $\alpha=(2-q)/q$ the function $F_\alpha$ is convex on
+$[0,1]$. Indeed the sign of $F_\alpha''$ in the interior is
+that of $1-c-\alpha q+2cz$. Consequently
+$F_\alpha(\theta z)\le\theta F_\alpha(z)$.
+In the message recursion this shows that
+$r_{i\to j}=1-e^{-\alpha u_{i\to j}}$ satisfies
+\[
+          r_{i\to j}\le
+             1-\prod_{k\sim i,\ k\ne j}
+                     (1-\theta_{ik} r_{k\to i}).
+\]
+Iterating the right side from all ones gives the branch survival
+probabilities. Similarly $1-e^{-\alpha H_o}$ is bounded by the
+conditional root survival probability. If the latter vanishes
+almost surely the largest-message site marks are all $1/q$,
+so Theorem~\ref{th:bt} gives $B_0$.
+\end{proof}
+
+\begin{corollary}[Configuration-model threshold]\label{cor:btconfig}
+For $1<q<2$, zero field, constant $w$ and $0<\E D<\infty$,
+\begin{equation}\label{eq:btconfig}
+       B_{\mu_D}=B_0
+       \quad\Longleftrightarrow\quad
+       \frac{w}{q+w}\,\frac{\E[D(D-1)]}{\E D}\le1 .
+\end{equation}
+At $w=0$ take the product to be zero. If $\E[D^2]=\infty$,
+then $B_{\mu_D}>B_0$ for every $w>0$.
+\end{corollary}
+\begin{proof}
+For $w>0$ each new vertex reached along an open edge has
+$\widehat D-1$ possible forward edges, independently retained
+with probability $\theta=w/(q+w)$. Its offspring generating
+function $s\mapsto \E(1-\theta+\theta s)^{\widehat D-1}$
+has left derivative at one equal to the product in
+\eqref{eq:btconfig}. The extinction probability is its smallest
+fixed point, by iteration from zero. Convexity puts this fixed
+point at one precisely when the derivative is at most one,
+including equality since the probability of zero offspring
+is positive. An infinite derivative gives survival. The root
+has a positive probability of an open first edge, so
+Corollary~\ref{cor:btperco} gives the claim.
+\end{proof}
+
+\subsection{Why the marginal constraint matters}
+The bound $x_i\ge1/q$ in \eqref{eq:btvalue} cannot simply be
+dropped. At zero field on the $4$-regular tree take $q=3/2$ and $w=6$.
+The all-minus trial of the unrestricted binary objective has
+normalized value
+\[
+             \log c+2\log\frac{1+w/c}{1+w}
+                       =\log(169/98)>\log(3/2).
+\]
+But every order rule has value at most $\log q$, already by
+\eqref{eq:btV}. Thus the unrestricted trial exceeds the largest
+possible normalized pressure. More generally the same trial on a
+$d$-regular tree at zero field has value
+$\log c+(d/2)\log((1+w/c)/(1+w))$. For each $0<c<1$ its limit
+as $w\to\infty$ is $(d/2-1)\log(1/c)$. Choose $d$ so this exceeds
+$\log q$, then choose finite $w$ sufficiently large. Thus the
+constraint is needed for every $1<q<2$.
+\subsection{The degree law alone is insufficient}
+Still at zero field, consider two tree limits with the same root degree distribution
+and different pressures at $q=3/2$, $w=3/4$. Both are universal
+covers rooted above a uniform vertex of a five-vertex base.
+Start with one vertex carrying four loops, counting each loop
+twice toward its degree. In the first base subdivide each loop
+once. In the second leave three loops intact and subdivide the
+last by four vertices. Both root laws give degree eight with
+probability $1/5$ and degree two otherwise. These are locally
+tree-like limits by the random lift construction. One can
+delete the negligible density of loops and excess parallel edges
+in the lifts to give simple approximations.
+
+Here $\theta=1/3$. In the first tree each passage between
+degree-eight vertices needs two successive open edges, and
+$7\theta^2=7/9<1$. The pressure is $B_0$. In the second tree,
+the unsubdivided edges alone form $6$-regular trees on the
+high-degree vertices. The forward offspring mean on these
+trees is $5\theta=5/3>1$. Thus \eqref{eq:btexcess} gives a
+strictly larger pressure. For example, on a forward branch
+survival has probability greater than $1/2$, since
+$1-(1-\theta/2)^5>1/2$. Requiring three specified short
+edges and survival beyond each gives a gap of at least
+$\log(3/2)/(10\cdot6^3)$. The same correction to undo
+\eqref{eq:btP} applies in both examples.
+
+\input{bttransition}
+
+\subsection{A degree-free comparison for \texorpdfstring{$1<q\le2$}{1 < q <= 2}}
+In this range we can check the pressure limit separately by
+integrating a field. This also improves the error without any
+degree factor. Restore arbitrary nonnegative vertex fields.
+Write $m'_R$ for the number of vertices with a cycle in their
+radius-$R$ ball.
+
+\begin{proposition}[Free and wired bounds]\label{prop:btsqueeze}
+For $1<q\le2$ put $\gamma=1$ if $q<2$ and $\gamma=2$ if $q=2$.
+On any finite graph,
+\[
+                 0\le P_G-B_G\le C
+        \left(\frac{\log(2+R)}{R^{1/\gamma}}+\frac{m'_R}{n}\right)
+                   \qquad (R\ge1).
+\]
+The constant depends on $q$ and the upper bond weight bound alone.
+\end{proposition}
+\begin{proof}
+The finite lower bound follows from \eqref{eq:partial}.
+We give a two-sided comparison with free and wired boundaries.
+The formal proof uses only the free boundary and the sign needed
+for the integrated upper bound (Appendix~\ref{sec:formal}).
+Add $t>0$ to every $b_i$ and denote the resulting pressure
+and maximum by $P(t)$ and $B_G(t)$.
+
+\smallskip\noindent\emph{The two derivatives.}
+At a maximizer the entropy gain from decreasing a marginal
+equal to one dominates every bounded edge derivative.
+The right derivative at $a$ is at least $t$, since each incident
+partial derivative is nonnegative there. Thus all marginals are
+interior. Varying one coordinate gives \eqref{eq:btbp}, with
+one term per incidence. A loop contributes both partial
+derivatives of $K_w(x_i,x_i)$, and each outgoing message omits
+only the reverse incidence. Summing the negative-part inequality
+of Lemma~\ref{lem:flow} over this finite set gives nonnegative
+messages even on cycles. In particular every message is at
+least $t$. The contraction of Section~\ref{sec:btstat}, quantified
+below, gives a unique fixed point and hence a unique maximizing
+vector $x(t)$.
+
+For an increment $s>0$ the difference quotient of $B_G$ lies
+between the means of $x(t)$ and $x(t+s)$, by testing each
+optimizer at the other field. For $s<0$ reverse the inequalities.
+Compactness and continuity make every limit of $x(t+s)$ optimal
+at $t$, hence equal to $x(t)$. Differentiating \eqref{eq:btZ}
+component by component gives
+\[
+ B_G'(t)=n^{-1}\sum_i x_i(t),\qquad
+ P'(t)=n^{-1}\sum_i p_i(t),\qquad p_i(t)=\E_t r_{C_i}.
+\]
+Both functions are Lipschitz down to zero. After subtracting
+$n^{-1}\sum_i(b_i+t)$ both lie in $[0,\log(1+c e^{-t})]$.
+For $P$ use the independent bonds and at most $n$ correction
+factors. For $B_G$ use the all-plus trial and
+\eqref{eq:nonpositive} followed by sitewise maximization.
+In particular their difference vanishes at infinity.
+
+\smallskip\noindent\emph{Free and wired boundary values.}
+Attach a ghost $\star$ as in Section~\ref{sec:btcovers}, now
+using weights $e^{b_i+t}-1$. Given the ordinary bonds, the
+relative weights of no ghost connection and at least one such
+connection on a component $C$ are $q$ and
+$e^{b(C)+t|C|}-1$. Thus
+\[
+ p_i(t)=1/q+(1-1/q)\PP_t(i\leftrightarrow\star).
+\]
+The augmented bond law is associated, as counting nonghost
+components changes the ordinary cluster count by a constant.
+Fix a vertex with induced radius-$R$ ball a tree. For a lower
+bound condition every ordinary edge leaving the ball to be
+closed. This decreases the increasing connection event by FKG.
+For an upper bound condition the ghost edges at distance exactly
+$R$ from the root to be open. This increases the event and is
+possible since $t>0$. After the first conditioning, inside and
+outside meet only at the ghost. After the second, contract the
+boundary into the ghost, again leaving it as the sole common
+vertex. In either case the nonghost component counts add and
+the exterior sum cancels in the conditional probabilities.
+This proves the asserted bracket even when some ordinary
+weights vanish.
+
+The lower value is the binary recursion on the finite tree
+with terminal fields $b_i+t$. The upper one is obtained by
+pinning every depth-$R$ vertex plus. Indeed at any such vertex
+a ghost weight tending to infinity forces its ghost bit open
+in the finite sum, and is equivalent to sending its field to
+infinity in the tree expansion. Shorter terminal branches keep
+their true fields in both recursions. The optimizing incoming
+messages from depth $R$ lie between $b_i+t$ and infinity.
+Monotonicity hence puts $x_o(t)$ in the same interval of root
+probabilities as $p_o(t)$.
+
+\smallskip\noindent\emph{Uniform loss in logarithmic distance.}
+Uniformly for $0<w\le w_{\max}$ there is $c_0>0$ such that
+\[
+           \frac{u g'_w(u)}{g_w(u)}
+             \le 1-c_0\min\{u^\gamma,1\}\qquad(u>0).
+\]
+In fact, expansion of \eqref{eq:btbp} at zero gives
+\begin{equation}\label{eq:bttaylor}
+ 1-\frac{u g'_w(u)}{g_w(u)}
+ =
+ \begin{cases}
+   \dfrac{2-q}{2(q+w)}u+O(u^2), &1<q<2,\\[10pt]
+   \dfrac{2(1+w)}{3(2+w)^2}u^2+O(u^3), &q=2 .
+ \end{cases}
+\end{equation}
+To check \eqref{eq:bttaylor}, write
+\[
+ g_w(u)=\log\left(1+w\,\frac{e^u-1}{e^u+c+w}\right),\qquad
+ A(w,u)=g_w(u)/(wu).
+\]
+The factors $(e^u-1)/u$ and $\log(1+z)/z$ with their removable
+values show that $A$ is smooth at both axes, with $A(w,0)=1/(q+w)$.
+Differentiating at zero gives
+$A_u(w,0)/A(w,0)=(q-2)/(2(q+w))$.
+When $q=2$ put $\theta=w/(2+w)$. Then
+$g_w(u)=2\operatorname{arctanh}(\theta\tanh(u/2))$, so
+$A(w,u)/A(w,0)=1-(1-\theta^2)u^2/12+O(u^4)$.
+Now $1-ug'_w/g_w=-uA_u/A$, which gives both coefficients
+with uniform remainders for $0\le w\le w_{\max}$.
+
+On compact subintervals of $u>0$ the deficit stays positive
+by strict concavity and $g_w(0)=0$. This also holds at $w=0$
+after replacing $g_w$ by the limit of $g_w/w$, namely
+$(e^u-1)/(e^u+c)$, strictly concave for $u>0$ when $c\le1$.
+For $u\ge1$ the logarithm formula gives $g_w(u)\ge C^{-1}w$
+and $g'_w(u)\le Cwe^{-u}$, so the ratio tends uniformly to
+zero. This proves the claimed contraction bound, with $0<c_0<1$.
+Zero-weight edges transmit zero and can be dropped from all sums.
+
+Let $u^-,u^+$ be corresponding positive lower and upper inputs.
+For $u^-\ge t$, integration in $\log u$ gives
+\[
+ \log\frac{g_w(u^+)}{g_w(u^-)}
+ \le (1-c_0\min(t^\gamma,1))\log\frac{u^+}{u^-}
+\]
+for finite $u^+$. On the first step, allowing infinity, use instead
+$g_w(\infty)=\log(1+w)\le w$ and
+$g_w(t)\ge C^{-1}w\min(t,1)$, giving log distance at most
+$C\log(2+1/t)$. If each upper term is at most $e^\lambda$ times
+its lower term then the same holds after summation and addition
+of the common field. Thus no degree factor appears. Propagating
+through the remaining $R-1$ levels gives the root field log
+distance bounded by
+\[
+ C\log(2+1/t)\exp\{-c_0(R-1)\min(t^\gamma,1)\}.
+\]
+Since the derivative of $e^u/(e^u+c)$ in $\log u$ is at most
+$cue^{-u}\le C(1+t)e^{-t}$ for $u\ge t$, multiply this display
+by $C(1+t)e^{-t}$ to bound $|x_o(t)-p_o(t)|$. At any bad
+vertex both probabilities are at least $e^t/(e^t+c)$ by the
+nonnegative messages and the component color rule. Their difference
+is at most $ce^{-t}$ in absolute value.
+
+\smallskip\noindent\emph{Integration.}
+The endpoint bounds above give
+$P(0)-B_G(0)=\int_0^\infty(B_G'(t)-P'(t))\dd t$.
+The bad vertices cost at most $cm'_R/n$.
+For good vertices the part above one is $O(e^{-c_0(R-1)})$.
+For $R\ge2$ put $a_R=(R-1)^{1/\gamma}$ and substitute $v=a_Rt$
+below one. The remaining integral is at most
+\[
+ \frac{C}{a_R}\int_0^\infty e^{-c_0 v^\gamma}
+        \{\log(2+a_R)+|\log v|\}\dd v
+ \le C'\frac{\log(2+R)}{R^{1/\gamma}} .
+\]
+Here $\log(2+a_R/v)$ is bounded by the braced expression
+separately for $v\le1$ and $v\ge1$, and the logarithmic
+singularity is integrable. For $R=1$ the bound follows from
+$P_G-B_G\le\log q$.
+\end{proof}
+\begin{corollary}[Forests and large girth]\label{cor:btgirth}
+For every finite forest $T$ and every $q>1$, $P_T=B_T$.
+For a finite graph of girth $3\le \mathfrak g<\infty$ and maximum degree
+at most $d$,
+\[
+  0\le P_G-B_G\le C_{d,q}
+                \left(\frac{\log \mathfrak g}{\mathfrak g}\right)^{1/4}
+      \qquad(q>1).
+\]
+Without any degree bound,
+\[
+ 0\le P_G-B_G\le
+ \begin{cases}
+     C_{q,w_{\max}}\,\log(2+\mathfrak g)/\mathfrak g, &1<q<2,\\
+     C_{w_{\max}}\,\log(2+\mathfrak g)/\sqrt{\mathfrak g}, &q=2 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+On a forest $m_R=0$ for all $R$, so take $R\to\infty$ in
+Proposition~\ref{prop:finiteupper} and use Theorem~\ref{th:bt}.
+A cycle in a radius-$r$ ball gives a cycle of length at most
+$2r+1$ by adding one edge to a breadth-first tree. Thus for
+large $\mathfrak g$, $R=\lfloor(\mathfrak g-14)/4\rfloor$ gives $4R+13<\mathfrak g$ and
+$m_R=m'_R=0$. Apply Propositions~\ref{prop:finiteupper}
+and~\ref{prop:btsqueeze}. For bounded $\mathfrak g$ use $P_G-B_G\le\log q$,
+since the component formula bounds $P_G$ by the mean field plus
+$\log q$ and the all-plus trial gives at least the mean field.
+\end{proof}
+
+\clearpage
+\input{btrates}
+\subsection{Scope and open questions}
+Our formula concerns pressure on tree limits with bounded
+nonnegative marks. With every bond weight zero the value reduces
+to $\E\log(e^{b_o}+c)$, by maximizing the site term alone.
+Already at one isolated vertex with a negative field the optimal
+unconstrained marginal $e^b/(e^b+c)$ lies below $1/q$. Thus the
+same constrained formula cannot include general signed fields.
+We do not treat unbounded weights. For limits with cycles the
+companion \cite{Local} addresses locality, while the binary
+evaluation here uses the tree structure.
+
+Four questions arise from the proofs.
+\begin{enumerate}
+\item For $q>2$, what is the optimal uniform girth rate for
+$P_G-B_G$ at bounded degree?
+\item For which nonregular degree laws with $q>2$ is the onset
+in \eqref{eq:btcross} discontinuous in the maximizing message,
+and when do precisely two maximizing laws coexist there?
+\item When does uniqueness of the maximizing decoration imply
+local convergence of the random-cluster measures themselves on
+sequences with correlated tree limits?
+\item For $0<q<1$, local continuity at bounded degree follows from
+\cite[Theorem~1.2]{BBC}. Can one evaluate this limit on irregular
+trees by a variational formula extending the regular-tree minimum
+of \cite[Theorem~1.1]{BBC}?
+\end{enumerate}

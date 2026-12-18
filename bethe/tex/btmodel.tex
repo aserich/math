@@ -1,0 +1,248 @@
+The pressure of the random-cluster model on locally tree-like graphs
+is a maximum over one binary marginal at each vertex of the limiting
+tree. On a finite graph the same maximum equals the infimum of
+the pressures of its finite covers. Both statements hold for real $q>1$.
+The constraint on that marginal matters. On the $4$-regular tree
+at $q=3/2$ and bond weight $6$, allowing zero mass on the
+distinguished color gives a zero-field trial of $\log(169/98)$,
+above the universal upper bound $\log(3/2)$ in our normalization.
+The two comparisons have different origins. Inserting a bond
+allows us to trade its Bethe contribution for two nonnegative
+field shifts. In the other direction, revealing successive bonds
+of the true law controls the entropy error on neighborhoods
+without cycles. The resulting pressure limit also has a direct
+description by local sampling on the tree.
+
+Write $c=q-1$. On a nonempty finite graph $G=(V,E)$
+with edge weights $w_e\ge0$ and vertex fields $b_i\ge0$ put
+\begin{equation}\label{eq:btZ}
+ Z_G=\sum_{A\subseteq E}\prod_{e\in A}w_e
+        \prod_{C\in\mathcal C(A)}(e^{b(C)}+c),
+ \qquad b(C)=\sum_{i\in C}b_i .
+\end{equation}
+Here $\mathcal C(A)$ consists of the connected components of
+$(V,A)$, including isolated vertices. At zero field the
+component factor is $q$. For integer $q$ this is the Potts partition
+function with counting measure, edge factors
+$1+w_{ij}\ind_{\{\sigma_i=\sigma_j\}}$ and fields favoring color 1.
+
+In the tree seen from a uniform vertex one must in general retain
+the joint law of adjacent branches.
+For a configuration model the branches can be taken independent,
+and the answer becomes a maximum over laws of one real message.
+Both formulas use a binary spin. One state represents the distinguished
+color, the other the rest. A finite open tree component chooses the
+first with probability $e^{b(C)}/(e^{b(C)}+c)\ge1/q$.
+A large component can be given the first state at a cost of at most
+$\log q$ per component. These two facts lead to a constraint on
+\emph{every} vertex marginal.
+
+\subsection{Normalization and rooted laws}
+Fields and bond weights lie in fixed bounded nonnegative intervals. We use
+\begin{equation}\label{eq:btP}
+ P_G= \frac1{|V|}\bigg(\log Z_G-\sum_e\log(1+w_e)\bigg).
+\end{equation}
+Thus $P_G$ is the log per vertex of the mean of the component
+product under independent bond probabilities $w_e/(1+w_e)$.
+This convention keeps $P_G$ bounded even at unbounded mean degree.
+For constant $w$ and convergent mean degrees one adds back
+$\frac12\lim_G \overline d_G\log(1+w)$ to recover the usual pressure.
+
+We work with laws $\mu$ of a rooted, locally finite marked tree
+$(T,o)$, possibly finite. Unimodularity \cite{AL} means
+\[
+ \E\sum_v f(T,o,v)=\E\sum_v f(T,v,o)
+\]
+for every nonnegative measurable isomorphism-invariant transport
+$f$. Write $d_i$ for the degree at $i$. For the contribution
+per vertex of an undirected edge function $F$ write
+\[
+            [F_e]_e=\tfrac12\E\sum_{e\ni o}F_e .
+\]
+
+On a finite graph rooted uniformly the sum counts incidences,
+including both ends of a loop. We can transport
+between vertices and edges by splitting an edge's mass equally
+between its endpoints. All random decorations admitted below
+must preserve unimodularity. Local convergence \cite{BS} refers to weak
+convergence of induced balls about a uniform root at each fixed
+radius, up to rooted isomorphism. Shapes carry the discrete topology
+and real marks their usual topology.
+Local limits of finite graphs rooted uniformly are unimodular,
+by the finite transport identity, first with bounded radii and
+ball sizes and then by exhaustion.
+
+\subsection{The binary Bethe functional}
+Write $h$ for the binary entropy with natural logarithms and $H$
+for Shannon entropy. For $x,y\in[0,1]$ let $\mathcal M(x,y)$ be
+the couplings of two binary spins with respective plus probabilities
+$x,y$. Define
+\begin{align}
+ W_w&=\begin{pmatrix}1+w &1\\1&1+w/c\end{pmatrix}
+       \quad\text{in the order }+,-,\nonumber\\
+ K_w(x,y)&=\max_{\pi\in\mathcal M(x,y)}
+       \{ \langle\pi,\log W_w\rangle +H(\pi)-h(x)-h(y)\}
+                                   -\log(1+w).             \label{eq:btK}
+\end{align}
+The maximizer is unique by strict concavity. The value is
+continuous, since the feasible interval for $\pi(+,+)$ has
+continuous endpoints. For $x,y\ge a:=1/q$ the product trial
+and the unconstrained relative entropy inequality give
+\begin{equation}\label{eq:nonpositive}
+ -\log(1+w)\le K_w(x,y)\le
+ \log\frac{1+w\{xy+(1-x)(1-y)/c\}}{1+w}\le0 .
+\end{equation}
+The last brace is at most one, by monotonicity on this square.
+
+For vertex marks $x_i\in[a,1]$ put
+\begin{equation}\label{eq:btvalue}
+ \cB(x)=\E\big\{h(x_o)+b_o x_o+(1-x_o)\log c\big\}
+                         +[K_{w_{ij}}(x_i,x_j)]_{ij}.
+\end{equation}
+Let $B_\mu$ be the supremum of this functional over joint
+unimodular laws with fixed underlying law $\mu$. The edge term
+can be $-\infty$. Taking all $x_i=1$ gives a finite value.
+Let $B_G$ be the corresponding maximum on a finite graph over
+ordinary vectors $(x_i)_{i\in V}$. Parallel edges count separately.
+A loop has two endpoints at the same vertex and is evaluated with
+two equal marginal arguments in \eqref{eq:btK}.
+
+\begin{theorem}[Tree limits and a finite bound]\label{th:bt}
+For every finite graph $P_G\ge B_G$. If $G_n$ converges locally
+to a tree law $\mu$, then
+\begin{equation}\label{eq:btlimit}
+           \lim_n P_{G_n}=\lim_n B_{G_n}=B_\mu .
+\end{equation}
+No degree bound or uniform integrability is needed in this
+normalization. The supremum in $B_\mu$ is attained and one can
+take the marks to be measurable functions of the whole rooted
+marked tree. The maximum is unchanged if one requires
+nonnegative cavity messages satisfying
+\begin{align}
+ g_w(u)&=\log\frac{(1+w)e^u+c}{e^u+c+w}, \nonumber\\
+ u_{i\to j}&= b_i+\sum_{k\sim i,\ k\ne j} g_{w_{ik}}(u_{k\to i}),
+                 \qquad
+ x_i=\frac{e^{H_i}}{e^{H_i}+c},\quad
+ H_i=b_i+\sum_{k\sim i}g_{w_{ik}}(u_{k\to i}).        \label{eq:btbp}
+\end{align}
+The messages here are a jointly unimodular decoration. One may choose a maximizing
+solution with both marks and messages measurable in the underlying
+tree, rooted respectively at the vertex and the directed edge.
+For $t\ge0$ let $B(t)$ be the maximum in \eqref{eq:btvalue}
+with every field $b_i$ replaced by $b_i+t$. If $t>0$ and $B$
+is differentiable at $t$, the maximizing vertex decoration is
+unique in law, as is the maximizing decoration with messages
+satisfying \eqref{eq:btbp}.
+\end{theorem}
+
+For $1<q\le2$, a particularly simple evaluation is possible.
+At strictly positive uniform field the recursion has only one
+nonnegative solution, and at zero additional field the largest
+nonnegative solution attains the maximum. Theorem~\ref{th:rde}
+gives the independent-branch formula for
+configuration models. Section~\ref{sec:btzero} gives two tree
+limits with the same degree law and different pressures.
+The percolation test of Section~\ref{sec:test} and the first-order
+transition in Section~\ref{sec:selection} explain why selection
+by value matters for $q>2$.
+
+\begin{corollary}[Finite covers]\label{cor:btcovers}
+For every finite $G$ and real $q>1$,
+\begin{equation}\label{eq:infcover}
+               P_G\ \ge\ B_G=\inf_{\widetilde G\to G} P_{\widetilde G}.
+\end{equation}
+The infimum runs over finite covers of constant sheet number with
+the weights and fields pulled back from $G$. For a uniform random
+$m$-lift the pressure converges to $B_G$ in probability and in
+$L^1$ as $m\to\infty$.
+\end{corollary}
+
+Section~\ref{sec:btcovers} proves this characterization.
+Propositions~\ref{prop:finiteupper} and~\ref{prop:btsqueeze}
+bound the finite-graph error in terms of the number of vertices
+whose neighborhoods contain cycles. Corollary~\ref{cor:btgirth}
+gives the resulting girth estimates. Proposition~\ref{prop:rates}
+sharpens both comparisons.
+
+\subsection{Evaluating a supremum on the tree itself}
+At each edge put independent uniform labels $T_e,U_e$ in
+$[0,1]$, independent across edges. The priorities $T_e$ give
+an order. A rule of radius $s$ chooses $p_e\in[0,1]$ using
+the rooted marked edge ball of radius $s$ in the line graph,
+including its incidences, the priorities there and only those
+$U_f$ there with $T_f<T_e$. It is the same measurable function
+on isomorphic inputs. Open $e$ if $U_e\le p_e$. Write $A_p$
+for the open set and $C_o$ for its root component. Set
+\[
+ \psi(C)=
+ \begin{cases}
+     |C|^{-1}\log(1+c e^{-b(C)}) & |C|<\infty,\\
+     0 & |C|=\infty,
+ \end{cases}
+ \qquad
+ L_w(p)=h(p)+p\log w-\log(1+w).
+\]
+At $w=0$ require $p=0$ and take $L_0(0)=0$. Thus $L_w$ is
+minus the relative entropy with respect to the independent
+bond probability. Define
+\begin{equation}\label{eq:btV}
+          \cV_\mu(p)=\E\{b_o+\psi(C_o)\}+[L_{w_e}(p_e)]_e .
+\end{equation}
+At constant $w$ and zero fields the component term is $(\log q)\E|C_o|^{-1}$.
+
+\begin{theorem}[Direct tree identity]\label{th:treeorder}
+On every unimodular marked tree as above,
+\begin{equation}\label{eq:btmain}
+                      \sup_{s,p}\cV_\mu(p)=B_\mu .
+\end{equation}
+\end{theorem}
+
+\subsection{Relation to earlier work}
+For Ising see Dembo and Montanari \cite{DM} and Dembo, Montanari
+and Sun \cite[Theorem~1.9]{DMS}. For integer $q\ge3$,
+\cite[Theorem~1.10]{DMS} gives equality along an interpolation path
+on which free and color-1 boundary messages agree almost surely,
+connecting the given parameters to zero coupling, infinite field,
+or infinite coupling at positive field. Continuity of the respective
+messages along a path gives lower and upper bounds on pressure
+differences. Theorem~\ref{th:bt} and Proposition~\ref{prop:potts}
+close the intermediate-temperature regime left there on general
+locally tree-like sequences. Section~\ref{sec:potts} identifies our maximum
+with the full Potts maximum, allowing asymmetric beliefs.
+
+For regular tree limits see Dembo, Montanari, Sly and Sun \cite{DMSS}
+for even degree and Basak, Dembo and Sly \cite{BDS} for local measures.
+On random regular graphs Helmuth, Jenssen and Perkins \cite{HJP}
+study coexistence for large $q$, and Coja-Oghlan et al.\ \cite{CO}
+study Potts metastability. At zero field, Bencs, Borb\'enyi and
+Csikv\'ari treat regular graphs for $q\ge2$ in \cite{BBCreg} and
+all $q>0$ in \cite[Theorem~1.1]{BBC}. See also Bencs and Borb\'enyi
+\cite{BB} for local statistics. Theorem~\ref{th:bt} answers the
+tree-limit case of \cite[Problem~10.1]{BBC} after restoring the edge
+term at bounded degree. Our normalized result needs no degree bound.
+
+For $q\ge2$, Can and van der Hofstad \cite[Theorem~1.4 and
+Corollary~1.10]{CH} give a binary comparison and Bethe lower bound.
+Their Theorem~1.11 and Corollary~1.15 cover regular graphs with
+field, and Corollary~1.17 treats high fields and low temperatures
+under additional hypotheses. Below two the second color in the
+unconstrained comparison contributes $c^{1-\ell}$ instead of $c$
+on a connected open subgraph of cycle rank $\ell$ \cite{BBC}.
+
+Vontobel \cite[Theorem~33]{Vontobel} gives a limsup of $m$th roots
+of cover averages. Ruozzi \cite[Lemma~5.1 and Theorem~5.2]{R2}
+proves the cover comparison and Potts lower bound at zero field,
+and states the common-field extension in Lemma~5.3 and Theorem~5.4.
+Section~\ref{sec:btcovers} treats site-dependent fields.
+Corollary~\ref{cor:btcovers} identifies the infimum and the limit
+of the normalized log on a typical lift.
+
+\smallskip\noindent\emph{Proof map.}
+Sections~\ref{sec:btup}--\ref{sec:btlow} prove the tree identity
+at bounded degree using entropy, related to \cite{BGH,CHV,AP}.
+Section~\ref{sec:btfinite} compares finite graphs, then removes
+degree cutoffs. Section~\ref{sec:btrde} proves branch independence
+for the maximizing recursion. Section~\ref{sec:btzero} treats
+percolation, selection and rates. The proof is self-contained.
+It uses no result from the companion on cyclic limits \cite{Local}.
+Appendix~\ref{sec:formal} records the scope of formal verification.

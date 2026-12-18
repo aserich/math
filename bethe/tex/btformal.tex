@@ -1,0 +1,396 @@
+\clearpage
+\section{Formal verification}\label{sec:formal}
+
+All proofs in the paper can be read independently of the certificate.
+The two revisions used in the archive are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Lean 4.36.0 & \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}
+\end{tabular}
+\end{center}
+\noindent
+The Lean kernel, Lean4Lean and Nanoda accepted the same export
+of 4,064 theorem roots and their dependencies (56,459 declarations).
+The only axioms used are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The earlier finite checkpoint has 70 roots.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lp{0.51\linewidth}l@{}}
+\hline
+Statement & Entry points relative to \texttt{Bethe} & Status\\
+\hline
+Theorem~\ref{th:bt} & \lean{Paper.finite_graph}, \lean{Paper.limits},\newline \lean{Paper.maximizer}, \lean{Paper.uniqueness} & Verified\\
+Corollary~\ref{cor:btcovers} & \lean{Paper.finite_graph}, \lean{Graph.cover_upper} & Verified\\
+Theorem~\ref{th:treeorder} & \lean{Paper.order_identity}, \lean{Net.Bond.Direct.finite_order} & Verified$^*$\\
+Lemma~\ref{lem:seed} & \lean{Tree.SeedSystem.seed_lemma} & Verified\\
+Lemma~\ref{lem:flow} & \lean{Tree.Solves.nonnegative}, \lean{Tree.Solves.ordered} & Verified\\
+Lemma~\ref{lem:btsusc} & \lean{Tree.Markov.optimizing_chain} & Verified\\
+Proposition~\ref{prop:finiteupper} & \lean{Paper.finite_upper} & Verified\\
+Lemma~\ref{lem:btshell} & \lean{Paper.separator} & Verified\\
+Theorem~\ref{th:rde} & \lean{Paper.prescribed}, \lean{Paper.isolated} & Verified$^*$\\
+Corollary~\ref{cor:btperco} & \lean{Paper.percolation} & Verified\\
+Corollary~\ref{cor:btconfig} & \lean{Paper.threshold} & Verified\\
+Proposition~\ref{prop:btsqueeze} & \lean{Paper.free_wired} & Verified$^*$\\
+Corollary~\ref{cor:btgirth} & \lean{Paper.forest}, \lean{Paper.girth} & Verified\\
+Proposition~\ref{prop:rates} & \lean{Paper.rates}, \lean{Paper.rates_girth} & Verified$^*$\\
+Appendix A.1--A.2 & \lean{Cube.association}, \lean{Cube.ruozzi} & Verified\\
+Proposition~\ref{prop:potts} & \lean{Paper.potts_finite}, \lean{Paper.potts_tree} & Verified$^*$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent $^*$The status refers to the conclusion. For
+Theorem~\ref{th:treeorder} the certificate uses finite approximations
+of marked trees and projection of the conditional sampler. The direct
+entropy argument in Section~\ref{sec:btlow} is a written proof.
+For Theorem~\ref{th:rde}, \lean{GW.Branch.one_side} uses a limiting
+coupling in place of the three completions of Section~6.4.
+For Proposition~\ref{prop:btsqueeze}, the formal proof integrates
+a one-sided estimate. The additional wired comparison is proved
+in the text. Proposition~\ref{prop:rates} uses the same one-sided
+comparison and a rational majorant for the final integral.
+Proposition~\ref{prop:potts} uses the bipartite construction of
+Section~\ref{sec:potts} and continuity on unfoldings. The numerical
+tests in the archive are independent checks. No proof requires running them.
+
+\smallskip\noindent\emph{Reading the statements.}
+The following are source headers without docstrings or proof bodies,
+with mathematical glyphs for Unicode symbols. We describe their
+shared section variables alongside them. The accompanying check
+compares every header with its indexed source. Here $c=q-1$,
+\lean{hc} means $0<c$, $W$ is a common mark bound, and $t$ is a
+field shift. The finite graph $G$ is nonempty, with two ports per
+edge. Its model $M$ has nonnegative fields and bond weights.
+The law $L$ is unimodular and uses a countable presentation
+of the locally finite marked tree. In \lean{Paper.limits}, $\mu$
+need only be a probability measure satisfying the stated convergence.
+Unimodularity after erasing auxiliary marks follows from convergence.
+Equality of underlying laws tests all invariant Borel events after erasure.
+\begingroup
+\setlength{\topsep}{1pt}
+\clearpage
+\subsection{Finite graphs, tree limits and order rules}
+The finite sum \lean{G.Z} is over edge subsets and uses the actual
+components. The trial in \lean{finite_graph} uses a vertex vector.
+The lift sampler draws one independent uniform permutation per edge.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.finite_graph}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite_graph (G : Graph) (hq : 1 < q) {b : G.V → ℝ} {w : G.E → ℝ}
+    (hb : 0 ≤ b) (hw : 0 ≤ w) :
+    let M : Model G := ⟨q-1,b,w,sub_pos.mpr hq,hb,hw⟩
+    IsGreatest {z | ∃ x : G.V → ℝ, (∀ i, x i ∈ Set.Icc (1/q) 1) ∧
+        G.value (q-1) b w x = z} (G.Bval (q-1) b w) ∧
+      G.Bval (q-1) b w ≤ (log (G.Z (q-1) b w) - ∑ e, log (1+w e)) / G.n ∧
+      G.Bval (q-1) b w = sInf M.allCovers ∧
+      InProb G.draws (fun _ σ => (M.lifted σ).pressure) (G.Bval (q-1) b w) ∧
+      InL1 G.draws (fun _ σ => (M.lifted σ).pressure) (G.Bval (q-1) b w)
+\end{Verbatim}
+
+\noindent In the tree statements \lean{B} takes a supremum in
+the extended reals. \lean{Assign} gives a measurable decoration of
+the underlying tree and \lean{BP} requires \eqref{eq:btbp} throughout
+its component almost surely. \lean{WeakBalls} tests continuous
+functions of fixed-radius balls. No degree moment enters uniqueness.
+Existence at a shifted field also follows from \lean{Net.Law.attained_shift}.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.maximizer}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem maximizer :
+    IsGreatest (trials hc L.μ) (B hc L.μ) ∧ IsGreatest (solutions hc L.μ) (B hc L.μ) ∧
+    ∃ X : Assign c W, SameUnderlying hc L.μ (X.applyLaw hc L).μ ∧
+      (X.applyLaw hc L).BP ∧ (X.applyLaw hc L).objective = B hc L.μ
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.limits}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem limits [IsProbabilityMeasure μ] {G : ℕ → Graph} {M : ∀ n, Model (G n)}
+    (hp : ∀ n, (M n).c = c) (hb : ∀ n, (M n).Marks W) (hW : 0 ≤ W)
+    (h : WeakBalls M μ hc hW) :
+    ∃ b : ℝ, B hc μ = (b : EReal) ∧
+      Tendsto (fun n => (M n).pressure) atTop (𝓝 b) ∧
+      Tendsto (fun n => (M n).bethe) atTop (𝓝 b) ∧
+      IsGreatest (trials hc μ) (b:EReal) ∧ IsGreatest (solutions hc μ) (b:EReal) ∧
+      ∃ (L : Law c W) (X : Assign c W), L.μ = μ.map (erase hc) ∧
+        SameUnderlying hc μ (X.applyLaw hc L).μ ∧ (X.applyLaw hc L).BP ∧
+        (X.applyLaw hc L).objective = (b:EReal)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.uniqueness}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem uniqueness (ht : 0 < t) (hd : DifferentiableAt ℝ L.curve t)
+    {A D : Law c W} (hA : SameUnderlying hc L.μ A.μ) (hD : SameUnderlying hc L.μ D.μ)
+    (ha : A.tilted t = (L.curve t : EReal)) (hd' : D.tilted t = (L.curve t : EReal)) :
+    (∀ E, MeasurableSet E → VertexEvent E → A.μ E = D.μ E) ∧
+    (A.BPAt t → D.BPAt t → ∀ E, MeasurableSet E → FullEvent E → A.μ E = D.μ E)
+\end{Verbatim}
+
+\noindent The two policy presentations use the same open component
+on the original tree. The second explicitly restricts observations
+to finite records, hiding current and later tosses.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.order_identity}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem order_identity :
+    sSup {v : EReal | ∃ r, ∃ p : OrderBall.Rule r, v = Bond.Direct.V p L} = B hc L.μ
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Net.Bond.Direct.finite_order}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite_order (L : Law c W) (hc : 0 < c) :
+    sSup {z : EReal | ∃ r, ∃ p : Record.Policy W r, z = V p.extend L} = Paper.B hc L.μ
+\end{Verbatim}
+\clearpage
+\subsection{Information, fields and finite error}
+Here $T$ is a unimodular tree in a measurable presentation with
+numbered incident ports. In the first header $J$ is a seed system
+with common product seed law $\nu$, binary spins, binary edge bits
+and compatible permutations under rerooting. The shared hypothesis
+\lean{hc} \emph{in this header alone} requires each schedule to be
+causal. The gain conditions on precisely the observed locations
+and values. The independent uniform seeds of Lemma~\ref{lem:seed}
+give this special case, padding unused locations by ignored inputs.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Tree.SeedSystem.seed_lemma}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem seed_lemma [Countable I] (hf : T.FiniteMean) :
+    (∫ v, ∑' k, (if k ∈ J.here v then J.gain J.spin v k else 0) ∂T.μ) +
+    (∫ v, ∑ i ∈ T.ports v, ∑' k,
+        (if k ∈ J.onEdge v i then J.gain (J.edge i) v k else 0) ∂T.μ) / 2 ≤
+    (∫ v, ∑ i ∈ T.ports v, (J.edge i).entropy ν v ∂T.μ) / 2 -
+    (∫ v, ((T.degree v : ℝ)-1) * J.spin.entropy ν v ∂T.μ)
+\end{Verbatim}
+
+\noindent The next headers use real directed fields $u,p$, site
+fields $a,b$ and the bound \lean{T.Bounded W} on physical marks.
+Rootwise assertions extend to all vertices by transport.
+For almost every positive shift \lean{T.On} selects an optimizer,
+and \lean{total} sums the spin covariances.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Tree.Solves.nonnegative}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem Solves.nonnegative (hu : T.Solves c T.b u) (hc : 0 < c)
+    (hW : T.Bounded W) (hf : T.FiniteMean)
+    (ht : ∀ᵐ v ∂T.μ, 0 ≤ T.total c T.b u v) : T.Nonneg u
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Tree.Solves.ordered}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem Solves.ordered (hu : T.Solves c a u) (hp : T.Solves c b p)
+    (hc : 0 < c) (hW : T.Bounded W) (hf : T.FiniteMean)
+    (ha : a ≤ᵐ[T.μ] b) (ht : T.total c a u ≤ᵐ[T.μ] T.total c b p) :
+    T.Below u p
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Tree.Markov.optimizing_chain}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem optimizing_chain (hc : 0 < c) (hW : T.Bounded W) (hf : T.FiniteMean) :
+    ∀ᵐ t : ℝ, 0 < t → ∀ x, T.On c t x →
+      (∀ᵐ v ∂T.μ, ∀ l, T.visits v l → Optimal T c x (T.msg c x) (T.arrival v l)) ∧
+      (∫⁻ v, total T c (T.msg c x) x v ∂T.μ) < ∞
+\end{Verbatim}
+
+\noindent The radius $R$ and degree bound $d$ are natural numbers.
+The tilted local objective uses the actual colored law.
+The constant \lean{upperC} is independent of the weight cap.
+For the separator $F$ denotes free edges and $H$ forced-open edges.
+The left endpoint can be chosen by orienting the tested edge.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.finite_upper}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem finite_upper (hd : G.bounded d) (hr : 0 < R) :
+    M.pressure ≤ M.bethe + upperC d M.c *
+      ((log (2+R:ℝ)/R) ^ (1/4:ℝ) + G.cyclicN (2*R+6)/G.n) ∧
+    ∃ (s : ℝ) (hs : 0 ≤ s), s ≤ 2*eps R ∧
+      (∀ i, (M.tilt s hs).b i = M.b i + s) ∧
+      (∀ e, (M.tilt s hs).w e = exp s * M.w e) ∧
+      (∀ i, Allowed M.c (((M.tilt s hs).joint univ ∅).E (vertexBit i))) ∧
+      M.pressure - upperC d M.c * (eps R + G.cyclicN (2*R+6)/G.n) ≤
+        (M.tilt s hs).jointLocal
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.separator}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem separator {η : ℝ} {F H : Finset G.E} {e : G.E} {i : G.V}
+    (hη : 0 < η) (hη' : η ≤ 1) (hb : M.AtLeast η) (hr : 0 < R)
+    (he : e ∈ F) (hh : Disjoint F H)
+    (hp : 0 < (M.joint univ ∅).E fun z => if z.1 \ F = H then 1 else 0)
+    (h : i ∉ G.ball (G.left e) (R+1)) :
+    (∀ f, (M.joint F H).E f =
+      (M.joint univ ∅).E (fun z => if z.1 \ F = H then f z else 0) /
+      (M.joint univ ∅).E (fun z => if z.1 \ F = H then 1 else 0)) ∧
+    0 ≤ jointCov (M.joint F H) e (vertexBit i) ∧
+    jointCov (M.joint F H) e (vertexBit i) ≤
+      2 * coeff M.c / (η*R) * jointCov (M.joint F H) e jointSum
+\end{Verbatim}
+\clearpage
+\subsection{Independent branches and percolation}
+Here $D$ packages the joint degree and field law of finite mean and
+the independent weight law. \lean{D.Positive} requires positive mean.
+\lean{CM.Empirical} includes growing size, convergence of degree
+frequencies and convergence of means. \lean{CM.MatchingLimits}
+uses uniform perfect matchings and asserts convergence in probability
+and in $L^1$. The arbitrary graph sequence uses uniformly integrable
+degrees. At zero mean the kernel $K$ supplies the isolated-site law.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.prescribed}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem prescribed [D.Positive] :
+    ∃ (ξ : Law) (L : Net.Law c W),
+      D.R c ξ = ξ.μ ∧ IsGreatest (D.levels c) (D.J c ξ) ∧
+      Net.SameUnderlying hc L.μ (D.rooted hc).μ ∧ L.BP ∧ EdgeLaw D L ξ ∧
+      L.objective = B hc (D.rooted hc).μ ∧
+      B hc (D.rooted hc).μ + ((D.mean / 2 * ∫ w, log (1+w.val) ∂D.weights : ℝ) : EReal)
+        = (D.J c ξ : EReal) ∧
+      (∀ C, CM.Empirical C D → ∀ K : CM.Fields D, CM.MatchingLimits C K hc (D.J c ξ)) ∧
+      (∀ {G : ℕ → Graph} (M : ∀ n, Model (G n)),
+        (∀ n, (M n).c = c) → (∀ n, (M n).Marks W) →
+        Net.WeakBalls M (D.rooted hc).μ hc D.cap → DegreeUI G →
+        Tendsto (fun n => (M n).original) atTop (𝓝 (D.J c ξ)))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.isolated}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem isolated (K : CM.Fields D) (hz : D.mean = 0) :
+    let a := ∫ b, log (exp b.val+c) ∂K.kernel 0
+    (∀ C, CM.Empirical C D → CM.MatchingLimits C K hc a) ∧
+    (∀ {G : ℕ → Graph} (M : ∀ n, Model (G n)),
+      (∀ n, (M n).c = c) → (∀ n, (M n).Marks W) →
+      Net.WeakBalls M (Tree.ordinary hc (CM.isolated_bounded K)).μ hc D.cap → DegreeUI G →
+      Tendsto (fun n => (M n).original) atTop (𝓝 a))
+\end{Verbatim}
+
+\noindent For a zero-field tree law $L$, \lean{experiment} samples
+independent percolation and \lean{count} counts infinite branches.
+For \lean{threshold} the shared assumptions are positive mean,
+zero field almost surely and weight $w$ almost surely. The product
+uses extended nonnegative reals, including $0\cdot\infty=0$.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.percolation}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem percolation (hf : L.FiniteMean) (hb : L.Zero) :
+    Direct.V (Direct.independent hc) L =
+      ((base L + log (1+c)/2 *
+        (∫ v, max ((count (trim v.1.1 v.2) v.1.2:ℝ)-2) 0 ∂experiment L) : ℝ) : EReal) ∧
+    Direct.V (Direct.independent hc) L ≤ B hc L.μ ∧
+    (0 < (experiment L).real {v | Infinite (Cluster v)} →
+      (base L:EReal) < Direct.V (Direct.independent hc) L) ∧
+    (c < 1 → (B hc L.μ = (base L:EReal) ↔
+      (experiment L).real {v | Infinite (Cluster v)} = 0))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.threshold}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem threshold (h₁ : c < 1) (hw : 0 ≤ w) :
+    (B hc (D.rooted hc).μ = (base (D.rooted hc):EReal) ↔
+      ENNReal.ofReal (w/(1+c+w)) *
+        ((∫⁻ s, (s.1:ℝ≥0∞)*(↑(s.1-1)) ∂D.sites) / ENNReal.ofReal D.mean) ≤ 1) ∧
+    (0 < w → (∫⁻ s, (s.1:ℝ≥0∞)^2 ∂D.sites) = ∞ →
+      (base (D.rooted hc):EReal) < B hc (D.rooted hc).μ)
+\end{Verbatim}
+\clearpage
+\subsection{Degree-free estimates, forests and covers}
+The condition \lean{M.Capped W} bounds just the bond weights.
+The forest statement allows disconnected graphs. In the girth
+statement $g$ is any integer lower bound for all cycle lengths.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.free_wired}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem free_wired (hc : M.c ≤ 1) (hW : 0 ≤ W) (hw : M.Capped W) (hr : 0 < R) :
+    0 ≤ M.pressure - M.bethe ∧ M.pressure - M.bethe ≤
+    freeC M.c W * (log (2+R:ℝ)/(if M.c < 1 then (R:ℝ) else sqrt (R:ℝ)) + G.cyclicN R/G.n)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.forest}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem forest (h : ¬G.cyclic univ) : M.pressure = M.bethe
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.girth}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem girth (hg : 3 ≤ g) (ht : ∀ n, G.Cycle n → g ≤ n) :
+    0 ≤ M.pressure - M.bethe ∧
+    (G.bounded d → M.pressure - M.bethe ≤
+      3 * (upperC d M.c + log (1+M.c)) * (log (g:ℝ)/g)^(1/4:ℝ)) ∧
+    (M.c ≤ 1 → 0 ≤ W → M.Capped W → M.pressure - M.bethe ≤
+      7 * freeC M.c W * (log (2+g:ℝ)/(if M.c < 1 then (g:ℝ) else sqrt (g:ℝ))))
+\end{Verbatim}
+
+\noindent Positive association is stated on a finite distributive
+lattice $A$. For the summation inequality $I$ is the finite column
+set and $m$ the number of rows. The final header uses a positive
+sheet number $m$ and permutations $\sigma$ for the cover.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Cube.association}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem association {F f g : A → ℝ} (h : 0 ≤ F) (hl : LSM F)
+    (hf : Monotone f) (hg : Monotone g) :
+    (∑ x, F x * f x) * ∑ x, F x * g x ≤ (∑ x, F x) * ∑ x, F x * (f x * g x)
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Cube.ruozzi}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem ruozzi (F : (I → Fin m → Bool) → ℝ) (f : Fin m → (I → Bool) → ℝ)
+    (h : 0 ≤ F) (hl : LSM F) (hf : ∀ i, 0 ≤ f i)
+    (hb : ∀ X, F X ≤ ∏ i, f i (layer X i)) :
+    (∑ X, F X) ≤ ∏ i, ∑ y, f i y
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Graph.cover_upper}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem cover_upper (hc : 0 < c) (hb : 0 ≤ b) (hw : 0 ≤ w) :
+    coverP c b w σ ≤ G.P c b w
+\end{Verbatim}
+\clearpage
+\subsection{Sharper rates and full Potts beliefs}
+In Proposition~\ref{prop:rates}, $R$ is the radius parameter,
+$d$ bounds degrees only in the first estimate, $W$ bounds bond
+weights and $g$ is any integer lower bound on girth.
+The constants are explicit. The second denominator is $R^2$
+for $1<q<2$ and $R\sqrt R$ at $q=2$.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.rates}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem rates (hr : 0 < R) :
+    0 ≤ M.pressure - M.bethe ∧
+    (G.bounded d → M.pressure - M.bethe ≤ upperC d M.c *
+      ((1/(R:ℝ)) ^ (1/4:ℝ) + G.cyclicN (2*R+6)/G.n)) ∧
+    (M.c ≤ 1 → 0 ≤ W → M.Capped W → M.pressure - M.bethe ≤ improvedC M.c W *
+      (1/((R:ℝ)*(if M.c < 1 then (R:ℝ) else sqrt R)) + G.cyclicN R/G.n))
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.rates_girth}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem rates_girth (hg : 3 ≤ g) (ht : ∀ n, G.Cycle n → g ≤ n) :
+    0 ≤ M.pressure - M.bethe ∧
+    (G.bounded d → M.pressure - M.bethe ≤
+      3 * (upperC d M.c + log (1+M.c)) * (1/(g:ℝ))^(1/4:ℝ)) ∧
+    (M.c ≤ 1 → 0 ≤ W → M.Capped W → M.pressure - M.bethe ≤
+      49 * improvedC M.c W * (1/((g:ℝ)*(if M.c < 1 then (g:ℝ) else sqrt g))))
+\end{Verbatim}
+
+\smallskip
+In Proposition~\ref{prop:potts}, $X$ is a finite type with decidable
+equality. The alphabet \lean{Option X} adds the distinguished color
+\lean{none}. The finite set of vertices carries arbitrary probability
+vectors, with a joint table per edge. The tree version quantifies
+over all extensions with the given physical law. Here \lean{Decor}
+requires measurable beliefs, consistent marginals and transposition
+at reverse ports. The score \lean{payoffTree} subtracts the extended
+nonnegative edge loss from the site integral.
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.potts_finite}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem potts_finite {G : Graph} (M : Model G)
+    (hX : (Fintype.card X : ℝ) = M.c) :
+    IsGreatest (full X M) M.bethe
+\end{Verbatim}
+\par\smallskip\noindent{\footnotesize\color{ink}\lean{Paper.potts_tree}}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem potts_tree {T : Tree} {c W : ℝ} (hc : 0 < c)
+    (hX : (Fintype.card X : ℝ) = c) (hW : T.Bounded W) :
+    IsGreatest (PaletteCount.values T X) (T.bethe c : EReal) ∧
+    ∃ (p : T.V → Option X → ℝ) (r : T.V → ℕ → Option X × Option X → ℝ)
+      (u : T.V → ℕ → ℝ), Decor T p r ∧ Propagates T c p r u ∧
+      payoffTree T none p r = (T.bethe c : EReal)
+\end{Verbatim}
+
+\smallskip
+Two identifications explain these statements. To present an
+unlabelled decorated tree law by ports, number the incidences at
+each vertex by an independent uniform permutation and take the
+entire numbered rooted tree as the state. Averaging a transport
+over the numberings gives an invariant transport on the original
+tree, so the port law is balanced. Conversely unfold the ports
+along nonbacktracking walks. Repeated edge reversal along the
+unique path gives the transport identity at each distance, then
+summation gives unimodularity. Almost-sure consistency may be
+required throughout the component, since edge reversal propagates
+null sets along the countably many finite port paths.
+
+The predicate \lean{Propagates} uses nonnegative scalar log ratios.
+Its outgoing vector is $(e^u,1,\ldots,1)/(e^u+c)$. Multiplication
+by the Potts interaction gives ratio $e^{g_w(u)}$ as computed
+in Section~\ref{sec:potts}. Multiplying the two outgoing vectors
+by the interaction and normalizing yields the indicated edge table.
+These representation arguments are written here. The certificate
+uses the port and scalar formulations directly.
+\endgroup

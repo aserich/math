@@ -1,0 +1,10 @@
+1 1 graphs passed
+2 2 graphs passed
+3 8 graphs passed
+4 64 graphs passed
+5 1024 graphs passed
+6 32768 graphs passed
+33867 graphs; 1752051 increments; 6091464 mixed second differences
+13530 entropy pairs passed
+scale constraints and constant through 1,000,000 passed
+soft antiferromagnetic example entropy bound passed

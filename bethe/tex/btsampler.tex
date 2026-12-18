@@ -1,0 +1,282 @@
+We prove the reverse inequality in Theorem~\ref{th:treeorder}
+at bounded degrees. Our starting point is the optimizing Markov
+chain. Lemma~\ref{lem:btsusc} lets us sum the information revealed
+by an infinite random order. A cancellation then expresses the
+Bethe entropy through conditional bond entropies. Finally we
+couple finite samplers and remove their dependence on the unseen
+part of the tree. This direct entropy proof is independent of the
+formal proof, which uses finite approximations of the marked tree
+(Appendix~\ref{sec:formal}).
+
+Fix a field $t>0$ as in Lemma~\ref{lem:btsusc} and include it
+in the $b_i$ through this section. The law $\Pi$ is determined
+by the marked tree. For a finite set $D$ of edges write $A_D$
+for the vector of corresponding bits. Constants below may
+depend on $q$, the upper bound on $w$ and the degree bound.
+
+\subsection{Conditional information is summable}
+For an edge $f$ and vertex $i$ let $j$ be the endpoint of $f$
+closer to $i$. The Markov property separates $S_i$ from
+$A_f$ at $S_j$. Thus
+\begin{equation}\label{eq:btedgecov}
+ 0\le\Cov_\Pi(S_i,A_f)
+     \le C w_f\,\Cov_\Pi(S_i,S_j).
+\end{equation}
+Indeed the covariance is the spin covariance times the difference
+of the conditional opening probabilities given $S_j=1,0$.
+For binary $S_j$ the conditional expectation of $A_f$
+is affine in $S_j$. The two sides of the cut at $j$ are independent
+given $S_j$, so only the slope of that affine function contributes
+to the covariance. Both probabilities are at most
+$\max(1,1/c)w_f$ by the conditional bit law.
+The lower bound follows from the increasing color mean.
+For an edge $e\ne f$ let $i$ be its endpoint nearer to $f$.
+The same separation gives
+\begin{equation}\label{eq:btbitcov}
+           0\le\Cov_\Pi(A_e,A_f)\le\Cov_\Pi(S_i,A_f).
+\end{equation}
+Here the absolute difference of two probabilities is at most one.
+
+For any finite $D$ not containing $f$,
+\begin{equation}\label{eq:btcond}
+ 0\le\E_\Pi\Cov_\Pi(S_i,A_f\mid A_D)\le\Cov_\Pi(S_i,A_f).
+\end{equation}
+To see the first sign, condition further on $A_f$. The conditional
+mean of $S_i$ at $A_f=1$ is at least that at $A_f=0$ by
+\eqref{eq:btodds}. Multiply the difference by the conditional
+variance of the bit. For the upper bound subtract the middle term
+from the right side. Total covariance leaves the covariance of
+the two conditional means given $A_D$. Both means are increasing
+functions of $A_D$, whose law is associated. These arguments
+apply on a finite subtree containing the specified sites and edges.
+The conditional information satisfies
+\begin{equation}\label{eq:btinfo}
+                I_\Pi(S_i;A_f\mid A_D)\le C\Cov_\Pi(S_i,A_f).
+\end{equation}
+To see this, fix the values in $D$ and write $p$ for the resulting
+probability that $A_f=1$, and $p_s$ for this probability given
+$S_i=s$ as well. For $w_f>0$ we have $p(1-p)\ge C^{-1}w_f$
+because the odds conditional on the other bits lie in
+$[w_f/q,w_f]$, hence $p\ge w_f/(q+w_f)$ and
+$1-p\ge1/(1+w_f)$. Also $0\le p_s\le Cw_f$ by conditioning on
+all spins, since the independent toss at $f$ has yet to be exposed. Hence the binary relative entropy of $p_s$ with
+respect to $p$ is at most
+$(p_s-p)^2/(p(1-p))\le C|p_s-p|$. Indeed $\log z\le z-1$ gives the quadratic bound for the
+two-cell relative entropy. If $\alpha=\PP_\Pi(S_i=1\mid A_D)$,
+then $p=\alpha p_1+(1-\alpha)p_0$ and the mean absolute difference
+is $2\alpha(1-\alpha)(p_1-p_0)$, twice the conditional covariance
+(the assertion is trivial if the spin is constant). Use \eqref{eq:btcond}. If $w_f=0$ the information
+vanishes. For $e\ne f$ the separation at the nearer endpoint
+$i$ of $e$ gives the exact equality
+\begin{equation}\label{eq:btseparate}
+             I_\Pi(Y_e;A_f\mid A_D)=I_\Pi(S_i;A_f\mid A_D)
+             \quad(e\notin D).
+\end{equation}
+In fact it holds even for $e\in D$. After fixing $S_i$ the two
+sides are independent and the conditions on the bits split
+between them. More precisely, remove the interior of $e$ and
+place its bit on the far side together with the other endpoint.
+Given $S_i$ the joint law factors into this side and the side
+containing $f$. An event specifying $A_D$ is an intersection of
+one event in each factor, so conditioning on it preserves the
+factorization on every positive-probability atom. Since $S_i$ is in
+$Y_e$, the remaining conditional information after $S_i$ is zero.
+
+\subsection{An entropy identity}
+For independent continuous priorities let $D_f$ be all edges of
+priority less than that of $f$. The priorities are fixed when
+taking the following conditional entropies and then averaged.
+For $Y$ equal to one site spin or one $Y_e$,
+\begin{equation}\label{eq:btchain}
+ H_\Pi(Y)-H_\Pi(Y\mid A)=
+                         \sum_f I_\Pi(Y;A_f\mid A_{D_f}).
+\end{equation}
+Here conditioning on a countable set means conditioning on its
+generated sigma-field. Fix a priority realization without ties.
+Exhaust the edges by increasing finite sets $F_n$. The ordinary
+chain rule on $F_n$ has left side
+$H_\Pi(Y)-H_\Pi(Y\mid A_{F_n})$ and right side
+$\sum_{f\in F_n}I_\Pi(Y;A_f\mid A_{D_f\cap F_n})$.
+By L\'evy's upward theorem, each cell probability of $Y$ given
+$A_{F_n}$ converges almost surely to the conditional probability
+given all bits. Entropy is bounded and continuous on this finite
+simplex, so the averaged conditional entropies converge too.
+Apply the same argument for each $f$ to the two histories
+$D_f\cap F_n$ and $(D_f\cap F_n)\cup\{f\}$ to obtain convergence
+of its summand.
+
+There is a summable majorant independent of $n$ and the priorities.
+For $Y=S_i$ the bound from \eqref{eq:btinfo} and
+\eqref{eq:btedgecov} is $Cw_f\Cov_\Pi(S_i,S_{j(i,f)})$, where
+$j(i,f)$ is the nearer endpoint. At most $d$ edges charge each
+vertex $j$, so the sum is at most
+$Cd w_{\max}\sum_j\Cov_\Pi(S_i,S_j)$. For $Y=Y_e$ use the sum
+of the two endpoint majorants by \eqref{eq:btseparate}, adding
+$\log 2$ for $f=e$. Lemma~\ref{lem:btsusc} makes the site bound
+integrable at the root and hence finite at every vertex almost
+surely by transport. In the edge average each endpoint is counted
+with degree at most $d$. This proves \eqref{eq:btchain} by dominated
+convergence and permits all subsequent rearrangements, including
+the terms with coefficients $d_i-1$.
+
+Define $\cH(\Pi\mid A)$ by replacing each entropy in $\cH$ by
+its entropy conditional on all bits. Apply \eqref{eq:btchain} to
+the difference and transport each information term from its output
+to its revealing edge $f$, splitting mass equally between endpoints
+for edge locations. For fixed $f$, remove it and orient each
+remaining half away from its endpoint of $f$. The information
+at $Y_e$ for $e\ne f$ equals the information at its parent spin,
+by \eqref{eq:btseparate} and passage to the increasing histories.
+Every vertex in this component of the original tree, including
+each endpoint of $f$, has $d_i-1$ children. This cancels precisely
+the site subtractions. An isolated tree vertex has no reveals.
+Finally $Y_f$ contains $A_f$, so the contribution at $f$ itself
+is $H_\Pi(A_f\mid A_{D_f})$. Thus
+\begin{equation}\label{eq:btentropy}
+ \cH(\Pi)=\big[\E_{\rm ord} H_\Pi(A_e\mid A_{D_e})\big]_e
+                                        +\cH(\Pi\mid A),
+\end{equation}
+where $\E_{\rm ord}$ averages the priorities.
+
+Condition on the internal bits of growing connected finite balls.
+By \eqref{eq:bteffective} their open components have independent
+colors with the effective fields. A finite component eventually
+lies inside the ball with every neighboring vertex. From then on
+its field is exactly $b(C)$ and its plus probability is $r_C$.
+At a vertex of an infinite component the observed component
+size grows without bound, so its minus probability is at most
+$c\exp(-t\,|C_{\rm seen}|)\to0$. For any finite family of
+vertices, those connected in the full open graph are eventually
+connected in the ball, since a finite path suffices. Passing the
+joint conditional cell probabilities to the limit by L\'evy's
+theorem proves conditional independence across components and
+the asserted colors.
+
+Put $h_i^A=h(r_{C_i})$ on finite components and zero otherwise.
+For a closed edge its endpoints belong to distinct components,
+since the ambient graph is a tree. The conditional edge entropy
+at a given bit configuration is $h_i^A+h_j^A$ there and
+$h_i^A+h_j^A-h_i^A$ on an open edge. The first two terms over
+edges count $d_i$ copies at $i$, leaving one after site subtraction.
+On a finite open component the remaining open-edge deductions
+number $|C|-1$. Transport its total equally over its vertices to get
+\[
+  \cH(\Pi\mid A)=\E\frac{\ind_{\{|C_o|<\infty\}}}{|C_o|}h(r_{C_o}),
+\]
+with zero contribution at infinity. Similarly the minus-site
+and minus-open-edge coefficients of $\log c$ leave $1-r_C$
+per finite component. Its residual entropy and field terms sum
+to $h(r_C)+r_C b(C)+(1-r_C)\log c=b(C)+|C|\psi(C)$.
+Infinite components contribute only their fields. Adding the
+log weights to \eqref{eq:btentropy} and using equality in
+\eqref{eq:btedge} at every optimizing edge yields
+\begin{equation}\label{eq:btexact}
+ B_\mu=\E\{b_o+\psi(C_o)\}+
+ \left[\E_{\rm ord} H_\Pi(A_e\mid A_{D_e})
+               +\Pi(A_e=1)\log w_e-\log(1+w_e)\right]_e .
+\end{equation}
+The component expectation includes $A\sim\Pi$. The convention at
+a zero bond is as before.
+
+\subsection{Implementing the probabilities}
+We provide the coupling detail needed to turn \eqref{eq:btexact}
+into a value of order rules. On any finite set $S$ of edges
+sample the true marginal on $S$ in priority order, using the
+uniform $U_f$ to open $f$ if it is below its current conditional
+probability. Use the same uniforms for all $S$.
+For $e\in S$ deleting $f\in S\setminus\{e\}$ changes the output
+at $e$ with probability at most
+\begin{equation}\label{eq:btdel}
+ d_{ef}=\frac{\Cov_\Pi(A_e,A_f)}
+                    {\Pi(A_f=1)\Pi(A_f=0)} ,
+\end{equation}
+taken as zero if $f$ is constant. To verify this fix the order,
+omit constant bits and compare four runs with the same uniforms.
+The two middle runs use $S$ and $S\setminus\{f\}$ respectively.
+The bottom and top runs use $S\setminus\{f\}$ with the law
+conditioned on $A_f=0$ and $A_f=1$ respectively. Induct over
+the common ordered list excluding $f$. Suppose both middle
+histories lie between the pinned histories on that list.
+For each fixed middle history the next probability without
+a pin is a mixture of its two pinned probabilities, with weights
+given by the posterior of $A_f$. If the run on $S$ has already
+sampled $f$, it uses one of those two probabilities. Conditional
+monotonicity in the common history and the pin bounds both
+probabilities between the next bottom and top probabilities.
+The common threshold test preserves the ordering, proving the
+induction. All nonconstant bit patterns have positive probability
+by \eqref{eq:btodds}. The chance of disagreement is therefore at
+most the difference of the pinned means at $e$. Conditioning
+on the binary $A_f$ gives exactly \eqref{eq:btdel} for this
+difference. Delete edges one at a time down to the intersection
+of two finite sets containing $e$. Every intermediate sampler
+uses the same uniforms and the correct marginal of the same
+law $\Pi$, so the union bound sums $d_{ef}$ over the symmetric
+difference.
+
+By \eqref{eq:btedgecov}--\eqref{eq:btbitcov} and
+\eqref{eq:btodds}, $d_{ef}$ is bounded by a constant times
+$\sum_{i\in e}\Cov_\Pi(S_i,S_{j(i,f)})$, because $w_f$ cancels
+the denominator bound. The same summation as for
+\eqref{eq:btchain} gives $\sum_{f\ne e}d_{ef}<\infty$ almost
+surely at every edge.
+
+Run the sampler separately on each edge ball $B_R(e)$ and retain
+only the decision at its center. For any finite family of centers
+compare all decisions to one exact run on the union of their
+balls. At center $e$ the error is at most
+$\sum_{f\notin B_R(e)}d_{ef}\to0$. The exact run has the correct
+joint marginal on the centers. Thus the retained outputs converge
+in finite-dimensional law, conditionally on the tree and order.
+Each output already has its true one-edge marginal. Writing
+$p_e^{(R)}$ for its decision probability, the earlier history in
+that run has the exact marginal, whence
+\[
+  \E[h(p_e^{(R)})\mid T]
+     =\E_{\rm ord} H_\Pi(A_e\mid A_{D_e\cap B_R(e)}).
+\]
+Here $T$ denotes the marked tree. This converges to the entropy
+term in \eqref{eq:btexact} by the same upward theorem. The
+energy term agrees at every $R$ by the marginal identity.
+Truncating $\psi$ to sizes at most $K$ costs at most
+$\log q/(K+1)$ and the truncated score uses only edges within
+distance $K+1$ of the root. Bounded convergence followed by
+$K\to\infty$ therefore gives convergence of these values to
+$B_\mu$.
+
+\smallskip\noindent\emph{Removing the unseen tree.}
+The marginal used for fixed $R$ may still depend on the whole
+marked tree. Normalize the edge-counting measure $[\cdot]_e$
+by $\E d_o/2$ to a probability (with no edges use the one-site
+identity). For $s\ge R$ let $\mathcal G_s$ be generated by the
+rooted marked edge ball of radius $s$, its priorities, and the
+uniforms strictly before the center in that ball. Define
+$p^{(R,s)}=\E[p^{(R)}\mid\mathcal G_s]$ under this edge law with
+independent labels. Each observed type is a finite marked graph
+modulo a finite permutation group, so a measurable version is
+one common function of that type. Use zero off its domain of
+definition and on zero-weight edges. The increasing observations
+recover the whole rooted labeled input needed by $p^{(R)}$,
+since the optimizer was chosen measurably from the tree.
+The conditional means thus converge in $L^1$ to $p^{(R)}$.
+
+Neither threshold uses the current uniform. In the common coupling
+the expected disagreement is the $L^1$ error, and the entropy
+error tends to zero by uniform continuity. Both probabilities are
+bounded by $Cw_e$ by \eqref{eq:btodds} and conditioning on the
+visible weight. On $0<w_e<\epsilon$ the energy error is bounded
+by $2C\sup_{0<w<\epsilon}w|\log w|$, which tends to zero. On
+larger weights use $L^1$ convergence. For fixed $K$, transport
+disagreements to all vertices within distance $K+1$ of either
+endpoint. Each edge sends to at most a constant depending on
+$d,K$ vertices, so the probability of a changed truncated root
+score tends to zero. Remove the truncation as above, then let
+$R$ grow. This proves the reverse inequality at the chosen fields.
+
+Finally, translating all observed fields gives a bijection of
+rules at different common shifts. With the decisions fixed, the
+derivative of $b_o+\psi(C_o)$ in that shift is $r_{C_o}$ for
+a finite component and one for an infinite component. The
+supremum is therefore $1$-Lipschitz, as is $B(t)$ by its affine
+trials. Take good $t\downarrow0$ from Lemma~\ref{lem:btsusc}.
+This proves \eqref{eq:btmain} at bounded degrees.

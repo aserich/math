@@ -1,0 +1,387 @@
+\subsection{Bounded degrees and the finite lower bound}
+
+\noindent\emph{Edge insertion.}
+We prove the finite assertion of Theorem~\ref{th:bt} before taking
+limits. The induction keeps the trial fixed but allows the
+fields to change. Write $Z_F(b)$ for \eqref{eq:btZ} restricted to
+subsets of $F\subseteq E$, keeping every vertex. Put
+$L_w^*(p,t)=K_w(p,t)+\log(1+w)$. For every fixed trial
+$p_i\in[a,1]$ we prove, simultaneously for all $b_i\ge0$,
+\begin{equation}\label{eq:partial}
+ \log Z_F(b)\ge
+ \sum_i\{h(p_i)+b_ip_i+(1-p_i)\log c\}
+       +\sum_{ij\in F}L^*_{w_{ij}}(p_i,p_j).
+\end{equation}
+For $F=\varnothing$ the single-site inequality is the nonnegativity
+of relative entropy against the weights $(e^{b_i},c)$ normalized
+to sum to one.
+
+Fix $e=ij\notin F$, abbreviate $w=w_e$, $p=p_i$, $t=p_j$,
+and use the bit law on $F$ at $b$. Write $U,V$ for the plus
+probabilities $r_C$ of the components of $i,j$ given the bits.
+They lie in $[a,1]$ and are increasing functions of the bits.
+For $x,y\in[a,1]$ define
+\[
+ D_+(y)=1+wy,\quad D_-(y)=1+w(1-y)/c,\quad
+ \delta(y)=\log\frac{D_+(y)}{D_-(y)},\quad
+ M(x,y)=xD_+(y)+(1-x)D_-(y).
+\]
+Thus $M(x,y)=1+w\{xy+(1-x)(1-y)/c\}$ is symmetric and
+$\delta(y)\ge0$. Choose $x,y$ such that
+\begin{equation}\label{eq:match}
+ pM(x,y)=xD_+(y),\qquad y\le \E V,\qquad
+                  x=a\ \text{or}\ y=\E V .
+\end{equation}
+Indeed, follow the two segments from $(a,a)$ to $(a,\E V)$
+to $(1,\E V)$. The continuous ratio $xD_+(y)/M(x,y)$ starts at
+$a$ and ends at $1$.
+In particular $(\E U-x)(\E V-y)\ge0$, so association from
+\eqref{eq:btodds} gives $\E[(U-x)(V-y)]\ge0$.
+
+\smallskip\noindent\emph{A bound using only the first matched marginal.}
+Write $\nu_z=(z,1-z)$ in spin order $+,-$. The array
+\[
+  \rho(\alpha,\gamma)=
+  \frac{\nu_p(\alpha)\nu_t(\gamma) W_w(\alpha,\gamma) M(x,y)}
+       {D_\alpha(y)D_\gamma(x)}
+\]
+has total mass one. Indeed \eqref{eq:match} and its complement
+give $\nu_p(\alpha)M(x,y)=\nu_x(\alpha)D_\alpha(y)$, and summing
+$\nu_x(\alpha)W_w(\alpha,\gamma)$ over $\alpha$ gives $D_\gamma(x)$.
+Every coupling of $\nu_p,\nu_t$ is supported on the support of
+$\rho$, even at point masses. Expanding its relative entropy
+against $\rho$ and taking the maximum in \eqref{eq:btK} yields
+\begin{equation}\label{eq:dual}
+ L^*_w(p,t)\le \log\frac{D_-(x)D_-(y)}{M(x,y)}
+                        +p\delta(y)+t\delta(x).
+\end{equation}
+
+\smallskip\noindent\emph{Paying for the two shifts.}
+Set $b'=b+\delta(y)\ind_i+\delta(x)\ind_j$, adding both shifts
+at the same vertex for a loop. Given the bits on $F$, draw one
+independent spin per component with the probabilities $r_C$.
+Let $X_i,X_j$ be the resulting endpoint spins and put
+$Q=\E[D_{X_i}(y)D_{X_j}(x)\mid A]$. Multiplying the component
+weights by the field shifts gives
+\[
+ Z_F(b')D_-(x)D_-(y)= Z_F(b)\E Q.
+\]
+Let $N(A)$ be the multiplier for summing the new bit, so
+$Z_{F\cup\{e\}}(b)=Z_F(b)\E N$. If the components differ,
+$N=M(U,V)$ by the merger ratio, and $Q=M(U,y)M(x,V)$.
+Direct expansion gives
+\[
+ M(U,V)M(x,y)-M(U,y)M(x,V)
+      =\frac{w(1+c+w)}c(U-x)(V-y).
+\]
+For a shared component $U=V$ and $N=1+w$. The change in $Q$
+from the independent expression is the covariance
+$w^2\lambda_0(x)\lambda_0(y)U(1-U)$, where
+$\lambda_0(z)=z-(1-z)/c$. It is covered by the increase in $NM(x,y)$.
+Indeed $0\le\lambda_0(z)\le z$ gives
+$w\lambda_0(x)\lambda_0(y)\le M(x,y)$, and
+\[
+ 1+w-M(U,U)=w(1-U)(1+\lambda_0(U))\ge wU(1-U).
+\]
+Thus in both cases $NM(x,y)-Q$ is at least the displayed determinant.
+Taking expectations and using its nonnegative mean proves
+\[
+ Z_F(b')D_-(x)D_-(y)\le Z_{F\cup\{e\}}(b)M(x,y).
+\]
+Taking logs and using
+\eqref{eq:dual} gives
+\[
+ \log Z_{F\cup\{e\}}(b)\ge
+ \log Z_F(b')-p\delta(y)-t\delta(x)+L_w^*(p,t).
+\]
+Apply \eqref{eq:partial} at $b'\ge0$. The two site increments cancel
+the subtractions, proving the induction. At $w=0$ both shifts and
+$L_0^*$ vanish, and all multipliers are one. Taking $F=E$, subtracting
+the normalization and maximizing on the compact trial cube proves
+$P_G\ge B_G$.
+
+\smallskip\noindent\emph{Passage to bounded-degree limits.}
+Let the maximum degree be $d$ and the marks bounded as in Section~1.
+For any rule on a finite graph, conditioning on the priorities
+and then on all earlier uniforms gives
+$H(A_p\mid (T_e)_e)\ge\sum_e\E h(p_e)$ by the entropy chain rule.
+The Gibbs variational inequality for \eqref{eq:btZ} gives
+\begin{equation}\label{eq:bteasy}
+                         P_G\ge \cV_G(p).
+\end{equation}
+For convergence we may work directly with the binary maxima.
+A subsequential local limit decorated by maximizing marks exists
+by compactness as in Section~\ref{sec:btstat}. The root objective
+is bounded continuous at degree at most $d$, so
+$\limsup B_G\le B_\mu$. For the reverse inequality approximate a
+deterministic optimizer in $L^1(\mu)$ by continuous functions
+of finite rooted balls with values in $[a,1]$. Conditional
+expectations on increasing balls converge in $L^1$, and continuous
+functions are dense on each compact ball space. Clip to $[a,1]$
+after approximation. Apply each function at all vertices of the
+finite graphs. For a fixed function the trial values converge
+by local convergence. In the limit the sum per root of the
+absolute errors at neighboring vertices is at most $d$ times
+the root error in expectation by transport. Uniform continuity
+of the site and edge functions now gives $\liminf B_G\ge B_\mu$.
+This argument includes zero weights.
+
+\input{btquant}
+
+\subsection{Finite covers}\label{sec:btcovers}
+We prove Corollary~\ref{cor:btcovers} using the Boolean summation
+inequality of Ruozzi \cite[Theorem~3.8]{R}, as in
+\cite[Lemma 5.1]{R2}. The version needed here is proved in
+Appendix~\ref{sec:btcube}.
+If $\widetilde G$ is an $m$-sheeted cover of $G$ with pulled
+back weights and fields then
+\begin{equation}\label{eq:btcover}
+                       P_{\widetilde G}\le P_G .
+\end{equation}
+For clarity, put a common ghost vertex in the graph, with
+one edge of weight $e^{b_i}-1$ from each vertex to the ghost.
+Count only the components not containing the ghost. Summing over
+these extra edges on each open component recovers
+$q+e^{b(C)}-1$. Use a single ghost also in the cover.
+
+For a fixed edge set upstairs let $n_e$ be the number of its
+edges over $e$, including ghost edges. Set $A_j=\{e:n_e\ge j\}$
+for $1\le j\le m$. Run Kruskal's algorithm on the graph with
+ghost in decreasing order of $n_e$. The forest has exactly
+$\operatorname{rank}(A_j)$ edges of weight at least $j$,
+where rank is the size of a spanning forest. Its lifted edges
+form a forest, even with all ghost copies identified. Indeed
+each lift of a tree containing the ghost is a disjoint union
+of copies before identification, each containing just one
+copy of the ghost. If $F_0$ is the chosen forest, the given
+upstairs set therefore contains a forest of size
+$\sum_{e\in F_0} n_e=\sum_{j=1}^m\operatorname{rank}(A_j)$.
+This bounds its rank from below. Subtracting the rank from $m|V|$
+counts nonghost components. The resulting upper bound is the
+sum of the corresponding counts for $A_j$. The bond products
+agree since each base weight occurs $n_e$ times in both products.
+Since $q>1$, the upstairs weight is at
+most the product of the downstairs weights at these sorted
+bit vectors. The upstairs weight is log-supermodular by the
+merger rule. With positive weights, including the ghost weights,
+apply \eqref{eq:cubesum} to the $m$ bits over each base edge.
+This gives $Z_{\widetilde G}\le Z_G^m$. Zero weights follow by
+continuity. The normalizations cancel.
+
+Take random covers of a fixed graph by independent uniform
+permutations on the base edges. Their rooted laws tend to the
+law of the universal covering tree at a uniform base vertex,
+with inherited marks. At any fixed radius only boundedly many
+permutation entries are exposed, and the probability of an
+unintended identification is $O(1/m)$. Indeed skip inverse queries
+whose answers are already known. Each new image or preimage is
+uniform over at least $m-O(1)$ available indices and at most
+$O(1)$ previously seen indices can cause a collision. Explore one
+layer beyond the desired radius to detect all induced edges. This works as well for
+distinct ports of a loop. The expected fraction of bad roots
+therefore tends to zero at each radius, giving local convergence
+in probability. By \eqref{eq:btlimit}, applied along almost surely
+convergent subsequences, the lift pressures and Bethe maxima
+converge in probability to the tree value. Boundedness gives
+$L^1$ convergence.
+
+Every base trial pulls back with the same value to every lift.
+Conversely the universal tree rooted at a lift of vertex $i$
+is the tree of nonbacktracking port walks starting at $i$.
+Its marked rooted isomorphism type depends only on $i$.
+A deterministic optimizing mark on this tree law therefore gives
+one value per base vertex. Rerooting at a neighbor corresponds to
+starting at the other endpoint of the base edge, since prepending
+the connecting port and cancelling immediate reversals identifies
+the two walk trees. The site and incidence averages of these marks
+are exactly the base trial value. Thus the tree maximum is at
+most $B_G$, and the pulled-back trials give the reverse inequality.
+It follows that the random-lift pressures converge to $B_G$.
+For any cover, \eqref{eq:partial} gives
+$P_{\widetilde G}\ge B_{\widetilde G}\ge B_G$. Convergence in
+probability supplies a cover within any positive tolerance of
+$B_G$, proving \eqref{eq:infcover}. Together with \eqref{eq:btcover}
+this locates every cover pressure in $[B_G,P_G]$.
+
+\subsection{Removing the degree cutoff}\label{sec:cut}
+Delete every edge incident to a vertex of original degree
+greater than $\Delta$. Write $G^{(\Delta)},\mu^{(\Delta)}$ for the resulting
+graph or the law of the resulting rooted component. The cut law is unimodular by restricting transports to
+pairs in the same cut component. Each cut radius-$r$ ball is
+read from the old radius-$(r+1)$ ball including all degree tests.
+Thus convergence passes to each fixed cutoff. Write $E_*$ for
+the deleted edges and $V_*$ for their endpoints. In the normalized
+pressure one has the deterministic bound
+\begin{equation}\label{eq:bttrunc}
+                  0\le P_{G^{(\Delta)}}-P_G
+                              \le |V_*|\,\log q/|V| .
+\end{equation}
+Indeed couple the independent bonds of \eqref{eq:btP} by first drawing
+the retained ones and then adding the deleted ones. Only components
+touching these vertices can merge, and each such original
+component has a correction factor between one and $q$ after
+extracting its field exponential. Merging can only decrease the product
+by \eqref{eq:btodds}. Even discarding all the touched factors
+loses at most a factor $q^{|V_*|}$, since each affected component
+contains a distinct touched vertex. These multiplicative comparisons
+survive expectation before taking logs. The fraction of such vertices converges
+to the probability that the root or a neighbor has degree
+greater than $\Delta$, an event read from the unmarked radius-two
+ball. Denote this probability by $\alpha_\Delta$. It decreases to
+zero by local finiteness.
+
+For the order rules an analogous truncation holds also on an
+infinite tree. We give the details to handle the information
+in the removed part. Put $B_\Delta=B_{\mu^{(\Delta)}}$ and $V=\sup_{s,p}\cV_\mu(p)$.
+We show
+\[
+           B_\Delta-\alpha_\Delta\log q\le V\le B_\Delta .
+\]
+Lift a rule from the cut tree, reading one extra layer of edges
+for degree tests and using
+independent bond probabilities on deleted edges. This costs
+zero in $L_w$ there. The expected loss in the component term
+is at most $\log q$ times the probability of touching a deleted
+edge at the root. For a finite cut component affected by a
+merger send its entire old correction, at most $\log q$, to
+one or more of its touched vertices, dividing equally. Infinite
+cut components had zero correction. This proves the bound
+by transport, since no vertex can receive from more than one
+cut component. Taking the supremum and using the bounded-degree
+identity proves the first inequality.
+
+For the reverse bound take any rule of finite value. Retain
+the original decisions on the kept
+edges, and close the deleted ones. The deleted $L_w$ terms
+were nonpositive and cutting increases the expected component
+correction. Indeed within each finite old component compare
+the sums by the merger inequality and transport to average over
+its vertices. An infinite old component contributed zero.
+In applying the seed bound to each retained component, condition
+on the whole tree and all labels outside that component, including
+those on the deleted edges. The retained seeds in it are still
+independent. For edges in the same retained component the
+distance has not changed, by uniqueness of tree paths. Thus
+the old rule, with this extra information held fixed, is
+still finite range there. The conditional beliefs in the
+proof of \eqref{eq:btruleup} form an admissible decoration
+of the cut law. Indeed at each component the conditional
+probabilities use precisely the same exterior, and mass
+transports along that component are transports on the
+original labeled tree restricted to pairs in one component.
+Use fresh internal seeds for the coloring step, integrating
+them and the internal edge labels with their product law for
+each fixed exterior. The retained $L_w$ terms are unchanged
+in expectation by the tower property. Inequality
+\eqref{eq:btruleup} now bounds the original value by
+$B_\Delta+\log q/(K+1)$. Send $K$ to infinity and take the
+supremum. This proves the other inequality.
+
+\smallskip\noindent\emph{Attainment at unbounded degree.}
+Restricting a decoration to a cut component preserves its site
+term and drops only nonpositive edge terms by \eqref{eq:nonpositive}.
+The same argument between two cutoffs shows $B_\Delta$ decreases
+and dominates $B_\mu$. On a common underlying tree use at each
+vertex the deterministic optimizing mark on its cut component
+and include the directed messages, setting those on absent edges
+to zero. These assignments are equivariant. On each oriented edge
+the message is bounded by $\sup b+d_i\log(1+\sup w)$ at its
+source. At fixed radius, restricting the underlying ball one
+layer larger to a bounded size therefore restricts all added
+marks to compact sets. Such events have arbitrarily large
+probability uniformly in $\Delta$. A diagonal subsequence gives
+a weak limit of the decorated trees with the given underlying
+law. Unimodularity passes by testing local transports first
+with bounded source and target ball sizes, then exhausting
+those sizes and using a monotone class argument. Each fixed
+finite ball eventually has all its incident edges retained in
+probability. The vertex and message identities are closed
+conditions at each fixed larger ball shape, so they hold in
+the limit at the root and hence everywhere by transport.
+
+Evaluate the objective using only edges retained at a fixed
+smaller cutoff $L$. This bounded continuous root score has
+expectation at least $B_\Delta$ when $\Delta\ge L$. Pass to
+the subsequential limit and then increase $L$. Monotone
+convergence for the negated edge terms gives a full value at
+least $\lim_\Delta B_\Delta$. Thus $B_\Delta\downarrow B_\mu$
+with attainment by a solution. In particular $V=B_\mu$ and
+$0\le B_\Delta-B_\mu\le\alpha_\Delta\log q$.
+
+For deterministic vertex marks apply the common-quantile
+construction of Section~\ref{sec:btstat} to the full limiting law.
+At each cutoff the retained incidence measure is finite.
+Selecting a retained neighbor independently of the decoration
+given the full rooted tree preserves the root kernel, and reversal
+gives the other endpoint kernel. Thus sorting improves the
+averaged cutoff value at every $L$ using the same quantile
+functions. Pass to the limit by monotone convergence of losses,
+also integrating over the quantile. Since the maximum is finite,
+almost every quantile is optimal.
+
+The uniqueness argument of Section~\ref{sec:btstat} works without
+a mean-degree hypothesis. The edge losses at a maximum are
+integrable because the site term is bounded. The sum of the
+losses of the pointwise minimum and maximum of two deterministic
+optimizers is at most the original sum edgewise by increasing
+differences. The lattice comparison and derivative argument
+therefore apply with finite integrals. At differentiability the
+conditional vertex law is a point mass. In a maximizing solution
+the messages are determined by these vertex marginals through
+\eqref{eq:btfields}, since finite total fields give strictly
+interior probabilities.
+
+\smallskip\noindent\emph{A common deterministic witness.}
+To obtain deterministic marks and messages simultaneously, choose
+differentiability points $t_j\downarrow0$. At each such shift take
+a maximizing solution as above. Its vertex marks are deterministic,
+and so are its messages by \eqref{eq:btfields}. The lattice comparison
+orders the marks simultaneously at every vertex almost surely.
+At vertex $i$ the total field lies between zero and
+$b_i+t_1+d_i\log(1+\sup w)$, so the decreasing limiting marginal
+lies in $[a,1)$. Continuity of the two edge parameters in the
+interior of $(0,1)^2$ gives limiting messages. Passing through
+the finite sums in \eqref{eq:btbp} proves the equations.
+At each fixed cutoff the zero-shift score of the $j$th marks
+is at least $B(t_j)-t_j$, since each discarded edge term is
+nonpositive. Bounded convergence in $j$ and then monotone
+convergence of the edge losses as the cutoff grows give a full
+score at least $B(0)$. This proves simultaneous attainment.
+
+For $1<q\le2$ and an added $t>0$, uniqueness by contraction
+identifies this maximizing solution with the largest one.
+For $t\downarrow0$ take the decreasing pointwise limit. It is
+a solution by local finiteness and dominates every nonnegative
+zero-shift solution by comparison with iteration from above.
+Each fixed-cutoff objective at the limiting marks is at least
+$\lim_{t\downarrow0}(B(t)-t)=B(0)$ by bounded convergence.
+Removing that cutoff proves optimality at zero shift.
+
+For finite $G$ we have $B_G\le B_{G^{(\Delta)}}$. To obtain the lower
+limit of $B_G$ without any degree assumption, one can apply
+\eqref{eq:bttrunc} to covers of $G$ and take the universal
+cover limits just proved. Every lift has the same proportion
+of touched vertices and cutting commutes with lifting. The
+random lifts restricted to retained edges are random lifts of
+the cut graph. This gives
+\[
+            0\le B_{G^{(\Delta)}}-B_G\le |V_*|\log q/|V|.
+\]
+At fixed $\Delta$ both cut finite values converge to $B_\Delta$.
+Thus each uncut sequence has lower limit at least
+$B_\Delta-\alpha_\Delta\log q$ and upper limit at most $B_\Delta$.
+Letting $\Delta$ tend to infinity proves \eqref{eq:btlimit}.
+This completes Theorems~\ref{th:bt} and~\ref{th:treeorder}.
+
+If rooted convergence is in probability to a deterministic law,
+the normalized limits hold in probability and $L^1$ by subsequence
+extraction and boundedness. For unnormalized logs add back
+the edge term in \eqref{eq:btP}. In particular uniform
+integrability of degrees suffices to identify that term with
+$[\log(1+w_e)]_e$. At constant $w>0$, if the mean degree
+converges to a finite $d_*$ greater than $\E d_o$, the correction
+to this last prescription is
+$(d_*-\E d_o)\log(1+w)/2$. A clique on $\lfloor\sqrt n\rfloor$
+extra vertices illustrates why this correction is necessary.
+If the mean degree diverges, the unnormalized pressure diverges
+at positive constant weight.
