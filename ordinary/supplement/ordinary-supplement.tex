@@ -1,0 +1,360 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.035}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,hmargin=30mm,vmargin=26mm,headheight=14pt,footskip=27pt]{geometry}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Supplement to The ordinary assignment LP attains the matching threshold under weak Gaussian correlations},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+% Set this to the permanent public archive URL when one has been assigned.
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25421807}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{ordinary-release}\else
+  \href{\ArchiveURL}{\texttt{ordinary-release}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\usepackage{tikz}
+\definecolor{raw}{RGB}{0,77,115}
+\definecolor{half}{RGB}{156,68,16}
+\newcommand{\edgepair}[3][black]{\tikz[baseline=-2pt,scale=.48]{%
+\draw[#1,line width=.6pt] (0,0)--(1.65,0);
+\node[draw=#1,circle,inner sep=.65pt,fill=white,text=#1,font=\scriptsize] at (0,0) {#2};
+\node[draw=#1,circle,inner sep=.65pt,fill=white,text=#1,font=\scriptsize] at (1.65,0) {#3};}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\title{Supplement to The ordinary assignment LP attains the matching threshold under weak Gaussian correlations}
+\author{Amund S. Erichsen}
+\date{}
+\begin{document}
+\maketitle
+\section{Smaller tests for pairs}\label{app:pair}
+In Lemma~4 of the paper a color class pays in each round. When each item
+has two endpoints, we can instead let both endpoints pay together.
+This gives the smaller test size in the sample-size illustration.
+
+\smallskip\noindent\textit{Notation.}
+The objects $i$ have capacities $c_i\ge0$. Items $p$ have weights
+$w_p\ge0$ and two distinct endpoints $\partial p$.
+Write $W(U)=\sum_{\partial p\subseteq U}w_p$ and $C(U)=\sum_{i\in U}c_i$.
+A demand $e$ of mass $z_e\ge0$ uses items $P_e$ internal to a set $S_e$
+of $k_e$ objects, $2\le k_e\le K$. Write
+\[
+ \lambda_e=\frac{k_e}{k_e-1},\qquad X_p=\sum_{e:p\in P_e}\lambda_e z_e,
+ \qquad Y_i=\sum_{e:i\in S_e}z_e.
+\]
+We compare $F=\sum_p X_pw_p$ with $\mathcal C=\sum_i Y_ic_i$.
+
+\begin{lemma}[pair transfer]\label{thm:pair}
+Assume $X_p\le Y_i$ for each $i\in\partial p$ and $W(U)\le C(U)$ for $|U|\le M_r$, where
+\[
+  M_0=1,\qquad M_{r+1}=2M_r+K-2,\qquad M_r=(K-1)2^r-K+2.
+\]
+Then $r(F-\mathcal C)\le\mathcal C$ for every integer $r\ge1$.
+\end{lemma}
+
+\begin{proof}
+For each pair of endpoints move the total weight of its items to an item
+with largest $X_p$ among them. This preserves $W$ on every set and can only
+increase $F$. Keep the demand data fixed. We may thus assume that at most
+one item of positive weight joins any two objects.
+
+\smallskip\noindent\textit{One round.}
+Write $G(T)=W(T)-C(T)$ and $d(T)=\max\{1,|T|-1\}$. For each $i$ maximize
+\[
+ a_i=\max_{i\in T,\ |T|\le K}\frac{G(T)+c_i}{d(T)}.
+\]
+The singleton gives zero. At the size of a maximizing set, repeat the
+construction of (12) in the paper, maximizing the numerator over sets up to that
+size. Its chosen set $T_i$ still achieves the ratio, since the nonnegative
+numerator cannot decrease and the denominator cannot increase. Let $b_{ip}$
+be the full payments so obtained, supported on items internal to $T_i$
+and incident to $i$. They sum to $d(T_i)a_i=G(T_i)+c_i\le c_i$.
+
+Each object pays $b_{ip}/d(T_i)$ on each item, reducing $c_i$ by $a_i$. The new weights
+are nonnegative. Indeed, each endpoint with $|T_i|\ge3$ pays at most
+$w_p/2$. If a paying endpoint has $|T_i|=2$, say $T_i=\{i,j\}$,
+it pays $w_p-c_j$ on this pair and $j$ pays at most $c_j$.
+Singletons pay nothing.
+
+Sum $G(S_e)+c_i\le(k_e-1)a_i$ over $i\in S_e$ and divide by $k_e-1$.
+Using $\sum_{p\in P_e}w_p\le W(S_e)$ gives
+\[
+ \lambda_e\sum_{p\in P_e}w_p-C(S_e)\le\sum_{i\in S_e}a_i.
+\]
+On summing with weights $z_e$ we get $F-\mathcal C\le\mathcal C-\mathcal C'$.
+Also $F'-\mathcal C'\ge F-\mathcal C$ by the endpoint condition, just as
+in (16) of the paper.
+
+\smallskip\noindent\textit{Preserving tests.}
+We show that tests up to size $2m+K-2$ imply the updated tests up to
+size $m$. Fix $|U|\le m$. Write $\phi_i(A)$ for the full payments of $i$
+on items not internal to $A$, and $q_i=\phi_i(U)/d(T_i)$. Since payments
+are incident to their payer,
+\[
+ G'(U)=G(U)+\sum_{i\in U}q_i.
+\]
+Start with $A=U$ and $J=\{i\in U:T_i\not\subseteq U\}$. To track the
+payments that remain to be accounted for, define $G_J$ by subtracting
+from each item crossing $U$ its \emph{full} payments from roots in $J$,
+leaving capacities fixed. Only one endpoint is in $U$, so these temporary
+weights are nonnegative. In particular $G_J$ is supermodular and
+$G_J(U)=G(U)$.
+
+The quantity we track is
+\[
+ \mathcal D(A,J)=G_J(A)+\sum_{j\in J}q_j.
+\]
+It starts at $G'(U)$ because $q_i=0$ when $T_i\subseteq U$. We will enlarge $A$ and delete roots from $J$ so that $\mathcal D$ never decreases. There are two constraints on a deletion. Every root in $T_i$ must disappear to recover the original weights on that set. We also want to free one place for each new object, unless we are about to finish.
+
+Choose $i\in J$ maximizing $q_i$ and put $s=|T_i\setminus U|$.
+Delete the roots in $J\cap T_i$ and, if necessary, further roots until
+the total number deleted is
+\[
+ d_{\rm del}=\max\{|J\cap T_i|,\min(|J|,s)\}.
+\]
+Write $J'$ for the survivors. Since $i\in T_i\cap U$ and $T_i$ meets the complement of $U$, both $|J\cap T_i|$ and $s$ are at most $|T_i|-1$. In particular
+\[
+ \sum_{j\in J\setminus J'}q_j\le d_{\rm del}q_i\le d(T_i)q_i=\phi_i(U).
+\]
+To pay for these deletions it suffices to show that $G_{J'}(A\cup T_i)-G_J(A)$ is at least $\phi_i(U)$. Split the gain according to whether the other endpoint is already in $A$.
+
+First, removing $i$ restores its full payments on crossing items now internal to $A$. Removing other roots only restores more, so
+\[
+ G_{J'}(A)-G_J(A)\ge\phi_i(U)-\phi_i(A).
+\]
+Second, supermodularity and $J'\cap T_i=\varnothing$ give
+\[
+ G_{J'}(A\cup T_i)-G_{J'}(A)
+ \ge G_{J'}(T_i)-G_{J'}(A\cap T_i)=G(T_i)-G(A\cap T_i).
+\]
+To bound this difference put $S=A\cap T_i$, which contains $i$. The residual test at $i$ says
+\[
+ G(S)-\sum_{p:\,\partial p\subseteq S}b_{ip}\le -c_i
+   =G(T_i)-\sum_p b_{ip}.
+\]
+All these payments are internal to $T_i$. Subtraction therefore gives
+$G(T_i)-G(S)\ge\phi_i(A)$, exactly the amount still needed.
+Adding the gains proves $\mathcal D(A\cup T_i,J')\ge\mathcal D(A,J)$.
+
+As long as $J'$ is nonempty, we add at most $s$ objects and delete at least $s$ roots. Hence $|A|+|J|\le 2m$ up to the last step. That step starts with $|A|\le2m-1$ and adds at most $K-1$ objects. At termination $G'(U)\le G_\varnothing(A)=G(A)\le0$ by the original test through size $2m+K-2$. If $J$ was empty at the start, the original test on $U$ already suffices.
+
+\smallskip\noindent\textit{Iteration.}
+For $r=1$ the tests up to $M_1=K$ give $F\le2\mathcal C$ directly on
+summing over the demands. For $r>1$ one round leaves tests up to $M_{r-1}$.
+The induction hypothesis gives
+$(r-1)(F-\mathcal C)\le(r-1)(F'-\mathcal C')\le\mathcal C'$.
+Adding the bound $F-\mathcal C\le\mathcal C-\mathcal C'$ finishes the proof.
+\end{proof}
+
+
+\smallskip\noindent\textit{Size of the bound.}
+For $K=3$, $\alpha=1$ in (5) of the paper, take $N=128$, $r=4$ and $M_r=31$
+since $r\kappa\ge1$. The first term of (26), $385^{2883}n^{-7/128}$,
+falls below one only if $\log_{10}n>(128/7)\,2883\log_{10}385=136\,299.58\ldots$
+
+\clearpage
+\section{Partition constraints on three and four views}\label{app:part}
+The following strengthening of the ordinary LP differs from Wang and
+Hu's likelihood tests (their Remark~21(b)). Write $\Pi(V)$ for the
+partitions of the views. For each reference tuple $y$ the
+\emph{partition LP} adds variables $p_y(\pi)$ with
+\[
+ p_y(\pi)\ge0,\quad\sum_{\pi\in\Pi(V)}p_y(\pi)=1,\quad
+ \sum_{\pi:B\in\pi}p_y(\pi)=
+ \sum_{e:\{a:e_a=y_a\}=B}z_e\qquad(\varnothing\ne B\subseteq V).
+\]
+Each integral matching induces such a partition by grouping the
+rows of $y$ according to their matched tuple. For three specified rows
+in distinct views, choose $y$ containing them. At most one block can
+contain two of the three views, so the mass of tuples using at least
+two of these rows is at most one.
+
+\subsubsection*{The three-view prism}
+In Proposition~7 of the paper a score-three tuple uses at least two
+edges of the outer triangle or at least two of the inner one.
+The preceding inequality limits the mass to one per triangle.
+The partition optimum is therefore at most $2\cdot3+1+1=8$.
+The integral matching in the proof attains eight, while the
+ordinary LP attains nine.
+
+\subsubsection*{Four views}
+Take four views with three rows each, using six coordinates labeled $0,\dots,5$. Each row is twice the incidence vector of the edge shown below. Give every cross-view block the value $\frac{I_6}{4}$ and each marginal block $I_6$. Thus a pair scores one when the edges intersect and zero otherwise.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Row & View 1 & View 2 & View 3 & View 4 \\
+\midrule
+0 & \edgepair[raw]{0}{1}&\edgepair[raw]{0}{2}&\edgepair[raw]{0}{4}&\edgepair[raw]{0}{5}\\
+1 & \edgepair{2}{3}&\edgepair{1}{5}&\edgepair{1}{2}&\edgepair{1}{3}\\
+2 & \edgepair{4}{5}&\edgepair{3}{4}&\edgepair{3}{5}&\edgepair{2}{4}\\
+\bottomrule
+\end{tabular}\endgroup
+\end{center}
+The top row is the tuple through vertex zero. The columns are four perfect matchings of the octahedral graph $K_{2,2,2}$, with missing edges $03,14,25$. The covariance $(\tfrac34 I_4+\tfrac14\mathbf1\mathbf1^\top)\otimes I_6$ has eigenvalues $3/4$ and $7/4$.
+
+\subsubsection*{The ordinary LP attains 18}
+For each vertex $v$, take the tuple formed by its four incident edges. Give each of these six tuples mass $\frac{1}{2}$. Every row occurs twice and each tuple scores six. Since the total mass is three and no score exceeds six, the optimum is 18. Four different edges that meet pairwise must share a vertex, as a triangle permits only three. Hence only these six tuples can support an optimum. Their masses satisfy $x_i + x_j = 1$ on every edge. Each vertex lies in a triangle, forcing all six masses to be $\frac{1}{2}$.
+
+\subsubsection*{The partition LP attains 16}
+
+There are eight triangles in the graph, each using three distinct views. Let $\chi_e$ count triangles for which tuple $e$ uses at least two edges. Enumeration with \texttt{verify\_separation.py} gives $2v_e \leq 8 + \chi_e$ in every case.
+\begin{center}
+\small\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$(v_e,\chi_e)$ & $(2,2)$ & $(3,2)$ & $(4,0)$ & $(4,2)$ & $(5,2)$ & $(6,4)$ & All\\
+\midrule
+Tuple count & 12 & 12 & 3 & 24 & 24 & 6 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+Summation against any partition-feasible plan gives $2\sum_ez_ev_e \leq 8 \cdot 3 + 8 = 32$. With zero-based row indices, the integer matching $(0,2,0,1)$, $(1,0,1,2)$, $(2,1,2,0)$ attains 16. Every integer matching induces the required partitions. Enumeration gives 15 maximizers among the 216 integer matchings. The two optimum values are continuous in the observations since each maximizes over a fixed finite set of vertices. The strict gap persists in an open neighborhood, which has positive probability under this nonsingular Gaussian law.
+
+\clearpage
+\section{Certification of the experiment}\label{sec:s15}
+In Figure~1 of the paper, three equally correlated views are shuffled
+independently and uniformly. Each combination of $n=8,16,32$ and
+$\beta=2.2,2.5,2.8$ has $2\,000$ trials. With common dimension
+$d=\lceil128(\log n)^3\rceil$ and $\rho=\sqrt{\beta\log n/d}$,
+\[
+ I_\ast=-\frac d2\log\left(1-\frac{2\rho^2}{1+\rho}\right),
+ \qquad 2<I_\ast/\log n<3.
+\]
+The stored study also compares the ordinary
+objective with an auxiliary score. For pair score $s$ and $A=d\rho^2$
+it replaces $s$ by
+\[
+ \max\{0,s/2-A/8,2s/3-2A/9\}.
+\]
+The two affine slopes come from the supporting lines for false tuples
+using two or three objects. Applying the maximum to each pair before
+optimization changes the objective. Only the ordinary score appears
+in the main results and in Figure~1.
+
+\subsubsection*{Inputs and candidate generation}
+The seeded PCG64 draws used NumPy 2.5.5. We certify the exact rational values represented by the binary64 pair tables and energy $A$, using the displayed rational slopes for the transform. This claim begins after floating-point data generation and matrix multiplication. Section~\ref{app:bits} below describes a separate finite-input convention.
+
+SciPy 1.18.1 called HiGHS 1.12.0 dual simplex with one thread, presolve off, a 20-second limit per solve and primal and dual tolerances $10^{- 9}$. We used all columns for $n = 8$. At larger sizes the initial pool included each row's 12 highest-scoring columns and the index diagonal. All $n^3$ columns were priced after each solve. Violations expanded the pool, with a full solve available after four rounds. We required a certificate of unique optimality for every reported success.
+
+\subsubsection*{Exact feasibility and support independence}
+Keep proposed masses above $10^{- 9}$. For a permutation verify that its columns cover each row once and use unit masses. Otherwise reconstruct rational entries with denominators at most 2,000,000 and common denominator below $2^{45}$. Check positivity and every row sum in integers, requiring agreement with the proposed masses within $10^{- 7}$.
+
+Let $B_0$ be the transpose of the supported constraint matrix. On a fractional support, round a proposed right inverse to $R_0/2^{24}$ with integer $R_0$. In the maximum absolute row-sum norm check $e_0 = \left\| {2^{24}I - B_0R_0} \right\|_{\infty} < 2^{24}$ by integer arithmetic. A Neumann series then gives an exact right inverse of norm at most $C_0 = \left\| R_0 \right\|_{\infty}/(2^{24} - e_0)$. For a permutation take $C_0 = 1$. This proves linear independence of the supported columns.
+
+\subsubsection*{Strict off-support slack}
+Round pair scores, energy and proposed prices to a $2^{- 40}$ grid. Use integer units of $1/\left( 72 \cdot 2^{40} \right)$. Each ordinary pair incurs at most 36 units of cost error. The transformed affine numerators on grid integers are $0$, $36s - 9A$ and $48s - 16A$, with the same upper bound. Thus 108 units cover any triple. Treat the rounded prices as exact candidates. Let $a_0$ be maximum absolute supported slack and $m_0$ minimum unsupported slack, in these units. Require
+\[
+m_0 - 108 > 3C_0(a_0 + 108).
+\]
+The right inverse corrects prices to exact tightness on the support by at most $C_0(a_0 + 108)$ per row. Strict slack excludes every outside column from any optimum. Independence makes the remaining feasible plan unique.
+
+\clearpage
+\subsubsection*{Near ties}
+If needed, penalize supported columns by $10^{- 5}$ then $10^{- 7}$ to find alternative prices and recheck the original coefficients. Failing strictness, compare a different feasible plan with the truth using exact fractions. Among primary transformed trials, one witness tied the truth and two beat it. No primary outcome remained unresolved. These witnesses rule out unique planted optimality. They do not certify the tied candidate as optimal.
+
+The following gains compare the witness against the planted plan for the
+transformed score. The zero is exact. The two positive values are
+rounded to five decimal places.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $\beta$ & Replicate & Gain over the truth\\
+\midrule
+8 & 2.2 & 1944 & 3.03459\\
+8 & 2.8 & 1459 & 0\\
+16 & 2.8 & 1806 & 0.65301\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{Integer optima on fractional cases}
+The integer search works without the true correspondence. For a candidate matching, subtract a common penalty from each of its $n$ columns. Every other matching uses at most $n-1$ of those columns. Thus a dual upper bound for the penalized LP plus $n-1$ penalties bounds the original value of every other matching. On each branch we check all allowed columns, increasing the prices in the first view uniformly to cover any shortfall including rounding error. We compare this bound with the candidate's rounded value less $108n$ error units. If necessary we improve the candidate or split on whether a column is used. A strict bound on every branch proves uniqueness.
+
+
+\subsubsection*{Half-edge prices and recovery indicators}
+For each row, half the sum of its true pair scores gives the proposed
+price. We record the minimum, over false triples, of the sum of prices
+minus the tuple score. On the primary grid the absolute value of this
+minimum exceeds $10^{-9}$ in every trial. A positive minimum certifies
+the true matching. A negative minimum only rules out this particular
+choice of prices.
+
+Among $18\,000$ trials the ordinary LP had $17\,990$ integral optima,
+including $1\,185$ incorrect ones. Of the ten fractional cases, the
+integer search recovered the truth in one. Thus the LP and integer
+problem agreed on the binary recovery indicator in $17\,999$ trials,
+and the two optimum values coincided in $17\,990$ trials.
+
+The half-edge prices certified $7\,052$ of the $16\,805$ LP recoveries.
+Thus on trials where the prices failed, the recovery rate was
+\[
+ \frac{16\,805-7\,052}{18\,000-7\,052}
+   =\frac{9\,753}{10\,948}=89.08\%\quad\text{(rounded)}.
+\]
+The script \texttt{figure.py} recomputes these counts from the trial files
+and the stored results of the separate integer search.
+
+\clearpage
+\section{Finite precision and bit counts}\label{app:bits}
+Here we give the bit counts for Appendix~A of the paper. We count
+operations after population whitening. The tolerance in Theorem~1
+lets us round all the inputs at once, before solving the LP.
+
+\subsubsection*{Variables and data}
+The program (3) in the paper has $Kn$ equality rows and $n^K$ real columns, each with exactly $K$ coefficients equal to one. All other coefficients vanish. Computing the pair tables, summing their entries over tuples and writing the sparse program take polynomial time for fixed $K$.
+
+For unequal dimensions let $d = \sum_ad_a$. For the analysis we complete each view to width $d$ with independent standard normals in unused slots. The algorithm never draws them. The unpadded joint covariance is a principal block, the remaining block is identity, and their cross-block is zero. Cut information, the norm $h_n$ and the original law of all retained coordinates are unchanged. Symmetric whitening fixes the additional axes. Every unused cross-view coefficient is zero, so the decoder may omit those slots or fill them with zeros.
+
+\subsubsection*{Finite acquisition after population whitening}
+Let $\nu_K = \binom{K}{2}$ and $D_0 = nKd$. Write $x$ for a standard normal source of dimension $D_0$ for the padded sample. Set
+\begin{equation}\label{eq:grid}
+b_{\rm clip} = 2(2D_0 + n) + 2,\quad S_{\rm grid} = 10(\nu_K + 1)(d + 1)^2(b_{\rm clip} + 1)^2.
+\end{equation}
+Clip each whitened observation and cross-covariance entry to $\left\lbrack - b_{\rm clip},b_{\rm clip} \right\rbrack$, multiply by $S_{\rm grid}$ and round down. Write $\hat{X},\hat{R}$ for the resulting integers. Use the integer tuple score
+\begin{equation}\label{eq:integer}
+{\hat{v}}_e = \sum_{a < b}\left( {\hat{X}}_{e_a}^a \right)^{\top}{\hat{R}}_{ab}{\hat{X}}_{e_b}^b.
+\end{equation}
+This is exactly $S_{\rm grid}^3$ times the linear score on the decoded inputs. For all records the absolute value of \eqref{eq:integer} is at most $\nu_K d^2\left\lbrack S_{\rm grid}(b_{\rm clip} + 1) \right\rbrack^3$.
+
+\subsubsection*{Error and complexity}
+Applying exponential Markov at $1/16$ to the chi-squared variable gives
+\[
+ \Pr(\|x\|^2>2D_0+n)
+ \le e^{-n/16}\exp\{D_0[-1/8+\tfrac12\log(8/7)]\}\le e^{-n/16}.
+\]
+Here $\log(8/7)<1/7$. For $h_n\le1$, the squared sample norm is at most $2\|x\|^2$ and the covariance entries are bounded by two. Outside the tail event clipping has no effect. Each decoded entry is within $1/S_{\rm grid}$ of its true value. Replace the three factors of each scalar product term one at a time. At each replacement the other two have magnitudes at most $b_{\rm clip}+1$. The total error per tuple is at most $3\nu_K d^2(b_{\rm clip}+1)^2/S_{\rm grid}<3/10$.
+
+Theorem~1 of the paper applies simultaneously to these errors for all
+sufficiently large $n$. The clipping bound, the grid denominator and
+the bound on the integer scores are polynomials in $n,d$ for fixed
+$K$. Input entries and objective coefficients therefore use
+$O_K(\log(2+nd))$ bits. The polynomial-time rational LP theorem of
+Khachiyan, cited in the paper, gives the stated running time. This
+analysis assigns no bit cost to learning the covariance or measuring
+an arbitrary real vector.
+\end{document}

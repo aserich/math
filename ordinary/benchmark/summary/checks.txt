@@ -1,0 +1,19 @@
+test_dense_lp (test_benchmark.Bench.test_dense_lp) ... ok
+test_fixed_point_enclosure (test_benchmark.Bench.test_fixed_point_enclosure) ... ok
+test_fractional_and_tied (test_benchmark.Bench.test_fractional_and_tied) ... ok
+test_half_edge (test_benchmark.Bench.test_half_edge) ... ok
+test_integer_bound (test_benchmark.Bench.test_integer_bound) ... ok
+test_likelihood_ratios (test_benchmark.Bench.test_likelihood_ratios) ... ok
+test_pairs_across_views (test_benchmark.Bench.test_pairs_across_views) ... ok
+test_plan (test_benchmark.Bench.test_plan) ... ok
+test_seed_and_truth (test_benchmark.Bench.test_seed_and_truth) ... ok
+test_statistics (test_benchmark.Bench.test_statistics) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.235s
+
+OK
+n=8 b=2.5 rep=39 | half-edge slack -2.283995 | linear correct | transformed wrong
+n=8 b=2.5 rep=336 | half-edge slack -2.488719 | linear wrong | transformed correct
+n=16 b=2.2 rep=1000 | half-edge slack -2.867707 | linear feasible fractional score exceeds the unique best integer score by 0.614491116 | transformed wrong
+All exact witness checks passed.

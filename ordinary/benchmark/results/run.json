@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "PLAN.md": "4370a5fb2842cc81de14f58a08b4a9b7b6d489ce858b4fd05a6d89a5a0a9197b",
+    "run.py": "0aab89d1cd13aa62df4ec075786e5157ab38c934b1f52cc3653fec9fbb9118bd",
+    "solver.py": "d2e0e6a1922a1782373f0dfb9a048d13cffd7ba16828ccb240f0fad5941544d7",
+    "experiment.py": "5c4fff6619f3d236a6e06c0ca4e605abb9562a8efaef714acf729181484427b5"
+  },
+  "seed": 202612140508,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "highs": "1.12.0",
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "thread_limit": 1,
+  "worker_count": 1,
+  "n_cells": 33,
+  "n_pairs": 36000,
+  "started": "2026-12-14T05:13:08+00:00"
+}

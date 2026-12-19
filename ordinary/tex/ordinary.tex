@@ -1,0 +1,1048 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.055}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,hmargin=30mm,vmargin=29mm,headheight=14pt,footskip=27pt]{geometry}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The ordinary assignment LP attains the matching threshold under weak Gaussian correlations},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+% Set this to the permanent public archive URL when one has been assigned.
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25421807}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{ordinary-release}\else
+  \href{\ArchiveURL}{\texttt{ordinary-release}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\usepackage{tikz}
+\definecolor{raw}{RGB}{0,77,115}
+\definecolor{half}{RGB}{156,68,16}
+\title[Assignment under weak Gaussian correlations]{The ordinary assignment LP attains the matching threshold under weak Gaussian correlations}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\subjclass[2020]{62H30, 90C05, 60G15, 94A17}
+\date{}
+\keywords{Multi-view matching, exact recovery, linear programming, Gaussian data}
+\begin{document}
+\begin{abstract}
+Each of $n$ Gaussian objects contributes one row to each of $K$ shuffled
+views. Assume known covariance and weak correlations, so that after
+whitening each view the joint covariance tends to the identity in
+operator norm. For fixed $K$ and fixed $\varepsilon>0$, the ordinary
+assignment LP recovers every match with high probability if the mutual
+information across every cut of the views is at least $(2+\varepsilon)\log n$.
+The earlier gap between $2\log n$ and $3\log n$ comes from the
+half-edge dual certificate. We close it for the same LP by comparing
+plans directly, without fixing dual prices. The stability radius under
+arbitrary errors in the tuple scores is
+$a_\ast/2-\sqrt{a_\ast\log n}+o_{\mathbb P}(\sqrt{a_\ast\log n})$.
+A swap of two objects attains this bound to the stated precision,
+even with every fractional competitor allowed. Here $a_\ast$ is the least
+squared Frobenius norm of a cross block over cuts of the whitened
+covariance.
+\end{abstract}
+\maketitle
+
+\section{The matching problem and main results}\label{sec:1}
+Suppose several instruments measure the same objects but list them
+in different orders. The ordinary assignment LP can split a row among
+many candidate matches. Does that freedom raise the information needed
+to recover every match? For a fixed number of weakly correlated Gaussian
+views the LP attains the same leading threshold as maximum likelihood.
+The gap between $2\log n$ and $3\log n$ arose from prescribing half-edge
+dual prices. Comparing plans directly closes the gap. It also gives
+a sharp lower bound on the loss per unit of displaced mass for every
+fractional plan. Swapping two objects across a minimum-energy cut
+attains that bound asymptotically.
+
+Wang and Hu~\cite[Theorem~3(a) and Remark~21(b)]{wh} proved recovery
+at $(2+\varepsilon)\log n$ for maximum likelihood and at
+$(3+\varepsilon)\log n$ for the LP, measured in minimum cut mutual
+information. Their certificate credits each row with half the score of
+each true pair it belongs to. These \emph{half-edge prices} fail with high
+probability when the information divided by $\log n$ tends to a constant
+in $(2,3)$. Wang and Hu left open whether the LP itself succeeds in that range
+and whether polynomial time suffices~\cite[\S6, after Proposition~22, and \S8]{wh}.
+We answer both questions for fixed $K$ and fixed positive margin.
+
+Fractional plans can strictly beat all matchings. With three views of three
+objects, six tuples of mass $1/2$ can score nine while the best
+matching scores eight (Proposition~\ref{thm:prism}). This is the smallest
+possible example for a sum of pair scores. With two views or two
+objects, some optimum is always integral.
+
+\subsubsection*{Observations}
+Let $V = \left\{ 1,\dots,K \right\}$ for a fixed $K \geq 2$. For each $i \in \lbrack n\rbrack$, draw an independent copy $G_i$ of a centered Gaussian vector with known positive definite covariance $\Sigma$. The block $G_i^a$ has dimension $d_a$, which may depend on $n$. The row shown at position $j$ in view $a$ is $G_{\sigma_a(j)}^a$, where $\sigma_a$ is a permutation. The target is the set of tuples $e \in \lbrack n\rbrack^K$ for which all $\sigma_a(e_a)$ coincide. Its indicator is $z^{\star}$.
+
+Write $T_a = \Sigma_{aa}^{- \frac{1}{2}}$, $X_i^a = T_aG_i^a$ and $R_{ab} = T_a\Sigma_{ab}T_b^{\top}$. Let $R$ have these blocks, so $R_{aa} = I$. For $\varnothing\ne B\subsetneq V$, put
+\begin{equation}\label{eq:1}
+I_B = \frac{1}{2}\log\frac{\det\Sigma_{BB}\det\Sigma_{B^cB^c}}{\det\Sigma},\quad I_{\ast} = \min_BI_B,\quad h_n = \left\| {R - I} \right\|_{\operatorname{op}}.
+\end{equation}
+Here $I_B$ is the mutual information in nats between the two groups of
+views. The whitening determinants cancel, so $R$ can replace $\Sigma$
+in \eqref{eq:1}.
+
+\subsubsection*{The ordinary LP}
+Write $\tilde X^a$ for the displayed whitened rows. A tuple $e$ scores
+\begin{equation}\label{eq:2}
+v_e = \sum_{a < b}\left( {\tilde{X}}_{e_a}^a \right)^{\top}R_{ab}{\tilde{X}}_{e_b}^b.
+\end{equation}
+In the original coordinates the matrix between the displayed vectors is
+$T_a^\top R_{ab}T_b=\Sigma_{aa}^{-1}\Sigma_{ab}\Sigma_{bb}^{-1}$.
+With one nonnegative variable per tuple and one equality per displayed
+row, the LP of Wang and Hu~\cite[Remark~21(b), Appendices~I.2 and~P.3]{wh}
+is exactly
+\begin{equation}\label{eq:3}
+\max_z\sum_ez_ev_e\quad\text{ subject to }\quad z_e \geq 0,\quad\sum_{e:e_a = j}z_e = 1\quad\left( a \in V,j \in \lbrack n\rbrack \right).
+\end{equation}
+
+\begin{theorem}[exact recovery]\label{thm:1}
+Fix $K\ge2$ and $\varepsilon>0$. Suppose $h_n\to0$ and $I_\ast\ge(2+\varepsilon)\log n$ eventually. With probability tending to one, simultaneously for all row orders, $z^\star$ is the unique maximizer of \eqref{eq:3}. This remains true under arbitrary changes of at most $(\varepsilon/2)\log n$ in absolute value to each complete tuple score.
+\end{theorem}
+
+Thus every optimum identifies all relative permutations. The hypotheses
+force $d_a=\omega(\log n)$ for \emph{each} view $a$, even when the dimensions
+grow at different rates (Section~\ref{sec:recovery}).
+
+\subsubsection*{Stability under perturbations}
+Cut energy will govern the stability of the matching. Write $\ell=\log n$ for $n\ge2$ and set
+$a_B=\sum_{a\in B,\,b\in B^c}\|R_{ab}\|_F^2$.
+Since one can mix an arbitrarily small fraction of another plan into
+an optimum, the useful measure of stability is loss per unit distance.
+Define the minimum cut energy and the signed stability margin by
+\[
+ a_\ast=\min_B a_B,\qquad
+ \mathsf{rad}_n=\inf_{z\ne z^\star}
+       \frac{\langle v,z^\star-z\rangle}{\|z-z^\star\|_1},
+\]
+where $z$ ranges over the feasible plans in \eqref{eq:3} other than $z^\star$.
+Every entry of a feasible plan lies in $[0,1]$. Thus adding $\eta$ to all false
+scores and subtracting $\eta$ from all true scores is simultaneously worst
+for every competitor among perturbations of size at most $\eta$ per tuple.
+When positive, $\mathsf{rad}_n$ is the supremum of the radii preserving
+strict optimality. For any radius above it the indicated change makes a
+competitor strictly better.
+
+\begin{theorem}[sharp margin in cut energy]\label{thm:radius}
+Fix $K\ge2$ and $\varepsilon>0$. Suppose $h_n\to0$ and $a_\ast\ge(4+\varepsilon)\ell$ eventually. Then
+\[
+ \mathsf{rad}_n=\frac{a_\ast}{2}-\sqrt{a_\ast\ell}
+              +o_{\mathbb P}(\sqrt{a_\ast\ell}).
+\]
+More precisely, at each $n$ choose a minimum-energy cut from the
+covariance before drawing the observations. For any fixed $\zeta>0$,
+with probability tending to one the following bounds hold simultaneously
+for all row orders. Every competitor has ratio strictly above
+$a_\ast/2-(1+\zeta)\sqrt{a_\ast\ell}$, and some two-object swap across
+the chosen cut has ratio strictly below $a_\ast/2-(1-\zeta)\sqrt{a_\ast\ell}$.
+\end{theorem}
+
+In Theorem~\ref{thm:1} one may replace $\varepsilon/2$ by any fixed
+$c$ with $0\le c<2+\varepsilon-\sqrt{4+2\varepsilon}$.
+Corollary~\ref{thm:3} gives the corresponding rounding guarantee.
+
+\clearpage
+\noindent\textit{Converse.} For independent uniform hidden orders, Wang and Hu~\cite[Theorem~3(b)]{wh}
+prove that if $I_\ast\le(2-\varepsilon)\log n$ eventually, $0<\varepsilon<2$,
+every estimator has success probability tending to zero. This holds even
+if the correspondences within each side of a minimizing cut are revealed.
+
+\smallskip\noindent\textit{Where the assumptions enter.}
+Theorem~\ref{thm:radius} is the main estimate.
+The deduction of Theorem~\ref{thm:1} uses information just once,
+through the Schur bound $2I_B\le a_B/(1-h_n)^2$ for $h_n<1$.
+Weak correlation also controls the joint Gaussian moment in \eqref{eq:25}.
+In whitened coordinates the likelihood uses $-(R^{-1})_{ab}$ in place of $R_{ab}$, and the two scores need not be proportional even for small correlations.
+Replacing the score by the likelihood therefore does not extend this
+proof to correlations bounded away from zero.
+
+\smallskip\noindent\textit{Scope.}
+Wang and Hu~\cite[Remark~4]{wh} allow $\log K=o(\log n)$ for
+maximum likelihood in the weak regime. Our proof requires fixed $K$,
+for which the LP has polynomially many columns. The prefactor in \eqref{eq:26}
+is exponential in $\binom K2 M^2$, and the required mesh resolution
+$N$, number of rounds $r$ and test size $M$ in \eqref{eq:5} all
+diverge as the chosen slack $\alpha$ tends to zero. In particular we do not obtain a
+$2\log n+\omega(1)$ guarantee of the kind Dai, Cullina and
+Kiyavash~\cite[Theorem~1]{dai} obtain for two views.
+
+\smallskip\noindent\textit{Size of the bound.}
+For $K=3$ and $\alpha=1$ in \eqref{eq:5}, even the smaller pair tests
+in the supplement ($M=31$, $N=128$) require $\log_{10}n>136\,299$ for the
+first term in \eqref{eq:26} to fall below one. The bound gives a polynomial
+decay rate for fixed parameters once \eqref{eq:25} holds, but little guidance
+on practical sample sizes.
+
+\subsubsection*{Proof overview}
+A tuple can break some true pairs and keep others. Cancel the pairs
+it keeps. A plan gains the scores of the false pairs it uses and loses
+the scores of the true pairs it separates. The same false pair can
+occur in many tuples, so a bound for each tuple separately can charge
+one fluctuation many times.
+
+Proposition~\ref{prop:loss} deals with this dependence deterministically.
+We test all the pairs on each small set of objects together, allowing
+just over $\log n$ per object to pay for the choice of the set. The
+row equations let Lemma~\ref{thm:2} transfer these tests to a plan
+involving all $n$ objects. After cancellation the budget competes
+with one quarter of the cut energy. This is where the constant four
+in Theorem~\ref{thm:radius} comes from.
+
+Section~\ref{sec:5} verifies the tests for Gaussian scores, even if we
+reduce the mean signal faster than the fluctuations. The signal removed
+bounds the loss of every plan in the original problem. A second-moment
+argument finds a swap with matching loss. This proves
+Theorem~\ref{thm:radius}. Section~\ref{sec:recovery} deduces
+Theorem~\ref{thm:1} with the full perturbation tolerance.
+
+\subsubsection*{Equal correlations and half-edge prices}
+Suppose $R_{ab}=\rho I_d$ for $a\ne b$ and $\rho\to0$. Then
+$h_n=(K-1)|\rho|$ and a cut of size $j$ has energy $j(K-j)d\rho^2$.
+Thus $d\rho^2\ge\beta\log n$ eventually with $(K-1)\beta>4$ suffices
+by Theorem~\ref{thm:radius}. Wang and Hu~\cite[Corollary~5]{wh} identify
+the constant $4/(K-1)$ for the weak common-signal model. The energy
+argument also applies to negative common correlations in the positive
+definite range.
+
+For example, take $K=3$, $d=n$ and $\rho=\sqrt{5\log n/(2n)}$. Then
+$I_\ast/\log n\to5/2$. Here, and whenever $h_n\to0$ and
+$I_\ast/\log n\to c\in(2,3)$, Theorem~\ref{thm:1} and Wang and Hu's
+Proposition~22(b)~\cite{wh} give
+\[
+ \Pr(\text{unique planted LP optimum and infeasible half-edge prices})\to1 .
+\]
+Strong duality still supplies other optimal prices. Appendix~\ref{sec:9}
+illustrates the distinction on small samples.
+
+\clearpage
+\subsection{Related results}\label{sec:s3}
+Wang and Hu's partition tests~\cite[Remark~21(b)]{wh} already identify
+only correct tuples at $(2+\varepsilon)\log n$ with high probability,
+but may leave $O(n^{1-c})$ objects unmatched for some $c>0$.
+Theorem~\ref{thm:1} accounts for the last object as well.
+
+\smallskip\noindent\textit{Likelihood.}
+In the equal-correlation model the precision matrix for each coordinate is
+\[
+\frac{1}{1-\rho}I_K-
+\frac{\rho}{(1-\rho)(1+(K-1)\rho)}\mathbf1\mathbf1^\top .
+\]
+Since every displayed row has total weight one, its within-view quadratic
+term in the log likelihood is constant over the feasible set.
+For $-1/(K-1)<\rho<1$ the linear extension of log likelihood therefore
+equals a constant plus the LP objective divided by
+$(1-\rho)(1+(K-1)\rho)$. For general covariances see~\cite[Remark~16]{wh}.
+
+\smallskip\noindent\textit{Other models and guarantees.}
+For two views see also Dai et al.~\cite{dck} and Kunisky and
+Niles-Weed~\cite[Theorem~1.3]{knw}. In the common-center model of
+Wee et al.~\cite[Theorem~2.5]{wee}, with $d=\omega(\log n)$ and
+noise variance $\sigma^2$ satisfying $\sigma^4=d/(\beta\log n)$,
+whitening gives $\rho=(1+\sigma^2)^{-1}$ and $d\rho^2/\log n\to\beta$.
+At $K=3$ their sufficient condition $\beta>3/2$ permits a vanishing
+fraction of errors, whereas $\beta>2$ here guarantees every match.
+Even et al.~\cite[Corollary~2.3 and Remark~1]{egv} give polynomial-time
+exact recovery bounds for multiple feature matching in several parameter
+ranges. Our result identifies the sharp leading constant for the ordinary
+LP and allows heterogeneous Gaussian blocks.
+
+De Rosa and Khajavirad~\cite{dk} impose consistency constraints on
+pairwise maps under random corruption. Villani and Yang~\cite{vy} study
+a planted hypergraph matching with conditionally independent edge noise.
+Here tuples sharing a row also share observations.
+
+\section{A deterministic loss bound}\label{sec:2}
+We first separate the comparison of plans from the law of the scores.
+Relabel the rows by their true objects. This permutes the tuple scores,
+constraints and allowed perturbations together, so one comparison
+suffices for all row orders. The planted tuples are now $(i,\ldots,i)$.
+
+Take arbitrary real pair scores $s_{ab}(i,j)$, $a<b$, and symmetric
+nonnegative energies $A_{ab}=A_{ba}$. A tuple $e$ scores
+$v_e=\sum_{a<b}s_{ab}(e_a,e_b)$. Write $p=((a,i),(b,j))$ for a pair,
+$s_p=s_{ab}(i,j)$, $A_p=A_{ab}$ and $s_p^0=A_p\mathbf 1_{\{i=j\}}$.
+A pair is true if $i=j$ and false otherwise. A tuple is false if it uses
+more than one object. Its mass contributes to the \emph{displaced mass}
+$Z=\sum_{e\ \mathrm{false}}z_e$.
+
+\smallskip\noindent\textit{The local test.}
+On a set $U$ of objects we need to control high scores on false pairs
+and low scores on true pairs. For a positive integer $N$, let
+\[
+ \mathcal S=\{0\}\cup\{1-1/k:2\le k\le KN\},\qquad
+ \mathcal Q=\{j/N:N\le j\le KN\},
+\]
+where $j,k$ are integers. Write $\mathcal P(U)$ for all pairs with
+$i,j\in U$. Choose a slope $u_p$ separately for each pair, from
+$\mathcal S$ for a false pair and from $\{0\}\cup\{-1/q:q\in\mathcal Q\}$
+for a true pair. The test at budget $L$ requires
+\begin{equation}\label{eq:4}
+ \sum_{p\in\mathcal P(U)}
+ \left[u_p(s_p-s_p^0)-\tfrac12u_p^2 A_p\right]\le |U|L
+ \qquad\text{for every such choice}.
+\end{equation}
+A zero slope ignores the pair. A positive slope charges a high false
+score against the budget, and a negative slope charges a shortfall
+of a true score from $A_p$. Each pair enters only once, however many
+tuples contain it. The slopes leave the LP objective unchanged.
+
+\clearpage
+
+\begin{proposition}[Deterministic loss bound]\label{prop:loss}
+Let $n,K\ge2$, $\ell=\log n$ and $0<\alpha\le1$. Take arbitrary real pair scores $s_{ab}(i,j)$ and symmetric energies
+$A_{ab}\ge0$. Choose positive integers $N,r$ with
+\begin{equation}\label{eq:5}
+ \begin{gathered}
+ L=(1+\alpha/8)\ell,\qquad \delta=3\alpha\ell/8,\qquad H=L+\delta,\\
+ \kappa=5\alpha/16,\qquad N\ge128/\alpha,\qquad
+ r\ge(2K-1)/\kappa,\qquad M=K^r .
+ \end{gathered}
+\end{equation}
+Suppose every nontrivial cut of the views satisfies
+\begin{equation}\label{eq:6}
+ \sum_{a\in B,\,b\in B^c}A_{ab}\ge 4H=(4+2\alpha)\ell
+\end{equation}
+and the test \eqref{eq:4} holds on every set of at most $K^r$ objects.
+Then every feasible plan in \eqref{eq:3}, with tuple scores
+$v_e=\sum_{a<b}s_{ab}(e_a,e_b)$, satisfies
+\begin{equation}\label{eq:7}
+ \langle v,z^\star-z\rangle\ge\frac{39}{1024}\,\alpha\ell Z,
+ \qquad Z=\tfrac12\|z-z^\star\|_1 .
+\end{equation}
+\end{proposition}
+
+With the least admissible $N,r$, the test size depends only on $K$ and
+$\alpha$. We count displaced pairs below, prove the transfer lemma in
+Section~\ref{sec:3} and finish the proof in Section~\ref{sec:4}.
+
+\subsection{Two ways to count the separated pairs}
+Fix a feasible $z$. In sums over tuples below we count only false
+tuples unless indicated otherwise. Put $S_e=\{e_a:a\in V\}$,
+$k_e=|S_e|$ and $\mu_i=1-z_{(i,\ldots,i)}$. Subtracting the planted
+entry from the equation for row $(a,i)$ gives
+\[
+ \sum_{e:e_a=i}z_e=\mu_i\qquad(a\in V).
+\]
+For any one view these masses sum to $Z$. Thus the total mass removed
+from planted tuples equals the mass on false tuples, proving the
+distance identity in \eqref{eq:7}. Counting each false tuple using
+$i$ just once gives
+\begin{equation}\label{eq:8}
+\sum_i\mu_i = Z,\quad Y_i = \sum_{e:i \in S_e}z_e,\quad\mu_i \leq Y_i \leq K\mu_i.
+\end{equation}
+In particular, $Y:=\sum_iY_i=\sum_e k_ez_e$ satisfies $2Z\le Y\le KZ$. For a view pair $a,b$, subtract from one the mass, including the planted entry, that keeps $(a,i)$ and $(b,i)$ together. The difference $\chi_{i,ab}$ belongs to $[0,\mu_i]$. Subtracting the same retained mass from either row equation shows that each direction of separation has mass $\chi_{i,ab}$. Set
+\[
+E_e = \sum_{a < b:e_a \neq e_b}A_{ab},\quad E_i^{\mathrm{lost}} = \sum_{a < b}\chi_{i,ab}A_{ab}.
+\]
+Then
+\begin{equation}\label{eq:9}
+E_e \geq 2k_eH,\quad E_i^{\mathrm{lost}} \geq 2Y_iH,\quad\sum_ez_eE_e = \sum_iE_i^{\mathrm{lost}}.
+\end{equation}
+For the first inequality, sum \eqref{eq:6} over the $k_e$ blocks of
+views that use the same object in $e$. Each separated pair is counted
+twice. For the second, fix $i$ and sum the cuts of its blocks over
+tuples using $i$, with weights $z_e$. The left side is
+$2E_i^{\mathrm{lost}}$ because each view pair crosses in either
+direction with mass $\chi_{i,ab}$ per direction. The last identity
+counts the separated mass for each view pair, first by tuple and then
+by the object in the first view of the pair.
+
+Write $P_e$ for the false pairs inside $e$. The scores of pairs
+kept together cancel, so the excess $\Delta(z)=\langle v,z-z^\star\rangle$ is
+\begin{equation}\label{eq:10}
+\Delta(z) = \sum_ez_e\sum_{p \in P_e}s_p - \sum_i\sum_{a < b}\chi_{i,ab}s_{ab}(i,i).
+\end{equation}
+A pair may occur many times in \eqref{eq:10}, but only once in \eqref{eq:4}.
+
+\section{A transfer lemma for overlapping sets}\label{sec:3}
+Fix $K\ge2$ and finite collections of objects, items and demands.
+Object $i\in I$ has capacity $c_i\ge0$. An item $p$ has weight
+$w_p\ge0$ and two distinct endpoints $\partial p\subseteq I$.
+Several items may share endpoints. For $U\subseteq I$ write
+$W(U)=\sum_{\partial p\subseteq U}w_p$ and $C(U)=\sum_{i\in U}c_i$.
+
+A demand $e$ of mass $z_e\ge0$ uses a set $P_e$ of items internal to
+a region $S_e\subseteq I$ of size $2\le k_e=|S_e|\le K$. Put
+\begin{equation}\label{eq:11}
+\lambda_e = \frac{k_e}{k_e - 1},\quad X_p = \sum_{e:p \in P_e}\lambda_ez_e,\quad Y_i = \sum_{e:i \in S_e}z_e.
+\end{equation}
+The weighted demand is $F=\sum_p X_p w_p$ and the available capacity,
+counted with multiplicity, is $\mathcal C=\sum_i Y_i c_i$.
+
+Suppose $X_p\le Y_i$ at both endpoints of each item. If the test
+$W(U)\le C(U)$ held on every set, we could conclude $F\le\mathcal C$
+by testing $\{i:Y_i>t\}$ and integrating over $t\ge0$, since this set
+contains both endpoints whenever $X_p>t$. This is the weighted allocation
+principle behind orientation criteria such as Hakimi's~\cite{hakimi}.
+In Section~\ref{sec:5} the number of slope choices grows exponentially
+in $|U|^2$. The point of the lemma is that bounded sets suffice.
+
+\begin{lemma}[transfer]\label{thm:2}
+With the data above and an integer $r \geq 1$, suppose $X_p \leq Y_i$ for every $i \in \partial p$ and $W(U) \leq C(U)$ for every $|U| \leq K^r$. Then
+\[
+r\left( F - \mathcal C \right) \leq (2K - 1)\mathcal C.
+\]
+Thus $F \leq (1 + \kappa)\mathcal C$ whenever $r\kappa \geq 2K - 1$.
+\end{lemma}
+
+\smallskip\noindent\textit{Why the endpoint hypothesis matters.}
+Take one unit demand on two objects, one internal item of weight one and capacity $\frac{1}{2}$ at each object. Every local bound holds. But $X_p = 2 > Y_i = 1$ and $F = 2\mathcal C$, violating the conclusion when $r > 2K - 1$.
+
+\begin{proof}[Proof of Lemma~\ref{thm:2}]
+We reduce weights and capacities in rounds, preserving local feasibility on smaller sets.
+For each $i$, choose $T_i$ maximizing $W(T) - C(T)$ among all sets containing $i$ with at most $K$ objects. Set
+\begin{equation}\label{eq:12}
+\pi_i = W(T_i) - C\left( T_i \smallsetminus \left\{ i \right\} \right),\quad 0 \leq \pi_i \leq c_i.
+\end{equation}
+The bounds follow from comparison with the singleton and local feasibility. Our goal is for $i$ to pay exactly $\pi_i$ on incident items, leaving the other objects of $T_i$ able to cover the residual weights.
+
+\smallskip\noindent\textit{Step 1. Constructing the payment.}
+Remove all items inside $T_i$ that touch $i$. Restore their weights one at a time, as far as possible subject to the following inequalities for the residual sum $W_i$.
+\[
+W_i(S) \leq C\left( S \smallsetminus \left\{ i \right\} \right)\quad\left( S \subseteq T_i \right).
+\]
+Initially they hold by the original local bounds applied without $i$. Each restoration has a largest feasible value, since there are finitely many inequalities. The amounts left unrestored are the proposed payments from $i$.
+
+\smallskip\noindent\textit{Step 2. The total payment.}
+Every item with unrestored weight lies inside a tight set. Otherwise its weight could be raised. Such a set stays tight because weights only increase. The singleton $\left\{ i \right\}$ is tight as well. The residual sum is supermodular, since the indicator that a set contains an item's endpoints is supermodular and each remaining weight is nonnegative. Subtracting a modular capacity preserves this property. Thus the union and intersection of two tight sets are tight.
+
+Take the union $S$ of the singleton and all the indicated tight sets. Every payment is internal to $S$, so the total paid is
+\[
+W(S) - C\left( S \smallsetminus \left\{ i \right\} \right) \leq W(T_i) - C\left( T_i \smallsetminus \left\{ i \right\} \right) = \pi_i
+\]
+by maximality. Feasibility on $T_i$ gives the reverse inequality. In particular $T_i$ itself is tight for the residual sum.
+
+\smallskip\noindent\textit{Step 3. Simultaneous payments.}
+Join distinct $i,j$ in a graph if $i \in T_j$ or $j \in T_i$. Every induced subgraph on $s$ vertices has at most $(K - 1)s$ edges, by counting outgoing choices. The average degree is at most $2K-2$, so some vertex has degree at most $2K - 2$. Recursively remove such a vertex, then color in reverse order with $2K - 1$ colors. Let $J$ be a color class maximizing $\sum_{i \in J}Y_i\pi_i$.
+
+Make all payments of objects in $J$, reducing their capacities and the corresponding weights by the amounts paid. Denote the updated sums by $C',W'$. Within $T_i$ for $i \in J$, only $i$ can pay, because no other paying object is in $T_i$. In particular no item is overpaid. Also $W'(S) - C(S) \leq - c_i = W'(T_i) - C(T_i)$ for $i \in S \subseteq T_i$.
+
+\smallskip\noindent\textit{Step 4. Preserving the smaller tests.}
+For a set $U$ within the new size limit, adjoin $T_i$ for all $i \in U \cap J$ to form $T$. Its size is at most $K|U|$. For each intermediate set $A$ and next $i$, supermodularity gives
+\[
+(W' - C)\left( A \cup T_i \right) - (W' - C)(A) \geq (W' - C)(T_i) - (W' - C)\left( A \cap T_i \right) \geq 0.
+\]
+This uses the old capacities. Separately, every payment from $U$ reduces the weight of an item internal to $T$. Thus $C(U) - C'(U) \leq W(T) - W'(T)$. Combining these facts gives
+\begin{equation}\label{eq:13}
+W'(U) - C'(U) \leq W'(T) - C(T) + C(U) - C'(U) \leq W(T) - C(T) \leq 0.
+\end{equation}
+The incoming size limit therefore falls by a factor $K$ per round. Singletons ensure that capacities stay nonnegative.
+
+\smallskip\noindent\textit{Step 5. The demand bound.}
+Fix $i \in S_e$. By maximality in \eqref{eq:12},
+\begin{equation}\label{eq:14}
+\sum_{p \in P_e}w_p - C(S_e) + c_i \leq W(S_e) - C(S_e) + c_i \leq \pi_i.
+\end{equation}
+Sum over $i \in S_e$. The term $C(S_e)$ occurs $k_e$ times on the left and the $c_i$ restore one copy. Dividing by $k_e - 1$ yields
+\[
+\lambda_e\sum_{p \in P_e}w_p - C(S_e) \leq \frac{1}{k_e - 1}\sum_{i \in S_e}\pi_i \leq \sum_{i \in S_e}\pi_i.
+\]
+The coefficient $\lambda_e$ in \eqref{eq:11} comes from this step. Multiply by $z_e$, sum over demands and apply the color choice to obtain
+\begin{equation}\label{eq:15}
+F - \mathcal C \leq \sum_iY_i\pi_i \leq (2K - 1)\sum_{i \in J}Y_i\pi_i = (2K - 1)\left( \mathcal C - \mathcal C' \right).
+\end{equation}
+
+\smallskip\noindent\textit{Step 6. Iteration.}
+If $a_{ip}$ is the amount actually paid from $i$ to item $p$, positivity of this amount implies $i \in \partial p$. Hence
+\begin{equation}\label{eq:16}
+F - F' = \sum_{i,p}X_pa_{ip} \leq \sum_{i,p}Y_ia_{ip} = \mathcal C - \mathcal C'.
+\end{equation}
+Thus $F'-\mathcal C'\ge F-\mathcal C$. Starting with tests through size $K^r$, \eqref{eq:13} leaves tests through size $K^{r-j}$ after $j$ rounds, $0\le j<r$. The last round starts with tests through size $K$ and needs only nonnegative capacities at its end. Write $\mathcal C_j$ for the capacity total after round $j$, with $\mathcal C_0=\mathcal C$. Summing \eqref{eq:15} now gives
+\[
+ r(F-\mathcal C)\le (2K-1)\sum_{j=1}^r
+   (\mathcal C_{j-1}-\mathcal C_j)\le(2K-1)\mathcal C .\qedhere
+\]
+\end{proof}
+
+\subsection{Why the ordinary row constraints suffice}
+Return to the false tuples of Section~\ref{sec:2}. For a false pair $p = ((a,i),(b,j))$, let $m_p$ be the mass of tuples containing it. We have $m_p \leq \mu_i$. None of these tuples can contain the row $(b,i)$. The false tuples that do contain $(b,i)$ have total mass $\mu_i$, and both groups count towards $Y_i$. Hence
+\begin{equation}\label{eq:17}
+X_p \leq 2m_p \leq m_p + \mu_i \leq Y_i.
+\end{equation}
+Interchanging the two members gives the bound at $j$. This uses only the row equations and nonnegativity. It requires no consistency between the different ways the plan uses the views of $i$.
+
+The multiplier $\lambda_e$ equals $2$ for a tuple using two objects
+and $3/2$ for one using three. Their reciprocals give the supporting
+slopes $1/2$ and $2/3$ below. We use these slopes only to bound the
+objective in \eqref{eq:2}.
+
+\section{Proof of the deterministic loss bound}\label{sec:4}
+\begin{proof}[Proof of Proposition~\ref{prop:loss}]
+The slopes in \eqref{eq:4} can be chosen independently. The largest
+contribution of each false pair $p$ and of each true pair with score $s$
+and energy $A$ is, respectively,
+\begin{equation}\label{eq:18}
+ \begin{aligned}
+ w_p&=\max_{u\in\mathcal S}\{u s_p-u^2 A_p/2\},\\
+ g(s,A)&=\max\left\{0,\max_{q\in\mathcal Q}
+                    \left(\frac{A-s}{q}-\frac{A}{2q^2}\right)\right\}.
+ \end{aligned}
+\end{equation}
+Both are nonnegative. Put $Q_i=\sum_{a<b}g(s_{ab}(i,i),A_{ab})$.
+The singleton test gives $Q_i\le L$, so $c_i=L-Q_i$ is a nonnegative
+capacity. For larger sets, the test says exactly that the sum of the
+false-pair weights internal to $U$ is at most $\sum_{i\in U}c_i$.
+Apply Lemma~\ref{thm:2} with a demand of mass $z_e$ for each false
+tuple $e$, using the items $P_e$ on the objects $S_e$. We choose
+slopes according to how this plan uses the rows.
+
+\smallskip\noindent\textit{False pairs.}
+For each $p\in P_e$ use $u=1-1/k_e=1/\lambda_e$ in
+\eqref{eq:18}. Dividing by $u$, summing over $P_e$ and applying
+\eqref{eq:9} gives
+\begin{equation}\label{eq:19}
+\sum_{p \in P_e}s_p \leq \lambda_e\sum_{p \in P_e}w_p + \frac{1}{2}\left( 1 - \frac{1}{k_e} \right)E_e \leq \lambda_e\sum_{p \in P_e}w_p + \frac{E_e}{2} - H.
+\end{equation}
+This step retains the full score in the comparison. The term $\frac{E_e}{2k_e}$ pays for at least $H$ even when many pairs have negligible signal.
+
+\smallskip\noindent\textit{True pairs.}
+When $\mu_i > 0$, round $\frac{Y_i}{\mu_i}$ up to the next mesh point $q \in \mathcal{Q}$. By \eqref{eq:8} this gives $Y_i \leq q\mu_i \leq Y_i + \frac{\mu_i}{N}$. For $\mu_i = 0$ take $q = 1$. The definition of $g$ gives $s \geq \left( 1 - \frac{1}{2q} \right)A - qg(s,A)$. Since $0 \leq \chi_{i,ab} \leq \mu_i$, the total lost score at $i$ obeys
+\begin{equation}\label{eq:20}
+\sum_{a < b}\chi_{i,ab}s_{ab}(i,i) \geq \left( 1 - \frac{1}{2q} \right)E_i^{\mathrm{lost}} - q\mu_iQ_i.
+\end{equation}
+The mesh point $q$ depends on the entire plan $z$. The tests
+\eqref{eq:4} allow this choice for every plan simultaneously.
+
+\smallskip\noindent\textit{The effect of rounding.}
+Subtract $\frac{E_i^{\mathrm{lost}}}{2}$ from the right side of \eqref{eq:20}. The remainder involving energy is at least $\left( 1 - \frac{1}{q} \right)Y_iH \geq \left( Y_i - \mu_i \right)H$ by \eqref{eq:9} and $Y_i \leq q\mu_i$. Also $q\mu_iQ_i \leq Y_iQ_i + \mu_i\frac{L}{N}$. Thus the lost score at $i$ is at least
+\begin{equation}\label{eq:21}
+\frac{E_i^{\mathrm{lost}}}{2} + \left( Y_i - \mu_i \right)H - Y_iQ_i - \mu_i\frac{L}{N}.
+\end{equation}
+The last term is the entire discretization cost at $i$. Its proportionality to $\mu_i$ matters for plans arbitrarily close to the planted solution.
+
+\smallskip\noindent\textit{Cancellation.}
+Sum \eqref{eq:19} against the false masses and \eqref{eq:21} over objects.
+Using \eqref{eq:8} and \eqref{eq:9} gives
+\[
+ \begin{aligned}
+ \text{gain on false pairs}
+   &\le F+\tfrac12\sum_e z_e E_e-ZH,\\
+ \text{loss on true pairs}
+   &\ge \tfrac12\sum_e z_e E_e+(Y-Z)H-\sum_iY_i Q_i-ZL/N .
+ \end{aligned}
+\]
+The two energy sums agree because they count the same separated
+pairs. Subtracting also cancels the terms in $ZH$. With
+$H=L+\delta$ and $\mathcal C=\sum_i Y_i(L-Q_i)$ this leaves
+\begin{equation}\label{eq:22}
+ \Delta(z)\le F-\mathcal C-\delta Y+ZL/N
+             \le(\kappa L-\delta)Y+ZL/N .
+\end{equation}
+For the second inequality, \eqref{eq:17} verifies the endpoint
+hypothesis of Lemma~\ref{thm:2}. Hence $F-\mathcal C\le\kappa\mathcal C
+\le\kappa LY$.
+
+In units of $\alpha\ell/1024$, the reserve $\delta$ is $384$,
+and $\kappa L$ and $L/N$ are at most $360$ and $9$, respectively.
+Since $Y\ge2Z$,
+\[
+ -\Delta(z)\ge\big[2(\delta-\kappa L)-L/N\big]Z
+       \ge \frac{2(384-360)-9}{1024}\,\alpha\ell Z .
+\]
+This is \eqref{eq:7}.
+\end{proof}
+
+For $K=3$ and $\alpha=1$ the choices $N=128$, $r=16$ give $M=3^{16}$.
+The pair refinement in Supplement~S1 reduces this to $r=4$, $M=31$
+with the same loss bound.
+
+\section{Gaussian verification of the local tests}\label{sec:5}
+Return to the Gaussian sample, with rows in true order. Take
+$s_{ab}(i,j)=(X_i^a)^\top R_{ab}X_j^b$ and $A_{ab}=\|R_{ab}\|_F^2$.
+Independence of objects and the covariance of a true pair give
+$\mathbb E s_p=s_p^0$. To measure the margin we will need the tests
+after reducing the mean more than the fluctuations.
+
+\begin{lemma}[Gaussian local tests]\label{lem:gauss}
+Suppose $h_n\to0$. Fix $K$, $0<\alpha\le1$ and integers $N,r$
+as in \eqref{eq:5}. For any deterministic sequence
+$\theta=\theta_n\in[0,1]$, set
+\begin{equation}\label{eq:23}
+ \widetilde s_p=\theta(s_p-s_p^0)+\theta^2 s_p^0,\qquad
+ \widetilde A_p=\theta^2 A_p .
+\end{equation}
+With probability tending to one, these tables pass \eqref{eq:4}
+on every set of at most $M=K^r$ objects. The failure bound is
+uniform in the choice of $\theta$.
+\end{lemma}
+
+\begin{proof}
+Fix $m\le M$ objects in a set $U$. For any real coefficients $u_p$ with
+$|u_p|\le1$ on $\mathcal P(U)$, put
+\begin{equation}\label{eq:24}
+ \Lambda=\sum_p u_p^2 A_p,\qquad
+ \xi_u=\sum_p u_p(s_p-s_p^0),\qquad t_0=1-\alpha/16 .
+\end{equation}
+We will show that for all large $n$, uniformly in $U$ and $u$,
+\begin{equation}\label{eq:25}
+ \mathbb E\exp\big(t_0(\xi_u-\Lambda/2)\big)\le1 .
+\end{equation}
+The linear and quadratic factors in \eqref{eq:23} now have a simple
+purpose. A slope $u_p$ on the scaled table contributes exactly what
+$\theta u_p$ contributes on the original table.
+
+\smallskip\noindent\textit{One correlated quadratic form.}
+There are $\nu_Km^2$ pairs, where $\nu_K=\binom K2$.
+Stack the whitened rows of $U$ by object into $x$ with covariance $\Xi = I_m \otimes R$. Make a symmetric matrix $\Gamma$ by placing $u_p\frac{R_{ab}}{2}$ between the two rows of item $p$, and its transpose opposite. Different items occupy different matrix blocks, so $x^{\top}\Gamma x = \sum_pu_ps_p$ and $2\left\| \Gamma \right\|_F^2 = \Lambda$ exactly. Each cross block has operator norm at most $h_n$. Since the number of items is fixed and $|u_p| \leq 1$, we have $\left\| \Gamma \right\|_{\operatorname{op}} \leq \nu_K M^2\frac{h_n}{2}$, uniformly in the feature dimensions.
+
+Let $\Gamma_\Xi = \Xi^{\frac{1}{2}}\Gamma\Xi^{\frac{1}{2}}$ with eigenvalues $\lambda_j$. Then $\left\| \Gamma_\Xi \right\|_{\operatorname{op}} = o(1)$ and $2\left\| \Gamma_\Xi \right\|_F^2 \leq (1 + h_n)^2\Lambda$. Diagonalizing against a standard normal vector yields
+\[
+\log\mathbb{E}\exp(t_0\xi_u) = \frac{1}{2}\sum_j\left\lbrack - \log(1 - 2t_0\lambda_j) - 2t_0\lambda_j \right\rbrack \leq \frac{t_0^2\left\| \Gamma_\Xi \right\|_F^2}{1 - 2t_0\left\| \Gamma_\Xi \right\|_{\operatorname{op}}}.
+\]
+Indeed $- \log(1 - x) - x \leq \frac{x^2}{2(1 - |x|)}$ for $|x| < 1$ by the power series. As $t_0 < 1$ is fixed, the right side is at most $t_0\frac{\Lambda}{2}$ eventually, proving \eqref{eq:25}. This handles shared rows directly. When $\Lambda = 0$, both the centered form and the correction vanish.
+
+\smallskip\noindent\textit{All slope choices.}
+For a prescribed $\theta$ there are at most $(KN+1)^{\nu_K m^2}$
+choices of scaled slopes and at most $n^m$ sets of size $m$.
+By \eqref{eq:25} and exponential Markov, the probability of any
+failed test is at most
+\begin{equation}\label{eq:26}
+ (KN+1)^{\nu_K M^2}\sum_{m=1}^M\big(n\exp(-t_0 L)\big)^m=o(1).
+\end{equation}
+Indeed, $t_0(1+\alpha/8)-1=\alpha(8-\alpha)/128>0$. The bound is
+$O(n^{-\alpha(8-\alpha)/128})$ for fixed parameters once
+\eqref{eq:25} holds.
+\end{proof}
+
+The implication from \eqref{eq:25} to \eqref{eq:26} is independent of
+the score distribution. The moment bound must be joint because
+different pairs can share a row. Together with the energy hypothesis
+it suffices for the lower margin bound below. Sharpness also requires
+finding a swap with small loss.
+
+\section{The sharp margin and exact recovery}\label{sec:6}
+\subsection{The sharp margin}\label{sec:radius}
+\begin{proof}[Proof of Theorem~\ref{thm:radius}]
+We first obtain a lower bound on every plan's loss by reducing the
+signal until the minimum cut energy is just above $4\ell$. We then
+find a two-object swap that matches this bound to the stated precision.
+
+\smallskip\noindent\textit{All fractional plans.}
+Choose
+\[
+ \gamma=\min\{\zeta,1,\varepsilon/12\},\qquad
+ \theta=2(1+\gamma)\sqrt{\ell/a_\ast}.
+\]
+Then $0<\theta\le1$ since $4(1+\gamma)^2\le4+12\gamma$.
+Apply Lemma~\ref{lem:gauss} at this scale with $\alpha=\gamma/2$
+and the least admissible integers in \eqref{eq:5}. The scaled
+tables satisfy the local tests with high probability. Their smallest
+cut energy is $\theta^2 a_\ast=4(1+\gamma)^2\ell\ge (4+2\alpha)\ell$.
+Thus Proposition~\ref{prop:loss} gives $\widetilde\Delta(z)<0$
+simultaneously for all $z\ne z^\star$, even if $\theta\to0$.
+
+Each false tuple separates the views of at least one of its objects
+from the rest. Hence $E_e\ge a_\ast$, and \eqref{eq:9} gives
+\[
+ E(z):=\sum_e z_e E_e=\sum_i E_i^{\mathrm{lost}}\ge a_\ast Z .
+\]
+This is the weighted sum of the means of the displaced true pairs.
+We use the individual means, so the identity holds even for a plan
+chosen after seeing the scores. Substituting \eqref{eq:23} in
+\eqref{eq:10} gives
+\[
+ 0>\widetilde\Delta(z)=\theta\Delta(z)+\theta(1-\theta)E(z).
+\]
+Dividing by $\theta\|z-z^\star\|_1=2\theta Z$ gives
+\[
+ \frac{-\Delta(z)}{2Z}>\frac{(1-\theta)a_\ast}{2}
+    =\frac{a_\ast}2-(1+\gamma)\sqrt{a_\ast\ell}.
+\]
+As $\gamma\le\zeta$, this proves the required lower bound.
+
+\clearpage
+\noindent\textit{Two-object swaps.}
+Fix a minimum-energy cut $B$ before observing the sample. Let $D_{12}$
+be its cross block and $X_i^B$ the concatenation of the rows of object
+$i$ in $B$. Exchanging objects $i,j$ on one side of the cut replaces
+two planted tuples by two false ones, giving distance four and deficit
+\[
+ \Delta_{ij}=(X_i^B-X_j^B)^\top D_{12}(X_i^{B^c}-X_j^{B^c}),
+ \qquad \mathbb E \Delta_{ij}=2a_\ast .
+\]
+Split the objects into two disjoint groups of size $m=\lfloor n/2\rfloor$,
+discarding the last if needed. For the $m^2$ pairs across the groups
+put $f_{ij}=(2a_\ast-\Delta_{ij})\sqrt{\ell/a_\ast}$. It suffices to find one pair with
+$f_{ij}>4(1-\zeta)\ell$, since then
+$\Delta_{ij}/4<a_\ast/2-(1-\zeta)\sqrt{a_\ast\ell}$.
+The pairs are dependent when they share an object. We control this
+dependence by counting swaps with weights supported on a narrow
+interval of $f_{ij}$.
+
+Write $\Phi_f(t)=\mathbb E\exp(tf)$ for one such statistic or the sum
+of two distinct ones with a common object. For any fixed $\omega>0$ and
+all large $n$, uniformly for $0\le t\le1$,
+\[
+ \big|\log \Phi_f(t)-c t^2\ell\big|\le \omega^2\ell,\qquad
+ c=2\ \text{for one pair},\quad c=5\ \text{for the sum}.
+\]
+To see the constants, write $v_{ij}$ for the difference of the two
+coordinate vectors on the object set. Before the scalar normalization,
+the coefficient matrix across objects is $-v_{ij}v_{ij}^{\top}$. Its
+squared Frobenius norm is four. The inner product for two swaps sharing
+one object is one, giving squared norm $4+4+2=10$ for the sum.
+Symmetrization of the cross block as in \eqref{eq:24} therefore gives
+$\Lambda=4\ell$ or $10\ell$ after normalization. The operator norm is
+$o(1)$ as only a bounded number of objects enter and
+$\sqrt{\ell/a_\ast}\le1$. Conjugating by the covariance square root multiplies
+the squared Frobenius norm by a factor between $(1-h_n)^2$ and
+$(1+h_n)^2$. In the expansion used for \eqref{eq:25}, the terms
+beyond quadratic have absolute sum
+$O(t^3\|\Gamma_\Xi\|_{\rm op}\|\Gamma_\Xi\|_F^2)=o(\ell)$. This proves both inequalities.
+
+\smallskip\noindent\textit{Three exponential weights.}
+Let $\omega=\min\{\zeta/16,1/32\}$, $t=1-4\omega$ and $\tau=\exp(-\omega^2\ell)$.
+For a single pair write $P_f(y)=\exp(yf)/\Phi_f(y)$ and put
+\[
+ \psi_f=\big[P_f(t)-\tau\{P_f(t-\omega)+P_f(t+\omega)\}\big]_+ .
+\]
+Each $P_f$ has mean one, so $1-2\tau\le\mathbb E \psi_f\le1$.
+Subtracting the neighboring weights keeps almost all the mean while
+restricting the support. Indeed $\psi_f>0$ implies
+\[
+ \log\tau+\log \Phi_f(t)-\log \Phi_f(t-\omega)
+ <\omega f<
+ -\log\tau+\log \Phi_f(t+\omega)-\log \Phi_f(t).
+\]
+The bounds just proved yield $(4t-5\omega)\ell<f<(4t+5\omega)\ell$.
+The lower bound exceeds $4(1-\zeta)\ell$. The upper one gives
+\[
+ \psi_f\le \exp\big((2t^2+5t\omega+\omega^2)\ell\big)\le n^2\tau.
+\]
+Thus $\mathbb E \psi_f^2\le n^2\tau$. For distinct pairs sharing one object,
+\[
+ \mathbb E[\psi_f \psi_{f'}]\le
+  \frac{\Phi_{f+f'}(t)}{\Phi_f(t)\Phi_{f'}(t)}
+       \le\exp\big((t^2+3\omega^2)\ell\big)\le n\tau .
+\]
+Disjoint pairs use independent observations and contribute at most one.
+
+Let $T$ denote the sum of the $m^2$ weights $\psi_f$. There are at most $2m^3$ ordered
+pairs of distinct terms sharing an object. Since $n\le3m$,
+\[
+ \mathbb E (T-m^2)^2\le m^2n^2\tau+2m^3n\tau+4m^4\tau
+                   \le19m^4\tau .
+\]
+Thus $\mathbb P(T=0)\le19\tau\to0$. A positive term supplies the
+required swap, and relabeling preserves both the ratios and the swaps.
+\end{proof}
+
+\clearpage
+\subsection{From the margin to recovery}\label{sec:recovery}
+Here is the only step that uses the information assumption. For a cut
+$B$ let $D_1,D_2$ be the two diagonal blocks of $R$ and $D_{12}$ the
+cross block. Suppose $h_n<1$. Minimizing the quadratic form of $R$
+over the second block gives
+$\Psi=D_1-D_{12}D_2^{-1}D_{12}^\top\succeq(1-h_n)I$.
+As $D_2\succeq(1-h_n)I$, the Schur determinant identity and
+$\log(1+x)\le x$ for $x\ge0$ give
+\begin{equation}\label{eq:27}
+ 2I_B=\log\det(I+\Psi^{-1/2}D_{12}D_2^{-1}D_{12}^\top\Psi^{-1/2})
+ \le\frac{a_B}{(1-h_n)^2}.
+\end{equation}
+For $B=\{a\}$, each singular value of $D_{12}$ is at most $h_n$, so
+$a_B\le d_a h_n^2$. Thus the hypotheses of Theorem~\ref{thm:1} force
+$d_a/\ell\to\infty$ in every view.
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+By \eqref{eq:27}, $y=a_\ast/\ell\ge(1-h_n)^2(4+2\varepsilon)$.
+Fix $0\le c<2+\varepsilon-\sqrt{4+2\varepsilon}$. By continuity choose
+$4<y_0<4+2\varepsilon$ and $0<\zeta<1$ with
+$y_0/2-(1+\zeta)\sqrt{y_0}>c$.
+Eventually $y\ge y_0$. Apply Theorem~\ref{thm:radius} with energy
+margin $y_0-4$. Since $y/2-(1+\zeta)\sqrt y$ is increasing for $y\ge y_0$,
+with high probability every competing plan satisfies
+\[
+ \langle v,z^\star-z\rangle>c\ell\,\|z-z^\star\|_1 .
+\]
+Changing each tuple score by at most $c\ell$ can make up at most the
+right side, simultaneously for all plans and all row orders.
+Since \mbox{$(2+\varepsilon/2)^2>4+2\varepsilon$}, we may take
+$c=\varepsilon/2$.
+\end{proof}
+
+\begin{corollary}[rounding]\label{thm:3}
+Under the assumptions of Theorem~\ref{thm:1}, fix
+$0<c<2+\varepsilon-\sqrt{4+2\varepsilon}$. With high probability
+every exactly feasible plan within $c\log n$ of the unperturbed optimum
+gives the matching by selecting entries above $1/2$. In particular
+this covers a deficit of $(\varepsilon/2)\log n$.
+\end{corollary}
+
+\begin{proof}
+The preceding inequality forces $\|z-z^\star\|_1<1$.
+Both plans have mass $n$, so the positive and negative parts of their
+difference each have mass less than $1/2$. Every entry is therefore
+within $1/2$ of its planted value.
+\end{proof}
+
+\begin{remark}[Margin in information units]
+If $h_n\to0$ and $I_\ast/\ell\to c>2$ is finite, then
+\[
+ \frac{\mathsf{rad}_n}{\ell}\ \longrightarrow\ c-\sqrt{2c}
+ \qquad\text{in probability}.
+\]
+Indeed, whitening the two sides of a cut separately gives cross block
+$D_1^{-1/2}D_{12}D_2^{-1/2}$. Its singular values $s_j$ are $O(h_n)$.
+Since the eigenvalues of $D_1,D_2$ lie in $[1-h_n,1+h_n]$, we have
+$\sum_j s_j^2=(1+O(h_n))a_B$. The determinant in \eqref{eq:1} gives
+\[
+ 2I_B=-\sum_j\log(1-s_j^2)
+ =\big(1+O(h_n^2)\big)\sum_j s_j^2
+ =\big(1+O(h_n)\big)a_B .
+\]
+This holds uniformly over cuts, so $a_\ast/\ell\to2c$ and the claim
+follows from Theorem~\ref{thm:radius}. In the three-view example
+of Section~\ref{sec:1}, the limiting coefficient is $5/2-\sqrt5$.
+Thus even where the half-edge prices fail, the LP tolerates errors
+of order $\log n$ in every tuple score. Appendix~\ref{sec:7} gives a
+finite-precision implementation.
+\end{remark}
+
+\clearpage
+\section{Three objects suffice for a fractional gap}\label{sec:8}
+\begin{proposition}[Triangular prism]\label{thm:prism}
+With three views of three objects, the score \eqref{eq:2} can give a
+unique fractional optimum of nine while the best integral matching
+scores eight. A strict gap is impossible with fewer views or fewer
+objects for any sum of pair scores.
+\end{proposition}
+
+\begin{proof}
+Represent each row by an edge of the triangular prism, as in the
+table, where $ij$ joins vertices $i$ and $j$. Each vertex meets one
+edge per view. Giving each of the six resulting triples mass $1/2$
+covers every row once. An integral choice of such triples
+would select exactly one end of every edge, impossible on a triangle.
+\begin{center}
+\begingroup
+\tikzset{firstview/.style={draw=ink,line width=.9pt},
+  secondview/.style={draw=half,line width=1pt,dash pattern=on 4pt off 2pt},
+  thirdview/.style={draw=raw,line width=1.15pt,line cap=round,
+                     dash pattern=on 0pt off 2.7pt}}
+\newcommand{\sampleline}[1]{\tikz[baseline=-2.6pt]\draw[#1] (0,0)--(14pt,0);}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+\begin{tikzpicture}[baseline=(current bounding box.center),
+                     x=1cm,y=1cm]
+\foreach \v/\x/\y in {0/0/1.76,1/-1.93/-1.07,2/1.93/-1.07,
+                       3/0/.62,4/-.73/-.43,5/.73/-.43}
+  \coordinate (v\v) at (\x,\y);
+\foreach \a/\b in {1/2,4/5,0/3} \draw[firstview] (v\a)--(v\b);
+\foreach \a/\b in {0/2,3/5,1/4} \draw[secondview] (v\a)--(v\b);
+\foreach \a/\b in {0/1,3/4,2/5} \draw[thirdview] (v\a)--(v\b);
+\foreach \v in {0,...,5}
+  \node[draw=ink,circle,fill=white,inner sep=0pt,minimum size=14pt,
+        font=\small] at (v\v) {\v};
+\end{tikzpicture}
+&
+\begin{tabular}{@{}c@{\enspace}ccc@{}}
+\toprule
+Row & View 1 & View 2 & View 3\\[-2pt]
+& \sampleline{firstview} & \sampleline{secondview} & \sampleline{thirdview}\\
+\midrule
+0 & 12 & 02 & 01\\
+1 & 45 & 35 & 34\\
+2 & 03 & 14 & 25\\
+\bottomrule
+\end{tabular}
+\end{tabular}
+\endgroup
+\end{center}
+Take each row to be twice the incidence vector of its edge in $\mathbb R^6$, with marginal identities and
+cross blocks $I_6/4$. The joint covariance is positive definite, with
+eigenvalues $3/4$ and $3/2$. Each pair scores one if its edges intersect
+and zero otherwise.
+
+The six triples at the vertices, or \emph{stars}, are the permutations
+of $(2,0,0)$ and $(2,1,1)$. Each scores three, so the half masses
+attain the upper bound of nine. Three distinct edges intersecting
+pairwise form a star or a triangle. Thus the only other possible tuples
+in the support of an optimum are the triangles $(0,0,0)$ and $(1,1,1)$.
+If these have masses $t,u$, the three equations on the outer edges
+give mass $(1-t)/2$ on each outer star. The inner stars have masses
+$(1-u)/2$. Every edge joining the triangles forces $t+u=0$, so both vanish.
+
+An integral matching can use at most two score-three tuples.
+Indeed, each such tuple uses at least two of the three outer edges
+or at least two of the three inner edges. Two tuples using the same
+side would share a row. All other tuples score at most two, so the
+total is at most $3+3+2=8$. The matching
+$(0,1,2),(1,2,1),(2,0,0)$ attains eight.
+
+For minimality, one object is immediate and two views follow from
+the Birkhoff--von Neumann theorem. With two objects, write $\bar e$
+for the bitwise complement of $e$. Each two-by-two pair marginal is
+doubly stochastic, hence invariant under simultaneous complementation.
+Mix the integral matchings $\{e,\bar e\}$ with weights $z_e/2$ over
+all $e$. These weights sum to one. Each pair marginal of the mixture
+is the average of the original marginal and its complement, hence is
+unchanged. Some matching in the mixture therefore scores at least as
+much as $z$.
+\end{proof}
+
+The two optima depend continuously on the scores, so the gap
+persists on an open set of positive Gaussian probability.
+Supplement~S2 treats partition constraints and a four-view example.
+For the integer hull see Balas and Saltzman~\cite{balas}.
+
+\smallskip\noindent\textit{Open questions.}
+Does the LP remain exact for $\log K=o(\log n)$, as maximum likelihood
+does in the weak regime? For fixed $K\ge3$, does
+$I_\ast\ge2\log n+\omega(1)$ suffice? When correlations stay bounded
+away from zero, can the LP attain the information threshold using
+the likelihood blocks $-(R^{-1})_{ab}$ in place of $R_{ab}$?
+Finally, which non-Gaussian models satisfy the joint tests of
+Proposition~\ref{prop:loss} at a budget just above $\log n$ per object?
+
+\clearpage
+\appendix
+\section{Finite precision}\label{sec:7}
+After population whitening, clip and round the observations and
+cross-covariance entries on the grid in Supplement~S4. With high
+probability every tuple score changes by less than $3/10$, well within
+the $(\varepsilon/2)\log n$ tolerance of Theorem~\ref{thm:1} for large
+$n$. Clearing denominators gives integer scores with
+$O_K(\log(2+nd))$ bits for $d=\sum_a d_a$. With $Kn$ equations and
+$n^K$ columns, rational linear programming~\cite{kh} then takes
+polynomial time for fixed $K$. This counts computation on the rounded
+inputs after whitening and assumes the covariance is known.
+
+\section{Recovery and the half-edge prices}\label{sec:9}
+At $n\le32$, Figure~\ref{fig:grid} illustrates the distinction between
+recovery and certification without testing the asymptotic threshold.
+The LP and the best integer matching agreed on recovery in
+$17\,999$ of $18\,000$ trials, and the LP recovered the truth in
+$9\,753$ of the $10\,948$ trials ($89.08\%$) where the half-edge
+prices failed.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.074cm,y=.48cm,font=\small]
+\fill[ink!4] (-54,-2.73) rectangle (141,-5.98);
+\foreach \x in {0,25,50,75,100}{
+ \draw[black!18,thin] (\x,.57)--(\x,-9.24);
+ \node[black!75,font=\footnotesize] at (\x,1.3) {\x\%};
+}
+\node at (-49,1.3) {$n$};
+\node at (-36,1.3) {$\beta$};
+\node at (-16,1.3) {$I_\ast/\log n$};
+\node[half,font=\footnotesize\bfseries] at (116,1.3) {Prices};
+\node[raw,font=\footnotesize\bfseries] at (135,1.3) {LP};
+\draw[ink,semithick] (-54,.66)--(141,.66);
+\draw[ink,semithick] (-54,-9.33)--(141,-9.33);
+\newcommand{\rates}[5]{
+ \node at (-36,#1) {#2};
+ \node at (-16,#1) {#3};
+ \draw[black!45,line width=.9pt] (#4,#1)--(#5,#1);
+ \draw[half,fill=white,line width=.9pt] (#4,#1) circle[radius=2.2pt];
+ \fill[raw] (#5,#1) circle[radius=2.5pt];
+ \node[half,anchor=east,inner sep=0pt,font=\footnotesize] at (122,#1) {#4};
+ \node[raw,anchor=east,inner sep=0pt,font=\footnotesize] at (140,#1) {#5};
+}
+\rates{0.00}{2.2}{2.077}{34.70}{86.35}
+\node[font=\small] at (-49,-1.00) {$8$};
+\rates{-1.00}{2.5}{2.353}{48.25}{93.10}
+\rates{-2.00}{2.8}{2.627}{59.70}{96.15}
+\rates{-3.36}{2.2}{2.105}{21.05}{88.55}
+\node[font=\small] at (-49,-4.36) {$16$};
+\rates{-4.36}{2.5}{2.386}{38.45}{94.50}
+\rates{-5.36}{2.8}{2.665}{58.30}{97.70}
+\rates{-6.72}{2.2}{2.123}{9.95}{88.45}
+\node[font=\small] at (-49,-7.72) {$32$};
+\rates{-7.72}{2.5}{2.407}{29.30}{96.80}
+\rates{-8.72}{2.8}{2.690}{52.90}{98.65}
+\end{tikzpicture}
+\caption{Strict half-edge certificates (open circles) and unique LP
+recovery (solid circles), in percent over $2\,000$ trials per row.
+The three views have common dimension $d=\lceil128(\log n)^3\rceil$
+and correlation $\rho=\sqrt{\beta\log n/d}$ (Supplement~S3).}
+\label{fig:grid}
+\end{figure}
+
+\section{Formal verification}\label{sec:10}
+Lean~4.36.0, Lean4Lean and Nanoda checked the same export of $433$
+theorems. The only axioms used are propositional extensionality,
+classical choice and quotient soundness. The archive maps each result
+to its source and gives the verification commands.
+
+The proofs cover Theorems~\ref{thm:1} and~\ref{thm:radius} with unequal
+view dimensions, the Gaussian sample law, the $K^r$ test bound of
+Lemma~\ref{thm:2}, and the margin in information units. They also cover
+the full rounding range in Corollary~\ref{thm:3}, signed common correlations,
+the fractional gaps and their positive Gaussian probabilities, and the
+bit bounds in Supplement~S4. The comparison with half-edge prices
+uses Wang and Hu's Proposition~22(b) as a hypothesis. Their converse
+and Khachiyan's running-time theorem are external. The experimental
+counts in Figure~\ref{fig:grid} are checked separately by the supplied scripts.
+
+\clearpage
+\section*{Acknowledgments and AI use}
+OpenAI Codex (GPT-6.3 Astra) was the primary tool for proof development,
+Lean formalization, computational checks and drafting.
+Google Gemini (Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2)
+assisted with review and revision.
+We thank the developers and maintainers of Lean~4~\cite{lean},
+Mathlib~\cite{mathlib}, Lean4Lean~\cite{lean4lean} and Nanoda~\cite{nanoda}.
+The author takes full responsibility for the content of this manuscript.
+
+\section*{Data and code availability}
+The accompanying archive \archive{} contains the manuscript source,
+proofs, verification instructions, all 33 trial files, analysis scripts
+and the supplement.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \mbox{\href{https://github.com/ammkrn/nanoda_lib}{\nolinkurl{https://github.com/ammkrn/nanoda_lib}}}.
+
+\bibitem{balas} E.~Balas and M.~J.~Saltzman, \emph{Facets of the three-index assignment polytope}, Discrete Appl. Math. \textbf{23} (1989), no.~3, 201--229, \doi{10.1016/0166-218X(89)90014-0}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}. In \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}. \mbox{\href{https://github.com/digama0/lean4lean}{\nolinkurl{https://github.com/digama0/lean4lean}}}.
+
+\bibitem{dai} O.~E.~Dai, D.~Cullina and N.~Kiyavash, \emph{Database alignment with Gaussian features}, Proc. AISTATS, PMLR \textbf{89} (2019), 3225--3233, \arxiv{1903.01422}.
+
+\bibitem{dck} O.~E.~Dai, D.~Cullina and N.~Kiyavash, \emph{Gaussian database alignment and Gaussian planted matching}, \arxiv{2307.02459}, 2023.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}. \mbox{\href{https://github.com/leanprover/lean4}{\nolinkurl{https://github.com/leanprover/lean4}}}.
+
+\bibitem{dk} A.~De Rosa and A.~Khajavirad, \emph{Efficient joint object matching via linear programming}, Math. Program. \textbf{202} (2023), 1--46, \doi{10.1007/s10107-023-01932-w}, \arxiv{2108.11911}.
+
+\bibitem{egv} B.~Even, C.~Giraud and N.~Verzelen, \emph{Computational barriers for permutation-based problems, and cumulants of weakly dependent random variables}, Proc. SODA 2026, SIAM, 493--562, \doi{10.1137/1.9781611978971.22}, \arxiv{2507.07946}.
+
+\bibitem{hakimi} S.~L.~Hakimi, \emph{On the degrees of the vertices of a directed graph}, J. Franklin Inst. \textbf{279} (1965), no.~4, 290--308, \doi{10.1016/0016-0032(65)90340-6}.
+
+\bibitem{kh} L.~G.~Khachiyan, \emph{A polynomial algorithm in linear programming}, Dokl. Akad. Nauk SSSR \textbf{244} (1979), no.~5, 1093--1096.
+
+\bibitem{knw} D.~Kunisky and J.~Niles-Weed, \emph{Strong recovery of geometric planted matchings}, Proc. SODA 2022, SIAM, 834--876, \doi{10.1137/1.9781611977073.36}, \arxiv{2107.05567}.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \doi{10.1145/3372885.3373824}. \mbox{\href{https://github.com/leanprover-community/mathlib4}{\nolinkurl{https://github.com/leanprover-community/mathlib4}}}.
+
+\bibitem{vy} L.~Villani and D.~Yang, \emph{Planted matchings in random hypergraphs}, \arxiv{2612.05323}, 2026.
+
+\bibitem{wh} R.~Wang and J.~Hu, \emph{Shared information governs multi-view planted matching}, \arxiv{2611.32892}, version~1, November 2026.
+
+\bibitem{wee} T.~L.~H.~Wee, K.~Y.~Yang, Z.~Fan and C.~Mao, \emph{Geometric planted matchings in high dimensions: The power of multiple views}, \arxiv{2607.09026}, July 2026.
+\end{thebibliography}
+\end{document}

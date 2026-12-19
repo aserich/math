@@ -1,0 +1,133 @@
+2026-12-14T05:13:08+00:00 main_08_16 start 2000 d 1151 rho 0.053765 cut/log(n) 1.52255
+2026-12-14T05:13:10+00:00 main_08_16 500 elapsed_s 1.87 peak_MiB 73.0 errors 0
+2026-12-14T05:13:12+00:00 main_08_16 1000 elapsed_s 3.77 peak_MiB 73.0 errors 0
+2026-12-14T05:13:14+00:00 main_08_16 1500 elapsed_s 5.67 peak_MiB 73.0 errors 0
+2026-12-14T05:13:15+00:00 main_08_16 2000 elapsed_s 7.57 peak_MiB 73.0 errors 0
+2026-12-14T05:13:15+00:00 main_08_22 start 2000 d 1151 rho 0.063044 cut/log(n) 2.0773
+2026-12-14T05:13:17+00:00 main_08_22 500 elapsed_s 1.83 peak_MiB 73.0 errors 0
+2026-12-14T05:13:19+00:00 main_08_22 1000 elapsed_s 3.71 peak_MiB 73.1 errors 0
+2026-12-14T05:13:21+00:00 main_08_22 1500 elapsed_s 5.57 peak_MiB 73.1 errors 0
+2026-12-14T05:13:23+00:00 main_08_22 2000 elapsed_s 7.4 peak_MiB 73.1 errors 0
+2026-12-14T05:13:23+00:00 main_08_25 start 2000 d 1151 rho 0.067206 cut/log(n) 2.35254
+2026-12-14T05:13:25+00:00 main_08_25 500 elapsed_s 1.82 peak_MiB 73.1 errors 0
+2026-12-14T05:13:26+00:00 main_08_25 1000 elapsed_s 3.62 peak_MiB 73.1 errors 0
+2026-12-14T05:13:28+00:00 main_08_25 1500 elapsed_s 5.44 peak_MiB 73.1 errors 0
+2026-12-14T05:13:30+00:00 main_08_25 2000 elapsed_s 7.26 peak_MiB 73.1 errors 0
+2026-12-14T05:13:30+00:00 main_08_28 start 2000 d 1151 rho 0.071124 cut/log(n) 2.6265
+2026-12-14T05:13:32+00:00 main_08_28 500 elapsed_s 1.78 peak_MiB 73.1 errors 0
+2026-12-14T05:13:34+00:00 main_08_28 1000 elapsed_s 3.56 peak_MiB 73.1 errors 0
+2026-12-14T05:13:35+00:00 main_08_28 1500 elapsed_s 5.34 peak_MiB 73.1 errors 0
+2026-12-14T05:13:37+00:00 main_08_28 2000 elapsed_s 7.17 peak_MiB 73.1 errors 0
+2026-12-14T05:13:37+00:00 main_08_34 start 2000 d 1151 rho 0.078375 cut/log(n) 3.17099
+2026-12-14T05:13:39+00:00 main_08_34 500 elapsed_s 1.68 peak_MiB 73.1 errors 0
+2026-12-14T05:13:41+00:00 main_08_34 1000 elapsed_s 3.36 peak_MiB 73.1 errors 0
+2026-12-14T05:13:42+00:00 main_08_34 1500 elapsed_s 5.01 peak_MiB 73.1 errors 0
+2026-12-14T05:13:44+00:00 main_08_34 2000 elapsed_s 6.7 peak_MiB 73.1 errors 0
+2026-12-14T05:13:44+00:00 null_08_16 start 200 d 1151 rho 0.053765 cut/log(n) 0.0
+2026-12-14T05:13:45+00:00 null_08_16 200 elapsed_s 0.81 peak_MiB 73.1 errors 0
+2026-12-14T05:13:45+00:00 null_08_22 start 200 d 1151 rho 0.063044 cut/log(n) 0.0
+2026-12-14T05:13:46+00:00 null_08_22 200 elapsed_s 0.81 peak_MiB 73.1 errors 0
+2026-12-14T05:13:46+00:00 null_08_25 start 200 d 1151 rho 0.067206 cut/log(n) 0.0
+2026-12-14T05:13:46+00:00 null_08_25 200 elapsed_s 0.81 peak_MiB 73.1 errors 0
+2026-12-14T05:13:46+00:00 null_08_28 start 200 d 1151 rho 0.071124 cut/log(n) 0.0
+2026-12-14T05:13:47+00:00 null_08_28 200 elapsed_s 0.82 peak_MiB 73.1 errors 0
+2026-12-14T05:13:47+00:00 null_08_34 start 200 d 1151 rho 0.078375 cut/log(n) 0.0
+2026-12-14T05:13:48+00:00 null_08_34 200 elapsed_s 0.82 peak_MiB 73.1 errors 0
+2026-12-14T05:13:48+00:00 example_08_25 start 1000 d 8 rho 0.806118 cut/log(n) 2.4458
+2026-12-14T05:13:50+00:00 example_08_25 500 elapsed_s 1.88 peak_MiB 73.1 errors 0
+2026-12-14T05:13:52+00:00 example_08_25 1000 elapsed_s 3.77 peak_MiB 73.1 errors 0
+2026-12-14T05:13:52+00:00 main_16_16 start 2000 d 2729 rho 0.040318 cut/log(n) 1.5404
+2026-12-14T05:13:56+00:00 main_16_16 500 elapsed_s 4.61 peak_MiB 83.1 errors 0
+2026-12-14T05:14:01+00:00 main_16_16 1000 elapsed_s 8.85 peak_MiB 83.3 errors 0
+2026-12-14T05:14:05+00:00 main_16_16 1500 elapsed_s 13.44 peak_MiB 83.3 errors 0
+2026-12-14T05:14:10+00:00 main_16_16 2000 elapsed_s 17.99 peak_MiB 83.4 errors 0
+2026-12-14T05:14:10+00:00 main_16_22 start 2000 d 2729 rho 0.047277 cut/log(n) 2.10518
+2026-12-14T05:14:13+00:00 main_16_22 500 elapsed_s 3.61 peak_MiB 83.5 errors 0
+2026-12-14T05:14:17+00:00 main_16_22 1000 elapsed_s 7.24 peak_MiB 84.0 errors 0
+2026-12-14T05:14:21+00:00 main_16_22 1500 elapsed_s 10.98 peak_MiB 84.2 errors 0
+2026-12-14T05:14:24+00:00 main_16_22 2000 elapsed_s 14.63 peak_MiB 84.3 errors 0
+2026-12-14T05:14:24+00:00 main_16_25 start 2000 d 2729 rho 0.050398 cut/log(n) 2.38582
+2026-12-14T05:14:28+00:00 main_16_25 500 elapsed_s 3.45 peak_MiB 84.4 errors 0
+2026-12-14T05:14:31+00:00 main_16_25 1000 elapsed_s 6.89 peak_MiB 84.4 errors 0
+2026-12-14T05:14:35+00:00 main_16_25 1500 elapsed_s 10.25 peak_MiB 84.4 errors 0
+2026-12-14T05:14:38+00:00 main_16_25 2000 elapsed_s 13.71 peak_MiB 84.4 errors 0
+2026-12-14T05:14:38+00:00 main_16_28 start 2000 d 2729 rho 0.053336 cut/log(n) 2.66543
+2026-12-14T05:14:41+00:00 main_16_28 500 elapsed_s 3.25 peak_MiB 84.5 errors 0
+2026-12-14T05:14:45+00:00 main_16_28 1000 elapsed_s 6.43 peak_MiB 84.5 errors 0
+2026-12-14T05:14:48+00:00 main_16_28 1500 elapsed_s 9.62 peak_MiB 84.5 errors 0
+2026-12-14T05:14:51+00:00 main_16_28 2000 elapsed_s 12.95 peak_MiB 84.5 errors 0
+2026-12-14T05:14:51+00:00 main_16_34 start 2000 d 2729 rho 0.058773 cut/log(n) 3.22179
+2026-12-14T05:14:54+00:00 main_16_34 500 elapsed_s 3.04 peak_MiB 84.8 errors 0
+2026-12-14T05:14:57+00:00 main_16_34 1000 elapsed_s 6.16 peak_MiB 84.8 errors 0
+2026-12-14T05:15:00+00:00 main_16_34 1500 elapsed_s 9.19 peak_MiB 84.8 errors 0
+2026-12-14T05:15:03+00:00 main_16_34 2000 elapsed_s 12.31 peak_MiB 85.8 errors 0
+2026-12-14T05:15:03+00:00 null_16_16 start 200 d 2729 rho 0.040318 cut/log(n) 0.0
+2026-12-14T05:15:05+00:00 null_16_16 200 elapsed_s 2.04 peak_MiB 85.8 errors 0
+2026-12-14T05:15:05+00:00 null_16_22 start 200 d 2729 rho 0.047277 cut/log(n) 0.0
+2026-12-14T05:15:07+00:00 null_16_22 200 elapsed_s 2.0 peak_MiB 85.8 errors 0
+2026-12-14T05:15:07+00:00 null_16_25 start 200 d 2729 rho 0.050398 cut/log(n) 0.0
+2026-12-14T05:15:10+00:00 null_16_25 200 elapsed_s 2.09 peak_MiB 85.8 errors 0
+2026-12-14T05:15:10+00:00 null_16_28 start 200 d 2729 rho 0.053336 cut/log(n) 0.0
+2026-12-14T05:15:12+00:00 null_16_28 200 elapsed_s 2.07 peak_MiB 85.8 errors 0
+2026-12-14T05:15:12+00:00 null_16_34 start 200 d 2729 rho 0.058773 cut/log(n) 0.0
+2026-12-14T05:15:14+00:00 null_16_34 200 elapsed_s 2.09 peak_MiB 85.8 errors 0
+2026-12-14T05:15:14+00:00 example_16_25 start 1000 d 16 rho 0.658192 cut/log(n) 2.13296
+2026-12-14T05:15:19+00:00 example_16_25 500 elapsed_s 5.34 peak_MiB 85.8 errors 0
+2026-12-14T05:15:24+00:00 example_16_25 1000 elapsed_s 10.42 peak_MiB 85.8 errors 0
+2026-12-14T05:15:24+00:00 main_32_16 start 2000 d 5329 rho 0.032258 cut/log(n) 1.55156
+2026-12-14T05:16:01+00:00 main_32_16 500 elapsed_s 36.78 peak_MiB 110.2 errors 0
+2026-12-14T05:16:35+00:00 main_32_16 1000 elapsed_s 71.23 peak_MiB 110.7 errors 0
+2026-12-14T05:17:13+00:00 main_32_16 1500 elapsed_s 109.24 peak_MiB 110.7 errors 0
+2026-12-14T05:17:50+00:00 main_32_16 2000 elapsed_s 146.24 peak_MiB 110.8 errors 0
+2026-12-14T05:17:50+00:00 main_32_22 start 2000 d 5329 rho 0.037826 cut/log(n) 2.12274
+2026-12-14T05:18:08+00:00 main_32_22 500 elapsed_s 17.39 peak_MiB 110.9 errors 0
+2026-12-14T05:18:25+00:00 main_32_22 1000 elapsed_s 34.33 peak_MiB 111.1 errors 0
+2026-12-14T05:18:42+00:00 main_32_22 1500 elapsed_s 52.07 peak_MiB 113.3 errors 0
+2026-12-14T05:19:00+00:00 main_32_22 2000 elapsed_s 69.63 peak_MiB 113.4 errors 0
+2026-12-14T05:19:00+00:00 main_32_25 start 2000 d 5329 rho 0.040322 cut/log(n) 2.40687
+2026-12-14T05:19:13+00:00 main_32_25 500 elapsed_s 13.08 peak_MiB 113.5 errors 0
+2026-12-14T05:19:27+00:00 main_32_25 1000 elapsed_s 26.49 peak_MiB 113.5 errors 0
+2026-12-14T05:19:40+00:00 main_32_25 1500 elapsed_s 39.52 peak_MiB 113.5 errors 0
+2026-12-14T05:19:53+00:00 main_32_25 2000 elapsed_s 52.76 peak_MiB 113.5 errors 0
+2026-12-14T05:19:53+00:00 main_32_28 start 2000 d 5329 rho 0.042673 cut/log(n) 2.69011
+2026-12-14T05:20:03+00:00 main_32_28 500 elapsed_s 10.49 peak_MiB 113.5 errors 0
+2026-12-14T05:20:15+00:00 main_32_28 1000 elapsed_s 21.95 peak_MiB 113.6 errors 0
+2026-12-14T05:20:26+00:00 main_32_28 1500 elapsed_s 33.51 peak_MiB 113.6 errors 0
+2026-12-14T05:20:37+00:00 main_32_28 2000 elapsed_s 44.45 peak_MiB 113.6 errors 0
+2026-12-14T05:20:37+00:00 main_32_34 start 2000 d 5329 rho 0.047023 cut/log(n) 3.25418
+2026-12-14T05:20:47+00:00 main_32_34 500 elapsed_s 9.4 peak_MiB 113.6 errors 0
+2026-12-14T05:20:56+00:00 main_32_34 1000 elapsed_s 18.62 peak_MiB 113.6 errors 0
+2026-12-14T05:21:05+00:00 main_32_34 1500 elapsed_s 27.99 peak_MiB 113.6 errors 0
+2026-12-14T05:21:15+00:00 main_32_34 2000 elapsed_s 37.44 peak_MiB 113.6 errors 0
+2026-12-14T05:21:15+00:00 null_32_16 start 200 d 5329 rho 0.032258 cut/log(n) 0.0
+2026-12-14T05:21:29+00:00 null_32_16 200 elapsed_s 13.93 peak_MiB 115.0 errors 0
+2026-12-14T05:21:29+00:00 null_32_22 start 200 d 5329 rho 0.037826 cut/log(n) 0.0
+2026-12-14T05:21:44+00:00 null_32_22 200 elapsed_s 14.92 peak_MiB 115.0 errors 0
+2026-12-14T05:21:44+00:00 null_32_25 start 200 d 5329 rho 0.040322 cut/log(n) 0.0
+2026-12-14T05:21:59+00:00 null_32_25 200 elapsed_s 15.49 peak_MiB 115.2 errors 0
+2026-12-14T05:21:59+00:00 null_32_28 start 200 d 5329 rho 0.042673 cut/log(n) 0.0
+2026-12-14T05:22:14+00:00 null_32_28 200 elapsed_s 14.89 peak_MiB 115.4 errors 0
+2026-12-14T05:22:14+00:00 null_32_34 start 200 d 5329 rho 0.047023 cut/log(n) 0.0
+2026-12-14T05:22:29+00:00 null_32_34 200 elapsed_s 15.1 peak_MiB 115.4 errors 0
+2026-12-14T05:22:29+00:00 example_32_25 start 1000 d 32 rho 0.520347 cut/log(n) 2.03289
+2026-12-14T05:23:11+00:00 example_32_25 500 elapsed_s 42.05 peak_MiB 115.6 errors 0
+2026-12-14T05:23:51+00:00 example_32_25 1000 elapsed_s 81.93 peak_MiB 115.6 errors 0
+Finished 2026-12-14T05:23:51+00:00 seconds 643.05 peak_MiB 115.6
+      643.27 real       639.72 user         3.11 sys
+           133939200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               84303  page reclaims
+                  75  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 592  voluntary context switches
+               47252  involuntary context switches
+      13496808541075  instructions retired
+       2773649527996  cycles elapsed
+           115802616  peak memory footprint

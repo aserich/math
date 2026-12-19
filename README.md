@@ -97,6 +97,18 @@ functional among cavity fixed points. For even arity this agrees with the
 unrestricted infimum. The Lean developments use Lean 4.36.0 and 4.34.1 and
 include ported modules from OpenAI's Family 221 under Apache 2.0.
 
+## Statistical matching
+
+### [The ordinary assignment LP attains the matching threshold under weak Gaussian correlations](ordinary/ordinary.pdf)
+
+December 2026 · 15 pages · [Zenodo](https://doi.org/10.5281/zenodo.25421807) · [Proofs and reproduction guide](ordinary/README.md) · [Lean index](ordinary/lean/INDEX.tsv) · [Replay log](ordinary/VERIFICATION.txt)
+
+For a fixed number of weakly correlated Gaussian views with known covariance,
+the ordinary assignment LP recovers every match when the mutual information
+across every cut is at least (2+ε) log n. This closes the gap left by the
+half-edge dual certificate. A swap of two objects gives the sharp stability
+margin even among fractional competitors.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -115,6 +127,7 @@ To check the files from the repository root, run
 (cd ue && shasum -a 256 -c SHA256SUMS)
 (cd hj && shasum -a 256 -c SHA256SUMS)
 (cd odd-spin && shasum -a 256 -c SHA256SUMS)
+(cd ordinary && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations
