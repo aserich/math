@@ -1,0 +1,49 @@
+declaration	file	line	paper results
+ModuleSAT.FiniteRing.mod_four	ModuleSAT/RingExamples.lean	49	
+ModuleSAT.FiniteRing.mod_nine	ModuleSAT/RingExamples.lean	58	
+ModuleSAT.FiniteRing.obstruction_size	ModuleSAT/RingCorollaries.lean	19	Corollary 3
+ModuleSAT.FiniteRing.principal_dk	ModuleSAT/RingCorollaries.lean	43	Corollary 24
+ModuleSAT.FiniteRing.principal_threshold	ModuleSAT/Principal.lean	34	Corollary 24
+ModuleSAT.FiniteRing.sharp	ModuleSAT/RingStatement.lean	71	Corollary 3
+ModuleSAT.FiniteRing.unblocked	ModuleSAT/RingCorollaries.lean	27	Corollary 3
+ModuleSAT.First.optimum	ModuleSAT/Realize.lean	92	Proposition 19
+ModuleSAT.LargestRoot.identity	ModuleSAT/FieldFormula.lean	101	Corollary 24
+ModuleSAT.Statement.J_eq	ModuleSAT/KernelStatement.lean	54	Proposition 8; Proposition 9
+ModuleSAT.Statement.arbitrary_precision	ModuleSAT/Effective.lean	48	Proposition 18
+ModuleSAT.Statement.constant_case	ModuleSAT/Statement.lean	52	Theorem 1
+ModuleSAT.Statement.exact_test	ModuleSAT/ExtremalStatement.lean	62	Theorem 21; Theorem 22
+ModuleSAT.Statement.extremal	ModuleSAT/ExtremalStatement.lean	26	Theorem 21; Theorem 22
+ModuleSAT.Statement.finite_grid	ModuleSAT/Effective.lean	19	Proposition 18
+ModuleSAT.Statement.finite_test	ModuleSAT/TreeStatement.lean	30	Proposition 19
+ModuleSAT.Statement.fixed_iff	ModuleSAT/KernelStatement.lean	45	Proposition 8; Proposition 9
+ModuleSAT.Statement.kernel_limit	ModuleSAT/KernelStatement.lean	57	Theorem 1
+ModuleSAT.Statement.sharp	ModuleSAT/Statement.lean	56	Theorem 1; Proposition 15
+ModuleSAT.Statement.simplex	ModuleSAT/Effective.lean	13	Lemma 16
+ModuleSAT.Statement.sublinear	ModuleSAT/TreeStatement.lean	37	Theorem 1; Theorem 20
+ModuleSAT.Statement.worst	ModuleSAT/ExtremalStatement.lean	55	Theorem 21; Theorem 22
+ModuleSAT.TwoForm.probability_reduction	ModuleSAT/TwoReduction.lean	58	Corollary 25
+ModuleSAT.TwoForm.scalar.formula	ModuleSAT/TwoPotential.lean	66	Corollary 25
+ModuleSAT.TwoForm.scalar.trial	ModuleSAT/TwoTrial.lean	75	Corollary 25
+ModuleSAT.TwoForm.sharp	ModuleSAT/TwoStatement.lean	27	Corollary 25
+ModuleSAT.bad_stop	ModuleSAT/Stops.lean	29	Lemma 10
+ModuleSAT.cavity_test	ModuleSAT/Cavity.lean	55	Lemma 5
+ModuleSAT.delayed_target	ModuleSAT/Nononto.lean	29	Proposition 14
+ModuleSAT.delete_test_mean	ModuleSAT/Delete.lean	62	Lemma 13
+ModuleSAT.disjoint_loss	ModuleSAT/Nononto.lean	22	Proposition 23
+ModuleSAT.disjoint_test	ModuleSAT/Nononto.lean	41	Proposition 23
+ModuleSAT.distinct_coverage	ModuleSAT/Coverage.lean	81	Proposition 14
+ModuleSAT.gain_support	ModuleSAT/Ordered.lean	66	Lemma 6
+ModuleSAT.nononto_bound	ModuleSAT/Nononto.lean	14	Proposition 23
+ModuleSAT.ordered_step	ModuleSAT/Bethe.lean	53	Lemma 6
+ModuleSAT.penalty_close	ModuleSAT/Modulus.lean	61	Proposition 18
+ModuleSAT.pin_budget	ModuleSAT/Pins.lean	45	Lemma 4
+ModuleSAT.pin_gap	ModuleSAT/Pins.lean	36	Lemma 4
+ModuleSAT.positive_test	ModuleSAT/DeleteTail.lean	60	Lemma 13
+ModuleSAT.pressure_needs_common	ModuleSAT/LinearCase.lean	51	Proposition 14
+ModuleSAT.rank_lower	ModuleSAT/Lower.lean	76	Proposition 8; Proposition 9
+ModuleSAT.rank_upper	ModuleSAT/Limit.lean	60	Proposition 8; Proposition 9
+ModuleSAT.residual_fixed	ModuleSAT/Consistency.lean	84	Lemma 5
+ModuleSAT.residual_limit	ModuleSAT/Consistency.lean	61	Lemma 5
+ModuleSAT.score_near	ModuleSAT/Modulus.lean	42	Proposition 18
+ModuleSAT.stabilized	ModuleSAT/Shear.lean	55	Proposition 23
+ModuleSAT.support_test	ModuleSAT/Support.lean	79	Lemma 12

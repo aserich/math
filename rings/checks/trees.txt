@@ -1,0 +1,20 @@
+q r k   dual  primal   exponent
+2 3 3 7 7 6/7
+2 3 4 9 9 8/9
+2 3 6 13 13 12/13
+3 3 3 7 7 6/7
+3 3 4 9 9 8/9
+3 3 6 13 13 12/13
+2 4 3 10 10 9/10
+2 4 4 13 13 12/13
+2 4 6 19 19 18/19
+3 4 3 10 - 9/10
+3 4 4 13 - 12/13
+3 4 6 19 - 18/19
+2 5 3 13 13 12/13
+2 5 4 17 17 16/17
+2 5 6 25 25 24/25
+Example 4.10   traps 96 of 2187 ordered local cases. Coefficient for p=1: 4096/531441
+Random paired calculations [('1', 129), ('4', 1), ('None', 170)]
+Cyclic pairs checked 2310
+PASS. All tree-size comparisons agree.

@@ -1,0 +1,1604 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass{amsart}
+\pagestyle{plain}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Sparse random equations over finite abelian groups},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+\newcommand{\lean}[1]{{\normalfont\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25428080}
+\newcommand{\archive}{\ifx\ArchiveURL\empty accompanying archive\else
+  \href{\ArchiveURL}{accompanying archive}\fi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+
+% Lean identifiers use a straight prime.
+\makeatletter
+\begingroup\catcode39=13
+\g@addto@macro\@noligs{\let'\textquotesingle}
+\endgroup
+\makeatother
+
+\title[Sparse random equations over finite abelian groups]{Sparse random equations over finite abelian groups}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\subjclass[2020]{60B20, 05C80, 15B52, 15B33}
+\date{}
+\keywords{Random linear equations, finite rings, subgroup lattices, satisfiability}
+\begin{document}
+\begin{abstract}
+
+When does a sparse system over a finite ring have the same satisfiability
+threshold as binary XORSAT? We consider homomorphisms between finite
+abelian groups, with $k\ge3$ distinct variables per equation, independent
+maps of a common law and no common constant solution. Gao and Morrison
+identified the sublinear threshold exponent for rings from the smallest
+unsatisfiable tree. We compute this exponent in polynomial time from
+support tables and give the limiting solvability probability throughout
+the transition window. If every tree is solvable, we prove the sharp
+linear threshold conjectured by Gao and Morrison for rings. It is at least the
+binary threshold. A subgroup test decides equality for surjective maps,
+and equality holds whenever the supported ring coefficients generate a
+principal ideal. We express the limiting log kernel size per variable
+as a maximum over fixed points of a subgroup recursion, allowing
+arbitrary dependence among the maps in each row.
+The threshold classification, window law and kernel formula have been
+verified in Lean~4.
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+When does the satisfiability threshold depend on the coefficients?
+For $k\ge3$ over a finite field, nonzero coefficients give the binary
+$k$-XORSAT threshold unless a constant solves every supported
+row~\cite{ayre,gm}. Over rings even a nonzero coefficient can have
+a kernel, and a single tree can obstruct solvability. When all trees
+are solvable and no common constant exists, we prove the sharp linear
+threshold conjectured in~\cite[Conjecture~1.11]{gm} and ask when it
+equals the binary threshold.
+
+\subsection{Model and results}\label{sec:1.1}
+Let $G,F$ be finite abelian groups. Each of $m$ independent equations
+uses a uniform ordered list of $k\ge2$ distinct indices in $[n]$,
+independent homomorphisms $a_{ej}:G\to F$ of law $P$ and an independent
+right side $b_e$ of law $Q$ on $F$. We seek $u\in G^n$ satisfying
+
+\begin{equation}\label{eq:1}
+(Bu)_e = \sum_{j = 1}^ka_{ej}u_{i(e,j)} = b_e.
+\end{equation}
+
+Fix the groups, laws and arity. A tree has a connected acyclic incidence
+graph and supported marks $(a_{e1},\dots,a_{ek},b_e)$. Slots with zero maps still count. Let $\ell$ be the fewest rows in an unsatisfiable tree,
+or $\infty$ if none exists.
+
+Over $\mathbb Z/4\mathbb Z$, coefficients all equal to $2$ and right
+side $1$ give $\ell=1$. In contrast, take two bits $(u,v)$ per variable,
+choose each map uniformly from $u,v,u+v$ and require the sum of three
+reports modulo two to equal a fair bit. Each map is onto, so we can
+solve any tree outwards from a root. Yet the threshold is about
+$1.92633$ equations per variable, more than twice the binary threshold.
+
+For $k\ge3$ there are three possibilities.
+\begin{itemize}
+\item If $\ell<\infty$, the scale is $n^{1-1/\ell}$ rows.
+\item If $\ell=\infty$ and a constant solves every supported row,
+every instance is solvable.
+\item Otherwise there is a sharp threshold at $t_*n$ rows.
+\end{itemize}
+
+Write $h(t)$ for the limiting log size of the homogeneous kernel per
+variable at row density $t$. To specify the window constant when
+$\ell<\infty$, put $v=1+(k-1)\ell$. Draw $\ell$ rows on $v$ variables
+with replacement within rows for this experiment only. Put
+$\omega_\ell=v^{k\ell}\mathbb P(E)/v!$, where $E$ means all variables
+occur, the system is inconsistent and deleting any one row restores
+consistency.
+
+\begin{theorem}[Threshold and kernel size]\label{thm:1}
+Consider \eqref{eq:1} with independent rows and uniform ordered lists of
+distinct indices. In parts 1 and 2 the row marks have law
+$P^{\otimes k}\otimes Q$.
+\begin{enumerate}
+\item \textbf{Tree obstruction.} Let $k\ge2$ and $\ell<\infty$.
+Then $\omega_\ell>0$. If $\ell\ge2$ and $m/n^{1-1/\ell}\to c\in[0,\infty)$,
+the probability of solvability tends to $\exp(-\omega_\ell c^\ell/\ell!)$.
+For $\ell=1$ and fixed $m$ it tends to $(1-\omega_1)^m$. For all finite
+$\ell$ it tends to zero if $m/n^{1-1/\ell}\to\infty$. The exponent
+$1-1/\ell$ is due to Gao and Morrison in the ring case under their
+assumptions (A1)--(A2)~\cite[Theorem~1.8]{gm}. The minimum $\ell$ can
+be computed in time polynomial in $k$, the group sizes and the size
+of the explicit support tables.
+\item \textbf{Linear threshold.} Suppose $k\ge3$, $\ell=\infty$ and no
+constant solves all supported rows. There is a $t_*\in(0,\infty)$ such that,
+if $m/n\to t$, solvability has probability tending to one for $t<t_*$
+and to zero for $t>t_*$.
+\item \textbf{Kernel size.} For $k\ge2$ allow any joint law of the
+$k$ maps within each row, independent of the indices.
+If $m/n\to t\in[0,\infty)$, then $n^{-1}\log|\ker B|\to h(t)$
+almost surely and in mean for a deterministic function $h$.
+Almost sure convergence holds for any coupling across sizes.
+\end{enumerate}
+\end{theorem}
+
+We make no claim at $t=t_*$. The strict comparisons are uniform
+outside each fixed neighborhood of $t_*$ by monotonicity in $m$.
+
+Let $\tau$ denote the binary $k$-XORSAT threshold in rows per variable.
+Subtracting $z\in G$ from every variable leaves residuals generating
+the subgroup
+\begin{equation}\label{eq:2}
+ H_z=\langle b-\textstyle\sum_j a_jz:
+ b\in\operatorname{supp}Q,\ a_j\in\operatorname{supp}P\rangle\le F.
+\end{equation}
+Let $C(0)$ be the smallest subgroup of $F$ with the same preimage
+under all supported maps. Starting at zero, whenever $a(x)$ lies in
+the current subgroup, adjoin $b(x)$ for every supported $b$ and close
+under addition. Iterate until the subgroup stops growing.
+
+\begin{theorem}[Comparison with binary XORSAT]\label{thm:comparison}
+Under the hypotheses of Theorem~\ref{thm:1}(2), $t_*\ge\tau$.
+If all supported maps are onto, then
+\[
+ t_*>\tau\quad\Longleftrightarrow\quad
+ H_z\le C(0)\text{ for some }z\in G.
+\]
+For multiplication in a finite commutative ring, $t_*=\tau$ whenever
+the supported coefficients generate a principal ideal, even if the
+ring itself is not principal.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:12} and the reduction following it give the lower
+bound. Theorem~\ref{thm:13} gives the criterion for onto maps.
+Corollary~\ref{thm:principal} proves the principal-ideal case.
+\end{proof}
+In the two-bit example both right sides occur, so $H_z=\mathbb F_2$
+for every shift. On the kernel of $u$ the map $v$ takes both values.
+Thus $C(0)=\mathbb F_2$, which explains the strict inequality.
+
+For a finite commutative ring $R$ take $G=F=(R,+)$ and sample
+multiplication maps with coefficient law $P$. In~\cite{gm}, (A1)
+requires one solvable supported row and (A2) excludes a common
+constant. The tree exponent is $\alpha_{P,Q}=1-1/\ell$, with
+$1/\infty=0$.
+
+\begin{corollary}[Gao--Morrison, Conjecture~1.11]\label{thm:ring}
+Let $R$ be a finite commutative ring, $k\ge3$, and let the coefficients
+at the $k$ sampled columns, in increasing order, have law $P^{\otimes k}$,
+independently of the right side of law $Q$. Suppose $\alpha_{P,Q}=1$
+and (A2) holds. Then $\beta=kt_*>0$ and, for every fixed $\varepsilon>0$,
+the solvability probability tends uniformly to one for
+$km<(\beta-\varepsilon)n$ and to zero for $km>(\beta+\varepsilon)n$.
+\end{corollary}
+
+\subsection{The deficit and the kernel formula}\label{sec:1.2}
+For $H\le F$ two targets in $H^m$ are equivalent when their difference
+lies in $\operatorname{im}B$. The finite deficit
+$\mathcal D_H=\log[H^m:H^m\cap\operatorname{im}B]$ counts these classes
+on a logarithmic scale. It vanishes precisely when every target in
+$H^m$ can be realized. Let $h_H(t)$ denote the kernel limit after
+composing the maps with $F\to F/H$. The kernel identity~\eqref{eq:6} gives the limit $D_H(t)$ of
+$\mathcal D_H/n$. We identify the threshold in Theorem~\ref{thm:1}(2) as follows.
+
+\begin{equation}\label{eq:3}
+D_H(t) = t\log|H| + h(t) - h_H(t),\quad t_{\ast} = \max_{z \in G}\sup\left\{ t \geq 0:D_{H_z}(t) = 0 \right\}.
+\end{equation}
+
+Thus one shift suffices. Below its endpoint we prove that the image
+contains every shifted target with high probability. Section~\ref{sec:2.2}
+shows why the choice of shift matters.
+
+For the kernel formula let $\mu$ be a trial law on the subgroups
+$\mathcal S$ of $G$. Independently of the row $a$, draw $U_1,\ldots,U_k$
+independently from $\mu$. The message $C_j$ is the set of values at
+slot $j$ that allow the other slots to complete the homogeneous row.
+
+\begin{equation}\label{eq:4}
+R = \sum_ia_iU_i,\quad R_{- j} = \sum_{i \neq j}a_iU_i,\quad C_j = a_j^{- 1}(R_{- j}).
+\end{equation}
+
+\[
+g(\mu) = \mathbb{E}\log|R|,\quad g_j(\mu) = \mathbb{E}\log|R_{- j}|,\quad \mathcal M(\mu) = \sum_j\operatorname{Law}(C_j).
+\]
+
+Here $C_j$ is a preimage and $\mathcal M(\mu)$ has mass $k$.
+Let $P_0(y)$ be the law of the intersection of subgroups present
+in independent Poisson counts of means $y_C$, with empty intersection
+$G$. Write $h_0(y)$ for its mean log size. At one variable (a site),
+the update $\mathcal T$ combines incoming messages and independent
+unary restrictions $u_i\in C$ of rates $x_C$ (probes). Its fixed
+points are the fixed laws. The score $J$ adds a row correction to
+the site term $h_0$. With natural logarithms unless bits are specified,
+
+\begin{equation}\label{eq:5}
+\begin{aligned}
+\mathcal T_{t,x}(\mu) & = P_0\left( x + t\mathcal M(\mu) \right), \\
+J_{t,x}(\mu) & = h_0\left( x + t\mathcal M(\mu) \right) + t\left( (k - 1)g(\mu) - \sum_jg_j(\mu) \right), \\
+h(t,x) & = \max_{\mu = \mathcal T_{t,x}(\mu)}J_{t,x}(\mu),\quad h(t) = h(t,0).
+\end{aligned}
+\end{equation}
+
+In the two-bit example with no probes, let $p$ be the probability
+that a fresh form vanishes on a random input subgroup. A message
+restricts the variable precisely when both other forms vanish on
+their subgroups. The mean number of restrictions is $s=3tp^2$.
+Section~\ref{sec:10} reduces the recursion to $p=1-2e^{-2s/3}+e^{-s}$
+and evaluates the threshold.
+
+\subsection{Related work and the role of exact coverage}\label{sec:1.3}
+For the binary benchmark see~\cite{dub,dietz,ps,xor}. The field rank
+results~\cite{rank,full} and the unique-extension argument
+of~\cite{ayre} rely on algebraic properties that can fail here.
+Even an exact limit $D_H(t)=0$ allows $e^{o(n)}$ target classes.
+A separate argument must rule out the last obstruction to solvability.
+For related questions on codes over groups and rings see~\cite{como,erez,lee},
+and for finer cokernel statistics in other ensembles see~\cite{nguyen,meszaros}.
+
+Gao and Morrison~\cite[Theorems~1.6--1.8 and~1.12]{gm} give the tree
+exponent, bounds on the window probability and linear thresholds over
+principal rings and for a two-form family. For their Problem~1.13,
+Proposition~\ref{thm:10} computes $\ell$ from support tables.
+For Problem~1.14, \eqref{eq:3} gives a variational answer, with finite
+enclosures for rational laws in Section~\ref{sec:8}. For Problem~1.15,
+\eqref{eq:5} gives the kernel limit for ordered sampling. It applies
+to sorted columns for permutation-invariant coefficient laws. The
+example in Section~\ref{sec:7} shows why this qualification matters.
+
+The fixed-point problem is motivated by the sparse Hamilton--Jacobi analysis of Dominguez and Mourrat \cite{dm}. Our use of random pins builds on the decoupling method in \cite{mont,ckpz}, and the upper bound uses a vertex increment in the spirit of \cite{ass}.
+
+\subsubsection*{Proof overview}
+Random pins make bounded samples of kernel projections behave like
+a product. Inserting a variable then yields the subgroup recursion.
+Varying the probe rates shows that every fixed law gives a lower
+bound on the limiting log size (Proposition~\ref{thm:lower}).
+The insertion cost gives the reverse bound (Proposition~\ref{thm:upper}).
+
+Below threshold a fresh row rarely detects a missing direction.
+Deleting an old row transfers this estimate to existing rows. A counting
+argument then rules out any nonempty obstruction
+(Proposition~\ref{thm:coverage}). Above threshold we partition solutions
+by their values on a few variables. Within each class a single new
+row has a positive chance to exclude every solution
+(Proposition~\ref{thm:failure}). Section~\ref{sec:9} treats the tree
+regime independently.
+
+The \hyperref[trace]{verification table} separates the finite-count
+Lean results from the Poisson proof given here.
+
+\section{Projections of a randomly pinned kernel}\label{sec:3}
+We start the proof of Theorem~\ref{thm:1}(3). In this section and the
+next two, $k\ge2$ and the maps within a row may have any joint law.
+We take a Poisson number of rows of mean $nt$ and draw the slots
+independently with replacement. At each site, independently for each
+subgroup $C$, a Poisson number of restrictions of mean $x_C$ require
+the variable to lie in $C$. All these choices are independent of the rows.
+
+A pin is the restriction to $\{0\}$. Draw a common rate $s$ uniformly
+on $[0,\delta_n]$, independently of the system, and add independent
+Poisson pins of mean $s$ at each site. Write $x^s=x+se_{\{0\}}$ and
+denote the resulting homogeneous kernel by $L$. Its projections and
+their empirical law are
+
+\begin{equation}\label{eq:13}
+U_i = \mathrm{proj}_iL,\quad\nu = \frac{1}{n}\sum_i\delta_{U_i}.
+\end{equation}
+
+We will need both a fixed interval of pin rates for the kernel formula
+and a shrinking interval for satisfiability. The next estimates make
+the distinction explicit.
+
+\begin{lemma}[Product projections]\label{thm:3}
+Start with any subgroup of $G^n$ independent of $s$ and the extra pins,
+including one already subject to arbitrary homogeneous unary restrictions.
+For the pinned subgroup $L$ and $r$ independent uniform indices,
+independent of the system and pins, the identity
+\begin{equation}\label{eq:14}
+\mathrm{proj}_{I_1,\dots,I_r}L = U_{I_1} \times \dots \times U_{I_r}
+\end{equation}
+holds except with probability at most
+$\binom r2\log|G|/(n\delta_n\log 2)$ for every $\delta_n>0$.
+This tends to zero for fixed $r$ whenever $n\delta_n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+
+Condition on the starting subgroup and fix the first $j$ test sites.
+Let $u_i$ be the expected log size of their projection after $i$
+independent uniform pins. At rate $s$ this expectation is
+$f_j(s)=\sum_{i\ge0}e^{-ns}(ns)^iu_i/i!$.
+Since $0\le u_i\le j\log|G|$, termwise differentiation gives
+$-f_j'(s)=n\mathbb E[u_N-u_{N+1}]$ for $N\sim\operatorname{Poisson}(ns)$.
+
+The next test index is itself a uniform site, so we may use it for the
+extra pin in this difference. Before pinning, write $V$ for the list
+projection, $U$ for the new marginal and $W\le V\times U$ for the
+joint projection. The projection $W\to U$ is onto. Its zero fiber has
+size $|W|/|U|$ and gives exactly the values still possible on the list.
+Thus the loss is $\log[V\times U:W]$, at least $\log2$ if the product
+extension fails. Averaging over the pin rate bounds the probability
+of that failure by
+\[
+ \frac{f_j(0)-f_j(\delta_n)}{n\delta_n\log2}
+ \le \frac{j\log|G|}{n\delta_n\log2}.
+\]
+If the full projection fails to be a product, some prefix first fails when we append its next index. Summing the preceding bounds
+over these possible first failures gives the factor $\binom r2$.
+\end{proof}
+
+The same estimate holds on any interval of nonnegative rates of length $\delta_n$ by including the initial rate in the starting system. It controls a bounded sample of coordinates. It makes no assertion of global independence.
+
+\subsection{Removing and restoring a variable}\label{sec:3.1}
+
+Adding a bounded number of independent fresh rows changes $\nu$ by $o(1)$ in mean total variation. Include one further uniform index with the new endpoints in \eqref{eq:14}. On the product event any permitted test value can still occur, by taking zeros at those endpoints. Projections can only shrink, so the expected fraction changed tends to zero. The same proof works for a tight number of new rows by truncation, and for an additional variable with homogeneous restrictions, taking it zero.
+
+\begin{lemma}[Insertion of a variable]\label{thm:4}
+Fix $t\ge0$, $x\ge0$, $k\ge2$ and any joint row law in the Poisson
+model above. Let $0<\delta_n\le\delta_{\max}<\infty$ and
+$n\delta_n\to\infty$. Every subsequential distributional limit
+$(S,\mu)$ of $(s,\nu)$ satisfies $\mu=\mathcal T_{t,x^S}(\mu)$ almost surely.
+The same conclusion holds for the empirical law on the old variables
+before insertion, at density $t'=t((n-1)/n)^{k-1}$ with the same $s$.
+\end{lemma}
+
+\begin{proof}
+Distinguish the last variable and set $t' = {t\left( \frac{n - 1}{n} \right)}^{k - 1}$. Independent Poisson splitting gives an old system on $n - 1$ variables at density $t'$. In each slot position, independently, the number of rows using the new variable just there is Poisson of mean $t'$. Their remaining slots are independent uniform old indices. Rows containing it twice or more have total mean $O\left( \frac{1}{n} \right)$.
+
+First truncate the total number of incident rows at a fixed bound. Conditional on the old system, sampling their other endpoints gives independent subgroup draws from the old empirical law. Compute the incoming $C_j$ of \eqref{eq:4} from these draws. Except when \eqref{eq:14} fails or a row hits the new site twice, every simultaneous choice of the old values in their groups is possible. The intersection of the incoming restrictions and the unary constraints is then exactly the new projection. The error in any bounded test is bounded by twice its supremum times the exceptional probability. In particular there is no conditioning of the independent draws on the product event. Remove the truncation by the Poisson tail. Conditional on $s$, the unary restrictions on the new variable have
+intensities $x^s$. In particular the extra pin cannot be dropped when
+the interval has fixed length. If the old empirical law is $\nu^-$,
+the independent calculation gives $\mathcal T_{t',x^s}(\nu^-)$ by Poisson
+splitting, with no restriction on dependence within the row mark.
+
+The empirical laws before and after insertion differ by $o(1)$ in
+mean total variation by the stability argument above, including the
+$O(1/n)$ change in normalization. Along a convergent subsequence test
+the projection of the last variable against any continuous function
+$f$ of the rate and empirical law. By exchangeability the expectation
+is $\mathbb E[f(s,\nu)\nu(U)]$ for the indicator of subgroup $U$.
+Replacing $\nu$ in $f$ by $\nu^-$ costs $o(1)$ by uniform continuity.
+We can now apply the independent calculation and pass to the limit,
+using $t'\to t$. For every $U\in\mathcal S$ this gives
+\begin{equation}\label{eq:15}
+\mathbb E[f(S,\mu)\mu(U)]=\mathbb E[f(S,\mu)\mathcal T_{t,x^S}(\mu)(U)].
+\end{equation}
+Taking $f$ to be the difference of the two continuous coordinate
+functions makes its mean square zero. There are finitely many $U$,
+so the fixed point identity holds almost surely.
+\end{proof}
+
+\section{Lower bound for the log kernel size}\label{sec:6}
+
+For the rest of the kernel proof the marks in a row may have any joint law. A row is independent of every other row, and of its endpoint draws.
+Use independent uniform slots with replacement and a Poisson count of mean $nt$. Let $h_n(t,x)$ be the expected log size of the homogeneous kernel per variable, with the unary restrictions of Section~\ref{sec:1.2}. Use $L$ for this kernel and $\nu$ for the empirical law of its one-variable projections. For a subgroup $C \leq G$ set
+\begin{equation}\label{eq:25}
+\lambda_C(U) = \log|U| - \log|U \cap C|,\quad\lambda_C(\mu) = \int\lambda_C(U)\mu(dU).
+\end{equation}
+The cost of imposing $u_i \in C$ on the kernel is exactly $\lambda_C(U_i)$ by equal fiber sizes. For an independent new row $A$, Poisson insertion gives
+\begin{equation}\label{eq:26}
+\partial_th_n = - \mathbb{E}\log|A(L)|,\quad\partial_{x_C}h_n = - \lambda_C\left( \mathbb{E}\nu \right).
+\end{equation}
+Both derivatives are nonpositive and nondecreasing in all parameters. Each additional condition shrinks the relevant image or leaves it unchanged. For the unary cost use the injection $U/(U\cap C)\hookrightarrow V/(V\cap C)$ when $U\subseteq V$. Their absolute values are bounded by $\Lambda = \max(1,\log|F|,\log|G|)$. At a zero coordinate use the right derivative. The analogous one-variable identity is
+\[
+\partial_{y_C}h_0(y) = - \lambda_C(P_0(y)).
+\]
+
+\subsubsection*{Replacing one slot}
+For \eqref{eq:4}, the map $a_j$ sends $U_j$ onto the quotient $R/R_{- j}$ after projection, with kernel $U_j \cap C_j$. Thus
+\[
+\log|R| - \log|R_{- j}| = \lambda_{C_j}(U_j).
+\]
+With all other slot laws fixed, changing this one law from $\rho'$ to $\rho$ changes the expectation by an average of $\lambda_C(\rho) - \lambda_C(\rho')$. By replacing all slots one at a time,
+\begin{equation}\label{eq:27}
+g(\rho) - g(\rho') \leq k\max_{C \in \mathcal{S}}\left( \lambda_C(\rho) - \lambda_C(\rho') \right).
+\end{equation}
+The zero test $C = G$ is available. Reversing the roles gives the corresponding opposite estimate.
+
+\begin{remark}[Coset posteriors]
+If the input is uniform on $G^n$ and its image is observed, the conditional law is uniform on a coset of the kernel. Thus its entropy is exactly the log kernel size. This is the selection principle on beliefs uniform on cosets. To restrict the optimization one must keep finite posteriors, auxiliary observations and cavity limits in this class. Here every observation specifies an affine fiber or a coset, projection preserves uniformity on cosets by equal fiber sizes, and the set of possible one-site beliefs is finite and closed. The independent subgroup proof below implements the restriction directly.
+\end{remark}
+
+\subsection{Where concavity holds}\label{sec:6.1}
+
+Order subgroup laws by inclusion in a coupling. Write $\mu \preccurlyeq \rho$ if they can be sampled as $U \subseteq V$ almost surely. Independent couplings at the slots show that $\mathcal T_{t,x}$ preserves this order. Couple common Poisson arrivals, and note that each preimage in \eqref{eq:4} increases under enlargement of the other inputs. The update decreases when an intensity increases.
+
+The order is closed by compactness of couplings. It is preserved by mixing the couplings and by composition. If two laws are ordered, the difference between their mean log sizes is at least $\log 2$ times the probability the coupled groups differ. Thus a monotone chain of laws has a unique limit.
+
+\begin{lemma}\label{thm:7}
+For two differences of ordered laws in the same direction and any law $\zeta$,
+\begin{equation}\label{eq:28}
+g''(\zeta)\lbrack\mu' - \mu,\rho' - \rho\rbrack \leq 0.
+\end{equation}
+Consequently $g$ is concave on each ordered segment and satisfies Jensen's concavity bound on averages over a chain.
+\end{lemma}
+
+\begin{proof}
+Fix all other slots and the maps, and couple two enlargements in the distinguished slots. Call the two intermediate sums of images $A_1,A_2$. Their sum is the largest group. Their intersection contains the smallest. The identity
+\[
+|A_1 + A_2||A_1 \cap A_2| = |A_1||A_2|
+\]
+makes the mixed log-size difference nonpositive. Average and sum over ordered pairs of slots. This proves \eqref{eq:28}. Reversing both differences has no effect.
+
+For a finite chain listed in increasing order, every partial average is ordered below the next law by mixing the couplings. Apply segment concavity successively. Approximate the continuous averages used below by finite averages. The same argument works on a box of independent intensity shifts, averaging one coordinate at a time because the remaining orders are preserved under mixing.
+\end{proof}
+
+\subsection{Improving a comparable trial}\label{sec:6.2}
+
+For a signed direction $\xi$ of mass zero use the one-slot formula to obtain
+\begin{equation}\label{eq:29}
+\begin{aligned}
+g'(\mu)\lbrack\xi\rbrack & = \sum_C{\mathcal M(\mu)}_C\lambda_C(\xi), \\
+\sum_C{\mathcal M(\mu)}_C\lambda_C(\mu) & = kg(\mu) - \sum_jg_j(\mu).
+\end{aligned}
+\end{equation}
+Here $\lambda_C$ extends linearly to signed measures. The correction in $J$ is therefore $t\left( \sum_C{\mathcal M(\mu)}_C\lambda_C(\mu) - g(\mu) \right)$. Differentiating and canceling the terms from \eqref{eq:29} yields
+\begin{equation}\label{eq:30}
+J'_{t,x}(\mu)\lbrack\xi\rbrack = - tg''(\mu)\left\lbrack \xi,\mathcal T_{t,x}(\mu) - \mu \right\rbrack.
+\end{equation}
+Indeed, the derivative of the first term of \eqref{eq:5} is $- t\sum_C\mathcal M'(\mu)\lbrack\xi\rbrack_C\lambda_C\left( \mathcal T_{t,x}(\mu) \right)$, by \eqref{eq:26} for one variable.
+
+\subsubsection*{Ascent along an ordered segment}
+Suppose $\mu\preccurlyeq \mathcal T_{t,x}(\mu)$. Along the segment to the update, every point $\zeta$ satisfies
+$\zeta\preccurlyeq \mathcal T_{t,x}(\mu)\preccurlyeq \mathcal T_{t,x}(\zeta)$.
+The direction of travel and $\mathcal T_{t,x}(\zeta)-\zeta$ are both upward differences. Lemma~\ref{thm:7} and \eqref{eq:30} show that the score cannot decrease. When the initial order is reversed both differences point downward, with the same conclusion. Iterating the update gives a monotone sequence. Its limit is fixed by continuity and scores at least the starting value.
+
+Starting with point mass at $G$ proves existence. The fixed-law equation is closed on a compact simplex and all the terms are continuous. The maximum is attained and its value is upper semicontinuous in the parameters. Indeed any sequence of maximizing laws has a convergent subsequence whose limit is feasible at the limiting parameters. The argument gives no bound for an incomparable trial.
+
+\textbf{Supporting directions.} Take any maximizing fixed law in \eqref{eq:5}. Keeping the law fixed, either decrease $t$ or increase one $x_C$. In each case the trial is comparable to its new update, so its value is a lower bound on the new maximum, with equality initially. The derivatives of the trial in these directions are $g(\mu)$ and $- \lambda_C(\mu)$.
+
+For backward time the derivative is $\sum_C{\mathcal M(\mu)}_C\lambda_C(\mu)$ minus the correction per unit time, giving $g(\mu)$ by \eqref{eq:29}. We have taken no derivative of a family of maximizing laws.
+
+\begin{remark}[Why the fixed-law constraint matters]
+In bits, take $G=F=\mathbb F_2^2$, two identity maps and one coordinate exchange, with $k=3$. For $0<t<\tau$ the two-point trial and \eqref{eq:52} give $h(t)=2-2t$. Try the point mass at the first coordinate line. The three image lines span the plane, and the dimensions after omitting a slot are $2,2,1$. Only the last slot sends a proper restriction, the other axis, at rate $t$. The trial scores $1+e^{-t}-t$, strictly greater than $2-2t$ since $e^{-t}>1-t$. The update charges the full group and the other axis. Neither law is below the other. This example uses a joint law within a row.
+\end{remark}
+
+\subsubsection*{The field check}
+Over a prime field with nonzero coefficients the only subgroups are zero and the whole field. A message is zero precisely when all other inputs are zero. Without probes the probability $p$ of the zero subgroup therefore updates to $1-\exp(-ktp^{k-1})$. In units of the log field size the trial score is
+\[
+ e^{-ktp^{k-1}}+ktp^{k-1}-(k-1)tp^k
+     -t .
+\]
+This is the nullity expression of \cite[eq.~(1.2), Theorem~1.1]{rank} with degree generating functions $e^{kt(x-1)}$ and $x^k$. Its maximum over $0\le p\le1$ is exact by the ordered comparison in this subsection.
+At $k=2$ the derivative with respect to $p$ is $2t(1-e^{-2tp}-p)$. The maximizing branch leaves zero at $t=1/2$, since for $t>1/2$ the increasing concave map $1-e^{-2tp}$ crosses the diagonal once in $(0,1)$.
+Over an extension field there are other additive subgroups. For $k\ge3$ the same two-point trials still suffice for nonzero coefficients. Their updates remain on these two subgroups, so they give the same lower bound, and Theorem~\ref{thm:12} gives the matching upper bound. This argument works for isomorphisms of equal-size groups as well.
+
+\subsection{A single test concentrates}\label{sec:6.3}
+
+Write ${\overline{h}}_n$ for $h_n$ averaged over a further intensity $s$ of full pins, uniform on $\lbrack 0,\delta\rbrack$ for fixed $\delta > 0$. Let $\overline{\nu}$ be the mean of $\nu$ including this average.
+\begin{lemma}[Averaged derivative bounds]\label{thm:tests}
+For fixed $\delta>0$, uniformly for $(t,x)$ in bounded subsets of the
+nonnegative orthant,
+
+\begin{equation}\label{eq:31}
+\partial_t{\overline{h}}_n \geq - g\left( \overline{\nu} \right) - o(1),\quad\partial_{x_C}{\overline{h}}_n = - \lambda_C\left( \overline{\nu} \right).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+We need concentration of a finite family of tests conditional on the
+pin rate. The one-slot estimate \eqref{eq:27} lets us work with
+just these tests.
+
+Fix $s$ and $C$ and add $b=\lfloor nu\rfloor$ independent uniform restrictions of type $C$, with $0<u\le1$ fixed and $n$ large. Write $Z_i$ for the value of the test $Z_C=\lambda_C(\nu)$ after $i$ additions and $Y$ for the average realized loss. The next loss has conditional mean $Z_i$, and $Z_0\ge\dots\ge Z_b$ on every path. The centered losses are martingale differences bounded by $\Lambda$. With $\mathbb E_s$ denoting expectation at this pin rate, orthogonality gives
+\[
+  \mathbb E_s|Z_0-Y|
+   \le \mathbb E_s(Z_0-Z_b) +
+   \mathbb E_s\left| Y-\frac1b\sum_{i=0}^{b-1}Z_i\right|
+   \le\mathbb E_s(Z_0-Z_b)+\frac{\Lambda}{\sqrt b}.
+\]
+
+To control $Y$ itself, write $bY=W_0-W_1$, where $W_0,W_1$ are
+the log kernel sizes before and after the $b$ additions. For either
+$W$, condition on the vector $\mathbf N$ of Poisson counts at rate
+$s$. Replacing one observation changes $W$ by at most $\Lambda$,
+as is seen by deleting it first. The Efron--Stein inequality therefore
+bounds $\mathbb E_s\operatorname{Var}(W\mid\mathbf N)$ by
+$\Lambda^2(\sum_j\mathbb E_s N_j+b)$.
+The conditional mean changes by at most $\Lambda$ per count step.
+An independent copy $N'_j$ satisfies
+$\mathbb E_s(N_j-N'_j)^2=2\mathbb E_s N_j$, so applying the same
+inequality to the counts bounds
+$\operatorname{Var}_s(\mathbb E_s[W\mid\mathbf N])$ by
+$\Lambda^2\sum_j\mathbb E_s N_j$. Both bounds are $O(n)$ uniformly
+on bounded parameter sets. Consequently
+\[
+ \mathbb E_s|Y-\mathbb E_sY|
+ \le \frac{\sqrt{\operatorname{Var}_s W_0}+\sqrt{\operatorname{Var}_s W_1}}{b}
+ =O\big(1/(u\sqrt n)\big).
+\]
+
+Replace the $b$ restrictions by full pins at the same sites. This can only decrease the final test. An independent Poisson stream of mean $2nu$ contains at least $b$ of these pins except with probability $o(1)$, using a common sequence of uniform sites. Its addition translates $s$ by $2u$, so, with $m(s)=\mathbb E_s Z_0$,
+\[
+ \frac1\delta\int_0^\delta \mathbb E_s(Z_0-Z_b)\,ds
+ \le \frac1\delta\int_0^\delta\!\big(m(s)-m(s+2u)\big)\,ds+o(1)
+ \le 2\Lambda u/\delta+o(1).
+\]
+Since $\mathbb E_s|Z_0-m(s)|\le 2\mathbb E_s|Z_0-Y|+\mathbb E_s|Y-\mathbb E_s Y|$, first letting $n\to\infty$ and then $u\downarrow0$ yields
+\begin{equation}\label{eq:32}
+\frac{1}{\delta}\int_0^{\delta}\mathbb{E}\left| {Z_C - \mathbb{E}\left\lbrack Z_C \mid s \right\rbrack} \right|\,\mathrm{d}s = o(1).
+\end{equation}
+The estimates are uniform in the original bounded parameter set.
+
+For a fresh row $A$, the image $A(L)$ is contained in the sum of the sampled images. By \eqref{eq:26}, $\partial_t{\overline{h}}_n \geq - \mathbb{E}g(\nu)$. There are only finitely many tests. By \eqref{eq:27} and \eqref{eq:32} the right side equals $- \mathbb{E}g\left( \mathbb{E}\lbrack\nu \mid s\rbrack \right) + o(1)$. Lemma~\ref{thm:7} applies because these conditional mean laws are ordered under increasing pin intensity. This proves \eqref{eq:31}, including the probe identity from \eqref{eq:26}.
+
+\end{proof}
+
+\subsection{Comparison at a maximum}\label{sec:6.4}
+\begin{proposition}[Lower bound]\label{thm:lower}
+For each $T\ge0$ and $x_0\ge0$, $\liminf_n h_n(T,x_0)\ge h(T,x_0)$.
+\end{proposition}
+\begin{proof}
+
+Fix $T \geq 0$, $x_0 \geq 0$ and $\sigma > k\varepsilon > 0$. Maximize
+\begin{equation}\label{eq:33}
+h(t,x) - {\overline{h}}_n(t,x) - \varepsilon\sum_C(x_C - x_{0,C}) - \sigma t
+\end{equation}
+over $0 \leq t \leq T$, $x \geq x_0$. A common compact set suffices since $J$ is bounded above by $\log|G| + (k - 1)T\log|F|$ and ${\overline{h}}_n \geq 0$. At $t = 0$ the difference is at most $\delta \Lambda$ by the cost of pins.
+
+Suppose the maximum exceeds $\delta \Lambda$. At its location $t > 0$ and for a maximizing law $\mu$ in \eqref{eq:5}, the supporting directions in Section~\ref{sec:6.2} give
+\begin{equation}\label{eq:34}
+\partial_t{\overline{h}}_n + \sigma \leq - g(\mu),\quad\lambda_C\left( \overline{\nu} \right) - \lambda_C(\mu) \leq \varepsilon\quad\left( C \in \mathcal{S} \right).
+\end{equation}
+In detail, replace $h$ in \eqref{eq:33} by the score at the chosen fixed trial. The trial is a lower bound along each of the two allowed rays, and agrees at the starting point. The derivative in the backward time direction is therefore $g(\mu)+\partial_t\overline h_n+\sigma\le0$. In the forward $x_C$ direction it is $-\lambda_C(\mu)+\lambda_C(\overline\nu)-\varepsilon\le0$. Both rays are available even if $t=T$ or $x_C=x_{0,C}$.
+
+By \eqref{eq:27}, \eqref{eq:31} and \eqref{eq:34},
+\[
+\sigma \leq g\left( \overline{\nu} \right) - g(\mu) + o(1) \leq k\varepsilon + o(1),
+\]
+which is impossible for sufficiently large $n$.
+
+At $(T,x_0)$ we therefore have
+$h(T,x_0)-h_n(T,x_0)\le\delta \Lambda+\sigma T$ for all sufficiently large $n$,
+since $\overline h_n\le h_n$. Take the lower limit in $n$ and then
+let $\delta$ and $\sigma$ decrease to zero with $\varepsilon=\sigma/(2k)$. This proves $\liminf_nh_n(T,x_0) \geq h(T,x_0)$. No comparison between the unknown empirical law and the optimal fixed law has been assumed.
+
+\end{proof}
+
+\section{Upper bound by a one-variable increment}\label{sec:7}
+
+\begin{proposition}[Upper bound]\label{thm:upper}
+For fixed $t\ge0$ and $x\ge0$, $\limsup_n h_n(t,x)\le h(t,x)$.
+\end{proposition}
+\begin{proof}
+
+Use the same fixed interval $\lbrack 0,\delta\rbrack$ of pin rates and compare total expected log kernel sizes at $n$ and $n - 1$. In the construction of Section~\ref{sec:3.1} let $\nu^{-}$ be the old empirical law at density $t'$ there, and write $x^s = x + se_{\left\{ 0 \right\}}$. Each subsequential joint limit $(s,\mu)$ of $\left( s,\nu^{-} \right)$ satisfies
+\begin{equation}\label{eq:35}
+\mu = \mathcal T_{t,x^s}(\mu)\quad\text{ almost surely. }
+\end{equation}
+This is Lemma~\ref{thm:4} at $\delta_n=\delta$. In particular
+the pin rate stays in the limiting recursion. The same old system
+will serve as the reference for two increments.
+
+\subsubsection*{Increase relative to the old system}
+On the product event of \eqref{eq:14} for all incident old inputs, the new variable can range over the intersection of its incoming groups and probes. For each permitted value, the old kernel shrinks by a factor $\prod|R_{- j}|$, one factor for each incident row with the new variable in position $j$. Indeed under the uniform law on the old kernel the selected values are uniform on their product of subgroups. Contributions at different incoming rows are independent and uniform on the corresponding groups $R_{- j}$.
+
+For clarity, compare the actual increment with the preceding formula evaluated on the independent endpoint draws, without conditioning those draws on the product event. The number $N$ of incident rows hitting the new site once is Poisson of mean $kt'$. Multiple hits have expected cost $O(1/n)$ by deletion. After these deletions both increments lie between $-N\log |F|$ and $\log |G|$. On $N\le d_{\max}$ their mean absolute difference is at most $(d_{\max}+1)\Lambda$ times the failure probability in \eqref{eq:14} for at most $(k-1)d_{\max}$ inputs. On $N>d_{\max}$ it is bounded in expectation by $\Lambda\mathbb E[(1+N)\mathbf1_{\{N>d_{\max}\}}]$. Send $n\to\infty$ and then $d_{\max}\to\infty$. Each slot has a stream of mean $t'$ and replacing $t'$ by $t$ costs $o(1)$. The expected increase is
+\begin{equation}\label{eq:36}
+\mathbb{E}\left\lbrack h_0\left( x^s + t\mathcal M\left( \nu^{-} \right) \right) - t\sum_jg_j\left( \nu^{-} \right) \right\rbrack + o(1).
+\end{equation}
+The expectation includes the pin rate.
+
+\subsubsection*{Restoring the old density}\label{sec:7.1}
+
+In a separate comparison start with the same old system at density $t'$ and restore it to density $t$. This adds an independent Poisson number of all-old rows of mean
+\[
+(n - 1)(t - t') = (k - 1)t + o(1).
+\]
+On the product event for their inputs the loss is the sum of the log sizes of their images. Arguing by truncation as in \eqref{eq:36}, the expected loss is
+\begin{equation}\label{eq:37}
+(k - 1)t\mathbb{E}g\left( \nu^{-} \right) + o(1).
+\end{equation}
+Both increments use the same old log size at $t'$ as their origin. The restored old total is this origin \emph{minus} the loss in \eqref{eq:37}. Its subtraction adds the loss to \eqref{eq:36}.
+
+Combining \eqref{eq:35}--\eqref{eq:37}, each subsequential limit of
+\[
+n{\overline{h}}_n(t,x) - (n - 1){\overline{h}}_{n - 1}(t,x)
+\]
+is an expectation of $J_{t,x^s}(\mu)$ on the stated fixed laws. In particular it is at most
+\begin{equation}\label{eq:38}
+\max_{0 \leq s \leq \delta,\rho = \mathcal T_{t,x^s}(\rho)}J_{t,x^s}(\rho).
+\end{equation}
+Keep the same pin interval at every size and take Cesàro averages of the increments, use $h_n \leq {\overline{h}}_n + \delta \Lambda$ and send $\delta$ to zero. Compactness makes \eqref{eq:38} tend to $h(t,x)$. Indeed the feasible set always contains the maximizers at $s=0$,
+and a subsequence of optimizers as $\delta\downarrow0$ converges to
+a fixed point at $x$. This gives the upper bound.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}(3)]
+Propositions~\ref{thm:lower} and~\ref{thm:upper} give the Poisson
+expectation limit. Set $x=0$ for the original system.
+
+For $m/n \rightarrow t$, a coupling by prefixes changes the Poisson count by $o(n)$ in expectation. Resampling the rows with an internal collision costs $O(1)$ in expectation. Thus the limits of the normalized expected log sizes agree.
+
+At a deterministic count, replacing a row changes the log size by
+at most $\log|F|$, by first deleting it. Thus the bounded differences
+inequality gives an exponentially small tail at any fixed positive
+normalized deviation. For a Poisson count, add its own tails, using the Lipschitz dependence of the conditional mean on the count. The same applies to a finite family of unary probes. This proves the convergence in mean and almost surely asserted in Theorem~\ref{thm:1}.
+
+\end{proof}
+
+\subsubsection*{Sorted columns and ordered sampling}
+The distinction in Problem~1.15 changes even the limiting value. For example, take $F=G=\mathbb F_2\times\mathbb F_2$ with coefficients $(1,1)$ first and $(0,1)$ elsewhere. The second coordinate has the same binary kernel in either convention. The first is pinned only at the first position of a row. Its limiting contribution in bits is $e^{-t}$ for uniform order. For sorted indices the probability that a row pins $i$ is $\binom{n-i}{k-1}/\binom nk$. The mean fraction left free thus tends by Riemann sums to
+\[
+ \int_0^1 e^{-tk(1-x)^{k-1}}\,dx > e^{-t}\qquad(t>0)
+\]
+by strict Jensen. Changing one row changes the free count by at most one, giving almost sure convergence by bounded differences.
+
+\section{The cost of adding a row}\label{sec:2}
+We now prove Theorem~\ref{thm:1}(2). Throughout the threshold
+argument $k\ge3$ and the maps have the common product law.
+The kernel limit gives the exponential rate of an index. We need to
+know when that index is actually one.
+
+Fix a deterministic matrix $B$ and a subgroup $H \leq F$. Use the natural row coordinates on $F^m$. Let $S_e$ be the set of values attainable at row $e$ while every other output is zero. Call a row \textbf{bad for} $H$ if $H \nsubseteq S_e$, and write $E_H$ for that set of rows.
+
+\subsubsection*{One finite quantity}
+Write $B\operatorname{mod}H$ for $B$ followed by reduction modulo $H$ in each coordinate. The map $B$ sends the kernel of $B\operatorname{mod}H$ onto $H^m \cap \operatorname{im}B$, with kernel $\ker B$. Thus
+\begin{equation}\label{eq:6}
+\begin{aligned}
+\mathcal{D}_H & = \log\left\lbrack H^m:H^m \cap \operatorname{im}B \right\rbrack \\
+ & = m\log|H| + \log|\ker B| - \log|\ker(B\operatorname{mod}H)|.
+\end{aligned}
+\end{equation}
+All coordinate copies of $H$ on good rows are in the image, so
+\begin{equation}\label{eq:7}
+0 \leq \mathcal{D}_H \leq |E_H|\log|H|.
+\end{equation}
+Both formulas hold on any fixed subgroup of the input space, including after pinning some variables to zero.
+If the target is uniform on $H^m$, conditional on $B$ the solvability probability is exactly $e^{-\mathcal D_H}$. For a prescribed target this index need not even detect failure of that particular instance. The zero target is always soluble, however large the index.
+
+\subsubsection*{One added row}
+For a fresh row $A$ let $S = A\left( \ker B \right)$ and $S' = A\left( \ker(B\operatorname{mod}H) \right)$. The two log kernel sizes decrease by $\log|S|$ and $\log|H + S'| - \log|H|$, respectively. Hence
+\begin{equation}\label{eq:8}
+\begin{aligned}
+\mathcal{D}_H^{\mathrm{new}} - \mathcal{D}_H & = \log|H + S'| - \log|S| \\
+ & \geq \left( \log 2 \right)\mathbf{1}\left\{ H \nsubseteq S \right\}.
+\end{aligned}
+\end{equation}
+Indeed $S \subseteq S'$, and if $H$ is missing from $S$ then the inclusion of $S$ in $H + S'$ has index at least two.
+
+Retain $A$ while imposing further homogeneous rows in the old system. The subgroup $S$ can only shrink. This monotonicity of the fresh failure test will be used when integrating \eqref{eq:8}.
+
+\textbf{Two uses of the same test.} Test a fresh row on the old kernel to measure the increment in \eqref{eq:8}. Alternatively, delete one existing row and test it on the kernel of all the others. In the latter case the fresh image is precisely $S_e$. Section~\ref{sec:4} relates the two experiments.
+
+\subsection{Obstructions with no singly occurring variable}\label{sec:2.1}
+
+Call $J \leq F$ attainable if there exists $K \leq G$ such that
+\begin{equation}\label{eq:9}
+aK = J\quad\text{ for every }a \in \operatorname{supp}(P).
+\end{equation}
+There is no requirement that $a$ be injective on $K$.
+
+\begin{lemma}\label{thm:2}
+For any attainable $J$, the rows of $E_J$ have no variable appearing in exactly one of their slots.
+\end{lemma}
+
+\begin{proof}
+Suppose variable $i$ appears exactly once there, at row $e$. Let $y \in J$ be arbitrary. Change variable $i$ alone by an element of $K$ producing $y$ at row $e$. All other outputs lie in $J$. In particular they are zero on every other bad row.
+
+Each nonzero output at a good row can be canceled by an input change producing just its negative at that row and zero elsewhere. Adding the corrections gives $y$ at $e$ and zero on every other row. Since this works for every $y \in J$, row $e$ is good, a contradiction. This proof counts repeated slots with multiplicity.
+\end{proof}
+
+\begin{lemma}[Size of an obstruction]\label{thm:stop}
+For $k\ge3$ and fixed $t_{\max}>0$, there is $\gamma>0$ such that with
+probability tending to one, simultaneously for all attainable $J$
+and all prefixes of at most $t_{\max}n$ rows,
+
+\begin{equation}\label{eq:11}
+E_J = \varnothing\quad\text{ or }\quad|E_J| \geq \gamma n.
+\end{equation}
+
+This holds for both sampling conventions, with and without replacement.
+\end{lemma}
+\begin{proof}
+
+Fix $t_{\max} > 0$ and at most $t_{\max}n$ rows. A set of $s$ rows with no singly occurring variable has at most $v = \left\lfloor {k\frac{s}{2}} \right\rfloor$ variables. If $k\frac{s}{2} \leq n$ the probability that there is such a set of size $s$ is at most
+\begin{equation}\label{eq:10}
+\binom{\left\lfloor {t_{\max}n} \right\rfloor}{s}\binom{n}{v}\left( \frac{v}{n} \right)^{ks} \leq \left\lbrack et_{\max}\left( e\frac{k}{2} \right)^{\frac{k}{2}}\left( \frac{s}{n} \right)^{\frac{k}{2} - 1} \right\rbrack^s.
+\end{equation}
+Indeed use $\binom{N}{j}{\leq \left( e\frac{N}{j} \right)}^j$ and $v \leq k\frac{s}{2}$. The bound covers either slot convention. Since $k \geq 3$, choose $\gamma > 0$ so the bracket is at most $\frac{1}{2}$ up to $s = \gamma n$. For
+$s\le\sqrt n$ the bracket is $O(n^{-(k-2)/4})$, so the sum over
+this range is bounded by a geometric series starting at $o(1)$.
+For $\sqrt n<s\le\gamma n$ it is bounded by $1/2$, and the
+tail of $\sum_s2^{-s}$ tends to zero. Any offending prefix supplies
+such a set among the first $\lfloor t_{\max}n\rfloor$ rows, by Lemma~\ref{thm:2}.
+\end{proof}
+
+This is where the threshold proof needs $k\ge3$. At $k=2$ even two
+identical pairs of indices can support contradictory equations. For
+binary sums with fair right sides and $m\sim tn$, $t>0$, the probability
+of a repeated pair tends to $1-e^{-t^2}$ by the birthday calculation.
+At the first repeat the two right sides disagree with probability
+$1/2$. Thus tree solvability alone cannot give high probability of
+success at small positive density. The kernel and tree-window arguments
+still apply. In Sections~\ref{sec:8.1} and~\ref{sec:12} we also use
+$k\ge3$ to separate a positive fixed point from zero and to compare
+two images using a third slot.
+
+\subsection{The common coset of feasible root values}\label{sec:2.2}
+
+Suppose every tree is satisfiable. At a variable root of any finite tree, the set of its possible values is a coset, since the solution set is a translate of a kernel. Gluing two trees at the root realizes the intersection of their root sets. There are finitely many root sets. Their intersection is therefore itself realized, and has the form $z + K$ for some subgroup $K \leq G$.
+
+Take any supported marked row, distinguish one slot, and attach a tree realizing $z + K$ at every other slot. The possible values at the distinguished root include $z + K$ by construction. Thus for every supported row, every slot can take any prescribed value from this coset, with the other slots also in it.
+
+\subsubsection*{Why equal map choices matter}
+Product support permits us to use a map $a$ in the first slot and the same map $b$ in all other slots. Take two completions as the first value changes by an arbitrary element of $K$. Subtraction gives $aK \subseteq bK$. Interchanging the two maps shows that all supported maps have the same image $J$ on $K$. By substituting any completed tuple into the equation, every residual in \eqref{eq:2} belongs to $J$. Thus
+\begin{equation}\label{eq:12}
+H_z \subseteq J,\quad J\text{ is attainable from }K.
+\end{equation}
+Conversely these conditions suffice to solve every tree by proceeding outwards from a variable root within the coset. Assign all but one of each row's fresh positions arbitrarily in the coset, and use \eqref{eq:9} at the remaining one.
+
+\subsubsection*{Endpoints}
+Taking $t_{\max} = \frac{1}{2k^2}$ in \eqref{eq:10}, the bracket is at most $(e^2/(4k))^{k/2}<1$ throughout $s\leq t_{\max}n$. Summing as in Lemma~\ref{thm:stop} now excludes every nonempty
+obstruction for $m\le t_{\max}n$ with high probability. Hence
+$J^m\subseteq\operatorname{im}B$ by Lemma~\ref{thm:2}. At the other end $\mathcal{D}_H \geq m\log|H| - n\log|G|$ by \eqref{eq:6}. Every $H_z$ is nontrivial when a common constant is absent. These bounds ensure $0 < t_{\ast} < \infty$ once the normalized limits have been taken.
+
+\subsubsection*{A reason to keep the shift}
+Adjoin a binary coordinate to the inputs and outputs of the three-form system of Section~\ref{sec:10} at $k=3$. Copy the extra bit in every slot and require binary sum one. Setting the bit to one everywhere solves this part. The unshifted residuals include the extra coordinate since zero is among the original right sides. For $m>n$, at least $m-n$ bits of that range are missing. Shifting the extra bit to one removes this deficit from the test, leaving the original threshold, which exceeds one.
+
+\subsection{The output subgroup of a fixed point}\label{sec:3.2}
+
+For now take $N$ rows with $N$ Poisson of mean $nt$, using independent uniform slots. By part 3 of Theorem~\ref{thm:1} and \eqref{eq:6}, $\frac{\mathcal{D}_H}{n} \rightarrow D_H(t)$ in probability and in mean. The limit is continuous and nondecreasing by \eqref{eq:8} and the bounded cost of adding a row.
+
+Use the auxiliary pins of Section~\ref{sec:3} with $x=0$. Take the rate $s$ of Poisson pins per variable uniformly in $\left\lbrack 0,\delta_n \right\rbrack$ where $\delta_n \rightarrow 0$ and $n\delta_n \rightarrow \infty$. Write $L$ and $\nu$ as in \eqref{eq:13}.
+
+Lemma~\ref{thm:4} applies with $S=0$ in the limit. In particular every
+limiting empirical law is almost surely a fixed point of $\mathcal T_{t,0}$.
+
+For any fixed point $\mu$ of $\mathcal T_{t,0}$ at $t>0$, let $K$ be the intersection of its support. This subgroup occurs with positive probability. Indeed, the support consists of all intersections obtained by taking subsets of a finite list of possible messages. The event that every possible message is present has positive probability.
+
+For any two maps $a,b \in \operatorname{supp}(P)$ the message $a^{- 1}(bK)$ has positive intensity. Use $b$ and $K$ in every other slot. Since that message can occur alone, it contains $K$. Thus $aK \subseteq bK$. Interchanging the maps gives
+\begin{equation}\label{eq:16}
+\mu(K) > 0,\quad aK = J\quad\text{ for every }a \in \operatorname{supp}(P).
+\end{equation}
+The subgroup $J$ can depend on the realized $\mu$. Here we use independent maps with a common law and $t > 0$.
+
+\subsubsection*{Failure probability of a new row}
+For any $H \leq F$, define the continuous polynomial
+\begin{equation}\label{eq:17}
+\pi_H(\mu) = \mathbb{P}\left( H \nsubseteq \sum_ja_jU_j \right),
+\end{equation}
+where the $U_j$ are independent draws from $\mu$, independent of the row mark.
+
+\begin{lemma}\label{thm:5}
+For every fixed point of $\mathcal T_{t,0}$ at $t>0$,
+\begin{equation}\label{eq:18}
+\pi_H(\mu) = 0 \Leftrightarrow H \subseteq J.
+\end{equation}
+If the probability is positive it is at least ${\mu(K)}^k$.
+\end{lemma}
+\begin{proof}
+Every sampled image contains $J$. On the event $U_1=\dots=U_k=K$, the sum of the images is exactly $J$. These two observations give both assertions.
+\end{proof}
+
+The inclusion $H\subseteq\bigcap_a aG$ alone is weaker. In
+Section~\ref{sec:11}, for instance, $W$ lies in every $X_iG$.
+If all $X_iK$ were equal, their common image could have no
+$X_i^2$ component for any $i$, since $X_jG$ has none for $j\ne i$.
+By \eqref{eq:49} every linear input coordinate on $K$ would vanish.
+The common image could then never contain $W$.
+
+\section{Row deletion and exact coverage}\label{sec:4}
+
+Let $W_H$ be the number of bad rows for $H$ using the pinned domain, divided by $n$. The original unrestricted count divided by $n$ is at most $W_H$. Joint subsequential limits of $\nu$ and the finitely many $W_H$ exist by compactness and tightness since $W_H \leq \frac{N}{n}$. Write them $\left( \mu,(w_H)_H \right)$.
+
+\begin{lemma}\label{thm:6}
+For each such limit and each $H$,
+\begin{equation}\label{eq:19}
+\mathbb{E}\left\lbrack w_H \mid \mu \right\rbrack = t\pi_H(\mu),\quad w_H = 0\text{  a.s. on  }\left\{ \pi_H(\mu) = 0 \right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply the indicator that a given row is bad in the pinned domain by $f(\nu)$ for a continuous test on laws. Sum over the rows. Conditional on the count, exchangeability permits using the last one as the tested row. The Poisson identity $\mathbb{E}\left\lbrack Nq(N) \right\rbrack = nt\mathbb{E}\left\lbrack q(N + 1) \right\rbrack$ thus gives
+\[
+\mathbb{E}\left\lbrack f(\nu)W_H \right\rbrack = t\mathbb{E}\left\lbrack f\left( \nu^{+} \right)\mathbf{1}\left\{ H \nsubseteq A(L) \right\} \right\rbrack,
+\]
+where $\nu^{+}$ is the empirical law after one fresh insertion and $L$ is the pinned kernel before insertion. The test is on $L$ because isolating that row requires all other outputs to be zero.
+
+By stability we may replace $\nu^{+}$ by $\nu$ with vanishing error. By \eqref{eq:14}, $A(L)$ equals the sum of the sampled images except on an event of vanishing probability. Conditional on the old system, the subgroup samples have joint law $\nu^{\otimes k}$.
+
+Passing to the limit gives \eqref{eq:19} by continuity and the bounded second moment of $\frac{N}{n}$. The second claim follows by nonnegativity.
+\end{proof}
+
+\textbf{Why keep the joint limit?} It might be a different $J$ in different realizations of the limiting state. Formula \eqref{eq:19} ensures that all the tests can be made with the subgroup chosen in that same realization.
+
+\subsection{From zero cost to exact coverage}\label{sec:4.1}
+
+\begin{proposition}[Coverage below a zero of the deficit]\label{thm:coverage}
+If $0<t<t'$ and $D_H(t')=0$, then for the pinned counts at density $t$,
+\begin{equation}\label{eq:21}
+\min_{J'\text{ attainable},\,J'\supseteq H}W_{J'}\overset{P}{\longrightarrow}0.
+\end{equation}
+The minimum is over a nonempty family. With probability tending to one
+the original, unpinned Poisson system satisfies $H^N\subseteq\operatorname{im}B$.
+\end{proposition}
+\begin{proof}
+
+Suppose $D_H(t') = 0$ with $t' > t > 0$. Use the same auxiliary pins for both terms in \eqref{eq:6}. There are $o(n)$ pins in expectation. Each costs at most $\log|G|$ in log size. In particular, the expected pinned deficit at $t'$ remains $o(n)$.
+
+Increase the density from $t$ to $t'$ using independent Poisson rows. The derivative in density is $n$ times the expected one-row increment. Couple the old systems by inclusion. For each independent fresh row $A$, the image of the pinned kernel under $A$ only shrinks as the old density increases. Using \eqref{eq:8} gives
+\begin{equation}\label{eq:20}
+o(n) \geq (t' - t)n\left( \log 2 \right)\mathbb{P}\left\{ H \nsubseteq A(L_t) \right\}.
+\end{equation}
+Here $L_t$ is the pinned homogeneous kernel at density $t$. By \eqref{eq:14} and continuity of \eqref{eq:17}, every limiting law satisfies $\pi_H(\mu) = 0$ almost surely.
+
+\subsubsection*{Choosing the output subgroup}
+By \eqref{eq:16} and \eqref{eq:18}, $H \subseteq J$ for the attainable $J$ in this realization. In particular $\pi_J(\mu) = 0$. In every joint subsequential limit, \eqref{eq:19} ensures that at least one attainable $J' \supseteq H$ has $w_{J'} = 0$. There are only finitely many such subgroups. The minimum over this finite family is a continuous function of
+the counts divided by $n$. Every subsequential limit of the minimum
+is zero, proving \eqref{eq:21}.
+
+Apply \eqref{eq:11} to the original matrix, where we impose no pins. The row count is at most $t_{\max}n$ with probability tending to one for any $t_{\max} > t$. Its bad counts are bounded above by $nW_{J'}$. Thus with probability tending to one an attainable $J' \supseteq H$ has no bad row. We obtain $H^N \subseteq \operatorname{im}B$ by adding coordinate outputs.
+
+\end{proof}
+
+\section{Failure above the linear threshold}\label{sec:5}
+
+\begin{proposition}[Eliminating the remaining solution classes]\label{thm:failure}
+Under the assumptions of Theorem~\ref{thm:1}(2), for each fixed $t'>t_*$
+the system of independent uniform slots with $\operatorname{Poisson}(nt')$
+rows is unsatisfiable with probability tending to one.
+\end{proposition}
+\begin{proof}
+
+Take $t_{\ast} < t < t'$. For every $z$ the unrestricted deficit for $H_z$ is bounded below by a positive multiple of $n$ with probability tending to one. In every joint limit of Lemma~\ref{thm:6} we have
+\begin{equation}\label{eq:22}
+w_{H_z} \geq \frac{D_{H_z}(t)}{\log|H_z|} > 0
+\end{equation}
+by \eqref{eq:7} and comparison of the bad counts. Thus \eqref{eq:18} and \eqref{eq:19} imply almost surely that the minimal $K$ in \eqref{eq:16} satisfies
+\begin{equation}\label{eq:23}
+aK = J\quad\text{ for every supported }a,\quad H_z \nsubseteq J\quad\text{ for every }z \in G.
+\end{equation}
+
+\subsubsection*{Find many variables with the same subgroup}
+Call the finite set of input subgroups satisfying \eqref{eq:23} $\mathcal{K}$. The maximum of $\mu(K)$ over this set is positive almost surely by \eqref{eq:16}. Along any convergent subsequence fix $\varepsilon > 0$. Choose $\eta > 0$ sufficiently small that this maximum exceeds $\eta$ with probability at least $1 - \varepsilon$. By weak convergence applied to this open event, with probability at least $1 - \varepsilon - o(1)$ one $K \in \mathcal{K}$ occurs as the projection at $\eta n$ or more variables. We may also require at most $n\sqrt{\delta_n} = o(n)$ pins, by Markov's inequality.
+
+\subsubsection*{Partition by actual values}
+Freeze the old system, its right sides and the pin locations. Partition its solutions according to their actual values at those locations. There are at most $|G|^{o(n)}$ classes. Each nonempty class is a translate of the homogeneous pinned kernel. At each of the selected variables all solutions in the class therefore lie in one coset of $K$.
+
+At least $\frac{\eta n}{|G|}$ of these variables share the same coset $z + K$ in this class. The symbol $z$ and even the selected positions are allowed to depend on the class.
+
+\subsubsection*{One mark defeats an entire class}\label{sec:5.1}
+
+By \eqref{eq:23} at least one marked row in the support has residual at $z$ outside $J$. Otherwise the subgroup generated by the residuals at $z$ would be contained in $J$. A new row carrying this mark and having all its inputs among the positions in that one coset violates the equation for every solution in the class. Indeed the change in the left side relative to all inputs equal to $z$ belongs to $J$.
+
+Let $w_{\mathrm{min}} > 0$ be the smallest positive probability of a supported row mark, including the right side. The probability the class survives all additional rows up to $t'$ is bounded by
+\begin{equation}\label{eq:24}
+\exp\left\lbrack - (t' - t)nw_{\mathrm{min}}\left( \frac{\eta}{|G|} \right)^k \right\rbrack.
+\end{equation}
+A union bound over the $\exp(o(n))$ classes, followed by $\varepsilon \downarrow 0$, proves unsatisfiability. Any subsequence has a further subsequence to which the argument applies. A deterministic right side is allowed throughout.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}(2)]
+The endpoint estimates of Section~\ref{sec:2.2} give $0<t_*<\infty$.
+For $0<t<t_*$ choose a maximizing shift $z$ in \eqref{eq:3}
+and $t'$ strictly between $t$ and $t_*$. By monotonicity and continuity
+$D_{H_z}(t')=0$. Proposition~\ref{thm:coverage} realizes every shifted
+target in $H_z^N$ with high probability. Adding back $z$ solves the
+original equations. Above threshold use Proposition~\ref{thm:failure}.
+
+Let $(n)_k = n(n - 1)\dots(n - k + 1)$. Conditioning on distinct indices in all Poisson rows has probability tending to $\exp( - t\binom{k}{2}) > 0$. The resulting row count is Poisson with mean $nt(n)_k/n^k$, and all lists are independent uniform distinct lists conditional on the count. Both high probability conclusions pass to this model.
+
+Couple counts by prefixes of a common independent sequence. Use a density strictly between the target and the threshold, and apply concentration of the Poisson count, to obtain the result for deterministic $m$. This covers zero limiting density below the threshold and arbitrarily large densities above.
+
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:ring}]
+Sorting a uniform ordered list of distinct columns gives a uniform
+subset and an independent uniform permutation. Applying the same
+permutation to the coefficients leaves the equation unchanged and
+preserves any permutation-invariant coefficient law, in particular
+$P^{\otimes k}$. This identifies the sampling laws.
+
+Gao and Morrison draw an edge only at a nonzero coefficient.
+If zero is supported, (A2) forces a nonzero supported right side,
+since otherwise zero solves every equation. A row of zero coefficients
+with that right side is already an obstruction. It is an isolated
+constraint in their graph and a one-row tree with $k$ leaves here.
+Thus $\alpha_{P,Q}=1$ excludes this case. With all coefficients
+nonzero the two tree conventions coincide. Now $\ell=\infty$, and
+part 2 of Theorem~\ref{thm:1} gives the assertion after converting rows
+to sampled positions.
+\end{proof}
+
+\begin{remark}[Counting solutions]
+When the system has a solution, its solutions form a coset of the kernel. Thus in part 2 below threshold, the number $Z$ of solutions satisfies $n^{-1}\log\max(1,Z)\to h(t)$ in probability and in mean, by boundedness.
+Almost sure convergence need not follow. Take $k=3$, binary sums, fair right sides and $0<t<\min(t_*,1)$. Two rows conflict on the very same triple with probability $1/(2\binom n3)$. The indicators for different pairs are pairwise independent, even when they share a row, by conditioning on that row. Their sum has mean $\lambda=\binom m2/(2\binom n3)$, of order $1/n$. The probability of a conflict is at least $\lambda-\lambda^2/2$. For independent systems across sizes, conflicts therefore occur infinitely often almost surely, whereas $h(t)\ge(1-t)\log 2>0$.
+\end{remark}
+
+\section{Computing the maximum without solving for its fixed points}\label{sec:8}
+
+A grid of trial laws will rarely contain a fixed law. To make a grid useful we need a bound on what a near miss can gain. In this section abbreviate $\mathcal T_{t,0}(\mu)$ to $\mathcal T\mu$, and write $v(\mu) = \sum_U|(\mathcal T\mu)(U) - \mu(U)|$.
+
+\begin{lemma}\label{thm:8}
+On the entire probability simplex,
+\begin{equation}\label{eq:39}
+h(t) = \max_{\mu}\left( J_{t,0}(\mu) - e^{kt}\log|G|\,\frac{v(\mu)}{2} \right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A maximizing fixed law gives equality. For the other direction put $b = e^{kt}\frac{v(\mu)}{2}$. Suppose first $b < 1$. Pin the output of the update to $\left\{ 0 \right\}$ independently with probability $b$, by setting $x_{\left\{ 0 \right\}} = - \log(1 - b)$. This changes only the site term of the score, losing at most $b\log|G|$.
+
+The original update gives mass at least $e^{- kt}$ to $G$ from the event of no arrivals. The pin consequently lowers the expectation of any increasing function $f$ by at least
+\[
+be^{- kt}\left( f(G) - f\left( \left\{ 0 \right\} \right) \right).
+\]
+This covers its entire possible excess over the expectation under $\mu$, by total variation. Equivalently, the pinned update is below $\mu$ in stochastic order. To see the coupling directly, each upper set now has mass at most its mass under $\mu$. These are exactly the cut inequalities for transporting mass upwards on the finite subgroup lattice.
+
+Ascent at the pinned parameter bounds the penalized score by $h(t,x)\le h(t,0)$, using monotonicity of the kernel limit. For $b\ge1$ the penalty covers the whole site term. Put $\delta_0=\delta_{\{0\}}$. The tangent bound from Lemma~\ref{thm:7} and \eqref{eq:29} gives
+\[
+ 0=g(\delta_0)\le g(\mu)+g'(\mu)[\delta_0-\mu]
+   =g(\mu)-\sum_C \mathcal M(\mu)_C\lambda_C(\mu).
+\]
+The remaining correction in $J$ is thus nonpositive.
+\end{proof}
+
+\subsection{Two finite enclosures}\label{sec:8.1}
+
+Let $N = |\mathcal{S}|$. Use laws with denominator $d$ and let $V_d$ be the maximum in \eqref{eq:39} over this finite grid. Rounding down and distributing the remainder gives distance at most $2\frac{N}{d}$ in $\ell_1$. With
+\[
+L_{\rm grid} = 2tk^2\log|G| + t(k + 1)^2\log|F| + e^{kt}\frac{2tk^2 + 1}{2}\log|G|
+\]
+we have
+\begin{equation}\label{eq:40}
+V_d \leq h(t) \leq V_d + 2N\frac{L_{\rm grid}}{d}.
+\end{equation}
+To verify $L_{\rm grid}$, let the distance between two trials in $\ell_1$ be $a$. A maximal coupling in one slot disagrees with probability $a/2$. Replacing slots successively bounds the changes in $g$ and $g_j$ by $ka\log|F|/2$ and $(k-1)a\log|F|/2$, respectively. The omitted slot has no effect on $g_j$. Hence the correction in \eqref{eq:5} changes by at most
+\[
+  \frac{ta}{2}\big((k-1)k+k(k-1)\big)\log|F|
+   = ta k(k-1)\log|F| \le ta(k+1)^2\log|F|.
+\]
+For each of the $k$ messages only the other slots matter. Their total intensity changes by at most $tk^2a$ in $\ell_1$. Coupling common arrivals bounds the probability of a different output by $tk^2a$, so the output laws have $\ell_1$ distance at most $2tk^2a$. The change in the site term is at most $2tk^2a\log|G|$, and in $v$ at most $(2tk^2+1)a$. This proves \eqref{eq:40}. Apply it also to the quotient to enclose $D_H$ from \eqref{eq:3}. The grid contains $\binom{d+N-1}{N-1}$ points.
+
+\subsubsection*{How to recognize a zero}
+For the rest of this section return to independent maps of a common law and $k\ge3$. Let $t > 0$. Write $\mathcal{K}_H$ for all $K$ with common image $J \supseteq H$ as in \eqref{eq:9}. Let $r_K = \mathbb{P}_{U \sim \mu}(K \nsubseteq U)$. At a fixed law,
+\[
+r_K \leq 1 - \exp( - tkr_K^{k - 1}) \leq tkr_K^2,
+\]
+since every other input must miss $K$ for a message to miss it. Thus each $r_K$ is zero or at least $\frac{1}{tk}$. Set
+\begin{equation}\label{eq:41}
+c_H(t) = \min_{\mu}\left( \pi_H(\mu) + v(\mu) + \sum_{K \in \mathcal{K}_H}\max(1 - tkr_K,0) \right).
+\end{equation}
+This minimum is strictly positive. A zero would give a fixed law with $\pi_H = 0$, so \eqref{eq:16}--\eqref{eq:18} supply a $K$ with $r_K = 0$. On a fixed law with $\pi_H > 0$ the expression equals $\pi_H$, since $r_K=0$ for even one such $K$ would imply that all sampled images contain $H$. The same grid argument gives lower bounds converging to $c_H(t)$, subtracting $2\frac{N}{d}$ times the Lipschitz bound $k + 2tk^2 + 1 + |\mathcal{K}_H|tk$ from the grid minimum.
+
+\subsection{A terminating search}\label{sec:8.2}
+
+\begin{lemma}[Growth after a positive deficit]\label{thm:growth}
+In the product model with $k\ge3$, if $0<t<s$ and $D_H(t)>0$, then
+
+\begin{equation}\label{eq:42}
+D_H(s) \geq D_H(t) + (s - t)\left( \log 2 \right)c_H(t).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+Suppose $0 < t < s$ and $D_H(t) > 0$. For every joint limit in Lemma~\ref{thm:6}, \eqref{eq:7} gives $w_H > 0$ almost surely. Thus $\pi_H(\mu) > 0$ almost surely, and by \eqref{eq:41} it is at least $c_H(t)$. Repeat the integration in \eqref{eq:20}, retaining the initial deficit. The $o(n)$ pins change each endpoint by $o(n)$ in expectation. The fresh failure probability at $t$ has lower limit at least $c_H(t)$ by \eqref{eq:14}. Dividing the integrated bound by $n$ and passing to the limit gives
+\eqref{eq:42}.
+
+\end{proof}
+
+\begin{proposition}\label{thm:9}
+If no common constant exists, an interval of width $|G|\left( \frac{2}{3} \right)^j$ enclosing $t_{\ast}$ can be certified in finitely many steps for any $j \geq 0$, given rational input laws.
+\end{proposition}
+
+\begin{proof}
+Start at $\left\lbrack 0,|G| \right\rbrack$, using the upper bound $\frac{\log|G|}{\log 2}$ from Section~\ref{sec:2.2}. Take $t,s$ to be the interior trisection points, in that order. Refine both enclosures until either of the following tests succeeds.
+
+\textbf{Left interval.} Every $D_{H_z}(s)$ has strictly positive lower bound. Keep the portion up to $s$ by \eqref{eq:3}.
+
+\textbf{Right interval.} Some $D_{H_z}(s)$ has upper bound strictly below $(s - t)\left( \log 2 \right)$ times a certified lower bound on $c_{H_z}(t)$. By \eqref{eq:42} its deficit at $t$ must be zero. Keep the portion starting at $t$.
+
+If the first test never succeeds, at least one deficit at $s$ is zero. Its margin is positive, so eventually the second test succeeds. All comparisons are strict. For rational inputs, evaluate the finite sums and elementary functions by outward rounding with errors tending to zero. Each step needs only finite precision. The grid may be very large. The polynomial running time in Section~\ref{sec:9} applies to the tree exponent alone.
+\end{proof}
+
+\section{The first impossible tree}\label{sec:9}
+
+Use additive characters taking values in $A = {\mathbb{Z}}/(|G||F|){\mathbb{Z}}$. Write $\hat{G}$ and $\hat{F}$ for the corresponding dual groups. A system is inconsistent exactly when some labeling of the rows by $\chi_e \in \hat{F}$ satisfies
+\begin{equation}\label{eq:43}
+\sum_{(e,j):i(e,j) = i}\chi_e \circ a_{ej} = 0\quad(i = 1,\dots,n),\quad\sum_e\chi_e(b_e) \neq 0.
+\end{equation}
+Such a labeling vanishes on the image and detects the proposed target. Conversely if that target is outside the image, its nonzero coset in the quotient of $F^m$ is detected by a character, by decomposition into cyclic groups. The modulus above is divisible by the exponent.
+
+\subsubsection*{A recursion with two outputs}
+For a tree rooted at a variable, require balance at every variable except the root. Record the imbalance $d \in \hat{G}$ there and the total evaluation $y \in A$. Store the least number of rows for each pair. The initial entry is $(0,0)$ at cost zero.
+
+Take $k$ disjoint rooted trees with entries $(d_j,y_j)$ and costs $m_j$. Join their roots by a new row with character $\chi$ and a supported mark $(a,b)$. Retain root $i$. Require $d_j = - \chi \circ a_j$ for $j \neq i$. The new entry and its cost are
+\begin{equation}\label{eq:44}
+\left( d_i + \chi \circ a_i,\chi(b) + \sum_jy_j \right),\quad 1 + \sum_jm_j.
+\end{equation}
+Keep old minima at each pass. Conversely removing an incident row at the root of any nonempty tree gives exactly this decomposition.
+
+\subsection{Why two labels suffice}\label{sec:9.1}
+
+\begin{proposition}\label{thm:10}
+After $2|G|$ passes, minimize the cost at $(0,y)$ over $y \neq 0$. The answer is $\ell$, with infinite cost for an empty set. When finite, $1 \leq \ell < (k + 1)^{2|G|}$.
+\end{proposition}
+
+\begin{proof}
+In a least-cost contradiction, consider the subtree at any node of the expression \eqref{eq:44}. Keep everything outside it unchanged. The exterior requires its root imbalance and excludes exactly one value of its evaluation, since the total evaluation must be nonzero. Any cheaper expression with that imbalance must therefore have the excluded value.
+
+For each imbalance $d$, count how many distinct evaluations have appeared by a given cost, capped at two. Sum these counts over $d$. When the cost reaches that of the chosen subtree, the sum increases strictly from its value at all smaller costs. Indeed among cheaper expressions of that imbalance there is at most one evaluation, and it differs from the present one. Costs strictly increase towards the root.
+
+The total is at most $2|\hat G|=2|G|$. The leaf entry $(0,0)$ already contributes one, so even $2|G|-1$ joins along a branch suffice. In particular $2|G|$ passes suffice. By induction in \eqref{eq:44}, cost plus one at height $h$ is at most $(k+1)^h$, which gives the strict bound in Proposition~\ref{thm:10}.
+\end{proof}
+
+\subsubsection*{Implementation from tables}
+At a fixed $\chi$, minimize the cost of a nonroot branch over its allowed map separately for each evaluation. All slots have the same support, so we may retain the first one. Choices at different slots are independent in the support. Combine the $k - 1$ arrays by cyclic min-plus convolution on $A$. Then combine with the retained branch and minimize over its map and the right side. This avoids listing all marked rows.
+
+Given group tables, list characters by a generating chain. On adjoining a generator $u$ of order $r$ modulo the old subgroup, extend by each solution of $r\chi(u) = \chi(ru)$. Each character extends, by cyclic decomposition or by extending first into ${\mathbb{Q}}/{\mathbb{Z}}$. Its image then has the required period. There are at most the group order many characters at each stage.
+
+The arrays, convolution costs and number of passes are polynomial in $k$, the group sizes and the map table length. The height bound requires only $O\left( |G|\log(k + 1) \right)$ bits per finite cost. This conclusion concerns explicit tables, with membership in the positive supports supplied. This bound computes $\ell$. It does not bound the cost of enumerating all templates for the window probability.
+
+For principal rings under (A1)--(A2), comparison with
+\cite[Theorems~1.6 and~1.8]{gm} gives
+$\ell=1+\sum_{i=1}^{\ell_{\rm GM}} k(k-1)^{i-1}$ when $\ell$ is finite.
+Here $\ell_{\rm GM}$ is Gao and Morrison's ideal-recursion depth
+$\ell(P,Q)$, whereas $\ell$ counts rows.
+
+\subsection{The probability in the window}\label{sec:9.2}
+
+Take $k\ge2$ and $\ell < \infty$ in the product model. Set $v_j = (k - 1)j + 1$, $v = v_\ell$. On $v$ variables draw $\ell$ independent rows with replacement within each row. Let $E$ be the event that the rows use all variables and are minimally inconsistent, meaning that deleting any row restores consistency. Put $\omega_\ell = v^{k\ell}\frac{\mathbb{P}(E)}{v!}$.
+
+\begin{theorem}\label{thm:11}
+The number $\omega_\ell$ is positive. If $\ell \geq 2$ and $\frac{m}{n^{1 - \frac{1}{\ell}}} \rightarrow c \in \lbrack 0,\infty)$, then
+\begin{equation}\label{eq:45}
+\mathbb{P}(\text{solvable}) \rightarrow \exp( - \omega_\ell\frac{c^\ell}{\ell!}).
+\end{equation}
+For $\ell = 1$ the limit at fixed $m$ is $\left( 1 - \omega_1 \right)^m$. For all $\ell$, the probability tends to zero if the ratio diverges.
+\end{theorem}
+
+\begin{proof}
+A minimal inconsistency is connected, since disjoint variable sets permit separate solutions. Its $j$ rows use at most $v_j$ variables by ordering them so each new row meets an old one. Equality means that the incidence graph is a tree, counting repeated slots. A smallest impossible tree is minimal and supplies a positive-probability template for $E$.
+
+For $\ell \geq 2$ use replacement and $m = O\left( n^{1 - \frac{1}{\ell}} \right)$. With probability tending to one there is no set of $j \leq \ell$ rows using at most $v_j - 1$ variables, and no set of $\ell + 1$ rows using at most $v_{\ell + 1}$ variables. Indeed the union bounds are
+\[
+\binom{m}{j}\binom{n}{u}\left( \frac{u}{n} \right)^{kj},
+\]
+with $u = v_j - 1$ in the first case and $j=\ell+1$, $u=v_{\ell+1}$ in the second. They are $O\left( \left( \frac{m}{n} \right)^j \right)$ and $O\left( \frac{m^{\ell + 1}}{n^\ell} \right)$ respectively. At the stated scale the respective bounds are $O(n^{-j/\ell})$
+and $O(n^{-1/\ell})$. The second excludes all larger minimal inconsistencies,
+since their first $\ell+1$ rows in a connected ordering would use
+at most $v_{\ell+1}$ variables. Hence it suffices to exclude copies of $E$ on sets of $\ell$ rows with $v$ used labels.
+
+\subsubsection*{Overlapping row sets}\label{sec:9.3}
+
+For a given $\ell$-set $S$ of rows let $E_S$ indicate such a copy. Relabeling its $v$ used variables gives
+\begin{equation}\label{eq:46}
+q_n = \mathbb{P}(E_S) = \binom{n}{v}\left( \frac{v}{n} \right)^{k\ell}\mathbb{P}(E) = (n)_v\frac{\omega_\ell}{n^{k\ell}}.
+\end{equation}
+
+Write $P(\mathcal A)$ for the probability of avoiding every template
+in a family $\mathcal A$ of $\ell$-sets. When adding a set $S\notin
+\mathcal A$, let $A$ be the old avoidance event and $A_0$ the event
+obtained by dropping all sets meeting $S$. Since $A_0$ uses only rows
+outside $S$, it is independent of $E_S$. The two errors in replacing
+$A$ by $A_0$ have different bounds.
+
+Unconditionally, the union bound gives
+$\mathbb P(A_0\setminus A)\le\ell\binom m{\ell-1}q_n$, by choosing
+a shared row and the remaining $\ell-1$ rows. Conditional on $E_S$,
+expose the rows in $S$. Any other template meeting $S$ is connected,
+so at least one outside row must touch one of the $v$ exposed variables.
+A union bound over the outside slots therefore gives
+$\mathbb P(A_0\setminus A\mid E_S)\le mkv/n$.
+Since $A\subseteq A_0$,
+\[
+\begin{aligned}
+ P(\mathcal A\cup\{S\})-(1-q_n)P(\mathcal A)
+ &=q_n\big(\mathbb P(A)-\mathbb P(A\mid E_S)\big)\\
+ &=q_n\big(\mathbb P(A_0\setminus A\mid E_S)
+             -\mathbb P(A_0\setminus A)\big).
+\end{aligned}
+\]
+Taking absolute values yields
+
+\begin{equation}\label{eq:47}
+\left| {P\left( \mathcal{A} \cup \left\{ S \right\} \right) - (1 - q_n)P\left( \mathcal{A} \right)} \right| \leq q_n\left( mk\frac{v}{n} + \ell\binom{m}{\ell - 1}q_n \right).
+\end{equation}
+
+At each step the old error is multiplied by $1-q_n\le1$.
+Hence the accumulated error is at most $\binom m\ell q_n$ times
+the parentheses in \eqref{eq:47}. The first factor tends to
+$\omega_\ell c^\ell/\ell!$ by \eqref{eq:46}, while $m/n=O(n^{-1/\ell})$
+and $m^{\ell-1}q_n=O(n^{-(\ell-1)/\ell})$.
+Also $\binom m\ell q_n^2=o(1)$, so replacing $1-q_n$ by $e^{-q_n}$
+in the product costs $o(1)$. This proves \eqref{eq:45}.
+The probability of any within-row collision is $O(m/n)$, so conditioning
+on their absence gives the same answer.
+
+For $\ell = 1$ and fixed $m$, all slots are distinct with probability tending to one. Each row is then independently feasible with probability $1 - \omega_1$. Finally use monotonicity, first taking an arbitrarily large fixed multiple of the transition scale and then sending that multiple to infinity. This also handles counts much larger than the window.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}(1)]
+Proposition~\ref{thm:10} and its table implementation compute the
+minimum tree size. Theorem~\ref{thm:11} gives all three probability
+limits using exactly the auxiliary sampling law of Theorem~\ref{thm:1}.
+\end{proof}
+
+\section{Three maps on a nonprincipal ring}\label{sec:10}
+
+Take $R = \mathbb{F}_2\lbrack X,Y\rbrack/(X^2,Y^2)$ and let each slot multiply by one of $X,Y,X + Y$ uniformly. Give both $0$ and $XY$ positive probability as right sides and no mass elsewhere. Gao and Morrison \cite[Theorem~1.12]{gm} use two forms. Adding the third couples two binary coordinates.
+
+Write each input as $c + uX + vY + wXY$. Its constant coefficient affects only the linear terms in the output. Setting it to zero preserves every $XY$ coordinate and makes the linear output zero, as required. The $XY$ coefficient is then $v,u,u + v$ respectively. Solvability reduces exactly to the three nonzero linear forms from $\mathbb{F}_2^2$ to $\mathbb{F}_2$. In this reduced system $H_z = F$ for every $z$.
+
+Use bits. Let $p$ denote the probability that a fresh form vanishes on an independent subgroup with law $\mu$. A row sends a nontrivial restriction exactly when the other $k - 1$ forms vanish on their groups. Each fixed law is therefore the intersection of a Poisson number of uniform kernels of the three forms, with mean $s = ktp^{k - 1}$. This requires no symmetry assumption on the trial.
+
+Put $a = e^{-2s/3}$ and $b = e^{- s}$. The probabilities of dimension two and one are $b$ and $3(a - b)$, respectively. A fresh form vanishes on a given line with probability $\frac{1}{3}$. Thus
+\[
+p(s) = 1 - 2a + b,\quad h_0 = 3a - b.
+\]
+The law at $s = 0$ gives $2 - t$. Since $g = 1 - p^k$ and $g_j = 1 - p^{k - 1}$, a positive fixed point has score above this baseline by
+\begin{equation}\label{eq:48}
+F_k(s) = 3a - b - 2 + s-\frac{k-1}{k}\,s p(s),\quad t(s) = \frac{s}{k{p(s)}^{k - 1}}.
+\end{equation}
+The rank deficit is the maximum of zero and these differences at the given density.
+
+\subsection{Locating the zero}\label{sec:10.1}
+
+Both derivatives in \eqref{eq:48} have the sign of $W = p - (k - 1)sp'$, with $F_k' = \frac{W}{k}$. Direct differentiation gives $p' > 0$ and
+\[
+\frac{W'}{p'} = 2 - k + (k - 1)s\frac{\frac{8}{9} - e^{- \frac{s}{3}}}{\frac{4}{3} - e^{- \frac{s}{3}}}.
+\]
+The fraction increases strictly from a negative value to $2/3$. While it is nonpositive the displayed expression is negative. Once it is positive its product with $s$ increases strictly to infinity. Thus $W'$ changes sign once from negative to positive. Since $W(0)=0$ and $W\to1$, $W$ changes sign once on the positive half-line. The gap starts at zero and tends to infinity, so its unique positive zero $s_k$ is on the increasing branch of $t(s)$. A fixed point with positive gap exists exactly for $t>t(s_k)$.
+
+For $k = 3$, rational interval calculations give
+\[
+1.926329822036843 < t_{\ast} < 1.926329822036844.
+\]
+This counts equations per input symbol of the original ring.
+
+\subsubsection*{Paired checks at $n = 2048$}
+For each path we draw the same ordered variable triples and fair output bits in the two models. Each slot uses one uniform residue modulo six, reduced modulo two or three to select the form. Exact binary elimination gives these counts for 80 paths, reusing prefixes.
+
+The limiting densities give reference row counts $2\tau n$ and
+$t_*n$. Indeed the equally likely two forms act on $2n$ bits, and
+the two-form score in Section~\ref{sec:two} at $\rho=1/2$ reduces
+to twice the binary score at half the row density. These reference
+counts locate the transitions on the linear scale. They make no
+prediction for the success probability at a given finite size.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rows & Two full & Two solvable & Three full & Three solvable \\
+Reference $m$ & \multicolumn{2}{c}{$3{,}759.9$} & \multicolumn{2}{c}{$3{,}945.1$} \\
+\midrule
+3,760 & 40 & 42 & 80 & 80 \\
+3,891 & 0 & 0 & 80 & 80 \\
+3,944 & 0 & 0 & 38 & 45 \\
+3,994 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+``Full'' means full row rank in the reduced binary system. A path is one sequence of paired systems observed at nine prefix
+lengths. The 680 paths comprise 400 at $n=128$, 200 at $n=512$
+and 80 at $n=2048$. Separately, on 200 five-variable instances,
+we compared elimination with exhaustive solution counts at each of
+12 prefixes in both models, giving $200\cdot12\cdot2=4{,}800$ checks. These finite checks illustrate the change due to the third form. They do not establish the limiting density.
+
+\section{A tree obstruction with many leaves}\label{sec:11}
+
+Let $r \geq 3$. Over a finite field take the commutative algebra on $X_1,\dots,X_r$ with $X_i^3 = 0$ and all $X_iX_j$ for $i \neq j$ equal to a single element $W$. Choose multiplication by $X_i$ with probability $\theta_i > 0$. Right sides lie in the ideal $(W)$, with probability $\theta > 0$ of a nonzero quadratic term. This extends the family in Gao and Morrison \cite[Example~4.10]{gm}.
+
+The quadratics have basis $X_i^2$ and $W$. Write $W=X_iX_j$ for distinct $i,j$. Choosing a third index shows that all $X_iW$ agree. This common cubic is nonzero. On cubic monomials the linear functional that is zero on pure cubes and one on all mixed monomials annihilates both the cube relations and every linear multiple of a quadratic relation. Also $X_i^2W=0$ by choosing a representative of $W$ containing $X_i$, so every quadratic multiple of $W$ vanishes. A multiple of $W$ at an input supplies the same cubic coefficient in each incident row. These scalar sums with coefficients one can be solved outwards on a tree. Take input constants zero. It remains to study just the linear input coefficients $u$ whose quadratic output at label $i$ is
+\begin{equation}\label{eq:49}
+u_iX_i^2 + \left( \sum_{h \neq i}u_h \right)W.
+\end{equation}
+
+In a detecting linear dependency over the field, call a row active if its coefficient on $W$ is nonzero. There must be an active row. At an active slot of label $i$, every coordinate $h \neq i$ receives a nonzero contribution. An inactive slot contributes only at its own label. A variable meeting one active row therefore needs at least $r - 1$ inactive neighbors.
+
+If $a$ active rows form $b$ components, there are $(k - 1)a + b$ adjacent variables. At least $(k - 2)a + 2b$ of them meet one active row by the degree sum. Contract the active components. Retain the $s$ inactive neighbors of these leaves and their indicated incidences. This forest has at most $b + s - 1$ incidences. The total row count is therefore at least
+\[
+a + (r - 1)((k - 2)a + 2b) - b + 1 \geq 1 + k(r - 1).
+\]
+
+\subsection{The transition law}\label{sec:11.1}
+
+For $k \geq 3$ equality requires one active row and at every central variable exactly one adjacent row of each other label. All remaining slots are fresh leaves. An adjacent row using label $h$ at the shared variable cannot use $h$ at any of its leaves. Its nonzero coefficient at $X_h^2$ would violate the balance there.
+
+Conversely, an adjacent row with this pattern forces $u_h = 0$ at the shared variable, since right sides have zero $X_h^2$ component. Thus the central $W$ output vanishes. A nonzero quadratic target at the center makes the tree inconsistent. The indicated patterns all have positive probability, proving minimality. Conversely, in the equality case the detecting dependency has only one active row, so the central quadratic target must be nonzero. The targets on the other rows impose no additional condition for inconsistency.
+
+Put $\ell = 1 + k(r - 1)$ and take $\frac{m}{n^{1 - \frac{1}{\ell}}} \rightarrow c$. Then
+\begin{equation}\label{eq:50}
+\mathbb{P}(\text{solvable}) \rightarrow \exp( - \theta c^\ell k^{\ell - 1}\left( \sum_i\theta_i\prod_{h \neq i}\theta_h(1 - \theta_h)^{k - 1} \right)^k).
+\end{equation}
+
+Indeed there are $(m)_\ell$ ways to select the central row followed by the remaining rows, which are intrinsically distinguished by their central slot and their shared label. A neighbor of label $h$ hits its prescribed variable with probability $\frac{k}{n}$, has label $h$ there with probability $\theta_h$, and avoids it elsewhere with probability $(1 - \theta_h)^{k - 1}$. Conditional on these hits, further collisions have probability $o(1)$. Multiply and average over central labels to get the limiting expected number of templates. Each minimal obstruction is counted once, so this mean tends to
+$\omega_\ell c^\ell/\ell!$ by \eqref{eq:46}. Substitution in \eqref{eq:45}
+gives \eqref{eq:50}.
+
+\subsubsection*{A finite check}
+For $r = k = 3$ and uniform labels this gives $\ell = 7$ and exponent $- 4096\theta\frac{c^7}{531441}$. The local enumeration finds 96 of 2,187 label assignments blocking a central contribution. Dividing by two for the order of its neighbors gives $3^6\left( \frac{96}{2 \cdot 2187} \right)^3 = \frac{4096}{531441}$.
+
+\section{Bounds on the linear transition}\label{sec:12}
+
+Assume $k \geq 3$. For $u \in \lbrack 0,1\rbrack$ set $r = ku^{k - 1}$ and define
+\begin{equation}\label{eq:51}
+\begin{aligned}
+A_t(u) & = tr - (1 - e^{- tr}) - (k - 1)tu^k, \\
+X(t) & = \max_{0 \leq u \leq 1}A_t(u),\quad\tau = \sup\left\{ t \geq 0:X(t) = 0 \right\}.
+\end{aligned}
+\end{equation}
+These are the binary XORSAT rank deficit in bits and its threshold in rows per variable. Indeed with binary identity maps the trial laws are mixtures of the trivial and full subgroups. The trial with mass $u$ at the trivial one gives $A_t(u)$ above baseline. Every trial is comparable to its update, so the unrestricted maximum is exact. Theorem~\ref{thm:1} and \eqref{eq:3} with fair right sides yield the threshold interpretation.
+
+For an arbitrary joint law of row maps let $L(t) = h(t) - \log|G| + t\log|F|$. This is the normalized log index of the image in the full output space in the limit.
+
+\begin{theorem}\label{thm:12}
+If each supported map in every slot is onto, then
+\begin{equation}\label{eq:52}
+0 \leq L(t) \leq \log|F|X(t).
+\end{equation}
+Moreover $L(t) > 0$ for every $t > \tau$ if and only if there is a proper subgroup $K < G$ such that, for every supported tuple $a$, some $J_a \leq F$ satisfies
+\begin{equation}\label{eq:53}
+a_i^{- 1}(J_a) = K\quad\text{ for all }i.
+\end{equation}
+\end{theorem}
+
+Here is how an estimate for onto maps gives a lower bound even
+when the original maps have smaller images. In part 2 of Theorem~\ref{thm:1} take $z_0,K,J$ from \eqref{eq:12}. The maps $K\to J$ are onto, so their full deficit at $\tau$ vanishes after normalization by \eqref{eq:52}. Enlarging the image and restricting the target to $H_{z_0}\le J$ gives $D_{H_{z_0}}(\tau)=0$. Thus $t_*\ge\tau$. For any maximizing $z$ in \eqref{eq:3}, the upper bound $t_*\le\log|G|/\log|H_z|$ follows from \eqref{eq:6}. In Section~\ref{sec:12.3} we decide equality for independent onto maps.
+
+\subsection{The cost of repeated restrictions}\label{sec:12.1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:12}]
+Fix a maximizing law $\mu = \mathcal T_{t,0}(\mu)$. Put $u = 1 - \mu(G)$, $r = ku^{k - 1}$ and $P_t = 1 - e^{- rt}$. Let $x = \mathcal M(\mu)$, and freeze this rate throughout the argument. Its mass outside the atom $G$ is at most $r$ because any full other input makes a message trivial. Thus $u \leq P_t$. Put $\Delta = \log|F| - g(\mu)$. Similarly $0 \leq \Delta \leq u^k\log|F|$.
+
+For an input subgroup $U$ define $c(U) = \sum_Cx_C\lambda_C(U)$ and $d(U) = c(G) - c(U)$. Let $U_s$ have law $P_0(sx)$. The log size saved relative to paying every restriction at full price is
+\[
+R(s) = \mathbb{E}\log|U_s| - \log|G| + sc(G),\quad R'(s) = \mathbb{E}d(U_s).
+\]
+At $s = t$, \eqref{eq:29} and surjectivity give $R'(t) = k\Delta$. Indeed changing the input in slot $j$ to $G$ gives all of $F$, and increases the log size by $\lambda_{C_j}(G) - \lambda_{C_j}(U_j)$. Substitution gives
+\begin{equation}\label{eq:54}
+L(t) = R(t) - (k - 1)t\Delta.
+\end{equation}
+
+\subsubsection*{The key estimate}
+If $L(t) > 0$, then $t\Delta > 0$ since $R'$ is nondecreasing. Hence $r > 0$. Pad the nontrivial arrivals with null arrivals up to rate $r$. Write $C$ for a fresh restriction from this padded stream. With $f = R'$, insertion gives
+\[
+f'(s) + rf(s) = r\mathbb{E}d\left( U_s \cap C \right).
+\]
+This right side is nondecreasing because $d$ decreases under subgroup enlargement. Since $f(0) = 0$, it follows that $\frac{f(s)}{1 - e^{- rs}}$ is nondecreasing for $s > 0$. Indeed this ratio is a weighted average of $\mathbb{E}d\left( U_v \cap C \right)$ over $0 \leq v \leq s$ with weights $re^{rv}$.
+
+\subsubsection*{Equality forces a common quotient}\label{sec:12.2}
+
+Integrating $R'(v)\le k\Delta(1-e^{-rv})/P_t$ gives $rP_tR(t)\le k\Delta(rt-P_t)$. Substituting \eqref{eq:54} and dividing by $k$ yields
+\[
+ u^{k-1}P_t L(t)\le \Delta\big[A_t(u)-(k-1)tu^{k-1}(P_t-u)\big].
+\]
+Since $P_t\ge u$, it follows that
+\begin{equation}\label{eq:55}
+u^kL(t) \leq \Delta A_t(u),\quad 0 < A_t(u) - (k - 1)tu^{k - 1}(P_t - u)
+\end{equation}
+whenever $L(t)>0$. The estimate $\Delta\le u^k\log|F|$ now proves \eqref{eq:52}.
+
+Suppose $L(t) > 0$ arbitrarily close above $\tau$. Take a subsequential limit of the maximizing laws there. The limiting $u$ is positive, since $0 < u \leq P_t \leq tku^2$. The limiting law is fixed at $\tau$. Continuity gives $X(\tau) = 0$, so \eqref{eq:55} forces $P_{\tau} = u$. The nontrivial message rate must therefore attain its upper bound $r$.
+
+Thus every supported tuple with all other input groups proper and in the support must give a proper message. Choose a proper $K$ of largest size in that support. For each tuple use $K$ at all inputs. Every resulting message $C_i = a_i^{- 1}\left( \sum_{j \neq i}a_jK \right)$ is proper and in the support, since it can arrive alone. For $j \neq i$,
+\[
+|K| \geq |C_i| \geq \frac{|G|}{|F|}\,|a_j K| \geq |K|.
+\]
+The final inequality uses the fiber size of $a_j$. Equality says $\sum_{j \neq i}a_jK = a_jK$ for each such $j$. Since $k \geq 3$, all the images agree for this tuple. Then $K \leq C_i$, proving \eqref{eq:53}.
+
+Conversely, given \eqref{eq:53}, a trial assigning mass $u$ to $K$ and $1 - u$ to $G$ updates on this same chain. Direct substitution gives trial loss $\log\lbrack G:K\rbrack A_t(u)$. Ascent bounds $L(t)$ below by $\log\lbrack G:K\rbrack X(t)$, which is positive above $\tau$.
+\end{proof}
+
+\subsection{The first growth of every target deficit}\label{sec:12.3}
+
+Return to independent maps with common law $P$, all onto. A tuple containing any two supported maps in \eqref{eq:53} equates their images of $K$. Thus we seek output subgroups with identical preimages under all supported maps. The smallest such subgroup containing $H$ is its closure $C(H)$ under the operation
+\begin{equation}\label{eq:56}
+H \mapsto H + \sum_{a,b \in \operatorname{supp}(P)}b(a^{- 1}(H)).
+\end{equation}
+Stability says exactly that all preimages agree. Each strict increase at least doubles the order, so $\left\lfloor {\log_2|F|} \right\rfloor$ rounds suffice.
+
+\begin{theorem}\label{thm:13}
+There exists $s > \tau$ such that simultaneously for every $H \leq F$ and $0 \leq t \leq s$,
+\begin{equation}\label{eq:57}
+D_H(t) = \left( \log|C(H)| - \log|C(0)| \right)X(t).
+\end{equation}
+Consequently in the absence of a common constant, $t_{\ast} > \tau$ exactly when some $H_z$ lies in $C(0)$.
+\end{theorem}
+
+\begin{proof}
+Put $J=C(0)$ and let $K$ be its common preimage. The purpose of
+taking the \emph{smallest} stable $J$ is to exhaust the contribution
+that can appear just above $\tau$. A second such contribution inside
+$J$ would give a still smaller stable subgroup.
+
+Modulo $J$ every map induces an isomorphism $G/K\to F/J$.
+The upper bound \eqref{eq:52} and the two-point trial above give
+the quotient loss $\log|F/J|X(t)$ at all densities. If $J=F$ the
+quotient is trivial and this loss is zero.
+
+Now restrict the maps to $K \rightarrow J$. They are onto and admit no proper common quotient as in \eqref{eq:53}. Otherwise a smaller output subgroup would have equal preimages even in the original group, contradicting minimality. By Theorem~\ref{thm:12} the restricted loss vanishes up to some $s > \tau$. Indeed the contrapositive gives a point $s>\tau$ with zero restricted loss, which is nonnegative and nondecreasing by \eqref{eq:8}. The restricted loss bounds $D_J$ from above because every restricted output lies in $J^m$. Since $D_J$ is the difference of the original and quotient losses, $L(t) = \log|F/J|X(t)$ up to $s$.
+
+Repeat for the maps modulo each $H$. Their smallest stable subgroup lifts to $C(H)$ by the subgroup correspondence. Subtract the losses and take the minimum of finitely many endpoints to obtain \eqref{eq:57}. The final criterion follows from \eqref{eq:3}.
+\end{proof}
+For isomorphisms $C(0)=0$, so $t_*=\tau$ in the absence of a common constant. In the reduced example of Section~\ref{sec:10}, two distinct forms have different kernels. One sends the kernel of the other onto $F$, so $C(0)=F$ and $t_*>\tau$.
+
+\section{Two ring specializations}\label{sec:applications}
+
+The results in this section use the normalization $d=kt$ and the fixed-margin convention in \cite{gm}. In both cases the solvability probability tends to one below $(\beta-\varepsilon)n/k$ rows and to zero above $(\beta+\varepsilon)n/k$ rows for every fixed $\varepsilon>0$.
+
+\subsection{An equality test without surjectivity}\label{sec:nononto}
+
+With independent maps retain the closure $C$ in \eqref{eq:56} and put $L=C(0)$. Its preimage $K_0=a^{-1}L$ is independent of the supported map $a$, even without surjectivity. Indeed the closure rule gives $a^{-1}L\subseteq b^{-1}L$ for every ordered pair.
+
+\begin{proposition}[Comparison by an automorphism]\label{thm:shear}
+For independent maps of a common law and $k\ge3$, every $H\le F$
+satisfies
+
+\begin{equation}\label{eq:shear}
+ D_H(t)\ \ge\ \log[H:H\cap L]\, X(t).
+\end{equation}
+
+Equality holds when $H$ is attainable and $H\cap L=0$.
+\end{proposition}
+\begin{proof}
+
+The obstacle is that a map with a proper image need not act
+invertibly even after its kernel has been removed. We need an
+invertible map only on an \emph{enlarged} space, provided it acts
+correctly on a copy of the input. This relaxation gives the direction
+of the bound in \eqref{eq:shear}.
+
+Embed $G/K_0$ and $F/L$ in a common finite power $V$ of $\mathbb Z/N\mathbb Z$ by characters, where $N=|G||F|$. Denote the resulting maps from $G,F$ by $f,g$. For each $a$, the maps $f$ and $ga$ have equal kernels. Therefore there are endomorphisms $A,B$ of $V$ with $Af=ga$ and $Bga=f$. Indeed the prescriptions on the two images are well defined and each coordinate extends to $V$. For this last assertion one may adjoin one generator at a time. If its order modulo the current subgroup is $r$, the prescribed value on its $r$-fold multiple is killed by $N/r$ and hence is divisible by $r$ in $\mathbb Z/N\mathbb Z$.
+
+Neither $A$ nor $B$ has to be invertible. Use a second coordinate
+to retain the original value while forming its image. A shear, a swap
+and another shear give the automorphism of $V^2$
+\[
+ (v,w)\longmapsto(v,w+Av)\longmapsto(w+Av,v)
+ \longmapsto(w+Av,v-B(w+Av)).
+\]
+Starting from $(f(x),0)$ we end at $(ga(x),0)$ because
+$Bga(x)=f(x)$. Thus the second coordinate is zero again for every
+encoded input.
+
+Replace each slot by this automorphism and allow all inputs in
+$V^2$. A difference of targets in $H^m$ realized by the original
+system still has a realization after encoding. Every encoded target
+comes from one in $H^m$, so the map on target classes is onto. Hence
+the new deficit on $(gH,0)$ is at most the old one on $H$.
+For automorphisms the full loss is $\log|V^2|X(t)$ by the two-point
+trial and \eqref{eq:52}. After quotienting by the recoded target,
+\eqref{eq:52} bounds the remaining loss by
+$\log[ V^2:(gH,0)]X(t)$. Subtracting leaves
+$\log|gH|X(t)=\log[H:H\cap L]X(t)$, proving \eqref{eq:shear}.
+
+For attainable $J$ with $J\cap L=0$ this gives $D_J(t)=\log|J|X(t)$ at every density, since restricting the inputs as in \eqref{eq:9} gives the reverse inequality.
+
+\end{proof}
+
+Suppose $t_*>\tau$ and choose a maximizing $z$ in \eqref{eq:3}. By continuity, $D_{H_z}(t_*)=0$. Since $X(t_*)>0$, \eqref{eq:shear} implies $H_z\le L$. We also need an attainable subgroup containing \emph{this particular} $H_z$. Apply \eqref{eq:20} to $H=H_z$, $t=t_*/2$ and $t'=t_*$. Every resulting limiting law has $p_{H_z}(\mu)=0$. Equations \eqref{eq:16} and \eqref{eq:18} now give an attainable $J$ containing $H_z$. In contrast, the tree construction \eqref{eq:12} supplies a shift that need not be the maximizing one. In the linear regime under (A2), $H_z\ne0$, so disjointness of every attainable $J$ from $L$ suffices for $t_*=\tau$. We use only this sufficient test for general non-onto maps.
+
+\subsection{Principal coefficient ideals}\label{sec:principal}
+
+\begin{corollary}[Principal coefficient ideal]\label{thm:principal}
+
+Suppose $\alpha_{P,Q}=1$ and (A2) holds. If the ideal generated by the supported coefficients is principal, then
+\[
+ \beta=k\tau=d_k .
+\]
+
+\end{corollary}
+
+This includes \cite[Theorem~1.7]{gm} for every finite commutative principal ring, including nonunit coefficients. Only the coefficient ideal needs to be principal here.
+
+\begin{proof}
+To prove disjointness write the ideal as $(c)$, each supported coefficient as $a=cu_a$, and $I$ for the ideal generated by an attainable $J=aK$ common to all $a$. Since $c$ is a linear combination of supported coefficients, $cK\subseteq I$. Thus $u_a I$ contains $aK=J$ and equals $I$. Multiplication by $u_a$ on the finite set $I$ is injective.
+
+Let $M$ consist of elements killed by some scalar acting injectively on $I$. It is a subgroup, since the product of two such scalars works for a sum, and $M\cap I=0$. Multiplying by $u_a$ preserves and reflects membership in $M$, so $a^{-1}M=c^{-1}M$ for every $a$. Minimality of $L$ gives $L\le M$, proving the disjointness.
+
+For clarity, let $\rho_d$ be the largest root in $[0,1]$ of $u=1-e^{-du^{k-1}}$. The definition in \cite[Theorem~1.1, eq.~(2)]{gm} is
+\[
+ d_k=\inf\{d>0:\ \rho_d-d\rho_d^{k-1}+(1-1/k)d\rho_d^k<0\}.
+\]
+The expression tested here is $-A_{d/k}(\rho_d)$. A strictly positive maximum of $A_{d/k}$ is attained at an interior stationary point, since $A_{d/k}(0)=0$ and its left derivative at one is negative. Differentiating \eqref{eq:51} gives the same fixed-point equation there. At any positive root, with $s=du^{k-1}$, the value of $kA_{d/k}(u)$ is
+\[
+ V(s)=s-k+(k+(k-1)s)e^{-s}.
+\]
+Once positive, it stays positive. Indeed $V(0)=0$ and $V'(s)=1-(1+(k-1)s)e^{-s}$ changes sign just once on $s>0$ by strict increase of $(e^s-1)/s$. Thus the largest root detects every positive maximum. This gives the asserted normalization.
+
+\end{proof}
+
+Two checks in Lean take the coefficient always $2$ in $\mathbb Z/4\mathbb Z$ at $k=3$ and always $3$ in $\mathbb Z/9\mathbb Z$ at $k=4$. The right side in each case is uniform on the coefficient image. Both maps miss the element one.
+
+\subsection{Two forms in a nonprincipal ring}\label{sec:two}
+Let $R=\mathbb F_q[X,Y]/(X^2,Y^2)$, with coefficient $X$ of probability $1-\rho$ and $Y$ of probability $\rho$, $0\le\rho\le1$. Let the support of $Q$ be $\{0,XY\}$. Define, with $s=dp^{k-1}$,
+\[
+ \begin{aligned}
+ \Phi_{d,k,\rho}(p)&=e^{-\rho s}+e^{-(1-\rho)s}
+                  +s-(1-1/k)dp^k-d/k,\\
+ d_{k,\rho}&=\sup\{d>0:\Phi_{d,k,\rho}(p)<\Phi_{d,k,\rho}(0)
+                           \text{ for all }0<p\le1\}.
+ \end{aligned}
+\]
+
+\begin{corollary}[Two forms]\label{thm:two}
+With the two coefficients and right sides above, $\alpha_{P,Q}=1$ and
+$\beta=d_{k,\rho}$, recovering \cite[Theorem~1.12]{gm}.
+\end{corollary}
+\begin{proof}
+
+\textit{Identification of the ring.} Lean uses dual numbers over dual numbers. The additive basis $1,Y,X,XY$ and the rules $X^2=Y^2=0$, $XY=YX$ identify this algebra with the displayed quotient. The $XY$ coordinate of the row reads the $Y$ or the $X$ coordinate of each input, respectively. All other input coordinates can be set to zero. A linear retraction from $\mathbb F_q$ to its prime field fixing one, and inclusion in the opposite direction, preserve solvability since output coordinates are zero or one.
+
+Each projection is onto, so assigning one new input at a time
+solves every tree. Both outputs are supported, which rules out a
+common constant. Hence $\alpha_{P,Q}=1$ and the threshold is linear.
+
+In the reduced two-projection system every input subgroup has image either zero or the whole prime field under each projection. For a law on subgroups let $p$ be the probability of zero image under a fresh independent projection. The two types of nontrivial restrictions arrive at rates $\rho s$ and $(1-\rho)s$. In units of the log prime, the site term is $e^{-\rho s}+e^{-(1-\rho)s}$, and the two image terms in \eqref{eq:5} use $1-p^k$ and $1-p^{k-1}$. Thus the score is $\Phi_{d,k,\rho}(p)$.
+
+Every $p\in[0,1]$ gives a valid lower bound, even though arbitrary trial laws need not. The update law $\nu$ depends only on $p$. Mix $\nu$ with the point mass at the full or zero subgroup to restore the desired $p$. The mixture is comparable to its own update $\nu$, so ascent applies. Conversely every maximizing fixed law supplies such a $p$. The full deficit is therefore the maximum gap from $\Phi_{d,k,\rho}(0)$. For $p>0$ the gap vanishes at $d=0$ and is strictly convex in $d$, also at $\rho=0,1$. Strict negativity at all smaller positive densities follows by interpolation from any density with zero maximum gap. This proves the claimed strict-supremum formula.
+
+\end{proof}
+
+\raggedbottom
+\section*{Verification scope}\label{sec:13}
+The main limits concern deterministic row counts and distinct indices.
+Lean uses $n+1$ variables, so that a uniform draw exists even at index
+zero. Its density $M_n/n$ and $M_n/(n+1)$ have the same finite limit.
+The probabilities that a random subgroup contains each given subgroup
+determine its law by descending induction. This translates the formal
+recursion into \eqref{eq:5}.
+
+For the kernel and linear threshold, Lean uses finite differences,
+a fixed budget of pins and mean-square bounds for containment tests.
+Sections~\ref{sec:3}--\ref{sec:5} give a separate proof with Poisson
+counts and a random pin rate. The table distinguishes those arguments
+from the formal conclusions. The window law \eqref{eq:45} is checked
+including its constant. The function \texttt{ModuleSAT.Statement.weight}
+is precisely $\omega_\ell$ from Theorem~\ref{thm:1}, with all $v$ labels
+used and every proper subset of rows solvable. Deleting any one row
+suffices to test the latter condition.
+
+The accompanying proof index gives each numbered statement, its
+PDF page and, where applicable, the formal declarations.
+The archive records the source revision and contains the verification
+scripts.
+
+\subsubsection*{Proof checks}
+Lean, Lean4Lean and Nanoda accepted the export of 1,271 named roots in 186 modules. The only permitted axioms are propositional extensionality, classical choice and quotient soundness.
+
+The project uses Lean~4.36.0.
+
+\section*{Paper-to-Lean Traceability Table}
+\label{trace}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\LTpre}{.65em}
+\setlength{\LTpost}{.55em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}@{\hspace{1em}}>{\raggedright\arraybackslash}p{\dimexpr0.710\linewidth-1em\relax}@{}}
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration or scope of the proof}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration or scope of the proof}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:1}, part 1 & \lean{ModuleSAT.Statement.sublinear} \\[2pt]
+Theorem~\ref{thm:1}, linear regime & \lean{ModuleSAT.Statement.sharp}\newline \lean{ModuleSAT.Statement.constant_case} \\[2pt]
+Theorem~\ref{thm:1}, kernel & \lean{ModuleSAT.Statement.kernel_limit} \\[2pt]
+Theorem~\ref{thm:comparison} & Summary of Theorems~\ref{thm:12} and~\ref{thm:13} and Corollary~\ref{thm:principal} below. \\[2pt]
+Corollary~\ref{thm:ring} & \lean{ModuleSAT.FiniteRing.obstruction_size}\newline \lean{ModuleSAT.FiniteRing.unblocked}\newline \lean{ModuleSAT.FiniteRing.sharp} \\[2pt]
+Lemma~\ref{thm:3} & Pin integral in the text. Finite bounds in \lean{ModuleSAT.pin_gap} and \lean{ModuleSAT.pin_budget}. \\[2pt]
+Lemma~\ref{thm:4} & Insertion argument in the text. Finite tests in \lean{ModuleSAT.cavity_test}, \lean{ModuleSAT.residual_limit} and \lean{ModuleSAT.residual_fixed}. \\[2pt]
+Lemma~\ref{thm:7} & Hessian argument in the text. Ordered comparisons in \lean{ModuleSAT.gain_support} and \lean{ModuleSAT.ordered_step}. \\[2pt]
+Lemma~\ref{thm:tests} & Averaged Poisson derivatives proved in the text. \\[2pt]
+Propositions~\ref{thm:lower}--\ref{thm:upper} & Finite-count counterparts in \lean{ModuleSAT.rank_lower}, \lean{ModuleSAT.rank_upper}, \lean{ModuleSAT.Statement.fixed_iff} and \lean{ModuleSAT.Statement.J_eq} \\[2pt]
+Lemma~\ref{thm:2} & \lean{ModuleSAT.bad_stop} \\[2pt]
+Lemma~\ref{thm:stop} & Counting argument in the text. \\[2pt]
+Lemma~\ref{thm:5} & Limit proved in the text. Finite support criterion in \lean{ModuleSAT.support_test}. \\[2pt]
+Lemma~\ref{thm:6} & Poisson deletion in the text. Finite estimates in \lean{ModuleSAT.delete_test_mean} and \lean{ModuleSAT.positive_test}. \\[2pt]
+Proposition~\ref{thm:coverage} & Deterministic-count conclusion in \lean{ModuleSAT.distinct_coverage}\newline \lean{ModuleSAT.pressure_needs_common}\newline \lean{ModuleSAT.delayed_target} \\[2pt]
+Proposition~\ref{thm:failure} & Poisson proof in the text. The deterministic conclusion is in \lean{ModuleSAT.Statement.sharp}. \\[2pt]
+Lemma~\ref{thm:8} & \lean{ModuleSAT.Statement.simplex} \\[2pt]
+Lemma~\ref{thm:growth} & Integration of the deficit in the text. \\[2pt]
+Proposition~\ref{thm:9} & \lean{ModuleSAT.score_near}, \lean{ModuleSAT.penalty_close}, \lean{ModuleSAT.Statement.finite_grid} and \lean{ModuleSAT.Statement.arbitrary_precision}. The coupling calculation is proved only in the text. \\[2pt]
+Proposition~\ref{thm:10} & \lean{ModuleSAT.First.optimum}\newline \lean{ModuleSAT.Statement.finite_test} \\[2pt]
+Theorem~\ref{thm:11} & \lean{ModuleSAT.Statement.sublinear} \\[2pt]
+Theorems~\ref{thm:12} and~\ref{thm:13} & \lean{ModuleSAT.Statement.extremal}\newline \lean{ModuleSAT.Statement.worst}\newline \lean{ModuleSAT.Statement.exact_test} \\[2pt]
+Proposition~\ref{thm:shear} & \lean{ModuleSAT.stabilized}\newline \lean{ModuleSAT.nononto_bound}\newline \lean{ModuleSAT.disjoint_loss}\newline \lean{ModuleSAT.disjoint_test} \\[2pt]
+Corollary~\ref{thm:principal} & \lean{ModuleSAT.FiniteRing.principal_threshold}\newline \lean{ModuleSAT.LargestRoot.identity}\newline \lean{ModuleSAT.FiniteRing.principal_dk} \\[2pt]
+Residue examples & \lean{ModuleSAT.FiniteRing.mod_four}\newline \lean{ModuleSAT.FiniteRing.mod_nine} \\[2pt]
+Corollary~\ref{thm:two} & \lean{ModuleSAT.TwoForm.probability_reduction}\newline \lean{ModuleSAT.TwoForm.scalar.trial}\newline \lean{ModuleSAT.TwoForm.scalar.formula}\newline \lean{ModuleSAT.TwoForm.sharp} \\[2pt]
+Applications proved in the text & Solution counts, sorting, field and trial examples, dual-number identification, runtime, and Sections~\ref{sec:10}--\ref{sec:11} including interval arithmetic. \\[2pt]
+\end{longtable}
+\endgroup
+
+\section*{Declarations}
+
+\subsubsection*{Data and code availability}
+The \archive{} contains the Lean sources and the scripts and outputs for the interval calculation, label enumeration and elimination checks. The scripts generate all inputs.
+
+\subsubsection*{Funding}
+This research received no external funding.
+
+\subsubsection*{Competing interests}
+The author declares no competing interests.
+
+\subsubsection*{Acknowledgments and AI use}
+OpenAI Codex (GPT-6.3 Astra) was the primary tool for proof development,
+Lean formalization, computational checks and drafting.
+Google Gemini (Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2)
+assisted with review and revision. The formal proofs use
+Lean~4~\cite{lean} and Mathlib~\cite{mathlib} and were also checked
+with Lean4Lean~\cite{lean4lean} and Nanoda~\cite{nanoda}.
+We thank the developers and maintainers of these tools.
+The author takes full responsibility for the content of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\linespread{0.965}\selectfont
+\raggedright
+\bibitem{ass} M.~Aizenman, R.~Sims and S.~L.~Starr, \emph{Extended variational principle for the Sherrington--Kirkpatrick spin-glass model}, Phys. Rev. B \textbf{68} (2003), 214403, \doi{10.1103/PhysRevB.68.214403}.
+
+\bibitem{ayre} P.~Ayre, A.~Coja-Oghlan, P.~Gao and N.~M\"uller, \emph{The satisfiability threshold for random linear equations}, Combinatorica \textbf{40} (2020), 179--235, \doi{10.1007/s00493-019-3897-3}, \arxiv{1710.07497}.
+
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \mbox{\href{https://github.com/ammkrn/nanoda_lib}{\nolinkurl{https://github.com/ammkrn/nanoda_lib}}}.
+
+\bibitem{lee} J.~Bariffi, H.~Bartz, G.~Liva and J.~Rosenthal, \emph{Error-correction performance of regular ring-linear LDPC codes over Lee channels}, IEEE Trans. Inform. Theory \textbf{70} (2024), no.~11, 7820--7839, \doi{10.1109/TIT.2024.3436938}, \arxiv{2312.14674}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}, in \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}. \mbox{\href{https://github.com/digama0/lean4lean}{\nolinkurl{https://github.com/digama0/lean4lean}}}.
+
+\bibitem{rank} A.~Coja-Oghlan, A.~A.~Erg\"ur, P.~Gao, S.~Hetterich and M.~Rolvien, \emph{The rank of sparse random matrices}, Random Structures Algorithms \textbf{62} (2023), 68--130, \doi{10.1002/rsa.21085}, \arxiv{1906.05757}.
+
+\bibitem{full} A.~Coja-Oghlan, P.~Gao, M.~Hahn-Klimroth, J.~Lee, N.~M\"uller and M.~Rolvien, \emph{The full rank condition for sparse random matrices}, Combin. Probab. Comput. \textbf{33} (2024), 643--707, \doi{10.1017/S096354832400021X}, \arxiv{2112.14090}.
+
+\bibitem{xor} A.~Coja-Oghlan, M.~Kang, L.~Krieg and M.~Rolvien, \emph{The $k$-XORSAT threshold revisited}, Electron. J. Combin. \textbf{31} (2024), Paper~2.16, \doi{10.37236/11815}, \arxiv{2301.09287}.
+
+\bibitem{ckpz} A.~Coja-Oghlan, F.~Krzakala, W.~Perkins and L.~Zdeborov\'a, \emph{Information-theoretic thresholds from the cavity method}, Adv. Math. \textbf{333} (2018), 694--795, \doi{10.1016/j.aim.2018.05.029}.
+
+\bibitem{como} G.~Como and F.~Fagnani, \emph{Average spectra and minimum distances of low-density parity-check codes over abelian groups}, SIAM J. Discrete Math. \textbf{23} (2009), no.~1, 19--53, \doi{10.1137/070686615}.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}. \mbox{\href{https://github.com/leanprover/lean4}{\nolinkurl{https://github.com/leanprover/lean4}}}.
+
+\bibitem{dietz} M.~Dietzfelbinger, A.~Goerdt, M.~Mitzenmacher, A.~Montanari, R.~Pagh and M.~Rink, \emph{Tight thresholds for cuckoo hashing via XORSAT}, ICALP 2010, Part I, Lecture Notes in Comput. Sci. \textbf{6198}, Springer, 2010, 213--225, \doi{10.1007/978-3-642-14165-2_19}, \arxiv{0912.0287}.
+
+\bibitem{dm} T.~Dominguez and J.-C.~Mourrat, \emph{Critical point representation of the mutual information in the sparse stochastic block model}, Ann. Appl. Probab. \textbf{36} (2026), no.~5, 3904--3950, \doi{10.1214/26-AAP2320}, \arxiv{2406.15233}.
+
+\bibitem{dub} O.~Dubois and J.~Mandler, \emph{The 3-XORSAT threshold}, C. R. Math. Acad. Sci. Paris \textbf{335} (2002), 963--966, \doi{10.1016/S1631-073X(02)02563-3}.
+
+\bibitem{erez} U.~Erez and G.~Miller, \emph{The ML decoding performance of LDPC ensembles over $\mathbb Z_q$}, IEEE Trans. Inform. Theory \textbf{51} (2005), no.~5, 1871--1879, \doi{10.1109/TIT.2005.846431}.
+
+\bibitem{gm} P.~Gao and T.~Morrison, \emph{The satisfiability threshold of random linear equations over finite commutative rings}, \arxiv{2609.23282v1}, 20 September 2026.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \doi{10.1145/3372885.3373824}. \mbox{\href{https://github.com/leanprover-community/mathlib4}{\nolinkurl{https://github.com/leanprover-community/mathlib4}}}.
+
+\bibitem{meszaros} A.~M\'esz\'aros, \emph{The distribution of sandpile groups of random regular graphs}, Trans. Amer. Math. Soc. \textbf{373} (2020), 6529--6594, \doi{10.1090/tran/8127}, \arxiv{1806.03736}.
+
+\bibitem{mont} A.~Montanari, \emph{Estimating random variables from random sparse observations}, Eur. Trans. Telecommun. \textbf{19} (2008), no.~4, 385--403, \doi{10.1002/ett.1289}, \arxiv{0709.0145}.
+
+\bibitem{nguyen} H.~H.~Nguyen and M.~M.~Wood, \emph{Random integral matrices: universality of surjectivity and the cokernel}, Invent. Math. \textbf{228} (2022), 1--76, \doi{10.1007/s00222-021-01082-w}, \arxiv{1806.00596}.
+
+\bibitem{ps} B.~Pittel and G.~B.~Sorkin, \emph{The satisfiability threshold for $k$-XORSAT}, Combin. Probab. Comput. \textbf{25} (2016), 236--268, \doi{10.1017/S0963548315000097}. Preprint \arxiv{1212.1905v2}.
+\end{thebibliography}
+\end{document}

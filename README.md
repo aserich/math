@@ -84,6 +84,17 @@ The same holds for any fixed mixture without a common constant solution.
 When a common constant exists, the paper identifies a set on which every
 solution is almost constant at fixed limiting densities above threshold.
 
+### [Sparse random equations over finite abelian groups](rings/rings.pdf)
+
+December 2026 · 34 pages · [Zenodo](https://doi.org/10.5281/zenodo.25428080) · [Proofs and reproduction guide](rings/README.md) · [Lean index](rings/lean/INDEX.tsv) · [Replay log](rings/VERIFICATION.txt)
+
+A sparse random system of equations given by homomorphisms between finite
+abelian groups has either a sublinear transition caused by a smallest
+inconsistent tree, with an exact limiting probability, or a sharp linear
+threshold given by a variational formula. For finite commutative rings
+this proves a conjecture of Gao and Morrison. The threshold is never
+below that of binary XORSAT, with an exact test for equality.
+
 ## Spin glasses
 
 ### [A counterexample to the single Hamilton–Jacobi formula for vector spin glasses](hj/hj.pdf)
@@ -139,6 +150,7 @@ To check the files from the repository root, run
 (cd odd-spin && shasum -a 256 -c SHA256SUMS)
 (cd ordinary && shasum -a 256 -c SHA256SUMS)
 (cd capacity && shasum -a 256 -c SHA256SUMS)
+(cd rings && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations
