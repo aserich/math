@@ -1,0 +1,41 @@
+PASS n,k,d 3 3 2 tables 7 wirings 720 occupations 2
+PASS n,k,d 4 4 3 tables 415 wirings 479001600 occupations 3
+PASS n,k,d 5 5 3 tables 3391 wirings 1307674368000 occupations 4
+PASS n,k,d 6 3 2 tables 16260 wirings 479001600 occupations 2
+PASS n,k,d 6 4 2 tables 2385 wirings 479001600 occupations 1
+PASS n,k,d 6 6 2 tables 141 wirings 479001600 occupations 5
+PASS n,k,d 6 6 3 tables 28681 wirings 6402373705728000 occupations 5
+PASS n,k,d 7 7 2 tables 393 wirings 87178291200 occupations 6
+PASS n,k,d 8 8 2 tables 1107 wirings 20922789888000 occupations 7
+PASS n,k,d 9 6 2 tables 352128 wirings 6402373705728000 occupations 2
+PASS small tables, wirings, cases 404908 12827066970010320 37
+k,r,d 6 3 3 threshold 3.57553212 predicted ratio 1.29099445
+     24 1.437438238  first tails 0.2575161 0.2575161
+     96 1.301296967  first tails 0.1860803 0.1860803
+    384 1.293158668  first tails 0.1828669 0.1828669
+   1536 1.291514733  first tails 0.1822748 0.1822748
+k,r,d 7 3 3 threshold 3.90230440 predicted ratio 1.22474487
+     28 1.249106443  first tails 0.1814135 0.1611785
+    112 1.227677027  first tails 0.1615544 0.1596573
+    448 1.225417354  first tails 0.1591558 0.1583908
+   1792 1.224909600  first tails 0.1585599 0.1581934
+k,r,d 8 4 4 threshold 4.27643522 predicted ratio 1.32287566
+     32 1.628756105  first tails 0.3866675 0.3866675
+    128 1.333744768  first tails 0.1940313 0.1940313
+    512 1.324575979  first tails 0.1871931 0.1871931
+   2048 1.323290630  first tails 0.1867344 0.1867344
+k,r,d 9 3 4 threshold 4.41407013 predicted ratio 1.26491106
+     36 1.342900453  first tails 0.2520113 0.1395151
+    144 1.267188164  first tails 0.1555028 0.1460310
+    576 1.265409828  first tails 0.1525694 0.1483807
+   2304 1.265033633  first tails 0.1514796 0.1494317
+k,r,d 12 5 5 threshold 5.52280272 predicted ratio 1.25356634
+     48 1.282467338  first tails 0.2028255 0.1622096
+    192 1.255104378  first tails 0.1612001 0.1595582
+    768 1.253931795  first tails 0.1598257 0.1590695
+   3072 1.253656620  first tails 0.1594090 0.1590376
+k,r,d 15 4 5 threshold 5.87824204 predicted ratio 1.18321596
+     60 1.185937475  first tails 0.1253275 0.1081341
+    240 1.183083559  first tails 0.1158390 0.1098979
+    960 1.183176681  first tails 0.1145928 0.1116918
+   3840 1.183205796  first tails 0.1137636 0.1123214

@@ -1,0 +1,51 @@
+declaration	file	line	paper result
+Occupy.Dual.factors_eq	planting/Planting/Forget.lean	40	Corollary 9, dual $r$-factors
+Occupy.Dual.no_duplicates	planting/Planting/Spacing.lean	34	Repeated edges
+Occupy.Dual.twins_iff	planting/Planting/Twin.lean	38	Repeated edges
+Occupy.Dual.wire_sum	planting/Planting/Forget.lean	20	Corollary 9, dual $r$-factors
+Occupy.E_Y_sq	occupation/lean/Occupy/PairLaw.lean	41	Lemma 3
+Occupy.Planting.close_scaled	planting/Planting/Energy.lean	69	Corollary 10, conditioned matchings
+Occupy.Planting.offset_limit	planting/Planting/AverageOffset.lean	44	Corollary 11
+Occupy.Statement.configuration	occupation/lean/Occupy/Configuration.lean	38	Theorem 1
+Occupy.Statement.degree_two_conditioned	occupation/lean/Occupy/Checks.lean	51	Degree two, $H=2$
+Occupy.Statement.dual_factors	planting/Planting/DualStatement.lean	16	Corollary 9, dual $r$-factors
+Occupy.Statement.dual_planting	planting/Planting/FactorStatement.lean	14	Corollary 10, simple hypergraphs
+Occupy.Statement.dual_planting	planting/Planting/FactorStatement.lean	14	Corollary 11
+Occupy.Statement.dual_product	fluctuations/Fluctuations/Models.lean	30	Corollary 9, dual $r$-factors
+Occupy.Statement.dual_same_instance	planting/Planting/FactorStatement.lean	47	Corollary 10, simple hypergraphs
+Occupy.Statement.exact_cover	occupation/lean/Occupy/Checks.lean	12	Exact cover and 3-in-6
+Occupy.Statement.expected_solutions	occupation/lean/Occupy/LawStatement.lean	33	Simple incidence mean
+Occupy.Statement.fluctuations	occupation/lean/Occupy/LawStatement.lean	41	Finite products
+Occupy.Statement.incidence_product	fluctuations/Fluctuations/Models.lean	11	Theorem 8, joint limit
+Occupy.Statement.infinite_product	fluctuations/Fluctuations/Statement.lean	14	Theorem 8, joint limit
+Occupy.Statement.occupation	occupation/lean/Occupy/Statement.lean	38	Theorem 1
+Occupy.Statement.planting	planting/Planting/Statement.lean	12	Corollary 10, conditioned matchings
+Occupy.Statement.same_instance	planting/Planting/Statement.lean	32	Corollary 10, conditioned matchings
+Occupy.Statement.three_in_six	occupation/lean/Occupy/Checks.lean	34	Exact cover and 3-in-6
+Occupy.Statement.typical	planting/Planting/Statement.lean	56	Corollary 11
+Occupy.bias	occupation/lean/Occupy/Bias.lean	73	Lemma 6, two laws
+Occupy.center_bound	occupation/lean/Occupy/Center.lean	30	Upper bound (21)
+Occupy.coefficient_bound	occupation/lean/Occupy/CoefficientBound.lean	61	Lemma 2, (4) for $x>0$ and all of (5)
+Occupy.collar_bound	occupation/lean/Occupy/Collar.lean	37	Tail estimates (16), (19)
+Occupy.diff_sign	occupation/lean/Occupy/WiringMoment.lean	40	Lemma 4
+Occupy.dirty_count	occupation/lean/Occupy/Clean.lean	65	Isolation estimate
+Occupy.factor_dec	occupation/lean/Occupy/Ratio.lean	81	Lemma 2, (4) for $x>0$ and all of (5)
+Occupy.gapSq_limit	occupation/lean/Occupy/MomentLimit.lean	44	Proposition 7
+Occupy.joint_limit	occupation/lean/Occupy/Joint.lean	73	Finite products
+Occupy.left_exp	occupation/lean/Occupy/Localization.lean	57	Tail estimates (16), (19)
+Occupy.ordinary_generating	occupation/lean/Occupy/TwoLaws.lean	46	Lemma 6, two laws
+Occupy.overlap	occupation/lean/Occupy/Overlap.lean	27	Lemma 4
+Occupy.pairN_div	occupation/lean/Occupy/PairLaw.lean	13	Lemma 3
+Occupy.pair_average	occupation/lean/Occupy/PairLaw.lean	32	Lemma 3
+Occupy.planted_generating	occupation/lean/Occupy/TwoLaws.lean	57	Lemma 6, two laws
+Occupy.planted_spacing	occupation/lean/Occupy/ConditionalMean.lean	24	Lemma 6, cycle counts
+Occupy.poisson_from_pgf	occupation/lean/Occupy/DiscreteLimit.lean	61	Lemma 6, cycle counts
+Occupy.predictor_inv_limit	occupation/lean/Occupy/Predictor.lean	86	Positivity and log count
+Occupy.res_uniform	occupation/lean/Occupy/Mix.lean	67	Lemma 5
+Occupy.spacing_limit	occupation/lean/Occupy/Girth.lean	35	Lemma 6, cycle counts
+Occupy.sum_W_bound	occupation/lean/Occupy/SecondBound.lean	69	Upper bound (21)
+Occupy.tilt	occupation/lean/Occupy/Dual.lean	51	Lemma 2, (4) for $x>0$ and all of (5)
+Occupy.weighted_sign	occupation/lean/Occupy/WiringMoment.lean	57	Lemma 4
+Occupy.wiring_below	occupation/lean/Occupy/WiringLimit.lean	53	Positivity and log count
+Occupy.wiring_second	occupation/lean/Occupy/MomentLimit.lean	35	Proposition 7
+Occupy.wiring_second_upper	occupation/lean/Occupy/WiringMoment.lean	66	Upper bound (21)

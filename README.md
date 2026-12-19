@@ -95,6 +95,18 @@ threshold given by a variational formula. For finite commutative rings
 this proves a conjecture of Gao and Morrison. The threshold is never
 below that of binary XORSAT, with an exact test for equality.
 
+### [The satisfiability threshold for regular r-in-k occupation](occupation/occupation.pdf)
+
+December 2026 · 24 pages · [Zenodo](https://doi.org/10.5281/zenodo.25428878) · [Proofs and reproduction guide](occupation/README.md) · [Lean index](occupation/lean/INDEX.tsv) · [Replay log](occupation/VERIFICATION.txt)
+
+Every constraint must see exactly r marked variables among its k
+neighbours. The threshold predicted by Zdeborová and Krzakala holds for
+every r, on simple biregular graphs and in the configuration model. Every
+solution marks the same number of variables, so an entropy bound is needed
+on one side of the overlap only. Below the threshold the paper gives the
+fluctuations, contiguity with the planted model and the dual statement
+for r-factors of random regular hypergraphs.
+
 ## Spin glasses
 
 ### [A counterexample to the single Hamilton–Jacobi formula for vector spin glasses](hj/hj.pdf)
@@ -151,6 +163,7 @@ To check the files from the repository root, run
 (cd ordinary && shasum -a 256 -c SHA256SUMS)
 (cd capacity && shasum -a 256 -c SHA256SUMS)
 (cd rings && shasum -a 256 -c SHA256SUMS)
+(cd occupation && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

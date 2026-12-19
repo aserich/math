@@ -1,0 +1,8 @@
+name = "planting"
+version = "1.0.0"
+defaultTargets = ["Planting"]
+[[require]]
+name = "occupation"
+path = "../occupation/lean"
+[[lean_lib]]
+name = "Planting"

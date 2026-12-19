@@ -1,0 +1,1400 @@
+===== Occupation (lean/occupation/lean) =====
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6032/6038] Built Occupy.Configuration (999ms)
+✔ [6034/6038] Built Occupy.Checks (1.0s)
+✔ [6036/6038] Built Occupy (840ms)
+Build completed successfully (6038 jobs).
+Occupy.up_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.no_dip uses [propext, Classical.choice, Quot.sound]
+Occupy.mm_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.overlap uses [propext, Classical.choice, Quot.sound]
+Occupy.transfer uses [propext, Classical.choice, Quot.sound]
+Occupy.opposite uses [propext, Classical.choice, Quot.sound]
+Occupy.coth_inc uses [propext, Classical.choice, Quot.sound]
+Occupy.ratio_dec uses [propext, Classical.choice, Quot.sound]
+Occupy.disc_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.disc_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.scaled_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.wlt uses [propext, Classical.choice, Quot.sound]
+Occupy.sinh_form uses [propext, Classical.choice, Quot.sound]
+Occupy.factor_dec uses [propext, Classical.choice, Quot.sound]
+Occupy.term_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.mass_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.mass_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.choose_step uses [propext, Classical.choice, Quot.sound]
+Occupy.recurrence uses [propext, Classical.choice, Quot.sound]
+Occupy.moment_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.disc_ge uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_le uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_left uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_right uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_weight uses [propext, Classical.choice, Quot.sound]
+Occupy.disc_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.term_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.mass_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.first_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.mean_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.variance_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.barrier_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.pot_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.gap_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.contact uses [propext, Classical.choice, Quot.sound]
+Occupy.vanish uses [propext, Classical.choice, Quot.sound]
+Occupy.bounds uses [propext, Classical.choice, Quot.sound]
+Occupy.mass_lim uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_lim uses [propext, Classical.choice, Quot.sound]
+Occupy.pot_lim uses [propext, Classical.choice, Quot.sound]
+Occupy.barrier_lower uses [propext, Classical.choice, Quot.sound]
+Occupy.cut_lower uses [propext, Classical.choice, Quot.sound]
+Occupy.pot_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.center uses [propext, Classical.choice, Quot.sound]
+Occupy.total_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.signs uses [propext, Classical.choice, Quot.sound]
+Occupy.above uses [propext, Classical.choice, Quot.sound]
+Occupy.parametrization uses [propext, Classical.choice, Quot.sound]
+Occupy.duality uses [propext, Classical.choice, Quot.sound]
+Occupy.tilt uses [propext, Classical.choice, Quot.sound]
+Occupy.gain_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.gain_strict uses [propext, Classical.choice, Quot.sound]
+Occupy.excess_flip uses [propext, Classical.choice, Quot.sound]
+Occupy.excess_step uses [propext, Classical.choice, Quot.sound]
+Occupy.excess_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.excess_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.strict_binom uses [propext, Classical.choice, Quot.sound]
+Occupy.rate uses [propext, Classical.choice, Quot.sound]
+Occupy.prod_mass uses [propext, Classical.choice, Quot.sound]
+Occupy.coeff_le uses [propext, Classical.choice, Quot.sound]
+Occupy.coeff_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.coefficient_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.edgeTerm_center uses [propext, Classical.choice, Quot.sound]
+Occupy.edgeTerm_next uses [propext, Classical.choice, Quot.sound]
+Occupy.edgeTerm_prev uses [propext, Classical.choice, Quot.sound]
+Occupy.modal_lt uses [propext, Classical.choice, Quot.sound]
+Occupy.total_le_log_two uses [propext, Classical.choice, Quot.sound]
+Occupy.modal_gap uses [propext, Classical.choice, Quot.sound]
+Occupy.critical_bounds uses [propext, Classical.choice, Quot.sound]
+Occupy.total_zero_left uses [propext, Classical.choice, Quot.sound]
+Occupy.total_zero_right uses [propext, Classical.choice, Quot.sound]
+Occupy.total_scale uses [propext, Classical.choice, Quot.sound]
+Occupy.critical_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.of_log_ratio uses [propext, Classical.choice, Quot.sound]
+Occupy.ratio_coprime uses [propext, Quot.sound]
+Occupy.central_not_power uses [propext, Classical.choice, Quot.sound]
+Occupy.critical_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.scaled_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.ratioD_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.front_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.comb_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.scaled_add uses [propext, Classical.choice, Quot.sound]
+Occupy.front_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.hd uses []
+Occupy.Batch.balance uses []
+Occupy.Batch.ones uses [propext, Classical.choice, Quot.sound]
+Occupy.Batch.zeros uses [propext, Classical.choice, Quot.sound]
+Occupy.Batch.size uses [propext, Classical.choice, Quot.sound]
+Occupy.Batch.mpos uses [propext, Classical.choice, Quot.sound]
+Occupy.Batch.bal_total uses [propext, Classical.choice, Quot.sound]
+Occupy.Batch.apos uses [propext]
+Occupy.Batch.bpos uses [propext]
+Occupy.Batch.npos uses [propext]
+Occupy.large_nonempty uses [propext, Classical.choice, Quot.sound]
+Occupy.large_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.many uses [propext, Classical.choice, Quot.sound]
+Occupy.manyR uses [propext, Classical.choice, Quot.sound]
+Occupy.many_a uses [propext, Classical.choice, Quot.sound]
+Occupy.many_b uses [propext, Classical.choice, Quot.sound]
+Occupy.many_n uses [propext, Classical.choice, Quot.sound]
+Occupy.many_nR uses [propext, Classical.choice, Quot.sound]
+Occupy.scaled_stirling uses [propext, Classical.choice, Quot.sound]
+Occupy.ratioD_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.ratioD_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.front_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.upper_inv uses [propext, Classical.choice, Quot.sound]
+Occupy.front_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.av_congr uses [propext, Classical.choice, Quot.sound]
+Occupy.av_mono uses [propext, Classical.choice, Quot.sound]
+Occupy.av_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.av_const uses [propext, Classical.choice, Quot.sound]
+Occupy.av_le uses [propext, Classical.choice, Quot.sound]
+Occupy.le_av uses [propext, Classical.choice, Quot.sound]
+Occupy.av_add uses [propext, Classical.choice, Quot.sound]
+Occupy.av_sub uses [propext, Classical.choice, Quot.sound]
+Occupy.av_mul uses [propext, Classical.choice, Quot.sound]
+Occupy.mul_av uses [propext, Classical.choice, Quot.sound]
+Occupy.av_div uses [propext, Classical.choice, Quot.sound]
+Occupy.av_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.av_comm uses [propext, Classical.choice, Quot.sound]
+Occupy.av_times uses [propext, Classical.choice, Quot.sound]
+Occupy.av_control uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_card uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_mono uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_fiber uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_congr uses [propext, Classical.choice, Quot.sound]
+Occupy.in_box uses [propext, Classical.choice, Quot.sound]
+Occupy.apply_fiber uses [propext, Classical.choice, Quot.sound]
+Occupy.box_card uses [propext, Classical.choice, Quot.sound]
+Occupy.box_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.firstZ_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.crit uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.lt_k uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.tilt_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.gap uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.density_neg uses [propext, Classical.choice, Quot.sound]
+Occupy.density_mul uses [propext, Classical.choice, Quot.sound]
+Occupy.firstZ_formula uses [propext, Classical.choice, Quot.sound]
+Occupy.front_batch uses [propext, Classical.choice, Quot.sound]
+Occupy.log_firstZ uses [propext, Classical.choice, Quot.sound]
+Occupy.firstZ_vanish uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_add uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_false uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_pair_row uses [propext, Classical.choice, Quot.sound]
+Occupy.pop_pair_col uses [propext, Classical.choice, Quot.sound]
+Occupy.off_symm uses [propext, Classical.choice, Quot.sound]
+Occupy.pair_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.off_le uses [propext, Classical.choice, Quot.sound]
+Occupy.in_bits uses [propext, Classical.choice, Quot.sound]
+Occupy.bits_card uses [propext, Classical.choice, Quot.sound]
+Occupy.ord_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.ord_last uses [propext, Classical.choice, Quot.sound]
+Occupy.ord_expand uses [propext, Classical.choice, Quot.sound]
+Occupy.elem_mark uses [propext, Classical.choice, Quot.sound]
+Occupy.ord_rec uses [propext, Classical.choice, Quot.sound]
+Occupy.sum_independent uses [propext, Classical.choice, Quot.sound]
+Occupy.poisson_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.poisson_test uses [propext, Classical.choice, Quot.sound]
+Occupy.independent_test uses [propext, Classical.choice, Quot.sound]
+Occupy.independent_total uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_compl uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_union uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_cover uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_markov uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_subset uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_congr uses [propext, Classical.choice, Quot.sound]
+Occupy.prob_submodel uses [propext, Classical.choice, Quot.sound]
+Occupy.rare uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_hit uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_miss uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_right uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_left uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_private uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_partition uses [propext, Classical.choice, Quot.sound]
+Occupy.in_support uses [propext, Classical.choice, Quot.sound]
+Occupy.loc_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.loc_mul uses [propext, Classical.choice, Quot.sound]
+Occupy.pre_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.pre_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.rowLaw_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.colLaw_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.W_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.row_ratio uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_scale uses [propext, Classical.choice, Quot.sound]
+Occupy.rowLaw_ratio uses [propext, Classical.choice, Quot.sound]
+Occupy.W_formula uses [propext, Classical.choice, Quot.sound]
+Occupy.colLaw_le uses [propext, Classical.choice, Quot.sound]
+Occupy.W_tail uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.mono uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.empty uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.of_assigned uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.left_inj uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.right_inj uses [propext, Classical.choice, Quot.sound]
+Occupy.sep_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.in_extW uses [propext, Classical.choice, Quot.sound]
+Occupy.extW_empty uses [propext, Classical.choice, Quot.sound]
+Occupy.extW_valid uses [propext, Classical.choice, Quot.sound]
+Occupy.extW_sep uses [propext, Classical.choice, Quot.sound]
+Occupy.quadratic uses [propext, Classical.choice, Quot.sound]
+Occupy.changes_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.changes_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.in_shell uses [propext, Classical.choice, Quot.sound]
+Occupy.shell_card uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.sub uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.scale uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.approx uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.one uses [propext, Classical.choice, Quot.sound]
+Occupy.scalar_error uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.coefficient uses [propext, Classical.choice, Quot.sound]
+Occupy.mid_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.mid_rule uses [propext, Classical.choice, Quot.sound]
+Occupy.mid_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.mid_left uses [propext, Classical.choice, Quot.sound]
+Occupy.mid_right uses [propext, Classical.choice, Quot.sound]
+Occupy.gradient_mid uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_mid uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_cont uses [propext, Classical.choice, Quot.sound]
+Occupy.component_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.gradient_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.useCount_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.useCount_le uses [propext, Classical.choice, Quot.sound]
+Occupy.useCount_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.useCount_union uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.le uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.extend_card uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.nonempty uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.falling uses [propext, Classical.choice, Quot.sound]
+Occupy.extW_union uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_step uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_ge uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_mono uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_anti uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_exp uses [propext, Classical.choice, Quot.sound]
+Occupy.corr_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Pass.bounded uses [propext, Classical.choice, Quot.sound]
+Occupy.partial_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.poisson_from_pgf uses [propext, Classical.choice, Quot.sound]
+Occupy.gradient_neg uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_dec uses [propext, Classical.choice, Quot.sound]
+Occupy.loss_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.rate_quadratic uses [propext, Classical.choice, Quot.sound]
+Occupy.left_exp uses [propext, Classical.choice, Quot.sound]
+Occupy.base_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.inflation_ge uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.inflation_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.inflation_exp uses [propext, Classical.choice, Quot.sound]
+Occupy.inflation_empty uses [propext, Classical.choice, Quot.sound]
+Occupy.inflation_local uses [propext, Classical.choice, Quot.sound]
+Occupy.base_fiber uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.mass uses [propext, Classical.choice, Quot.sound]
+Occupy.mg_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.mg_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.mean_mid uses [propext, Classical.choice, Quot.sound]
+Occupy.smooth_var uses [propext, Classical.choice, Quot.sound]
+Occupy.var_mid uses [propext, Classical.choice, Quot.sound]
+Occupy.mgLog_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.mgLog_quadratic uses [propext, Classical.choice, Quot.sound]
+Occupy.base_union uses [propext, Classical.choice, Quot.sound]
+Occupy.Valid.insert_average uses [propext, Classical.choice, Quot.sound]
+Occupy.delete_count uses [propext, Classical.choice, Quot.sound]
+Occupy.hole_count uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_cont uses [propext, Classical.choice, Quot.sound]
+Occupy.raw_exp uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_append uses [propext, Classical.choice, Quot.sound]
+Occupy.count_append uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_count uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.chain_start uses [propext, Classical.choice, Quot.sound]
+Occupy.chain_step uses [propext, Classical.choice, Quot.sound]
+Occupy.cons_next uses [propext, Quot.sound]
+Occupy.circular_chain uses [propext, Classical.choice, Quot.sound]
+Occupy.in_masks uses [propext, Classical.choice, Quot.sound]
+Occupy.masks_card uses [propext, Classical.choice, Quot.sound]
+Occupy.port_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.row_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.row_off uses [propext, Classical.choice, Quot.sound]
+Occupy.col_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.col_off uses [propext, Classical.choice, Quot.sound]
+Occupy.mask_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.mask_shell uses [propext, Classical.choice, Quot.sound]
+Occupy.res_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.res_cont uses [propext, Classical.choice, Quot.sound]
+Occupy.res_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.res_convolution uses [propext, Classical.choice, Quot.sound]
+Occupy.word_exists uses [propext, Classical.choice, Quot.sound]
+Occupy.res_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.transfer_row uses [propext, Classical.choice, Quot.sound]
+Occupy.chain_form uses [propext, Classical.choice, Quot.sound]
+Occupy.color_trace uses [propext, Classical.choice, Quot.sound]
+Occupy.res_avg uses [propext, Classical.choice, Quot.sound]
+Occupy.res_contract uses [propext, Classical.choice, Quot.sound]
+Occupy.res_window uses [propext, Classical.choice, Quot.sound]
+Occupy.res_uniform uses [propext, Classical.choice, Quot.sound]
+Occupy.apart.symm uses [propext, Classical.choice, Quot.sound]
+Occupy.apart.mono uses [propext, Classical.choice, Quot.sound]
+Occupy.apart.disjoint uses [propext, Classical.choice, Quot.sound]
+Occupy.apart_union uses [propext, Classical.choice, Quot.sound]
+Occupy.apart_nil uses [propext, Classical.choice, Quot.sound]
+Occupy.apart.valid uses [propext, Classical.choice, Quot.sound]
+Occupy.atMostTwo.join uses [propext, Classical.choice, Quot.sound]
+Occupy.Thin.join uses [propext, Classical.choice, Quot.sound]
+Occupy.Thin.nil uses [propext, Classical.choice, Quot.sound]
+Occupy.left_ports uses [propext, Classical.choice, Quot.sound]
+Occupy.right_ports uses [propext, Classical.choice, Quot.sound]
+Occupy.wire_card uses [propext, Classical.choice, Quot.sound]
+Occupy.wire_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.in_sol uses [propext, Classical.choice, Quot.sound]
+Occupy.deliver_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.deliver_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.sol_bits uses [propext, Classical.choice, Quot.sound]
+Occupy.deliver_pair uses [propext, Classical.choice, Quot.sound]
+Occupy.deliver_off uses [propext, Classical.choice, Quot.sound]
+Occupy.factorial_split uses [propext, Classical.choice, Quot.sound]
+Occupy.port_color uses [propext, Classical.choice, Quot.sound]
+Occupy.single_card uses [propext, Classical.choice, Quot.sound]
+Occupy.pairSize_split uses [propext, Classical.choice, Quot.sound]
+Occupy.double_card uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.edge_out uses [propext, Quot.sound]
+Occupy.Rep.edge_back uses [propext, Quot.sound]
+Occupy.Rep.Sane.left uses [propext, Quot.sound]
+Occupy.Rep.Sane.right uses [propext, Quot.sound]
+Occupy.Rep.Sane.inj uses [propext, Quot.sound]
+Occupy.Rep.Sane.ne uses [propext, Quot.sound]
+Occupy.Rep.mem_edges uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.out_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.back_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.card uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.valid uses [propext, Classical.choice, Quot.sound]
+Occupy.chance_tilt uses [propext, Classical.choice, Quot.sound]
+Occupy.tilt_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.L_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.all_tilts uses [propext, Classical.choice, Quot.sound]
+Occupy.wire_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.bits_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.masks_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.sol_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Z_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.bias_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.firstZ_card uses [propext, Classical.choice, Quot.sound]
+Occupy.E_Z uses [propext, Classical.choice, Quot.sound]
+Occupy.E_Y uses [propext, Classical.choice, Quot.sound]
+Occupy.bias uses [propext, Classical.choice, Quot.sound]
+Occupy.atMostTwo.cover uses [propext, Classical.choice, Quot.sound]
+Occupy.atMostTwo.either uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.thin uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.full uses [propext, Classical.choice, Quot.sound]
+Occupy.grow uses [propext, Classical.choice, Quot.sound]
+Occupy.interior_pre uses [propext, Classical.choice, Quot.sound]
+Occupy.square_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.left_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.right_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.center_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.start uses [propext, Quot.sound]
+Occupy.Rep.Sane.flip uses [propext, Quot.sound]
+Occupy.Rep.start_out uses [propext, Quot.sound]
+Occupy.Rep.start_back uses [propext, Quot.sound]
+Occupy.Rep.flip_out uses [propext, Quot.sound]
+Occupy.Rep.flip_back uses [propext, Quot.sound]
+Occupy.Rep.Sane.orient uses [propext, Classical.choice, Quot.sound]
+Occupy.both_card uses [propext, Classical.choice, Quot.sound]
+Occupy.pair_exchange uses [propext, Classical.choice, Quot.sound]
+Occupy.pair_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.absorb_exp uses [propext, Classical.choice, Quot.sound]
+Occupy.collar_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.eq_of_data uses [Quot.sound]
+Occupy.Rep.Sane.follow uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.contained uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.shared uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.unique uses [propext, Classical.choice, Quot.sound]
+Occupy.in_reps uses [propext, Classical.choice, Quot.sound]
+Occupy.in_short uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.rep uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.Sane.circuit uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.card uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.len uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.short_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.thin uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.nonempty uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.shared uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.valid uses [propext, Classical.choice, Quot.sound]
+Occupy.Short.card uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.orient_count uses [propext, Classical.choice, Quot.sound]
+Occupy.orient_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.short_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Params.sizes uses [propext, Classical.choice, Quot.sound]
+Occupy.margin_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.margin_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.upper_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.choose_cost uses [propext, Classical.choice, Quot.sound]
+Occupy.sum_W_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.at_variable uses [propext, Classical.choice, Quot.sound]
+Occupy.at_factor uses [propext, Classical.choice, Quot.sound]
+Occupy.tag_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.code_card uses [propext, Classical.choice, Quot.sound]
+Occupy.cyclic_path uses [propext, Quot.sound]
+Occupy.matched_out uses [propext, Classical.choice, Quot.sound]
+Occupy.matched_back uses [propext, Classical.choice, Quot.sound]
+Occupy.code_inj uses [propext, Classical.choice, Quot.sound]
+Occupy.pairN_div uses [propext, Classical.choice, Quot.sound]
+Occupy.pair_average uses [propext, Classical.choice, Quot.sound]
+Occupy.E_Y_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.clean_empty uses [propext, Classical.choice, Quot.sound]
+Occupy.dirty uses [propext, Classical.choice, Quot.sound]
+Occupy.almost_count uses [propext, Classical.choice, Quot.sound]
+Occupy.missing_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.dirty_count uses [propext, Classical.choice, Quot.sound]
+Occupy.mismatch_real uses [propext, Classical.choice, Quot.sound]
+Occupy.freq_mul uses [propext, Classical.choice, Quot.sound]
+Occupy.typical_diff uses [propext, Classical.choice, Quot.sound]
+Occupy.diff_sign uses [propext, Classical.choice, Quot.sound]
+Occupy.weighted_sign uses [propext, Classical.choice, Quot.sound]
+Occupy.wiring_second_upper uses [propext, Classical.choice, Quot.sound]
+Occupy.apart.right uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.not_apart uses [propext, Classical.choice, Quot.sound]
+Occupy.Circuit.only uses [propext, Classical.choice, Quot.sound]
+Occupy.Clean.add uses [propext, Classical.choice, Quot.sound]
+Occupy.Clean.split uses [propext, Classical.choice, Quot.sound]
+Occupy.in_isolated uses [propext, Classical.choice, Quot.sound]
+Occupy.isolated_apart uses [propext, Classical.choice, Quot.sound]
+Occupy.isolated_erase uses [propext, Classical.choice, Quot.sound]
+Occupy.sum_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.f_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.g_pop uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.balanced uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.lower uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.pop_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.total uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.size uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.n_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ne uses [propext, Classical.choice, Quot.sound]
+Occupy.distinct_ports uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.local_card uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.local_palette uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.try_fiber uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.local_total uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.try_total uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.trial_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.trial_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.base_trial uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.try_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.fresh_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.cycleMass_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.replaceV_here uses [propext]
+Occupy.Rep.replaceV_there uses [propext]
+Occupy.Rep.replaceV_back uses [propext, Quot.sound]
+Occupy.Rep.repeats_at uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.conflicts uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.swap_inj uses []
+Occupy.Rep.of_not_conflict uses [propext, Classical.choice, Quot.sound]
+Occupy.Rep.notFresh uses [propext, Classical.choice, Quot.sound]
+Occupy.rep_card uses [propext, Classical.choice, Quot.sound]
+Occupy.rep_upper uses [propext, Classical.choice, Quot.sound]
+Occupy.collision_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.collision_mass uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.cycle_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.cycle_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.cycle_gap uses [propext, Classical.choice, Quot.sound]
+Occupy.ceiling_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.in_ready uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ready_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ready_gap uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ready_abs uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.packet_step uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_step uses [propext, Classical.choice, Quot.sound]
+Occupy.radius_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_lower uses [propext, Classical.choice, Quot.sound]
+Occupy.packetError_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.packetError_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_gap uses [propext, Classical.choice, Quot.sound]
+Occupy.ord_expand_more uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_nil uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.generating_series uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.ordered_abs uses [propext, Classical.choice, Quot.sound]
+Occupy.generating_uniform uses [propext, Classical.choice, Quot.sound]
+Occupy.single_all uses [propext, Classical.choice, Quot.sound]
+Occupy.ordinary_generating uses [propext, Classical.choice, Quot.sound]
+Occupy.planted_generating uses [propext, Classical.choice, Quot.sound]
+Occupy.signal_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.signal_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.intensity_one uses [propext, Classical.choice, Quot.sound]
+Occupy.intensity_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.intensity_two uses [propext, Classical.choice, Quot.sound]
+Occupy.intensity_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.budget_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.predictor_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.predicted_square uses [propext, Classical.choice, Quot.sound]
+Occupy.predicted_reciprocal uses [propext, Classical.choice, Quot.sound]
+Occupy.drift_square uses [propext, Classical.choice, Quot.sound]
+Occupy.drift_mixed uses [propext, Classical.choice, Quot.sound]
+Occupy.drift_inverse uses [propext, Classical.choice, Quot.sound]
+Occupy.predictor_square_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.predictor_mixed_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.predictor_inv_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.gapSq_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.projected_lower uses [propext, Classical.choice, Quot.sound]
+Occupy.projected_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.wiring_second uses [propext, Classical.choice, Quot.sound]
+Occupy.gapSq_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.project_all uses [propext, Classical.choice, Quot.sound]
+Occupy.small_cover uses [propext, Classical.choice, Quot.sound]
+Occupy.small_probability uses [propext, Classical.choice, Quot.sound]
+Occupy.small_Y uses [propext, Classical.choice, Quot.sound]
+Occupy.Z_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.Y_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.upper_Y uses [propext, Classical.choice, Quot.sound]
+Occupy.no_solution_high uses [propext, Classical.choice, Quot.sound]
+Occupy.between uses [propext, Classical.choice, Quot.sound]
+Occupy.wiring_error uses [propext, Classical.choice, Quot.sound]
+Occupy.wiring_below uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.unclean uses [propext, Classical.choice, Quot.sound]
+Occupy.Paint.unspaced uses [propext, Classical.choice, Quot.sound]
+Occupy.nil_generator uses [propext, Classical.choice, Quot.sound]
+Occupy.NoCycles.nil uses [propext, Classical.choice, Quot.sound]
+Occupy.no_if_spaced uses [propext, Classical.choice, Quot.sound]
+Occupy.spacing_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.no_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Simple.reverse uses [propext, Quot.sound]
+Occupy.Simple.no uses [propext, Classical.choice, Quot.sound]
+Occupy.NoCycles.isSimple uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.many_simple uses [propext, Classical.choice, Quot.sound]
+Occupy.pass_simple uses [propext, Classical.choice, Quot.sound]
+Occupy.avoid_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.many_avoid uses [propext, Classical.choice, Quot.sound]
+Occupy.av_condition uses [propext, Classical.choice, Quot.sound]
+Occupy.av_leave uses [propext, Classical.choice, Quot.sound]
+Occupy.group_cycles uses [propext, Classical.choice, Quot.sound]
+Occupy.exclusion_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.in_graphs uses [propext, Classical.choice, Quot.sound]
+Occupy.adj_iff uses [propext, Quot.sound]
+Occupy.reverse_adj uses [propext, Quot.sound]
+Occupy.orderOf_apply uses [propext, Classical.choice, Quot.sound]
+Occupy.Simple.degree uses [propext, Classical.choice, Quot.sound]
+Occupy.Simple.graph uses [propext, Classical.choice, Quot.sound]
+Occupy.orders_card uses [propext, Classical.choice, Quot.sound]
+Occupy.erase_left uses [propext, Classical.choice, Quot.sound]
+Occupy.erase_right uses [propext, Classical.choice, Quot.sound]
+Occupy.erase_activity uses [propext, Classical.choice, Quot.sound]
+Occupy.erase_test_value uses [propext, Classical.choice, Quot.sound]
+Occupy.erase_sandwich uses [propext, Classical.choice, Quot.sound]
+Occupy.erased_counts uses [propext, Classical.choice, Quot.sound]
+Occupy.plug_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.node_wire uses [propext, Classical.choice, Quot.sound]
+Occupy.node_symm_wire uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_wire uses [propext, Classical.choice, Quot.sound]
+Occupy.graph_wire uses [propext, Classical.choice, Quot.sound]
+Occupy.wire_fiber uses [propext, Classical.choice, Quot.sound]
+Occupy.av_cauchy uses [propext, Classical.choice, Quot.sound]
+Occupy.av_abs uses [propext, Classical.choice, Quot.sound]
+Occupy.av_root uses [propext, Classical.choice, Quot.sound]
+Occupy.av_restrict uses [propext, Classical.choice, Quot.sound]
+Occupy.marked_rate uses [propext, Classical.choice, Quot.sound]
+Occupy.planted_spacing uses [propext, Classical.choice, Quot.sound]
+Occupy.tiltMass_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.graphZ_wire uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_count uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_average uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_prob uses [propext, Classical.choice, Quot.sound]
+Occupy.graphs_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.graphs_above uses [propext, Classical.choice, Quot.sound]
+Occupy.graphs_below uses [propext, Classical.choice, Quot.sound]
+Occupy.indices_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.admissible_batch uses [propext]
+Occupy.indices_pass uses [propext, Classical.choice, Quot.sound]
+Occupy.index_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.dense_below uses [propext, Classical.choice, Quot.sound]
+Occupy.empty_above uses [propext, Classical.choice, Quot.sound]
+Occupy.likelihood_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.normalized_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.normalized_scale uses [propext, Classical.choice, Quot.sound]
+Occupy.normalized_distance uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.occupation uses [propext, Classical.choice, Quot.sound]
+Occupy.normalized_close uses [propext, Classical.choice, Quot.sound]
+Occupy.limits_agree uses [propext, Classical.choice, Quot.sound]
+Occupy.initial_counts uses [propext, Classical.choice, Quot.sound]
+Occupy.conditional_spacing uses [propext, Classical.choice, Quot.sound]
+Occupy.plugIn_error uses [propext, Classical.choice, Quot.sound]
+Occupy.joint_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.avoid_simple uses [propext, Classical.choice, Quot.sound]
+Occupy.avoid_all uses [propext, Classical.choice, Quot.sound]
+Occupy.wiring_law uses [propext, Classical.choice, Quot.sound]
+Occupy.graphTest_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.graph_law uses [propext, Classical.choice, Quot.sound]
+Occupy.drift_one uses [propext, Classical.choice, Quot.sound]
+Occupy.simple_mean uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.expected_solutions uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.fluctuations uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.chance_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.configuration uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.degree_two_conditioned uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.exact_cover uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.socket_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.three_in_six uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.occupation (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d) :
+  2 < Occupy.Statement.cutoff r s ∧
+    Occupy.Statement.cutoff r s < ↑r + ↑s ∧
+      (∀ (u : ℕ), Occupy.Statement.cutoff r s ≠ ↑u) ∧
+        (Occupy.Statement.sizes r s d).NeBot ∧
+          (∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+              (Occupy.Statement.regular n (d * n / (r + s)) d (r + s)).Nonempty) ∧
+            (↑d < Occupy.Statement.cutoff r s →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    Filter.Tendsto
+                      (fun n =>
+                        Occupy.Statement.probability r s d n fun z =>
+                          0 < z ∧ |Real.log z / ↑n - Occupy.Statement.entropy r s d| < ε)
+                      (Occupy.Statement.sizes r s d) (nhds 1)) ∧
+              (Occupy.Statement.cutoff r s < ↑d →
+                Filter.Tendsto (fun n => Occupy.Statement.probability r s d n fun z => 0 < z)
+                  (Occupy.Statement.sizes r s d) (nhds 0))
+Occupy.Statement.expected_solutions (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d) :
+  Filter.Tendsto (fun n => Occupy.Statement.mean r s d n / Real.exp (↑n * Occupy.Statement.entropy r s d))
+    (Occupy.Statement.sizes r s d) (nhds (Real.exp ((↑d - 1) / 2) * √↑d))
+Occupy.Statement.fluctuations (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) (f : ℝ → ℝ) (hf : ∀ (x : ℝ), |f x| ≤ 1)
+  (hl : ∀ (x y : ℝ), |f x - f y| ≤ |x - y|) :
+  ∃ z,
+    Filter.Tendsto (fun L => Occupy.Statement.testPoisson d (r + s) L f) Filter.atTop (nhds z) ∧
+      Filter.Tendsto (fun n => Occupy.Statement.averageTest r s d n f) (Occupy.Statement.sizes r s d) (nhds z)
+Occupy.wiring_below {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) {ε : ℝ} (hε : 0 < ε) :
+  Filter.Tendsto (fun A => Occupy.prob Finset.univ fun e => Occupy.accurate A ε (Occupy.Z A e)) (Occupy.large r s d)
+    (nhds 1)
+Occupy.no_solution_high {r s d : ℕ} (P : Occupy.Params r s d) (sup : Occupy.critical r s < ↑d) :
+  Filter.Tendsto (fun A => Occupy.prob Finset.univ fun e => 0 < Occupy.Z A e) (Occupy.large r s d) (nhds 0)
+Occupy.wiring_second {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) :
+  Filter.Tendsto (fun A => Occupy.av Finset.univ fun e => Occupy.Y A e ^ 2) (Occupy.large r s d)
+    (nhds (Occupy.secondLimit r s d))
+Occupy.joint_limit {r s d M : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ)
+  (f : (Fin M → ℕ) → ℝ → ℝ) (hf : ∀ (i : Fin M → ℕ) (x : ℝ), |f i x| ≤ 1)
+  (hl : ∀ (i : Fin M → ℕ) (x y : ℝ), |f i x - f i y| ≤ |x - y|) :
+  ∃ z,
+    Filter.Tendsto (fun L => Occupy.finiteLaw d (r + s) h L f) Filter.atTop (nhds z) ∧
+      Filter.Tendsto (Occupy.jointLaw h f) (Occupy.large r s d) (nhds z)
+Occupy.Statement.configuration (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d) :
+  (Occupy.Statement.sizes r s d).NeBot ∧
+    (∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d, Nonempty (Occupy.Statement.Matching n (d * n / (r + s)) d (r + s))) ∧
+      (↑d < Occupy.Statement.cutoff r s →
+          ∀ (ε : ℝ),
+            0 < ε →
+              Filter.Tendsto
+                (fun n =>
+                  Occupy.Statement.chance r s d n (d * n / (r + s)) fun z =>
+                    0 < z ∧ |Real.log z / ↑n - Occupy.Statement.entropy r s d| < ε)
+                (Occupy.Statement.sizes r s d) (nhds 1)) ∧
+        (Occupy.Statement.cutoff r s < ↑d →
+          Filter.Tendsto (fun n => Occupy.Statement.chance r s d n (d * n / (r + s)) fun z => 0 < z)
+            (Occupy.Statement.sizes r s d) (nhds 0))
+Occupy.Statement.three_in_six : 3 < Occupy.Statement.cutoff 3 3 ∧ Occupy.Statement.cutoff 3 3 < 4
+Occupy.Statement.exact_cover {k : ℕ} (hk : 3 ≤ k) :
+  Occupy.Statement.cutoff 1 (k - 1) = 1 + Real.log ↑k / ((↑k - 1) * Real.log (↑k / (↑k - 1)))
+Occupy.Statement.degree_two_conditioned (r s : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (f : ℝ → ℝ)
+  (hf : ∀ (x : ℝ), |f x| ≤ 1) (hl : ∀ (x y : ℝ), |f x - f y| ≤ |x - y|) :
+  (∀ᶠ (X : Occupy.Batch r s 2) in Occupy.large r s 2, (Occupy.avoid 2 X).Nonempty) ∧
+    ∃ z,
+      Filter.Tendsto (fun L => Occupy.finiteLaw 2 (r + s) 2 L fun x => f) Filter.atTop (nhds z) ∧
+        Filter.Tendsto (fun X => Occupy.av (Occupy.avoid 2 X) fun e => f (Occupy.normalized 2 X e)) (Occupy.large r s 2)
+          (nhds z)
+Theorem roots passed
+Exporting 609 audited declarations
+Export format 3.1.0 using Lean 4.36.0
+Matched 609 theorem records with proof terms
+Exported axioms Classical.choice, Quot.sound, propext
+Export SHA-256 3b79247b23b10e8d50558eed90fb1647417282cdd07a7e4d927ef9e4268ec3c4
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 50179 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+
+===== Planting (lean/planting) =====
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6035/6109] Built Planting.Cut (1.5s)
+✔ [6037/6109] Built Planting.Energy (1.4s)
+✔ [6039/6109] Built Planting.Second (1.4s)
+✔ [6041/6109] Built Planting.Model (1.3s)
+✔ [6042/6109] Built Planting.AverageOffset (1.5s)
+✔ [6045/6109] Built Planting.LowerTail (1.3s)
+✔ [6047/6109] Built Planting.Events (1.3s)
+✔ [6049/6109] Built Planting.Tight (1.5s)
+✔ [6051/6109] Built Planting.Common (1.4s)
+✔ [6053/6109] Built Planting.Distance (1.3s)
+✔ [6055/6109] Built Planting.Quotient (1.2s)
+✔ [6057/6109] Built Planting.Samples (1.4s)
+✔ [6059/6109] Built Planting.Sites (1.4s)
+✔ [6061/6109] Built Planting.Typical (1.3s)
+✔ [6063/6109] Built Planting.Variance (1.2s)
+✔ [6065/6109] Built Planting.Statement (1.2s)
+✔ [6067/6109] Built Planting.Four (1.4s)
+✔ [6069/6109] Built Planting.Spacing (1.3s)
+✔ [6071/6109] Built Planting.Twin (1.2s)
+✔ [6073/6109] Built Planting.Survival (1.4s)
+✔ [6075/6109] Built Planting.Restriction (1.3s)
+✔ [6077/6109] Built Planting.Transfer (1.3s)
+✔ [6079/6109] Built Planting.Family (1.3s)
+✔ [6081/6109] Built Planting.Names (1.2s)
+✔ [6083/6109] Built Planting.Forget (1.3s)
+✔ [6085/6109] Built Planting.Orders (1.3s)
+✔ [6087/6109] Built Planting.Mean (1.3s)
+✔ [6089/6109] Built Planting.DualStatement (1.2s)
+✔ [6091/6109] Built Planting.TwinMoment (1.3s)
+✔ [6093/6109] Built Planting.Observed (1.2s)
+✔ [6095/6109] Built Planting.JointOrders (1.4s)
+✔ [6097/6109] Built Planting.Planted (1.3s)
+✔ [6099/6109] Built Planting.JointMeans (1.4s)
+✔ [6101/6109] Built Planting.Assignments (1.2s)
+✔ [6103/6109] Built Planting.FamilyErrors (1.3s)
+✔ [6105/6109] Built Planting.FactorStatement (1.2s)
+✔ [6107/6109] Built Planting (1.2s)
+Build completed successfully (6109 jobs).
+Occupy.Planting.on_avoid uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.square_pgf uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.cut_activity uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.spacing_error uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.conditional_pgf uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.estimate_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.estimate_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.sq_add_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.scaled_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.estimate_error uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.close_scaled uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.estimate_close uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.rms_sq uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.rms_sub uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.scaled_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.conditioned_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.offset_control uses [propext, Classical.choice, Quot.sound]
+Occupy.Planting.offset_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.socket_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.density_nonneg uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.planting_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.avgZ_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.density_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.positive_support uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.small_scaled uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.small_normalized uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.small_density uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.second_moment uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.cauchy_event uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.lower_event uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.contiguous uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.density_norm uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.log_tight uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.common_proxy uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.jointly_admissible uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.common_fluctuations uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.tv_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.signed_event uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.tv_max uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.ratio_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.compatible_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.pair_numerator uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.pair_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.pair_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.weighted_pair uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.signed_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.factor_freq uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.site_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.typical_pairs uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.conditional_pairs uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.second_formula uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.planting uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.same_instance uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.typical uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.row_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.digits uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.two_values uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.swaps uses [Quot.sound]
+Occupy.Dual.four uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.touches uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.no_two_implies_simple uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.no_four uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.no_duplicates uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.sees_out uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.sees_back uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.twins uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.twins_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.mem_retained uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retain_sub uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.keep_spaced uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.mass_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retained_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pass uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.restrict_av uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.restrict_mul uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.trimmed uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retain_tilt uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.rescale_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retain_close uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.bounded_trim uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retained_law uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.mem_families uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.mem_matrix uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pack_reg uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pack_iff uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pack_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.reg_sub uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.subedges_injective uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.factor_count uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.row_incidence uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.incidence_injective uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pack_incidence uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.names uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.matrix_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.wire_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.forget uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.factors_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.counts_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.average_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.events_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.order_ne uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.along uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.on_orders uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.sample uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.drift_two uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.first_mean uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.below uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.above uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.dual_factors uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.estimate_fourth uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retain_energy uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.retained_second uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.count_at uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.wire_factors uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.observed_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.always uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_second uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_estimate uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.joint_orders uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.compare uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_same uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.planted_rw uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.rel_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.rel_norm uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_small uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_contiguous uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_log_tight uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_tv uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.dual_ratio uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.subedges_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.image_possible uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.sum_possible uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.subedges_hit uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.off_subedges uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.compatible_adj uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.pack_size uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.over_pairs uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.marginal uses [propext, Classical.choice, Quot.sound]
+Occupy.Dual.over_edges uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.dual_planting uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.dual_same_instance uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.socket_nonneg {n m d k : ℕ} (r : ℕ) (e : Occupy.Statement.Matching n m d k) :
+  0 ≤ Occupy.Statement.socketSolutions r e
+Occupy.Statement.density_nonneg {n m d k : ℕ} (r h : ℕ) (e : Occupy.Statement.Matching n m d k) :
+  0 ≤ Occupy.Statement.density r h e
+Occupy.Statement.planting_eq {n d k : ℕ} (r h : ℕ) (E : Occupy.Statement.Instance d k n → Prop) :
+  Occupy.Statement.plantedLaw r h E =
+    Occupy.av (Occupy.Statement.allowed n (d * n / k) d k h) fun e => if E e then Occupy.Statement.density r h e else 0
+Occupy.Statement.avgZ_eq {r s d : ℕ} (h : ℕ) (X : Occupy.Batch r s d) :
+  Occupy.Statement.avgZ r X.n X.m d (r + s) h = Occupy.av (Occupy.avoid h X) (Occupy.Z X)
+Occupy.Statement.density_eq {r s d : ℕ} (h : ℕ) (X : Occupy.Batch r s d) (e : Occupy.Wire X) :
+  Occupy.Statement.density r h e = Occupy.normalized h X e
+Occupy.Statement.positive_support {r s d : ℕ} (P : Occupy.Params r s d) (h : ℕ) :
+  ∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+    (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h).Nonempty ∧
+      0 < Occupy.Statement.avgZ r n (d * n / (r + s)) d (r + s) h
+Occupy.Statement.small_scaled {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ)
+  (S : (X : Occupy.Batch r s d) → Finset (Occupy.Wire X))
+  (hm :
+    Filter.Tendsto (fun X => Occupy.av (S X) (Occupy.Y X)) (Occupy.large r s d)
+      (nhds (Real.exp (-Occupy.drift d (r + s) h))))
+  (hp' :
+    Filter.Tendsto (fun X => Occupy.prob Finset.univ fun e => e ∈ S X) (Occupy.large r s d)
+      (nhds (Occupy.noRate d (r + s) h)))
+  {ε : ℝ} (hε : 0 < ε) :
+  ∃ t,
+    0 < t ∧
+      ∀ᶠ (X : Occupy.Batch r s d) in Occupy.large r s d,
+        (Occupy.prob (S X) fun e => Occupy.Planting.scaled S X e ≤ t) < ε
+Occupy.Statement.small_normalized {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∃ t,
+    0 < t ∧
+      ∀ᶠ (X : Occupy.Batch r s d) in Occupy.large r s d,
+        (Occupy.prob (Occupy.avoid h X) fun e => Occupy.normalized h X e ≤ t) < ε
+Occupy.Statement.small_density {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∃ t,
+    0 < t ∧
+      ∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+        (Occupy.Statement.uniformLaw h fun e => Occupy.Statement.density r h e ≤ t) < ε
+Occupy.Statement.second_moment {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ) :
+  Filter.Tendsto
+    (fun n =>
+      Occupy.av (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h) fun e => Occupy.Statement.density r h e ^ 2)
+    (Occupy.Statement.sizes r s d) (nhds (Occupy.secondLimit r s d / Occupy.budget d (r + s) h))
+Occupy.Statement.cauchy_event {n d k : ℕ} (r h : ℕ) (E : Occupy.Statement.Instance d k n → Prop) :
+  Occupy.Statement.plantedLaw r h E ^ 2 ≤
+    (Occupy.av (Occupy.Statement.allowed n (d * n / k) d k h) fun e => Occupy.Statement.density r h e ^ 2) *
+      Occupy.Statement.uniformLaw h E
+Occupy.Statement.lower_event {n d k : ℕ} (r h : ℕ) (E : Occupy.Statement.Instance d k n → Prop) {t : ℝ} (ht : 0 < t) :
+  Occupy.Statement.uniformLaw h E ≤
+    (Occupy.Statement.uniformLaw h fun e => Occupy.Statement.density r h e ≤ t) + Occupy.Statement.plantedLaw r h E / t
+Occupy.Statement.contiguous {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ)
+  (E : (n : ℕ) → Occupy.Statement.Instance d (r + s) n → Prop) :
+  Filter.Tendsto (fun n => Occupy.Statement.uniformLaw h (E n)) (Occupy.Statement.sizes r s d) (nhds 0) ↔
+    Filter.Tendsto (fun n => Occupy.Statement.plantedLaw r h (E n)) (Occupy.Statement.sizes r s d) (nhds 0)
+Occupy.Statement.density_norm {r n m d k h : ℕ} (hn : 0 < Occupy.Statement.avgZ r n m d k h) :
+  Occupy.av (Occupy.Statement.allowed n m d k h) (Occupy.Statement.density r h) = 1
+Occupy.Statement.log_tight {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∃ B,
+    0 < B ∧
+      ∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+        (Occupy.Statement.uniformLaw h fun e =>
+            Occupy.Statement.socketSolutions r e = 0 ∨
+              B <
+                |Real.log (Occupy.Statement.socketSolutions r e) -
+                    Real.log (Occupy.Statement.avgZ r n (d * n / (r + s)) d (r + s) h)|) <
+          ε
+Occupy.Statement.common_proxy {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∀ᶠ (L : ℕ) in Filter.atTop,
+    ∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d, Occupy.Statement.error r h L n (d * n / (r + s)) d (r + s) < ε
+Occupy.Statement.jointly_admissible {r s r' s' d : ℕ} (P : Occupy.Params r s d) (hk : r + s = r' + s') :
+  (Occupy.Statement.sizes r s d ⊓ Occupy.Statement.sizes r' s' d).NeBot
+Occupy.Statement.common_fluctuations {r s r' s' d : ℕ} (P : Occupy.Params r s d) (Q : Occupy.Params r' s' d)
+  (hk : r + s = r' + s') (sub : ↑d < Occupy.critical r s) (sub' : ↑d < Occupy.critical r' s') (h : ℕ) :
+  Filter.Tendsto
+    (fun n =>
+      Occupy.av (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h) fun e =>
+        (Occupy.Statement.density r h e - Occupy.Statement.density r' h e) ^ 2)
+    (Occupy.Statement.sizes r s d ⊓ Occupy.Statement.sizes r' s' d) (nhds 0)
+Occupy.Statement.tv_limit {r s r' s' d : ℕ} (P : Occupy.Params r s d) (Q : Occupy.Params r' s' d) (hk : r + s = r' + s')
+  (sub : ↑d < Occupy.critical r s) (sub' : ↑d < Occupy.critical r' s') (h : ℕ) :
+  Filter.Tendsto (fun n => Occupy.Statement.plantedTV r r' h n d (r + s))
+    (Occupy.Statement.sizes r s d ⊓ Occupy.Statement.sizes r' s' d) (nhds 0)
+Occupy.Statement.signed_event {n d k : ℕ} (r r' h : ℕ) (E : Occupy.Statement.Instance d k n → Prop)
+  (hr : 0 < Occupy.Statement.avgZ r n (d * n / k) d k h) (hr' : 0 < Occupy.Statement.avgZ r' n (d * n / k) d k h) :
+  Occupy.Statement.plantedLaw r h E - Occupy.Statement.plantedLaw r' h E =
+    (Occupy.av (Occupy.Statement.allowed n (d * n / k) d k h) fun e =>
+        if E e then Occupy.Statement.density r h e - Occupy.Statement.density r' h e
+        else Occupy.Statement.density r' h e - Occupy.Statement.density r h e) /
+      2
+Occupy.Statement.tv_max {n d k : ℕ} (r r' h : ℕ) (hr : 0 < Occupy.Statement.avgZ r n (d * n / k) d k h)
+  (hr' : 0 < Occupy.Statement.avgZ r' n (d * n / k) d k h) :
+  IsGreatest {v | ∃ E, |Occupy.Statement.plantedLaw r h E - Occupy.Statement.plantedLaw r' h E| = v}
+    (Occupy.Statement.plantedTV r r' h n d k)
+Occupy.Statement.ratio_limit {r s r' s' d : ℕ} (P : Occupy.Params r s d) (Q : Occupy.Params r' s' d)
+  (hk : r + s = r' + s') (sub : ↑d < Occupy.critical r s) (sub' : ↑d < Occupy.critical r' s') (h : ℕ) {η : ℝ}
+  (hη : 0 < η) :
+  Filter.Tendsto
+    (fun n =>
+      Occupy.Statement.uniformLaw h fun e =>
+        Occupy.Statement.density r' h e = 0 ∨
+          η ≤ |Occupy.Statement.density r h e / Occupy.Statement.density r' h e - 1|)
+    (Occupy.Statement.sizes r s d ⊓ Occupy.Statement.sizes r' s' d) (nhds 0)
+Occupy.Statement.compatible_eq {r s d : ℕ} (X : Occupy.Batch r s d) (e : Occupy.Wire X) :
+  Occupy.Statement.compatible r e = Occupy.sol X e
+Occupy.Statement.pair_numerator {r s d : ℕ} (P : Occupy.Params r s d) (X : Occupy.Batch r s d) (j : ℕ) :
+  ↑(r + s) * ↑j / ↑X.n - ↑r * (↑(r + s) - ↑r) / ↑(r + s) = Occupy.diff X j
+Occupy.Statement.pair_eq {r s d : ℕ} (P : Occupy.Params r s d) (X : Occupy.Batch r s d) (e : Occupy.Wire X) :
+  Occupy.Statement.pairError r e =
+    (∑ x ∈ Occupy.sol X e, ∑ y ∈ Occupy.sol X e, |Occupy.diff X (Occupy.off x y)|) / Occupy.Z X e ^ 2
+Occupy.Statement.pair_nn {n m d k : ℕ} (r : ℕ) (e : Occupy.Statement.Matching n m d k) :
+  0 ≤ Occupy.Statement.pairError r e
+Occupy.Statement.weighted_pair {r s d : ℕ} (P : Occupy.Params r s d) (X : Occupy.Batch r s d) :
+  (Occupy.av Finset.univ fun e => Occupy.Y X e ^ 2 * Occupy.Statement.pairError r e) = Occupy.Planting.offset X
+Occupy.Statement.signed_sum {r s d : ℕ} (P : Occupy.Params r s d) (X : Occupy.Batch r s d) (e : Occupy.Wire X) :
+  ∑ x ∈ Occupy.sol X e, ∑ y ∈ Occupy.sol X e, -Occupy.diff X (Occupy.off x y) =
+    ↑(r + s) / ↑X.n * ∑ i, (∑ x ∈ Occupy.sol X e, (Occupy.liftBit x i - Occupy.freq r s)) ^ 2
+Occupy.Statement.factor_freq {I : Type} (S : Finset I) (hn : S.Nonempty) (f : I → ℝ) (p : ℝ) :
+  (Occupy.av S f - p) ^ 2 = (∑ x ∈ S, (f x - p)) ^ 2 / ↑S.card ^ 2
+Occupy.Statement.site_le {r s d : ℕ} (P : Occupy.Params r s d) (X : Occupy.Batch r s d) (e : Occupy.Wire X) :
+  ↑(r + s) * Occupy.Statement.siteError r e ≤ Occupy.Statement.pairError r e
+Occupy.Statement.typical_pairs {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) {t : ℝ}
+  (ht : 0 < t) :
+  Filter.Tendsto
+    (fun X => Occupy.prob Finset.univ fun e => t ≤ Occupy.Statement.pairError r e ∨ t ≤ Occupy.Statement.siteError r e)
+    (Occupy.large r s d) (nhds 0)
+Occupy.Statement.conditional_pairs {r s d : ℕ} (P : Occupy.Params r s d) (sub : ↑d < Occupy.critical r s) (h : ℕ)
+  {t : ℝ} (ht : 0 < t) :
+  Filter.Tendsto
+    (fun n =>
+      Occupy.Statement.uniformLaw h fun e => t ≤ Occupy.Statement.pairError r e ∨ t ≤ Occupy.Statement.siteError r e)
+    (Occupy.Statement.sizes r s d) (nhds 0)
+Occupy.Statement.second_formula {r s d : ℕ} (P : Occupy.Params r s d) (h : ℕ) :
+  Occupy.secondLimit r s d / Occupy.budget d (r + s) h = Occupy.Statement.ratioConstant d (r + s) h
+Occupy.Statement.planting (r s d h : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) :
+  (Occupy.Statement.sizes r s d).NeBot ∧
+    (∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+        (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h).Nonempty ∧
+          0 < Occupy.Statement.avgZ r n (d * n / (r + s)) d (r + s) h) ∧
+      (∀ (E : (n : ℕ) → Occupy.Statement.Instance d (r + s) n → Prop),
+          Filter.Tendsto (fun n => Occupy.Statement.uniformLaw h (E n)) (Occupy.Statement.sizes r s d) (nhds 0) ↔
+            Filter.Tendsto (fun n => Occupy.Statement.plantedLaw r h (E n)) (Occupy.Statement.sizes r s d) (nhds 0)) ∧
+        Filter.Tendsto
+            (fun n =>
+              Occupy.av (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h) fun e =>
+                Occupy.Statement.density r h e ^ 2)
+            (Occupy.Statement.sizes r s d) (nhds (Occupy.Statement.ratioConstant d (r + s) h)) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ B,
+                0 < B ∧
+                  ∀ᶠ (n : ℕ) in Occupy.Statement.sizes r s d,
+                    (Occupy.Statement.uniformLaw h fun e =>
+                        Occupy.Statement.socketSolutions r e = 0 ∨
+                          B <
+                            |Real.log (Occupy.Statement.socketSolutions r e) -
+                                Real.log (Occupy.Statement.avgZ r n (d * n / (r + s)) d (r + s) h)|) <
+                      ε
+Occupy.Statement.same_instance (r s r' s' d h : ℕ) (hr : 0 < r) (hs : 0 < s) (hr' : 0 < r') (hs' : 0 < s')
+  (hk : 3 ≤ r + s) (hd : 2 ≤ d) (eql : r + s = r' + s') (sub : ↑d < Occupy.Statement.cutoff r s)
+  (sub' : ↑d < Occupy.Statement.cutoff r' s') :
+  have F := Occupy.Statement.sizes r s d ⊓ Occupy.Statement.sizes r' s' d;
+  F.NeBot ∧
+    Filter.Tendsto
+        (fun n =>
+          Occupy.av (Occupy.Statement.allowed n (d * n / (r + s)) d (r + s) h) fun e =>
+            (Occupy.Statement.density r h e - Occupy.Statement.density r' h e) ^ 2)
+        F (nhds 0) ∧
+      Filter.Tendsto (fun n => Occupy.Statement.plantedTV r r' h n d (r + s)) F (nhds 0) ∧
+        (∀ᶠ (n : ℕ) in F,
+            IsGreatest {v | ∃ E, |Occupy.Statement.plantedLaw r h E - Occupy.Statement.plantedLaw r' h E| = v}
+              (Occupy.Statement.plantedTV r r' h n d (r + s))) ∧
+          ∀ (η : ℝ),
+            0 < η →
+              Filter.Tendsto
+                (fun n =>
+                  Occupy.Statement.uniformLaw h fun e =>
+                    Occupy.Statement.density r' h e = 0 ∨
+                      η ≤ |Occupy.Statement.density r h e / Occupy.Statement.density r' h e - 1|)
+                F (nhds 0)
+Occupy.Statement.typical (r s d h : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) (t : ℝ) (ht : 0 < t) :
+  have E := fun n e => t ≤ Occupy.Statement.pairError r e ∨ t ≤ Occupy.Statement.siteError r e;
+  Filter.Tendsto (fun n => Occupy.Statement.uniformLaw h (E n)) (Occupy.Statement.sizes r s d) (nhds 0) ∧
+    Filter.Tendsto (fun n => Occupy.Statement.plantedLaw r h (E n)) (Occupy.Statement.sizes r s d) (nhds 0)
+Occupy.Statement.dual_factors (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d) :
+  have k := r + s;
+  have n := fun m => m * k / d;
+  have U := fun m => Occupy.Dual.families (n m) m d k;
+  have μ := fun m => Occupy.av (U m) (Occupy.Dual.factors r);
+  have F := Occupy.Dual.orders r k d;
+  F.NeBot ∧
+    (∀ᶠ (m : ℕ) in F, (U m).Nonempty ∧ 0 < μ m) ∧
+      Filter.Tendsto (fun m => μ m / Real.exp (↑(n m) * Occupy.Statement.entropy r s d)) F
+          (nhds (Real.exp (if d = 2 then 1 / 4 else (↑d - 1) / 2) * √↑d)) ∧
+        (Occupy.Statement.cutoff r s < ↑d →
+            Filter.Tendsto (fun m => Occupy.prob (U m) fun E => 0 < Occupy.Dual.factors r E) F (nhds 0)) ∧
+          (↑d < Occupy.Statement.cutoff r s →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  Filter.Tendsto
+                    (fun m =>
+                      Occupy.prob (U m) fun E =>
+                        0 < Occupy.Dual.factors r E ∧
+                          |Real.log (Occupy.Dual.factors r E) / ↑(n m) - Occupy.Statement.entropy r s d| < ε)
+                    F (nhds 1)) ∧
+            (↑d < Occupy.Statement.cutoff r s →
+              ∀ (f : ℝ → ℝ),
+                (∀ (x : ℝ), |f x| ≤ 1) →
+                  (∀ (x y : ℝ), |f x - f y| ≤ |x - y|) →
+                    ∃ z,
+                      Filter.Tendsto (fun L => Occupy.finiteLaw d k (if d = 2 then 2 else 1) L fun x => f) Filter.atTop
+                          (nhds z) ∧
+                        Filter.Tendsto (fun m => Occupy.av (U m) fun E => f (Occupy.Dual.factors r E / μ m)) F (nhds z))
+Occupy.Statement.dual_planting (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) :
+  have k := r + s;
+  have F := Occupy.Dual.orders r k d;
+  have U := fun m => Occupy.Dual.pool m d k;
+  (∀ (E : (m : ℕ) → Occupy.Dual.Family m → Prop),
+      Filter.Tendsto (fun m => Occupy.prob (U m) (E m)) F (nhds 0) ↔
+        Filter.Tendsto (fun m => Occupy.Dual.planted r (U m) (E m)) F (nhds 0)) ∧
+    Filter.Tendsto (fun m => Occupy.av (U m) fun E => Occupy.Dual.rel r (U m) E ^ 2) F
+        (nhds (Occupy.Statement.ratioConstant d k (Occupy.Dual.start d))) ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ∃ B,
+              0 < B ∧
+                ∀ᶠ (m : ℕ) in F,
+                  (Occupy.prob (U m) fun E =>
+                      Occupy.Dual.factors r E = 0 ∨
+                        B < |Real.log (Occupy.Dual.factors r E) - Real.log (Occupy.av (U m) (Occupy.Dual.factors r))|) <
+                    ε) ∧
+        ∀ (t : ℝ),
+          0 < t →
+            have E := fun m G => t ≤ Occupy.Dual.factorError r k G ∨ t ≤ Occupy.Dual.edgeError r k G;
+            Filter.Tendsto (fun m => Occupy.prob (U m) (E m)) F (nhds 0) ∧
+              Filter.Tendsto (fun m => Occupy.Dual.planted r (U m) (E m)) F (nhds 0)
+Occupy.Statement.dual_same_instance (r s r' s' d : ℕ) (hr : 0 < r) (hs : 0 < s) (hr' : 0 < r') (hs' : 0 < s')
+  (hk : 3 ≤ r + s) (hd : 2 ≤ d) (eql : r + s = r' + s') (sub : ↑d < Occupy.Statement.cutoff r s)
+  (sub' : ↑d < Occupy.Statement.cutoff r' s') :
+  have k := r + s;
+  have F := Occupy.Dual.orders r k d ⊓ Occupy.Dual.orders r' k d;
+  have U := fun m => Occupy.Dual.pool m d k;
+  F.NeBot ∧
+    Filter.Tendsto (fun m => Occupy.Dual.diffSq r r' (U m)) F (nhds 0) ∧
+      Filter.Tendsto (fun m => Occupy.Dual.tv r r' (U m)) F (nhds 0) ∧
+        ∀ (η : ℝ),
+          0 < η →
+            Filter.Tendsto
+              (fun m =>
+                Occupy.prob (U m) fun E =>
+                  Occupy.Dual.rel r' (U m) E = 0 ∨ η ≤ |Occupy.Dual.rel r (U m) E / Occupy.Dual.rel r' (U m) E - 1|)
+              F (nhds 0)
+Theorem roots passed
+Exporting 141 audited declarations
+Export format 3.1.0 using Lean 4.36.0
+Matched 141 theorem records with proof terms
+Exported axioms Classical.choice, Quot.sound, propext
+Export SHA-256 614dc9423a8d269101fd47a522bbf8eaf70b7298703b4e272e6c308aaed36bdd
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 49706 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+
+===== Fluctuations (lean/fluctuations) =====
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [4472/4514] Built Occupy.Crossing (1.0s)
+✔ [4474/4514] Built Occupy.Ratio (1.1s)
+✔ [4476/4514] Built Occupy.Coefficients (1.0s)
+✔ [4477/4514] Built Occupy.Cut (1.1s)
+✔ [4480/4514] Built Occupy.Variance (1.0s)
+✔ [4482/4514] Built Occupy.Envelope (1.0s)
+✔ [4484/4514] Built Occupy.Tail (1.2s)
+✔ [4486/4514] Built Occupy.Positive (1.3s)
+✔ [4488/4514] Built Occupy.Bound (1.1s)
+✔ [4490/4514] Built Occupy.Dual (1.3s)
+✔ [4491/4514] Built Occupy.Scale (1.1s)
+✔ [4494/4514] Built Occupy.CoefficientBound (1.1s)
+✔ [4496/4514] Built Occupy.Threshold (1.2s)
+✔ [4498/4514] Built Occupy.Homogeneous (969ms)
+✔ [4500/4514] Built Occupy.Prefactor (973ms)
+✔ [4502/4514] Built Occupy.Batch (912ms)
+✔ [4504/4514] Built Occupy.Average (1.1s)
+✔ [4506/4514] Built Occupy.PoissonProduct (987ms)
+✔ [4508/4514] Built Occupy.TestLimit (1.0s)
+✔ [4510/4514] Built Occupy.CoefficientsPGF (908ms)
+✔ [4512/4528] Built Occupy.DiscreteLimit (952ms)
+✔ [4514/4532] Built Occupy.Color (888ms)
+✔ [4516/4532] Built Occupy.Separate (883ms)
+✔ [4518/4532] Built Occupy.Bits (978ms)
+✔ [4520/4532] Built Occupy.Force (1.0s)
+✔ [4522/4532] Built Occupy.Shell (1.0s)
+✔ [4524/4532] Built Occupy.Load (882ms)
+✔ [4526/4532] Built Occupy.Correction (950ms)
+✔ [4528/4532] Built Occupy.CorrectionProduct (996ms)
+✔ [4530/4600] Built Occupy.Insert (998ms)
+✔ [5794/5876] Built Occupy.Ordered (919ms)
+✔ [5798/5882] Built Occupy.Stirling (1.0s)
+✔ [5800/5882] Built Occupy.Expectation (1.0s)
+✔ [5804/5886] Built Occupy.Weights (1.1s)
+✔ [5810/5886] Built Occupy.Quadratic (1.1s)
+✔ [5815/5892] Built Occupy.EntropyShape (1.2s)
+✔ [5818/5900] Built Occupy.Localization (1.1s)
+✔ [5824/5902] Built Occupy.Moments (1.2s)
+✔ [5832/5906] Built Occupy.Word (977ms)
+✔ [5838/5906] Built Occupy.Residue (995ms)
+✔ [5839/5906] Built Occupy.Circular (976ms)
+✔ [5840/5908] Built Occupy.Masks (1.0s)
+✔ [5848/5908] Built Occupy.Mix (1.1s)
+✔ [5849/5908] Built Occupy.ColorTrace (1.0s)
+✔ [5850/5914] Built Occupy.Wiring (1.0s)
+✔ [5851/5916] Built Occupy.Pattern (1.2s)
+✔ [5861/5922] Built Occupy.Tilt (1.0s)
+✔ [5862/5922] Built Occupy.ColorCount (1.0s)
+✔ [5866/5932] Built Occupy.Rep (1.0s)
+✔ [5872/5932] Built Occupy.Bias (1.0s)
+✔ [5873/5934] Built Occupy.DegreeTwo (1.0s)
+✔ [5882/5936] Built Occupy.Pairs (1.1s)
+✔ [5884/5954] Built Occupy.Orient (975ms)
+✔ [5892/5966] Built Occupy.Follow (996ms)
+✔ [5900/5982] Built Occupy.Interior (1.2s)
+✔ [5902/5982] Built Occupy.Circuits (1.4s)
+✔ [5908/5982] Built Occupy.Overlap (968ms)
+✔ [5912/5992] Built Occupy.Probability (997ms)
+✔ [5914/5992] Built Occupy.Almost (1.1s)
+✔ [5918/5992] Built Occupy.Clean (1.1s)
+✔ [5922/5998] Built Occupy.Isolated (1.1s)
+✔ [5924/5998] Built Occupy.Square (1.3s)
+✔ [5926/5998] Built Occupy.Paint (1.1s)
+✔ [5928/5998] Built Occupy.Center (1.0s)
+✔ [5930/5998] Built Occupy.PairPorts (1.2s)
+✔ [5932/5998] Built Occupy.Collar (1.3s)
+✔ [5933/5998] Built Occupy.Attempts (1.1s)
+✔ [5936/6006] Built Occupy.SecondBound (1.2s)
+✔ [5938/6006] Built Occupy.Admissible (1.1s)
+✔ [5940/6010] Built Occupy.PairLaw (1.1s)
+✔ [5944/6010] Built Occupy.Reuse (1.2s)
+✔ [5946/6029] Built Occupy.WiringMoment (1.1s)
+✔ [5952/6032] Built Occupy.Collision (1.3s)
+✔ [5962/6036] Built Occupy.CycleBound (1.1s)
+✔ [5968/6036] Built Occupy.Eligible (1.0s)
+✔ [5974/6048] Built Occupy.Packets (1.2s)
+✔ [5980/6048] Built Occupy.PacketBound (969ms)
+✔ [5983/6048] Built Occupy.Nonintegral (897ms)
+✔ [5987/6048] Built Occupy.PacketLimit (1.1s)
+✔ [5991/6048] Built Occupy.Generating (983ms)
+✔ [5996/6048] Built Occupy.TwoLaws (969ms)
+✔ [6001/6058] Built Occupy.Signal (1.1s)
+✔ [6004/6062] Built Occupy.Predictor (1.1s)
+✔ [6011/6066] Built Occupy.MomentLimit (945ms)
+✔ [6018/6072] Built Occupy.SmallBall (1.1s)
+✔ [6027/6074] Built Occupy.WiringLimit (1.0s)
+✔ [6033/6074] Built Occupy.SeparateCycles (1.0s)
+✔ [6039/6082] Built Occupy.Girth (1.1s)
+✔ [6044/6084] Built Occupy.Simple (973ms)
+✔ [6050/6084] Built Occupy.Graph (964ms)
+✔ [6051/6092] Built Occupy.Exclusion (991ms)
+✔ [6058/6092] Built Occupy.Labelings (960ms)
+✔ [6060/6092] Built Occupy.Squares (967ms)
+✔ [6061/6098] Built Occupy.ConditionalPGF (2.9s)
+✔ [6068/6098] Built Occupy.SimpleLimit (933ms)
+✔ [6070/6098] Built Occupy.ConditionalMean (2.0s)
+✔ [6078/6098] Built Occupy.Admissibility (979ms)
+✔ [6079/6098] Built Occupy.Normalized (1.0s)
+✔ [6084/6100] Built Occupy.Statement (1.0s)
+✔ [6085/6100] Built Occupy.TwoLimits (1.1s)
+✔ [6092/6102] Built Occupy.Joint (1.1s)
+✔ [6094/6106] Built Occupy.Distribution (1.0s)
+✔ [6098/6110] Built Occupy.SimpleMean (962ms)
+✔ [6104/6658] Built Occupy.LawStatement (932ms)
+✔ [6667/6687] Built Fluctuations.Prefix (997ms)
+✔ [6669/6697] Built Fluctuations.Finite (937ms)
+✔ [6671/6697] Built Fluctuations.Density (997ms)
+✔ [6673/6697] Built Occupy.Configuration (979ms)
+✔ [6675/6697] Built Fluctuations.Mixed (990ms)
+✔ [6677/6697] Built Planting.Cut (1.0s)
+✔ [6679/6697] Built Fluctuations.Rate (1.0s)
+✔ [6682/6750] Built Planting.Energy (969ms)
+✔ [6684/6750] Built Fluctuations.Convergence (1.0s)
+✔ [6686/6750] Built Planting.Second (1.0s)
+✔ [6688/6750] Built Fluctuations.Moments (1.1s)
+✔ [6689/6750] Built Planting.Model (915ms)
+✔ [6691/6750] Built Planting.AverageOffset (996ms)
+✔ [6694/6750] Built Fluctuations.Nonzero (1.1s)
+✔ [6696/6750] Built Planting.LowerTail (989ms)
+✔ [6698/6750] Built Fluctuations.Test (923ms)
+✔ [6700/6750] Built Planting.Events (911ms)
+✔ [6702/6750] Built Fluctuations.Statement (919ms)
+✔ [6704/6750] Built Planting.Tight (1.0s)
+✔ [6706/6750] Built Planting.Common (1.0s)
+✔ [6708/6750] Built Planting.Distance (956ms)
+✔ [6710/6750] Built Planting.Quotient (934ms)
+✔ [6712/6750] Built Planting.Samples (1.0s)
+✔ [6714/6750] Built Planting.Sites (989ms)
+✔ [6716/6750] Built Planting.Typical (924ms)
+✔ [6718/6750] Built Planting.Variance (918ms)
+✔ [6720/6750] Built Planting.Statement (908ms)
+✔ [6722/6750] Built Planting.Four (1.0s)
+✔ [6724/6750] Built Planting.Spacing (917ms)
+✔ [6726/6750] Built Planting.Twin (953ms)
+✔ [6728/6750] Built Planting.Survival (987ms)
+✔ [6730/6750] Built Planting.Restriction (984ms)
+✔ [6732/6750] Built Planting.Transfer (944ms)
+✔ [6734/6750] Built Planting.Family (957ms)
+✔ [6736/6750] Built Planting.Names (917ms)
+✔ [6738/6750] Built Planting.Forget (954ms)
+✔ [6740/6750] Built Planting.Orders (984ms)
+✔ [6742/6750] Built Planting.Mean (1.0s)
+✔ [6744/6750] Built Planting.DualStatement (936ms)
+✔ [6746/6750] Built Fluctuations.Models (881ms)
+✔ [6748/6750] Built Fluctuations (840ms)
+Build completed successfully (6750 jobs).
+Occupy.Product.takeFirst_meas uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.countLaw_prob uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.countLaw_single uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.exists_process uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.coord_prob uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.finite_sum uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.finite_mean uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.part_zero uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.part_pos uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.norm2_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.norm2_step uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.norm2_mono uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.norm2_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.mean_part uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.square_part uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.extend_eq uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.extend_nn uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.mixed uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.adjacent uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.difference uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.speed_mem uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.unit_bound uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.square_tendsto uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.ceiling uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.gain_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.norm_formula uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.sub_formula uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.sum_limit uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.bound_series uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.inner_one uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.limit_product uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.odds_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.inverse_part uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.indicator_le uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.positive uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.finite_test uses [propext, Classical.choice, Quot.sound]
+Occupy.Product.limit_test uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.infinite_product uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.incidence_product uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.dual_product uses [propext, Classical.choice, Quot.sound]
+Occupy.Statement.infinite_product (r s d h : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) :
+  (Occupy.large r s d).NeBot ∧
+    ∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        (∀ (L : ℕ) (x : Fin L → ℕ),
+            μ.real {ω | Occupy.Product.takeFirst L ω = x} = Occupy.independent (Occupy.means d (r + s) h L) x) ∧
+          ∃ W,
+            Measurable W ∧
+              MeasureTheory.MemLp W 2 μ ∧
+                (∀ᵐ (ω : ℕ → ℕ) ∂μ,
+                    0 < W ω ∧ Filter.Tendsto (fun L => Occupy.Product.part d (r + s) h L ω) Filter.atTop (nhds (W ω))) ∧
+                  Filter.Tendsto (fun L => ∫ (ω : ℕ → ℕ), (Occupy.Product.part d (r + s) h L ω - W ω) ^ 2 ∂μ)
+                      Filter.atTop (nhds 0) ∧
+                    ∫ (ω : ℕ → ℕ), W ω ∂μ = 1 ∧
+                      ∫ (ω : ℕ → ℕ), W ω ^ 2 ∂μ = Occupy.Product.envelope d (r + s) h ∧
+                        ∀ (M : ℕ) (f : (Fin M → ℕ) → ℝ → ℝ),
+                          (∀ (i : Fin M → ℕ) (x : ℝ), |f i x| ≤ 1) →
+                            (∀ (i : Fin M → ℕ) (x y : ℝ), |f i x - f i y| ≤ |x - y|) →
+                              Filter.Tendsto (fun L => Occupy.finiteLaw d (r + s) h L f) Filter.atTop
+                                  (nhds (∫ (ω : ℕ → ℕ), f (Occupy.Product.takeFirst M ω) (W ω) ∂μ)) ∧
+                                Filter.Tendsto (Occupy.jointLaw h f) (Occupy.large r s d)
+                                  (nhds (∫ (ω : ℕ → ℕ), f (Occupy.Product.takeFirst M ω) (W ω) ∂μ))
+Occupy.Statement.incidence_product (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) :
+  (Occupy.Statement.sizes r s d).NeBot ∧
+    ∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        Occupy.Product.HasCounts μ d (r + s) 1 ∧
+          ∃ W,
+            Occupy.Product.Moments μ d (r + s) 1 W ∧
+              (∀ᵐ (ω : Occupy.Product.Paths) ∂μ, 0 < W ω) ∧
+                ∀ (f : ℝ → ℝ),
+                  (∀ (x : ℝ), |f x| ≤ 1) →
+                    (∀ (x y : ℝ), |f x - f y| ≤ |x - y|) →
+                      Filter.Tendsto (fun n => Occupy.Statement.averageTest r s d n f) (Occupy.Statement.sizes r s d)
+                        (nhds (∫ (ω : Occupy.Product.Paths), f (W ω) ∂μ))
+Occupy.Statement.dual_product (r s d : ℕ) (hr : 0 < r) (hs : 0 < s) (hk : 3 ≤ r + s) (hd : 2 ≤ d)
+  (sub : ↑d < Occupy.Statement.cutoff r s) :
+  have k := r + s;
+  have h := if d = 2 then 2 else 1;
+  have U := fun m => Occupy.Dual.families (m * k / d) m d k;
+  (Occupy.Dual.orders r k d).NeBot ∧
+    ∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        Occupy.Product.HasCounts μ d k h ∧
+          ∃ W,
+            Occupy.Product.Moments μ d k h W ∧
+              (∀ᵐ (ω : Occupy.Product.Paths) ∂μ, 0 < W ω) ∧
+                ∀ (f : ℝ → ℝ),
+                  (∀ (x : ℝ), |f x| ≤ 1) →
+                    (∀ (x y : ℝ), |f x - f y| ≤ |x - y|) →
+                      Filter.Tendsto
+                        (fun m =>
+                          Occupy.av (U m) fun E =>
+                            f (Occupy.Dual.factors r E / Occupy.av (U m) (Occupy.Dual.factors r)))
+                        (Occupy.Dual.orders r k d) (nhds (∫ (ω : Occupy.Product.Paths), f (W ω) ∂μ))
+Theorem roots passed
+Exporting 40 audited declarations
+Export format 3.1.0 using Lean 4.36.0
+Matched 40 theorem records with proof terms
+Exported axioms Classical.choice, Quot.sound, propext
+Export SHA-256 ecc3040aa2d20263520fb0b93ac93608f72c55c84dbfba90b50934ba1aa8ac39
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 51237 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+

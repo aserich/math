@@ -1,0 +1,1471 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass{amsart}
+\pagestyle{plain}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The satisfiability threshold for regular r-in-k occupation},pdfauthor={Amund S. Erichsen},pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}}}
+\urlstyle{tt}
+\newcommand{\lean}[1]{\mbox{\normalfont\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25428878}
+\newcommand{\archive}{\ifx\ArchiveURL\empty accompanying archive\else
+  \href{\ArchiveURL}{accompanying archive}\fi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{E}
+\newcommand{\PP}{P}
+\newcommand{\ind}{\mathbf{1}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+
+\title[Regular $r$-in-$k$ occupation]{The satisfiability threshold for regular $r$-in-$k$ occupation}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{}
+\subjclass[2020]{05C80, 05C70, 60C05}
+\keywords{Occupation, random graphs, small subgraph conditioning}
+\begin{document}
+\begin{abstract}
+We prove the threshold predicted by Zdeborov\'a and Krzakala for
+regular $r$-in-$k$ occupation on uniform simple $(d,k)$-biregular
+bipartite graphs and in the configuration model. For fixed $k\ge3$,
+$1\le r<k$, $p=r/k$ and binary entropy $h$, the critical degree is
+\[
+ d_*=\frac{kh(p)}{kh(p)-\log\binom{k}{r}}.
+\]
+Every solution has the same number of ones. This makes the sum of
+centered overlaps over all solution pairs nonnegative, so we need an
+entropy bound only for overlaps above the independent mean. Below threshold the uniform and
+planted instance laws are mutually contiguous. For different $r$ on one
+graph, the normalized counts approach each other in mean square
+when $d$ lies below both thresholds. We verified the threshold and fluctuation laws in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+Can one mark some of $n$ variables so that every constraint sees exactly
+$r$ marked variables among its $k$ neighbors? In the regular occupation
+problem each variable belongs to $d$ constraints. One change to a solution
+violates all $d$ of them. This is the simplest feature of a \emph{locked}
+problem~\cite{zmprl}. Even when there are exponentially many solutions,
+a single bit flip cannot take us from one to another.
+
+We ask when a uniformly random instance has a solution. The thresholds
+for exact cover ($r=1$) and for $r=2$ are known~\cite{cfmr,moore,pp}.
+Exchanging marked and unmarked variables gives $k-1$ and $k-2$ as well.
+The remaining targets are $3\le r\le k-3$, beginning with 3-in-6.
+We give one proof for all targets. Its key step uses the fact that
+\emph{every solution marks the same number of variables} to remove
+half of an overlap optimization. Below threshold we also show that two counts on the same random
+graph can differ exponentially in scale yet fluctuate together.
+
+\subsection*{Model and threshold}
+Fix integers $k\ge3$, $1\le r<k$ and $d\ge2$. Choose a uniform simple
+bipartite graph on $n$ labelled variables of degree $d$ and $m=dn/k$
+labelled constraints of degree $k$. A constraint sees $k$ distinct
+variables, but two distinct constraints may see exactly the same set.
+Write $Z=Z_r$ for the number of solutions.
+
+Let $s=k-r$, $p=r/k$ and $h(t)=-t\log t-(1-t)\log(1-t)$, with
+$0\log 0=0$. Counting marked incidences gives $d$ times the number
+of marked variables on one side and $mr$ on the other. Thus every
+solution has weight $mr/d=np$. We let $n$ tend to infinity through
+the \emph{admissible} sizes, those for which $m$ and $np$ are integers.
+These include every multiple of $k$.
+
+\begin{theorem}\label{thm:1}
+Define
+\begin{equation}\label{eq:1}
+B_0 = kh(p),\quad C = \binom{k}{r},\quad c = \frac{\log C}{B_0},\quad d_{\ast} = \frac{1}{1 - c}.
+\end{equation}
+Simple incidence graphs of these degrees exist for all sufficiently large
+admissible $n$. The threshold satisfies $2<d_*<k$ and is never an
+integer. If $d>d_*$, then $\PP(Z=0)\to1$. If $d<d_*$, then
+$\PP(Z>0)\to1$ and, in probability,
+\begin{equation}\label{eq:2}
+\frac{\log Z}{n} \rightarrow h(p)\left( 1 - \frac{d}{d_{\ast}} \right).
+\end{equation}
+The same conclusions hold in the configuration model~\cite{boll}, a
+uniform matching of the $dn$ variable sockets to the $km$ constraint
+sockets. Here each constraint needs exactly $r$ sockets matched to
+marked variables, counting repeated incidences.
+\end{theorem}
+
+\subsection*{Why one side of the overlap suffices}
+The first moment predicts the threshold, but a large mean could be due
+to rare instances with many solutions. To rule this out we count ordered
+pairs of solutions. The usual question is which overlap contributes most
+to that count. For $r=2$, Panagiotou and Pasch~\cite[Proposition~2.5]{pp}
+identify the global minimizers of a rate function by relating its
+stationary points to a fixed-point problem inspired by belief propagation.
+For general $r$, two $r$-sets in a constraint can differ by any number
+of replacements from zero to $\min(r,k-r)$. We avoid classifying the
+stationary points of the resulting overlap problem.
+
+To see why, let $x$ be $k$ times the fraction of coordinates where
+the first solution has a one and the second a zero. For independent
+uniform strings of weight $np$, its mean is $x_0=kp(1-p)$.
+On \emph{every} instance, each solution has this same weight. Thus
+$x_0-x$ is proportional to the inner product of the two strings
+after centering each at $p$. Summing over all ordered pairs gives
+a squared norm, hence a nonnegative number (Lemma~\ref{thm:4}).
+
+For any $\Delta>0$, giving each pair weight $1+(x_0-x)/\Delta$
+cannot decrease the sum. We may discard pairs with $x\ge x_0+\Delta$, whose weights are
+nonpositive. This gives extra weight to similar pairs, where $x<x_0$.
+We need an entropy bound only on this side (Lemma~\ref{thm:2}).
+
+Section~\ref{sec:2} proves this bound by tilting the distribution of
+replacements. The tilt parameter $u$ starts at zero at the mean $x_0$
+and increases as $x$ decreases. At interior stationary points the sign
+of the curvature is determined by a single decreasing function
+$\rho(u)$ in \eqref{eq:11}. This rules out a negative minimum followed
+by a positive maximum.
+
+Section~\ref{sec:3} gives the exact pair count, and Section~\ref{sec:4}
+applies the weighting above. Near $x_0$ the extra weight can be made
+arbitrarily small. Section~\ref{sec:5} estimates this central contribution
+and Section~\ref{sec:6} shows that short cycles account for the entire
+limiting variance~\cite{janson,rw}.
+
+\subsection*{What happens below the threshold}
+Write $Y_r=Z_r/\E Z_r$ in the simple incidence model.
+Section~\ref{sec:6} also treats conditioning on the absence of short cycles.
+
+\smallskip\noindent\textit{Fluctuations (Theorem~\ref{thm:fluctuations}).}
+A cycle of length $2\ell$ in the bipartite graph visits $\ell$ variables.
+Put $\lambda_\ell=((d-1)(k-1))^\ell/(2\ell)$ and
+$\delta_\ell=(-1/(k-1))^\ell$. For independent Poisson variables
+$\Xi_\ell$ of means $\lambda_\ell$,
+\[
+ Y_r\ \Longrightarrow\
+ \prod_{\ell\ge2} e^{-\lambda_\ell\delta_\ell}
+                       (1+\delta_\ell)^{\Xi_\ell}.
+\]
+The product is positive almost surely and converges in mean square.
+Its distribution depends on $k$ and $d$ alone. Any fixed list of cycle counts for $\ell\ge2$ converges jointly
+with $Y_r$ to the corresponding Poisson variables in this product.
+
+\smallskip\noindent\textit{Two counts on one graph (Corollary~\ref{thm:planting}).}
+When $d$ lies below the thresholds for $r$ and $r'$ and the sizes are
+admissible for both, the common limit law has a stronger explanation.
+The same short cycles predict both normalized counts, and
+\[
+ \E[(Y_r-Y_{r'})^2]\ \longrightarrow\ 0.
+\]
+Planting means drawing a uniform graph--solution pair and forgetting the
+solution. The resulting graph law has density $Y_r$ relative to the
+uniform law. These two laws are mutually contiguous, so they agree on
+which events have probability tending to zero. The planted laws for
+$r$ and $r'$ even approach each other in total variation.
+
+\smallskip\noindent\textit{Typical pairs (Corollary~\ref{thm:pairs}).}
+On a typical graph, two independent uniform solutions have
+$\langle|x-x_0|\rangle=o(1)$, where the brackets denote the conditional
+average over the pair. The mean over variables of the squared deviation
+of their inclusion probabilities from $p$ also tends to zero.
+Both conclusions hold in probability under either graph law.
+
+\smallskip\noindent\textit{Dual factors (Corollary~\ref{thm:dual}).}
+Read constraints as vertices and variables as edges. Solutions become
+spanning $r$-regular subhypergraphs, or $r$-factors. For a uniform simple
+$k$-regular $d$-uniform hypergraph the threshold and logarithmic count
+are unchanged. For $d\ge3$ the same product applies. For $d=2$ it starts
+at $\ell=3$, since a simple graph excludes parallel edges as well as loops.
+
+\subsection*{The prediction and earlier results}
+Zdeborov\'a and M\'ezard introduced locked problems~\cite{zmprl}
+and studied balanced examples \cite[\S IV.C]{zm}. For regular $r$-in-$k$ occupation, Zdeborov\'a and
+Krzakala \cite[preprint, (3.8), (4.5) and \S4.1]{zk} gave the predictions
+\eqref{eq:2} and \eqref{eq:1} and conjectured a bounded second moment
+relative to the square of the mean. Their $(K,R,L)$ are our
+$(k,r,d)$. Proposition~\ref{thm:moment} gives the exact limit in
+the socket model.
+Pasch \cite[\S2.3.2, eq.~(2)]{thesis} records the threshold and complement symmetry.
+
+For $r=1$ the dual problem is perfect matching~\cite{cfmr} and the
+constraint problem is exact cover~\cite{moore}. Here \eqref{eq:1} reads
+\[
+ d_*=1+\frac{\log k}{(k-1)\log(k/(k-1))}.
+\]
+Panagiotou and Pasch \cite[Theorem~1.1 and \S1.6]{pp} proved the
+$r=2$ threshold for $k\ge4$ and asked about the general case.
+For $d\ge3$, Frieze and P\'erez-Gim\'enez~\cite{fp} give existence in a
+subrange under additional hypotheses (Section~\ref{sec:remarks}).
+
+Since $d_*>2$, $d=2$ always lies below threshold. For the dual simple
+graph Adler and Haber~\cite[Theorem~1.1]{ah} give the fluctuations for every $r$.
+
+\newpage
+\subsection{Three arithmetic checks}\label{sec:1.1}
+
+\subsubsection*{The upper bound on $d_{\ast}$}
+A uniform string of $k$ bits with exactly $r$ ones has entropy $\log C$. Its last bit is determined by the first $k - 1$. The entropy of each bit is $h(p)$ and any two are dependent. Subadditivity, strict for a dependent pair, gives
+\[
+\log C < (k - 1)h(p),\quad c < \frac{k - 1}{k}.
+\]
+Hence $d_*<k$. Below threshold we have $d<d_*<k$, so $k-d>0$ as required for the Gaussian integral in Section~\ref{sec:5}.
+
+\subsubsection*{The lower bound}
+At $(r,s) = (1,1)$ the difference $2\log C - B_0$ is zero. Increasing either coordinate by one strictly increases this difference. For an increase in $s$ the increment is $f(k) - f(s)$ with
+\[
+f(x) = 2\log(x + 1) - (x + 1)\log(x + 1) + x\log x.
+\]
+For $x \geq 1$,
+\[
+f'(x) = \frac{2}{x + 1} - \log(1 + \frac{1}{x}) > 0
+\]
+since $\log(1 + \frac{1}{x}) < \frac{1}{x} \leq \frac{2}{x + 1}$. The same reasoning for $r$ gives $c > \frac{1}{2}$ and $d_{\ast} > 2$. The strict inequality $1 - c < c$ will order the two hyperbolic functions in Section~\ref{sec:2}.
+
+\subsubsection*{No equality case}
+Moore~\cite{moore} observed nonintegrality for $r=1$ and Panagiotou
+and Pasch \cite[Lemma~3.1]{pp} proved it for $r=2$. In general, if
+$d_{\ast}=d$ is an integer, \eqref{eq:1} implies
+\[
+C^d = \left( \frac{k^k}{r^rs^s} \right)^{d - 1}.
+\]
+Writing $r = ga$, $s = gb$ with $g = \gcd(r,s)$ gives the fraction on the right as the $g$th power of
+\[
+\frac{(a + b)^{a + b}}{a^ab^b}.
+\]
+The fraction is reduced since $\gcd(a,b)=1$. Raising it to the positive power
+$g(d-1)$ gives an integer, so the denominator is one. Thus $a=b=1$. Now $k=2r$ with $r\ge2$.
+By Bertrand's postulate an odd prime lies strictly between $r$ and
+$2r$. It divides $\binom{2r}{r}$, whereas the other side of the
+identity is a power of two. This excludes equality and completes the split into two cases in
+Theorem~\ref{thm:1}.
+
+The Lean proofs cover the threshold and logarithmic count
+(Theorem~\ref{thm:1}), the second moment and joint limit
+(Proposition~\ref{thm:moment} and Theorem~\ref{thm:fluctuations}),
+and the conclusions on dual factors, contiguity, common fluctuations
+and typical pairs (Corollaries~\ref{thm:dual}--\ref{thm:pairs}).
+The text gives a separate forest argument for cycle isolation and
+an explicit bound on repeated edges. The
+\hyperref[trace]{verification table} lists the corresponding Lean declarations.
+
+\section{A one-sided entropy inequality}\label{sec:2}
+
+Fix one $r$-subset of $k$ positions. The number of $r$-subsets missing exactly $j$ of its positions is $a_j = \binom{r}{j}\binom{s}{j}$. Define
+\begin{equation}\label{eq:3}
+A(z) = \sum_{j = 0}^{\min(r,s)}a_jz^j,\quad B(x) = rh\left( \frac{x}{r} \right) + sh\left( \frac{x}{s} \right).
+\end{equation}
+Vandermonde's identity gives $A(1) = C$. The mean number missing for a uniform second subset is $x_0 = \frac{rs}{k}$. On $\left\lbrack 0,\min(r,s) \right\rbrack$ the function $B$ is strictly concave and has maximum $B(x_0) = B_0$.
+
+\begin{lemma}\label{thm:2}
+For $0 \leq x \leq x_0$,
+\begin{equation}\label{eq:4}
+\inf_{z > 0}\left( \log A(z) - x\log z \right) \leq cB(x).
+\end{equation}
+In particular for positive integer $m$ and integer $0 \leq j \leq mx_0$,
+\begin{equation}\label{eq:5}
+\left\lbrack z^j \right\rbrack{A(z)}^m \leq \exp\left( mcB\left( \frac{j}{m} \right) \right).
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{thm:2}]
+We prove \eqref{eq:4} first. At $x=0$ the infimum is zero since
+$A(0)=1$. At $x=x_0$ it equals $\log C$, since the convex function
+$t\mapsto\log A(e^t)-x_0t$ has derivative zero at $t=0$.
+Between these endpoints we choose the tilt so that the derivative
+of the difference of the two sides simplifies. This will let us
+compare the curvatures only where the derivative vanishes.
+
+\smallskip\noindent\textit{Parameterization.}
+For each interior $x$ it suffices to exhibit one tilt $z$.
+We match the slope in $x$ of $\log A(z)-x\log z$ at fixed $z$ to
+the slope of $cB(x)$. Thus $-\log z=cB'(x)$. Writing $2u=B'(x)$
+and solving for $x$ gives, for $u\ge0$,
+\[
+y = e^{- 2u},\quad z = e^{- 2cu},\quad x = \frac{2rs}{k + \sqrt{(r - s)^2 + 4rse^{2u}}}.
+\]
+Indeed $h'(t)=\log((1-t)/t)$ gives $B'(x)=\log((r-x)(s-x)/x^2)$.
+As $u$ increases, $x$ decreases from $x_0$ to zero. We will use
+\begin{equation}\label{eq:6}
+\frac{x^2}{(r - x)(s - x)} = y,\quad B'(x) = 2u,\quad\frac{dx}{du} = - \frac{2x(r - x)(s - x)}{2rs - kx}.
+\end{equation}
+For the last identity, logarithmic differentiation of the first gives
+$x'(2/x+1/(r-x)+1/(s-x))=-2$. The denominator $2rs-kx$ in
+\eqref{eq:6} is at least $rs$.
+
+\smallskip\noindent\textit{Curvature at a stationary point.}
+
+With the choice \eqref{eq:6}, it suffices to show $L(u)\ge0$, where
+\begin{equation}\label{eq:7}
+\begin{aligned}
+L(u) & = c(B(x) - 2ux) - \log A(z) \\
+ & = c\left( r\log\frac{r}{r - x} + s\log\frac{s}{s - x} \right) - \log A(z).
+\end{aligned}
+\end{equation}
+The second equality uses the log odds in \eqref{eq:6}. We have $L(0) = 0$. Also $L(u)$ tends to zero from above as $u$ tends to infinity. Indeed $x \sim \sqrt{rs}e^{- u}$, the bracket on the second line is at least $2x$, and $\log A(z) = O(e^{- 2cu})$ with $2c > 1$.
+
+\smallskip\noindent\textit{An exact recurrence.}
+Give the integer $J$ probabilities $p_j=a_j z^j/A(z)$ and write
+$\nu=EJ$ and $V=\operatorname{Var}(J)$. In \eqref{eq:7} the terms
+in $x'$ cancel by the choice of slope. Since $z'/z=-2c$, we have
+$(\log A(z))'=-2c\nu$ and $p_j'=-2c(j-\nu)p_j$. Hence
+\begin{equation}\label{eq:8}
+L' = 2c(\nu - x),\quad \nu' = - 2cV.
+\end{equation}
+The coefficients obey $(j+1)^2a_{j+1}=(r-j)(s-j)a_j$.
+Multiplying by $z^{j+1}/A(z)$ and summing over $j\ge0$ yields
+\[
+EJ^2 = zE\left\lbrack (r - J)(s - J) \right\rbrack.
+\]
+Substituting $EJ^2 = \nu^2 + V$ gives
+\begin{equation}\label{eq:9}
+(1 - z)V = z(r - \nu)(s - \nu) - \nu^{2}.
+\end{equation}
+
+\smallskip\noindent\textit{The sign at a stationary point.}
+At a stationary point $u>0$ we have $\nu=x$. Combining \eqref{eq:6} and \eqref{eq:9} gives
+\[
+V = (r - x)(s - x)\frac{z - y}{1 - z}.
+\]
+Substituting in $L''=2c(-2cV-x')$ yields
+\begin{equation}\label{eq:10}
+L''(u) = \frac{4cx(r - x)(s - x)}{2rs - kx}(1 - c\rho(u)),\quad \rho(u) = \frac{2rs - kx}{x}\frac{z - y}{1 - z}.
+\end{equation}
+The prefactor is positive. The restriction $u>0$ matters because
+\eqref{eq:9} degenerates at $z=1$. At $u=0$ we instead have
+$V=x_0^2/(k-1)$ by sampling without replacement
+(Section~\ref{sec:5}) and $x'=-2x_0^2/k$ by \eqref{eq:6}. Thus
+\eqref{eq:8} gives \mbox{$L''(0)=4cx_0^2(1/k-c/(k-1))>0$}.
+
+\smallskip\noindent\textit{Monotonicity and conclusion.}
+Factoring exponentials in \eqref{eq:10} gives
+$(z-y)/(1-z)=e^{-u}\sinh((1-c)u)/\sinh(cu)$. Thus
+\begin{equation}\label{eq:11}
+\rho(u) = \sqrt{(r - s)^2e^{- 2u} + 4rs}\,\frac{\sinh((1 - c)u)}{\sinh(cu)}.
+\end{equation}
+The square root is nonincreasing. To compare the two hyperbolic
+sines, put $g(w)=w\coth w$. For $w>0$ its derivative is positive,
+since $\sinh(w)\cosh(w)>w$. As $0<1-c<c$, we obtain
+\[
+ u\frac{d}{du}\log\frac{\sinh((1-c)u)}{\sinh(cu)}
+   =g((1-c)u)-g(cu)<0 .
+\]
+Thus $\rho$ is strictly decreasing.
+
+Suppose $L$ takes a negative value. Since $L(0)=0$ and $L$ tends
+to zero through positive values, it has an interior negative minimum
+followed by an interior positive maximum. At the minimum \eqref{eq:10}
+gives $1-c\rho\ge0$. At the later maximum it gives $1-c\rho\le0$.
+This contradicts strict decrease of $\rho$ and proves \eqref{eq:4}.
+
+Finally $[z^j]A(z)^m\le A(z)^m z^{-j}$ for every $z>0$ because the
+coefficients are nonnegative. Taking the infimum and using
+\eqref{eq:4} at $x=j/m$ gives \eqref{eq:5}.
+\end{proof}
+
+\begin{remark}[Entropy costs]
+Write $\Phi(x)$ for the infimum in \eqref{eq:4}. On $[0,x_0]$,
+the fractional entropy loss at a constraint, $1-\Phi(x)/\log C$,
+dominates the loss $1-B(x)/B_0$ at the variables.
+
+For $x>x_0$ the bound follows by reflection when $r=s$, since
+$A(z)=z^rA(1/z)$ and $B(r-x)=B(x)$. For $r\ne s$, interior points
+on this side have $u<0$. The square root in \eqref{eq:11} decreases
+with $u$ while the ratio of hyperbolic sines increases. This gives
+no general test for monotonicity. We will not need a pointwise
+bound on that side. Lemma~\ref{thm:4} controls its contribution to the sum.
+\end{remark}
+
+\section{A ratio of three probabilities}\label{sec:3}
+
+Give each variable $d$ distinct sockets and each constraint $k$ distinct sockets. Choose a uniform bijection between the two sets of $dn$ sockets. Until Section~\ref{sec:6}, expectations refer to this configuration model.
+
+\subsubsection*{One assignment}
+A fixed assignment with $np$ ones sends a uniform subset of $dnp$ ones to the constraint sockets. Each of the $m$ constraints has $C$ allowed strings. Hence by Stirling's formula
+\begin{equation}\label{eq:12}
+EZ = \frac{\binom{n}{np}C^m}{\binom{dn}{dnp}} \sim \sqrt{d}\exp(nh(p)\left( 1 - \frac{d}{d_{\ast}} \right)).
+\end{equation}
+This gives the unsatisfiable side in the configuration model.
+We assume $d<d_*$ for the second-moment estimates in
+Sections~\ref{sec:4} and~\ref{sec:5}.
+
+\subsubsection*{Two assignments}
+Count mismatches in the direction $10$, so that $j$ mismatches are equivalent to $2j$ differing bits. For length $N$ with $Np$ integral the mismatch count of two independent uniform strings of weight $Np$ has law
+\begin{equation}\label{eq:13}
+P_N(j) = \frac{\binom{Np}{j}\binom{N(1 - p)}{j}}{\binom{N}{Np}}.
+\end{equation}
+Let $S_m$ be the sum of $m$ independent variables of law $P_k$. Let $W_n(j)$ count, in expectation, the ordered pairs of solutions with $j$ mismatches, divided by $(EZ)^2$.
+
+\begin{lemma}\label{thm:3}
+For every feasible $j$,
+\begin{equation}\label{eq:14}
+W_n(j) = P_n(j)\frac{P(S_m = dj)}{P_{dn}(dj)},\quad\sum_jW_n(j) = \frac{EZ^2}{(EZ)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider two independent uniform strings of weight $dnp$ on the $dn$
+constraint sockets. Let $T$ count their mismatches and $\mathcal E$
+be the event that both satisfy all constraints. Given $T=dj$, the
+four joint symbol counts are fixed. Every pair with these counts is
+equally likely. This is precisely the law induced by one uniform
+wiring applied to two fixed assignments with $j$ mismatches.
+
+Now $P(\mathcal E)$ is the square of the one-string success probability.
+Conditional on $\mathcal E$, the two strings give independent uniform
+$r$-subsets at each constraint, independently across constraints.
+Consequently
+\[
+ \frac{P(\mathcal E\mid T=dj)}{P(\mathcal E)}
+   =\frac{P(T=dj\mid\mathcal E)}{P(T=dj)}
+   =\frac{P(S_m=dj)}{P_{dn}(dj)} .
+\]
+The fraction of assignment pairs with $j$ mismatches is $P_n(j)$, giving \eqref{eq:14}.
+\end{proof}
+
+\section{Exponential decay for similar pairs}\label{sec:4}
+
+Put $j_0=np(1-p)$, $x = k\frac{j}{n}$ and $D(x) = B_0 - B(x)$. Then $mx = dj$ and $j \leq j_0$ exactly when $x \leq x_0$. The coefficient estimate \eqref{eq:5} gives
+\[
+P(S_m = dj) \leq \exp( - mcD(x))\quad\left( x \leq x_0 \right).
+\]
+
+\subsubsection*{An exact prefactor}
+To track the central constant at the same time as the tails, set $N(t) = t!\exp(t - t\log t)$ for nonnegative integers $t$. Put $Q(t) = \frac{N(dt)}{N(t)}$ and $F(t,v) = Q(t)\frac{Q(v)}{Q(t + v)}$. Stirling's formula gives $Q(t) \rightarrow \sqrt{d}$ as $t \rightarrow \infty$. In particular $Q$ is bounded above and bounded away from zero over all integers including zero.
+
+Write $n_1=np$, $n_0=n-n_1$ and $\tau=1-1/d$. From the definition of $N$,
+for $t+v>0$ we have
+\[
+ \frac{\binom{t+v}{t}}{\binom{d(t+v)}{dt}}
+   =F(t,v)\exp\left(-(d-1)(t+v)h\left(\frac{t}{t+v}\right)\right).
+\]
+In \eqref{eq:13} the two numerator ratios use $(j,n_1-j)$ and
+$(j,n_0-j)$, and the denominator ratio uses $(n_1,n_0)$. The combined
+exponent is
+\[
+ (d-1)\bigl[nh(p)-n_1 h(j/n_1)-n_0 h(j/n_0)\bigr]
+   =\frac{(d-1)n}{k}\bigl[B_0-B(x)\bigr]=m\tau D(x).
+\]
+Keeping the three prefactors gives
+\begin{equation}\label{eq:15}
+\begin{gathered}
+\frac{P_n(j)}{P_{dn}(dj)} = K_n(j)\exp(m\tau D(x)), \\
+K_n(j) = \frac{F(j,n_1 - j)F(j,n_0 - j)}{F(n_1,n_0)}.
+\end{gathered}
+\end{equation}
+The bounds on $Q$ give a global bound on $K_n$. On any closed
+neighborhood of $x_0$ inside $(0,\min(r,s))$, each of $j$, $n_1-j$
+and $n_0-j$ grows at least linearly with $n$. Thus all three $F$'s
+tend uniformly to $\sqrt d$, and so does their ratio $K_n$.
+
+\subsubsection*{The only exponential estimate we need}
+Since $d < d_{\ast}$, we have $\tau < c$. Equations \eqref{eq:14} and \eqref{eq:15} give
+\begin{equation}\label{eq:16}
+W_n(j) \leq K_n(j)\exp( - m(c - \tau)D(x))\quad\left( x \leq x_0 \right).
+\end{equation}
+By \eqref{eq:6}, $D$ decreases strictly on $\left\lbrack 0,x_0 \right\rbrack$. For $0 < \eta < x_0$ we have $D(x) \geq D\left( x_0 - \eta \right) > 0$ on $\left\lbrack 0,x_0 - \eta \right\rbrack$. The contribution from this interval summed over the $O(n)$ possible indices vanishes exponentially. On the other side of $x_0$ we only need to control a sum.
+
+\subsection{A sum of squares on every instance}\label{sec:4.1}
+
+For any wiring let $\mathcal{S}$ be its set of solutions. At position $i$ let $f_i$ count how many solutions have a one. For $\sigma,\sigma' \in \mathcal{S}$ write $j(\sigma,\sigma') = \sum_i\sigma_i(1 - \sigma'_i)$. Both strings have $np$ ones. Thus
+\[
+\sum_i(\sigma_i - p)(\sigma'_i - p) = np - j(\sigma,\sigma') - np^2 = j_0 - j(\sigma,\sigma').
+\]
+
+\begin{lemma}\label{thm:4}
+On every instance, including an unsatisfiable one,
+\begin{equation}\label{eq:17}
+\sum_{\sigma,\sigma' \in \mathcal{S}}(j_0 - j(\sigma,\sigma')) = \sum_{i = 1}^n(f_i - pZ)^2 \geq 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum the centered products first over $\sigma,\sigma'$. At coordinate $i$
+this gives $(\sum_{\sigma\in\mathcal S}(\sigma_i-p))^2=(f_i-pZ)^2$.
+\end{proof}
+
+For binary strings of fixed weight $w=np$, this is Delsarte's
+degree-one inequality \cite[Theorem~3.3]{delsarte}. At distance $2j$
+Barg and Nogin's polynomial \cite[preprint, (1) and \S3.2]{barg}
+is $1-nj/[w(n-w)]=1-j/j_0$. Complementation for $w>n/2$ preserves
+$j$ and $j_0$. This fixed weight makes the centered inner product a function of $j$ alone. For example,
+if constraint $a$ requires $r_a$ ones and each variable has degree $d$,
+the weight is $\sum_a r_a/d$ for every solution. Allowing several
+counts at a constraint need no longer fix this weight.
+
+\subsubsection*{An affine bound on the entire second moment}
+Take expectations in \eqref{eq:17} and divide by $(EZ)^2$. Equivalently,
+\begin{equation}\label{eq:18}
+\sum_{j > j_0}(j - j_0)W_n(j) \leq \sum_{j < j_0}(j_0 - j)W_n(j).
+\end{equation}
+The order of averaging matters. Each instance contributes all $Z^2$
+ordered pairs before we take expectations. Choosing two uniform
+solutions after drawing a satisfiable instance would insert a random
+factor $1/Z^2$.
+
+Equation \eqref{eq:18} controls a weighted tail, while we
+need the unweighted sum with its exact leading constant. For $\Delta>0$
+put $\omega(x)=1+(x_0-x)/\Delta$. Since $x_0-x=k(j_0-j)/n$,
+\eqref{eq:18} gives
+\[
+  \sum_j W_n(j)\le\sum_j\omega(x)W_n(j)
+                \le\sum_{x<x_0+\Delta}\omega(x)W_n(j).
+\]
+The second inequality discards only nonpositive terms. To bound the
+extra weight on the left, fix $0<\varepsilon<1$ with
+$\varepsilon\Delta<x_0$. For $x\le x_0-\varepsilon\Delta$ the
+weight is at most $1+x_0/\Delta$, a constant multiplying an
+exponentially small sum by \eqref{eq:16}. The remaining terms have
+$|x-x_0|\le\Delta$ and weight at most $1+\varepsilon$. Thus
+\begin{equation}\label{eq:19}
+\sum_jW_n(j) \leq (1 + \varepsilon)\sum_{|{x - x_0}| \leq \Delta}W_n(j) + o(1).
+\end{equation}
+
+For each $\varepsilon$ we may take $\Delta$ as small as the central
+estimate requires, then hold both fixed as $n$ tends to infinity.
+Short cycles will supply the matching lower bound.
+
+\section{A central estimate by exponential tilting}\label{sec:5}
+
+We prove the upper bound \eqref{eq:21} for Proposition~\ref{thm:moment}. The restriction to multiples of $d$ in \eqref{eq:14} will contribute a factor of $1/d$. A uniform residue estimate suffices to retain this factor under exponential tilting.
+
+Let $J$ have law $P_k$ and let $\psi(t)=\log E\exp(t(J-x_0))$.
+The two curvatures governing the central sum are
+\[
+D''(x_0) = \frac{k}{x_0^2},\quad\psi''(0) = \operatorname{Var}(J) = \frac{x_0^2}{k - 1}.
+\]
+For the first identity, differentiating the log odds in \eqref{eq:6}
+gives $D''(x)=2/x+1/(r-x)+1/(s-x)$. For the second, $J$ counts the
+positions outside the first $r$-set among $r$ draws without replacement.
+Its variance is $r(s/k)(r/k)(k-r)/(k-1)$. Both $D$ and $\psi$ vanish
+to first order at their respective centers.
+
+\subsubsection*{Choose the two curvatures}
+The strict gap in the following identity allows a little slack
+in both quadratic approximations. Put
+\[
+a_0 = \frac{\tau k}{2x_0^2},\quad b_0 = \frac{x_0^2}{2(k - 1)},\quad 1 - 4a_0b_0 = \frac{k - d}{d(k - 1)} > 0.
+\]
+Choose $a>a_0$ and $b>b_0$ so close that $4ab<1$. Taylor's theorem
+then gives, in fixed neighborhoods of the centers,
+\[
+\tau D(x) \leq a(x - x_0)^2,\quad\psi(t) \leq bt^{2}.
+\]
+
+\begin{lemma}[Uniform mixing modulo $d$]\label{thm:mix}
+Let $P_t$ be the law under which the summands in $S_m$ are independent with mass proportional to $e^{tj}P_k(j)$ at $j$.
+For every $\varepsilon>0$ there exist $\eta_0>0$ and $m_0$ such that, for $m\ge m_0$, $|t|\le\eta_0$ and every residue $i$ modulo $d$,
+\[
+ P_t(S_m\equiv i\pmod d)\le \frac1d+\varepsilon .
+\]
+\end{lemma}
+\begin{proof}
+At zero tilt both zero and one have positive probability, so a block of $d$ summands gives every residue mass at least some $\alpha>0$. Its law modulo $d$ is a mixture of the uniform law with weight $d\alpha$ and a remainder with weight $1-d\alpha$. Convolution with this block contracts the maximum absolute discrepancy from uniform by a factor at most $1-d\alpha$.
+
+Take enough blocks to reduce this discrepancy below $\varepsilon/2$, and let $m_0$ be their total length. The finitely many residue probabilities for this prefix are continuous in $t$, so the discrepancy stays below $\varepsilon$ for $|t|\le\eta_0$ with some $\eta_0>0$. Convolution with any remaining summands averages translates of the prefix law and preserves this bound.
+\end{proof}
+
+\subsection{The sharp upper bound}\label{sec:5.1}
+
+With $a,b$ fixed, choose $0<\varepsilon<1$ and take $\eta_0,m_0$ from
+Lemma~\ref{thm:mix}. Shrink $\eta_0$ so that $\psi(t)\le bt^2$ for
+$|t|\le\eta_0$. Now choose $\Delta>0$ such that
+\[
+ \Delta<\min\{x_0,\min(r,s)-x_0\},\qquad \Delta\le b\eta_0,\qquad
+ \tau D(x)\le a(x-x_0)^2\quad (|x-x_0|\le\Delta).
+\]
+The first condition gives both $\varepsilon\Delta<x_0$ and uniform
+convergence of $K_n(j)$ to $\sqrt d$ on the window. Write
+$z_j=(dj-mx_0)/\sqrt m=\sqrt m(x-x_0)$. For $m\ge m_0$,
+\eqref{eq:14} and \eqref{eq:15} show that the central sum in \eqref{eq:19}
+is at most
+\[
+ (\sqrt d+o(1))\sum_{|z_j|\le\Delta\sqrt m} e^{az_j^2}P(S_m=dj).
+\]
+The Gaussian integral below replaces the quadratic exponent by a
+linear one, so that each summand of $S_m$ can be tilted separately.
+\begin{equation}\label{eq:20}
+\exp(az^2) = \frac{1}{\sqrt{4\pi a}}\int_{\mathbb{R}}\exp( - \frac{w^2}{4a} + wz)dw.
+\end{equation}
+
+After interchanging the finite sum and the integral we need a bound
+valid for every real $w$,
+\[
+ H_m(w):=\sum_{|z_j|\le\Delta\sqrt m} e^{wz_j}P(S_m=dj)
+ \le (1/d+\varepsilon)e^{bw^2}.
+\]
+The bound from Lemma~\ref{thm:mix} applies to the tilt $t=w/\sqrt m$
+when $|w|\le\eta_0\sqrt m$. For larger $|w|$ the width of the window
+itself controls the exponential.
+
+\emph{Small tilts.} If $|w|\le\eta_0\sqrt m$, we can drop the window
+and retain the divisibility condition. Since $wz_j=t(dj-mx_0)$,
+\[
+ H_m(w)\le
+ E\bigl[e^{t(S_m-mx_0)}\ind_{\{S_m\equiv0\bmod d\}}\bigr]
+ =e^{m\psi(t)}P_t(S_m\equiv0\pmod d).
+\]
+The two factors are at most $e^{bw^2}$ and $1/d+\varepsilon$.
+
+\emph{Large tilts.} If $|w|>\eta_0\sqrt m$, keep the window. There
+$wz_j\le |w|\Delta\sqrt m\le bw^2$ by the choice $\Delta\le b\eta_0$.
+Taking this exponential bound outside the sum leaves at most the
+\emph{untilted} probability of residue zero, again at most
+$1/d+\varepsilon$.
+
+\subsubsection*{The constant}
+Multiplying the bound on $H_m(w)$ by the Gaussian density
+in \eqref{eq:20} leaves an exponent $-(1-4ab)w^2/(4a)$.
+Since $4ab<1$, integration gives the factor
+$(1/d+\varepsilon)/\sqrt{1-4ab}$. Together with \eqref{eq:19}
+this yields
+\[
+\limsup_{n \rightarrow \infty}EY^2 \leq (1 + \varepsilon)\sqrt{d}\frac{\frac{1}{d} + \varepsilon}{\sqrt{1 - 4ab}},\quad Y = \frac{Z}{EZ}.
+\]
+We first took the size limit with all parameters fixed. Now send $\varepsilon$ to zero and $a,b$ down to $a_0,b_0$. The result is
+\begin{equation}\label{eq:21}
+\limsup_{n \rightarrow \infty}EY^2 \leq R,\quad R = \sqrt{\frac{k - 1}{k - d}}.
+\end{equation}
+
+The factor $1/d$ comes solely from the residue class. A local limit
+estimate at individual lattice points is unnecessary.
+
+\section{Short cycles and the variance}\label{sec:6}
+
+We will show that short cycles account for the entire second moment allowed by \eqref{eq:21}. Write $\PP_1$ for the ordinary law of the uniform socket matching, with $\E_1=\E$, and $\PP_2$ for the solution-weighted law defined by $\E_2 f=\E[Yf]$. The latter gives each wiring probability proportional to the number of its solutions.
+
+A cycle of length $\ell$ visits $\ell$ distinct variables and $\ell$ distinct
+constraints, using $2\ell$ matched socket pairs. For $\ell=1$ it consists
+of two parallel incidences. Count the cycles without a starting point or
+orientation, and denote their numbers by $X_\ell$. Fix an integer $M\ge1$. A cycle
+of length at most $M$ is \emph{isolated} if it shares no vertex with any
+other cycle of length at most $M$. Write $X'_\ell$ for these counts.
+
+\subsection{Cycle counts under the ordinary and planted laws}\label{sec:6.1}
+\begin{lemma}[Short cycles under the two laws]\label{thm:5}
+For every fixed $d\ge2$ the following conclusions hold on both sides
+of the threshold.
+Set
+\begin{equation}\label{eq:22}
+ \lambda_\ell=\frac{((d-1)(k-1))^\ell}{2\ell},\qquad
+ \delta_\ell=\left(-\frac1{k-1}\right)^\ell,\qquad
+ \mu_{q,\ell}=\lambda_\ell(1+(q-1)\delta_\ell).
+\end{equation}
+For $q=1,2$ and every fixed $v\in\mathbb R^M$, with $0^0=1$,
+\begin{equation}\label{eq:23}
+ \E_q\prod_{\ell=1}^M(1+v_\ell)^{X'_\ell}
+ \ \longrightarrow\ \exp\left(\sum_{\ell=1}^M\mu_{q,\ell}v_\ell\right).
+\end{equation}
+With probability tending to one the two count vectors agree through $M$.
+Thus $(X_1,\ldots,X_M)$ converges to independent Poisson variables of
+means $\mu_{q,\ell}$ under $\PP_q$.
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{thm:5}]
+We first count disjoint lists and bound the cost of excluding cycles
+that meet other short cycles. We then sum the resulting estimates
+over lists of all lengths.
+
+\smallskip\noindent\textit{The two sampling laws.}
+
+Under $\PP_1$ all sockets have one color of width $k$. To obtain $\PP_2$,
+choose a uniform assignment of weight $nr/k$ and an independent uniform
+$r$-subset of sockets at each constraint. Give a variable's sockets its bit value
+and mark the chosen constraint sockets with a one, all others with a zero.
+Choose independent uniform bijections within the two colors. Every compatible pair of wiring and assignment has
+probability
+\[
+  \left[\binom n{nr/k}\binom kr^m(mr)!\bigl(m(k-r)\bigr)!\right]^{-1}.
+\]
+Indeed a wiring and a solution determine the subsets uniquely. Summing
+over solutions gives the solution-weighted law.
+
+Condition on all colors. The width vector is $(k)$ under $\PP_1$
+and $(r,k-r)$ under $\PP_2$. There are $q$ positive widths $w_\alpha$ with sum $k$, exactly $mw_\alpha/d$ variables of color $\alpha$ and $w_\alpha$ sockets of that
+color at each constraint. A compatible partial matching with $b_\alpha$ pairs
+of each color occurs with probability $\prod_\alpha(mw_\alpha)_{b_\alpha}^{-1}$, where
+$(N)_b=N!/(N-b)!$. All estimates below are uniform in the coloring.
+
+\smallskip\noindent\textit{Counting a fixed list.}
+First use powers $(mw_\alpha)^{b_\alpha}$ in the denominator and allow repeated
+vertices in the sum over labels. From a variable of color $\alpha$ to the next
+variable of color $\alpha'$, the contribution is
+\[
+ \frac{(mw_\alpha/d)\,d(d-1)\,m\,w_\alpha(w_{\alpha'}-\ind_{\alpha=\alpha'})}{(mw_\alpha)^2}
+     =(d-1)(w_{\alpha'}-\ind_{\alpha=\alpha'}).
+\]
+At the current variable we choose its label and two ordered sockets. At the next constraint we choose its label, one socket of color $\alpha$ and a different socket of color $\alpha'$. Both inverse socket counts are charged to the current variable.
+Closing the color sequence and dividing by $2\ell$ gives
+\[
+ \frac{(d-1)^\ell}{2\ell}\operatorname{tr}
+       \bigl((\mathbf 1 w^\top-I)^\ell\bigr)
+ =\frac{(d-1)^\ell}{2\ell}\bigl((k-1)^\ell+(q-1)(-1)^\ell\bigr)
+ =\mu_{q,\ell}.
+\]
+The eigenvalues are $k-1$ on the constant vector and $-1$ on
+$\ker w^\top$. The divisor $2\ell$ counts the starting variable and
+the first of its two cycle sockets. For a parallel pair it counts the
+two orders of the pair.
+
+The trace depends on the widths only through their number and sum.
+The constants of Panagiotou and Pasch for $r=2$
+\cite[Lemma~2.8 and the ensuing calculation]{pp} therefore hold for
+every $r$. For $d=2$, Janson \cite[\S4, after (4.1)]{janson}
+states the trace formula with the transposed matrix. See also
+Adler and Haber \cite[Lemma~3.1]{ah} for the graph calculation.
+
+For an ordered list of $j$ cycles of fixed lengths $\ell_i\le M$ the
+relaxed sum factors. Put $\Lambda=2\sum_i\ell_i$. A repeated vertex leaves
+$O(m^{\Lambda-1})$ choices of labels and sockets, each of weight $O(m^{-\Lambda})$.
+
+Since $\Lambda$ is fixed, restoring the falling factorials for disjoint lists
+changes their weights by a factor $1+O(m^{-1})$. Thus their expected number is
+$\prod_i\mu_{q,\ell_i}+O(m^{-1})$.
+
+\smallskip\noindent\textit{Why isolation costs little.}
+Condition on a compatible disjoint list $\mathcal L$ being present, using $a_\alpha$
+pairs of color $\alpha$. A different short cycle meeting $\mathcal L$ cannot lie inside $\mathcal L$, since it would be one of its components. Its intersection with $\mathcal L$, including isolated shared vertices, is a nonempty proper subgraph of a cycle, hence a forest even for a parallel pair. This forest has more vertices than edges. The whole cycle has equally many, so its $v$ new vertices and $e$ new pairs satisfy $e\ge v+1$.
+
+For example, meeting $\mathcal L$ at a single vertex gives $(v,e)=(2\ell-1,2\ell)$. A parallel pair sharing one incidence with a marked pair gives $(v,e)=(0,1)$.
+
+For fixed $j,M$ there are only finitely many intersection patterns,
+including the choices of old vertices and ports. Each has $O(m^v)$
+placements, since $n=mk/d$ and the degrees are bounded. If the new
+pairs use $b_\alpha$ sockets on each side in color $\alpha$, a compatible placement
+has conditional probability
+\[
+  \prod_\alpha\frac{1}{(mw_\alpha-a_\alpha)_{b_\alpha}}\ \le\ (2/m)^e
+   \qquad\bigl(m\ge 4M(j+1)\bigr).
+\]
+In fact $w_\alpha\ge1$ and $\sum_\alpha(a_\alpha+b_\alpha)\le2M(j+1)$. Incompatible
+placements contribute zero. Summing the $O(m^{v-e})$ bounds gives probability $O(m^{-1})$ of such an intersection, uniformly in $\mathcal L$ and in the colors.
+
+Let $\mathcal N$ and $\mathcal N'$ count, respectively, disjoint and isolated lists of the
+given lengths. Summing the conditional estimate against the occurrence
+probabilities of the lists gives
+\[
+  0\le \E_q[\mathcal N-\mathcal N']\le \frac{C_{j,M}}{m}\,\E_q\mathcal N=O(m^{-1}),
+\]
+where $C_{j,M}$ is independent of $m$ and the coloring. Thus $\E_q\mathcal N'$ has the same limit. Taking $j=1$ and summing over the $M$ lengths bounds the expected number of
+nonisolated cycles by $O(m^{-1})$, proving agreement in probability.
+
+\smallskip\noindent\textit{Summing over lists.}
+
+For fixed $q$ let $T_{m,j}$ be the expected sum under $\PP_q$ of
+$\prod_{i=1}^j v_{\ell_i}$ over ordered lists of $j$ distinct isolated
+cycles, with $T_{m,0}=1$.
+
+Each choice of $j$ cycles in the expansion has $j!$ orderings, so
+\[
+ \E_q\prod_{\ell=1}^M(1+v_\ell)^{X'_\ell}
+ =\sum_{j\ge0}\frac{T_{m,j}}{j!},\qquad
+ T_{m,j}\ \longrightarrow\
+ \left(\sum_{\ell=1}^M\mu_{q,\ell}v_\ell\right)^j
+ \quad\text{for each fixed }j.
+\]
+The limit follows by summing the fixed-list estimate over the $M^j$
+ordered choices of lengths.
+
+The error in that calculation can depend on $j$. For a bound valid for
+\emph{every} $j$, take absolute values and drop the isolation requirement
+while retaining vertex disjointness. A compatible list uses $b_\alpha\le mw_\alpha$ pairs of each color, so the following estimate applies with $b=b_\alpha$ and $N=mw_\alpha$. For $1\le b\le N$,
+\[
+ \frac{N^b}{(N)_b}
+ =\prod_{a=0}^{b-1}\frac{1}{1-a/N}
+ \le\prod_{a=0}^{b-1}\frac{1}{1-a/b}
+ =\frac{b^b}{b!}\le e^b.
+\]
+The term of order $b$ in the series for $e^b$ gives the last bound.
+For $b=0$ the ratio is one. The product over colors is at most
+$e^{2Mj}$ since $\sum_\alpha b_\alpha=2\sum_i\ell_i\le 2Mj$.
+
+We can now enlarge the nonnegative sum with power denominators to all
+vertex labels, recovering the factored trace calculation. Hence
+\[
+ \frac{|T_{m,j}|}{j!}
+ \le \frac{1}{j!}\left(e^{2M}\sum_{\ell\le M}\mu_{q,\ell}|v_\ell|\right)^j .
+\]
+This exponential series is summable independently of $m$. Dominated
+convergence proves \eqref{eq:23} for all real $v$, also after averaging over
+the colors.
+
+Put $t_\ell=1+v_\ell\in[0,1]$ and hold all but one coordinate fixed.
+Write $\mathcal G_m(t)=\sum_{b\ge0}\pi_{m,b}t^b$ for this generating function.
+
+Let $\mathcal G$ be its Poisson limit, with coefficients $\pi_b$. Both coefficient
+lists are nonnegative and sum to at most one. For $0<t<1$,
+\[
+ 0\le \frac{\mathcal G_m(t)-\sum_{b<a}\pi_{m,b}t^b}{t^a}-\pi_{m,a}
+       =\sum_{b>a}\pi_{m,b}t^{b-a}\le t .
+\]
+The same bound holds for $\mathcal G$. If the coefficients below $a$ converge,
+the quotient for $\mathcal G_m$ tends to that for $\mathcal G$ at fixed $t$. Thus
+$\limsup_m|\pi_{m,a}-\pi_a|\le t$. Send $t$ to zero, starting with the
+empty sum for $a=0$. Each extracted coefficient is again a generating
+function of mass at most one in the remaining coordinates. Repeating
+gives convergence of every joint atom. For any $\varepsilon>0$ a finite set carries limiting mass above $1-\varepsilon$,
+so expectations of all bounded tests converge. The agreement estimate transfers this to the original counts.
+\end{proof}
+
+\subsection{What the short cycles predict}\label{sec:6.2}
+In this subsection and Section~\ref{sec:6.3} suppose $d<d_*$.
+For $M\ge1$ put
+\begin{equation}\label{eq:24}
+ V_{n,M}=\prod_{\ell\le M}e^{-\lambda_\ell\delta_\ell}
+                  (1+\delta_\ell)^{X'_\ell},\qquad
+ R_M=\exp\left(\sum_{\ell\le M}\lambda_\ell\delta_\ell^2\right).
+\end{equation}
+The predictor $V_{n,M}$ estimates $Y$ by evaluating the likelihood
+ratio of the two \emph{limiting} Poisson laws, tilted over ordinary,
+at the observed counts. When $M\ge2$ an even length makes this
+function unbounded. Equation~\eqref{eq:23} supplies the moment control
+that weak convergence alone cannot give.
+
+\begin{proposition}[Sharp second moment]\label{thm:moment}
+For $d<d_*$ the normalized count in the configuration model satisfies
+\[
+  \lim_{n\to\infty}\frac{\E[Z^2]}{(\E Z)^2}
+     =R=\sqrt{\frac{k-1}{k-d}}.
+\]
+For each fixed $M\ge1$ the predictor in \eqref{eq:24} satisfies
+\begin{equation}\label{eq:25}
+ \lim_{n\to\infty}\E\big[(Y-V_{n,M})^2\big]=R-R_M.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:23} first under $\PP_1$ with $1+v_\ell=(1+\delta_\ell)^2$,
+then under $\PP_2$ with $1+v_\ell=1+\delta_\ell$. This gives
+$\E V_{n,M}^2\to R_M$ and $\E[YV_{n,M}]=\E_2 V_{n,M}\to R_M$.
+Thus $\liminf_n\E Y^2\ge R_M$ by nonnegativity of the squared error.
+Since $d<d_*<k$,
+\[
+ \log R_M=\tfrac12\sum_{\ell=1}^M\frac{1}{\ell}
+            \left(\frac{d-1}{k-1}\right)^\ell \ \longrightarrow\ \log R.
+\]
+Together with \eqref{eq:21} this gives the limit. Expanding the square
+once more gives \eqref{eq:25}.
+\end{proof}
+
+\subsubsection*{Relation to small subgraph conditioning}
+Lemma~\ref{thm:5} gives (A1) and (A2) of Janson
+\cite[Theorem~1]{janson}. At each fixed cycle vector, the conditional
+mean of $Y$ is the ratio of planted to ordinary probabilities, hence
+tends to the ratio of Poisson masses. For the factorial moments in
+Wormald \cite[Theorems~4.1 and~4.3]{wormald}, disjoint lists give the
+products of means in Section~\ref{sec:6.1}. Any other list of distinct
+cycles has a component with more edges than vertices. Hence each of
+the finitely many intersection patterns has $e$ edges and $v<e$
+vertices and contributes $O(m^{v-e})$ under either law. The sum for $\log R$ and
+Proposition~\ref{thm:moment} give (A3) and (A4).
+We give the direct proof to exhibit the finite-product approximation
+used in Lean.
+
+\subsection{Positivity and relative fluctuations}\label{sec:6.3}
+
+Since $|\delta_\ell|\le1/2$, we may set
+$1+v_\ell=(1+\delta_\ell)^{-1}$ in \eqref{eq:23}. This gives
+\[
+ \lim_{n\to\infty}\E[V_{n,M}^{-1}]
+ =\exp\left(\sum_{\ell\le M}\frac{\lambda_\ell\delta_\ell^2}
+                   {1+\delta_\ell}\right)\le R_M^2 .
+\]
+If $Y\le t$ with $t>0$, then $V_{n,M}\le 2t$ or $|Y-V_{n,M}|\ge t$.
+Markov's inequality and \eqref{eq:25} imply
+\[
+ \limsup_n\PP_1(Y\le t)\le 2tR_M^2+(R-R_M)/t^2.
+\]
+Let $M\to\infty$ and then $t\downarrow0$. This proves $\PP_1(Z>0)\to1$.
+Since $\PP_1(Y\ge T)\le1/T$, the two bounds confine $Y$ between positive constants with arbitrarily high probability. Thus $\log Z=\log \E Z+\log Y$ on this event, giving \eqref{eq:2} by \eqref{eq:12}.
+
+\begin{theorem}[Relative fluctuations]\label{thm:fluctuations}
+Suppose $d<d_*$. Fix an integer $H\ge0$. Condition the configuration model on $A_H=\{X_1=\cdots=X_H=0\}$
+and write $\E_{[H]}[\cdot]=\E_1[\cdot\mid A_H]$. Brackets in the
+subscript denote conditioning on excluded cycle lengths. In contrast,
+$\E_1$ and $\E_2$ refer to the ordinary and planted laws. For independent
+$\Xi_\ell\sim\operatorname{Poisson}(\lambda_\ell)$, under this conditioning
+\begin{equation}\label{eq:26}
+ \frac{Z}{\E_{[H]} Z}\ \Longrightarrow\ \mathcal W_H:=
+ \lim_{M\to\infty}\prod_{\ell=H+1}^M
+    e^{-\lambda_\ell\delta_\ell}(1+\delta_\ell)^{\Xi_\ell}.
+\end{equation}
+Here $A_0$ is the whole sample space. The cases $H=0,1$ give the configuration and simple incidence models,
+respectively, each with its own mean.
+The convergence is joint with any fixed collection of counts
+$X_\ell$ for $\ell>H$, whose limits are the corresponding $\Xi_\ell$
+in the product. The product converges almost surely and in $L^2$, with
+\[
+ \PP(\mathcal W_H>0)=1,\qquad
+ \E\mathcal W_H=1,\qquad
+ \E\mathcal W_H^2=R/R_H\quad(R_0=1).
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{thm:5}, $\PP_1(A_H)\to p_H=\exp(-\sum_{\ell\le H}\lambda_\ell)>0$. Since $\PP_2$ is the solution-weighted law, the same lemma gives
+\[
+ a_{n,H}=\E_{[H]} Y=\frac{\PP_2(A_H)}{\PP_1(A_H)}
+ \ \longrightarrow
+ a_H=\exp\left(-\sum_{\ell\le H}\lambda_\ell\delta_\ell\right)>0.
+\]
+Consequently the conditioning and normalization are defined at all sufficiently large admissible sizes.
+For $M>H$, Cauchy--Schwarz and \eqref{eq:25} give
+\[
+ \limsup_n\E_{[H]}\left|Y/a_{n,H}-V_{n,M}/a_H\right|
+ \le a_H^{-1}\sqrt{(R-R_M)/p_H}.
+\]
+Indeed replacing $Y/a_{n,H}$ by $Y/a_H$ costs $|1-a_{n,H}/a_H|$ in mean.
+For the remaining difference use
+$\E_{[H]}[(Y-V_{n,M})^2]\le \E[(Y-V_{n,M})^2]/\PP_1(A_H)$.
+
+On $A_H$ the first $H$ factors of $V_{n,M}$ multiply to $a_H$.
+For fixed $M$, Lemma~\ref{thm:5} gives the independent Poisson limit
+of the remaining counts under this conditioning. Isolated and ordinary
+counts still agree with high probability since $p_H>0$.
+Test the normalized count jointly with finitely many of the remaining
+counts, taking $M$ at least as large as their lengths. For each
+discrete count vector let the test be bounded by one and $1$-Lipschitz
+in its real argument, uniformly over the vectors. The preceding
+bound controls the limiting error in replacing $Z/\E_{[H]} Z$ by the
+finite product, and vanishes as $M\to\infty$. Such tests determine
+weak convergence since they include the bounded Lipschitz tests
+for the product metric.
+
+It remains to pass from the finite products to a limit on one
+probability space. Write $\Pi_M$ for the product in \eqref{eq:26}
+through length $M$, with $\Pi_H=1$. Put $\theta=(d-1)/(k-1)<1$ and
+$b_M=R_M/R_H$. Each new factor is independent of $\Pi_M$ and has mean
+one. Thus $\E \Pi_M^2=b_M$ and $\E[\Pi_M \Pi_{M+1}]=b_M$. Since
+$\lambda_\ell\delta_\ell^2=\theta^\ell/(2\ell)$,
+\[
+ \|\Pi_{M+1}-\Pi_M\|_2^2
+ = b_{M+1}-b_M
+ = b_{M+1}\left(1-e^{-\lambda_{M+1}\delta_{M+1}^2}\right)
+ \le (R/R_H)\theta^M .
+\]
+The norms are summable, so the products converge in $L^2$. The
+increments are also absolutely summable almost surely, since the
+expected sum of their absolute values is finite. The limits agree,
+and both moments pass to the limit.
+
+The inverse-moment calculation above gives $\E \Pi_M^{-1}\le b_M^2$.
+For any $\varepsilon>0$,
+\[
+ \PP(\mathcal W_H\le0)
+ \le \varepsilon^{-2}\E(\Pi_M-\mathcal W_H)^2+\varepsilon b_M^2 .
+\]
+Indeed on this event either $\Pi_M\le\varepsilon$ or
+$\Pi_M-\mathcal W_H>\varepsilon$. Letting $M\to\infty$ and then
+$\varepsilon\downarrow0$ proves positivity. Bounded convergence for
+the joint tests now gives \eqref{eq:26} with the stated counts.
+\end{proof}
+
+\subsection{Simple incidence graphs and the dual problem}\label{sec:6.4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Section~\ref{sec:1.1} proves the strict bounds and nonintegrality of $d_*$.
+In the configuration model, when $d>d_*$ the mean in \eqref{eq:12}
+tends to zero, so $\PP_1(Z>0)\le\E Z\to0$. When $d<d_*$, the lower
+and upper tail bounds in Section~\ref{sec:6.3} show that $Z/\E Z$
+stays between two positive constants with arbitrarily high probability.
+On that event $Z>0$ and $\log Z$ differs from $\log\E Z$ by a bounded
+amount, which gives \eqref{eq:2}.
+
+It remains to pass from socket matchings to simple incidence graphs.
+Simplicity is exactly $A_1$, the absence of parallel incidences.
+By Lemma~\ref{thm:5}, $\PP_1(A_1)\to e^{-\lambda_1}>0$ for every
+fixed degree under consideration. In particular simple graphs exist
+for all sufficiently large admissible sizes. Each has $(d!)^n(k!)^m$
+socket realizations, one order of the incident edges at each vertex.
+Conditioning on $A_1$ therefore gives the desired uniform law.
+For any failure event $F$, its conditional probability is at most
+$\PP_1(F)/\PP_1(A_1)$, which tends to zero whenever $\PP_1(F)\to0$.
+\end{proof}
+
+The ratio of the two simplicity probabilities gives the simple-graph mean
+\[
+\E_{[1]} Z \sim \sqrt d\, e^{(d-1)/2}\exp\bigl(nh(p)(1-d/d_*)\bigr),
+\]
+since $- \lambda_1\delta_1 = \frac{d - 1}{2}$. The mean formula holds on both sides of the threshold. Only \eqref{eq:12} and the two simplicity probabilities are needed for it.
+
+\begin{corollary}[Dual $r$-factors]\label{thm:dual}
+Fix $k\ge3$, $1\le r<k$ and $d\ge2$. Choose a uniform simple
+$k$-regular $d$-uniform hypergraph on $m$ labelled vertices, with
+$m\to\infty$ along $d\mid km$ and $d\mid rm$. Let $Z$ count spanning
+$r$-regular subhypergraphs and put $n=km/d$. If $d>d_*$, then $Z=0$
+with probability tending to one. If $d<d_*$, then $Z>0$ with probability
+tending to one and \eqref{eq:2} holds. In the latter case $Z$ divided
+by its own mean has the limit in \eqref{eq:26} with $H=1$ for $d\ge3$
+and $H=2$ for $d=2$.
+\end{corollary}
+\begin{proof}
+On $A_1$ each variable gives an edge through its $d$ distinct
+neighboring constraints. Selecting the variables labelled one gives
+exactly an $r$-factor. Let $\mathcal{S}_{\rm dual}$ be the event that the edges are distinct. Forgetting the
+edge names on $A_1\cap\mathcal{S}_{\rm dual}$ gives the uniform simple hypergraph, since
+each has $n!$ edge labelings. More precisely, every such hypergraph
+comes from $n!(d!)^n(k!)^m$ socket matchings.
+
+For $d\ge3$ a repeated edge gives two variables with at least three
+common neighbors $u,v,w$. The pairs $u,v$ and $u,w$ then give
+distinct cycles of length $\ell=2$ sharing both variables.
+Lemma~\ref{thm:5} with $M=2$ rules this out with high probability
+under both laws. This is the proof used in Lean.
+
+We can also quantify the loss. Expose the matches of one variable.
+At most $dk$ sockets
+lie at the constraints it meets. Under either law, conditional on the
+colors, a second variable of color $\alpha$ has at least $mw_\alpha-(2d-1)$
+eligible partners at each draw if the colors agree. If the colors
+differ, its matching is independent of the first and the lower bound is
+$mw_\alpha-(d-1)$. Thus the chance that all its partners lie at these
+constraints is at most $(dk/(m-2d))^d=O(m^{-d})$. By Lemma~\ref{thm:5},
+$\PP_q(A_1)$ stays bounded away from zero for $q=1,2$, so
+$\PP_q(\mathcal{S}_{\rm dual}^c\mid A_1)=O(m^{2-d})=o(1)$. This transfers the probability
+limits. It also preserves the asymptotic mean, since
+\[
+ b_n:=\frac{\E_1[Z\mid A_1\cap\mathcal{S}_{\rm dual}]}{\E_{[1]} Z}
+ =\frac{\PP_2(\mathcal{S}_{\rm dual}\mid A_1)}{\PP_1(\mathcal{S}_{\rm dual}\mid A_1)}\ \longrightarrow\ 1 .
+\]
+Below threshold, for a test bounded by one and $1$-Lipschitz, conditioning further on
+$\mathcal{S}_{\rm dual}$ changes its expectation on $Z/\E_{[1]}Z$ by at most
+$2\PP_1(\mathcal{S}_{\rm dual}^c\mid A_1)$. Renormalizing then costs at most
+$|b_n^{-1}-1|b_n=|1-b_n|$, since the conditional mean of
+$Z/\E_{[1]} Z$ is $b_n$. Both errors vanish.
+
+For $d=2$, two edges on the same pair of vertices form exactly a
+cycle on four incidences ($\ell=2$). Thus $A_1\cap\mathcal{S}_{\rm dual}=A_2$,
+of positive limiting probability. The product in
+Theorem~\ref{thm:fluctuations} now starts at $\ell=3$.
+Since $-\lambda_2\delta_2=-1/4$, we recover
+\[
+ \E_{[2]} Z\sim \sqrt2\,e^{1/4}\exp\bigl(nh(p)(1-2/d_*)\bigr).
+\]
+These are the mean and limit law in
+Adler and Haber \cite[Theorem~1.1(i),(iii)]{ah}.
+\end{proof}
+
+In the original incidence problem one may also forbid repeated
+constraints. The same exposure bound on the other side gives
+$O(m^{2-k})=o(1)$ for the probability of a repetition.
+
+\subsection{Planting and the overlap of two solutions}\label{sec:consequences}
+
+Fix $H\ge0$. Write $\mathsf P$ for the uniform socket law conditioned
+on $A_H$. We also allow the uniform simple hypergraph law in
+Corollary~\ref{thm:dual}, taking the indicated value of $H$.
+Write $\mathsf E$ for expectation under $\mathsf P$.
+In this subsection the subscript $r$ specifies the required count.
+Put $Y_r=Z_r/\mathsf E Z_r$ and define the planted \emph{instance}
+law by $\mathsf Q_r(E)=\mathsf E[Y_r\ind_E]$. Equivalently, choose a
+uniform compatible instance--solution pair and forget the solution.
+
+\begin{corollary}[Contiguity and common fluctuations]\label{thm:planting}
+Suppose $d<d_*(k,r)$. The laws $\mathsf P$ and $\mathsf Q_r$ are
+mutually contiguous, meaning that the same sequences of events have
+probability tending to zero. We have
+$\log Z_r=\log\mathsf E Z_r+O_{\mathsf P}(1)$ and
+\[
+ \mathsf E Y_r^2\ \longrightarrow\
+ \frac{R}{R_H}=\sqrt{\frac{k-1}{k-d}}\,
+ \exp\left(-\sum_{\ell=1}^H\frac{1}{2\ell}
+               \left(\frac{d-1}{k-1}\right)^\ell\right).
+\]
+If also $d<d_*(k,r')$, along sizes admissible for both counts,
+\[
+ \mathsf E[(Y_r-Y_{r'})^2]\longrightarrow0,\qquad
+ \|\mathsf Q_r-\mathsf Q_{r'}\|_{\rm TV}\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Work on socket matchings and put $U_r=Z_r/\E_1 Z_r$. For the dual model
+pull each count back to its wiring. In all cases $\mathsf P$ amounts to
+conditioning on an event $S\subseteq A_H$ with $\PP_1(S)\to p_H>0$
+and $\mathsf E U_r\to a_H>0$ by Theorem~\ref{thm:fluctuations}
+and Corollary~\ref{thm:dual}. For $M>H$ write $V=V_{n,M}$.
+The triangle inequality gives
+\[
+ \left\|Y_r-\frac{V}{a_H}\right\|_{L^2(\mathsf P)}
+ \le
+ \frac{|1/\mathsf E U_r-1/a_H|\,\|U_r\|_{L^2(\PP_1)}
+       +a_H^{-1}\|U_r-V\|_{L^2(\PP_1)}}{\sqrt{\PP_1(S)}}.
+\]
+By Proposition~\ref{thm:moment} the limit superior is at most
+$a_H^{-1}\sqrt{(R-R_M)/p_H}$.
+
+For fixed $M$, $\mathsf E[(V/a_H)^2]\to R_M/R_H$.
+Indeed we may replace $S$ in the numerator of the conditional
+expectation by $\{X'_1=\cdots=X'_H=0\}$. The events differ with
+probability $o(1)$ and $\E_1 V^4$ stays bounded by \eqref{eq:23},
+so Cauchy--Schwarz bounds the change by $o(1)$. Now use
+\eqref{eq:23} with $v_\ell=-1$ through $H$ and
+$1+v_\ell=(1+\delta_\ell)^2$ thereafter. The first $H$ factors
+yield $p_H$ after division by $a_H^2$, cancelling the conditioning
+probability. Letting $M\to\infty$ in the norm estimate proves
+the second moment. The positive finite limit in distribution in
+\eqref{eq:26} gives the logarithmic estimate.
+
+Cauchy--Schwarz gives $\mathsf Q_r(E)^2\le
+\mathsf E[Y_r^2]\mathsf P(E)$. Conversely, for $\varepsilon>0$,
+\[
+ \mathsf P(E)\le\mathsf P(Y_r\le\varepsilon)+
+                    \varepsilon^{-1}\mathsf Q_r(E).
+\]
+The first term has limit superior at most
+$\PP(\mathcal W_H\le\varepsilon)$, which tends to zero with
+$\varepsilon$. This proves both directions of contiguity.
+
+Finally $V/a_H$ is the \emph{same function of the same wiring} for
+$r$ and $r'$. Applying the norm estimate twice gives
+\[
+ \limsup_n\|Y_r-Y_{r'}\|_{L^2(\mathsf P)}
+ \le \frac{2}{a_H}\sqrt{\frac{R-R_M}{p_H}}\longrightarrow0
+ \qquad (M\to\infty).
+\]
+The total variation distance is $\tfrac12\mathsf E|Y_r-Y_{r'}|$,
+which tends to zero by Cauchy--Schwarz.
+\end{proof}
+
+At $H=1$ the second moment is $R\exp(-(d-1)/(2(k-1)))$ in the
+limit. For $d=2$, $H=2$ the limit is
+$R\exp(-1/(2(k-1))-1/(4(k-1)^2))$. This recovers the simple-graph
+second moment of Adler and Haber \cite[Theorem~1.1(ii)]{ah}.
+Since the common limit is positive, $Y_r/Y_{r'}\to1$ in probability
+with any convention for a zero denominator, as in their part~(iv).
+
+\begin{corollary}[Typical pairs and marginals]\label{thm:pairs}
+Suppose $d<d_*$. On an instance with $Z>0$, let $\langle\cdot\rangle$
+denote the average over two independent uniform solutions.
+Write $x=kj(\sigma,\sigma')/n$ and $f_i/Z$ for the fraction of
+solutions using variable $i$. In the dual model these are edges used by
+an $r$-factor, and $j$ counts the edges in the first factor but not in
+the second. Under either $\mathsf P$ or $\mathsf Q_r$, in probability,
+\[
+ \langle |x-x_0|\rangle\longrightarrow0,\qquad
+ \frac1n\sum_{i=1}^n(f_i/Z-p)^2\longrightarrow0.
+\]
+Both statistics may be set to zero on $\{Z=0\}$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:18}, for each $0<\eta<x_0$,
+\[
+ \sum_j|x-x_0| W_n(j)
+ \le 2\sum_{x<x_0}(x_0-x)W_n(j)
+ \le 2\eta\sum_j W_n(j)+2x_0\sum_{x\le x_0-\eta}W_n(j).
+\]
+Proposition~\ref{thm:moment} gives $\sum_j W_n(j)\to R$.
+Only the last sum needs exponential decay, supplied by \eqref{eq:16}.
+Letting $\eta\downarrow0$ shows that both tails outside any fixed
+window have vanishing total weight.
+
+Write $G_n=\langle|x-x_0|\rangle$. On a fixed wiring each ordered
+pair has mass $1/Z_r^2$ when $Z_r>0$. Thus the left side equals
+$\E_1[U_r^2 G_n]$ with $U_r=Z_r/\E_1 Z_r$. For $t,\varepsilon>0$,
+\[
+ \PP_1(G_n>t)\le\PP_1(U_r\le\varepsilon)
+              +\frac{\E_1[U_r^2 G_n]}{t\varepsilon^2}.
+\]
+Take $n\to\infty$ and then $\varepsilon\downarrow0$, using strict
+positivity of $\mathcal W_0$. This proves the first assertion under
+$\PP_1$. By \eqref{eq:17} the second statistic is
+$\langle x_0-x\rangle/k\le G_n/k$. Both conclusions pass to
+$\mathsf P$ by conditioning on events of positive limiting probability
+and to $\mathsf Q_r$ by contiguity.
+\end{proof}
+
+\section{Remarks on the models and the scope of the results}\label{sec:remarks}
+\subsection*{Simple graphs and pairings}
+For $d=2$ the dual of simple incidence is a loopless pairing of degree $k$, possibly with parallel edges. On even orders Janson~\cite[Theorem~10]{janson} proves contiguity with the sum of independent loopless pairings of degrees $r,s$ except at $(2,2)$. Corollary~\ref{thm:planting} includes this exception and admissible odd orders. Indeed, forgetting variable names under planting gives independent pairings on the two colours of a uniform socket split. Forbidding loops conditions each separately. For simple graphs, existence follows from \cite[Corollary~4.17]{wormald}, or from factorization into matchings on even orders~\cite{mrww} and two-factors on odd orders~\cite{petersen}. After $r=1,2$~\cite{janson,rob}, Adler and Haber \cite[Theorem~1.1 and Lemmas~4.1--4.2]{ah} give the simple-graph fluctuations for all $r$ and the pairing second moment. Their $(d,k)$ are our $(k,r)$.
+
+\subsection*{The two-variable boundary case}
+At $k=2$ the problem is proper two-coloring and $d_*=2$ is integral.
+For $d=2$ the ordinary cycle proof in Section~\ref{sec:6.1}
+still applies with one color of width two. Even after excluding loops,
+the limiting probability of no odd cycle of lengths $3,5,\ldots,2J+1$
+is $\exp(-\sum_{i=1}^J 1/(4i+2))$, which tends to zero as $J\to\infty$.
+
+\subsection*{Regular exact SAT}
+For 2-in-4, Nie et al.~\cite[proof of Theorem~4 and \S4]{nie} report $1.6563$ against $2.8268$ in \eqref{eq:1}. In their permutation model a fixed true set allows $(2m)!\binom{k}{2}^{m}((k-2)m)!$ permutations. Each unordered pair of true copies admits two orders in its chosen positions. Omitting these orders divides the count by $2^m$ and gives their value. At $d=2$ existence is automatic. Each dual $4$-regular component has an Euler tour of even length. Alternating edges select two incidences per vertex, counting loops twice.
+
+Our model uses only positive literals. Comparisons with other regular
+exact-SAT formulations~\cite{wang3,tang} require matching both the
+literal conventions and the sampling law.
+
+\subsection*{Comparison with unions of perfect matchings}
+Frieze and P\'erez-Gim\'enez \cite[Theorem~1]{fp} write $(r,s)$
+for our $(k,d)$, the vertex degree and edge size. They prove
+contiguity with a union of $k$ independent perfect matchings
+when $d\ge3$, $d\mid m$ and \mbox{$\log(k!)>k(d-1)\log(k)/d$}.
+Repeated edges have vanishing probability, so taking $r$ of the
+matchings proves existence in that range.
+
+The degree scale in this comparison depends strongly on $r$.
+Stirling's formula gives $\log(k!)=k\log k-k+O(\log k)$, so the
+upper bound on $d$ in the matching construction is asymptotic to
+$\log k$. For fixed $r$, expanding \eqref{eq:1} gives
+$kh(r/k)=r\log k-r\log r+r+o(1)$ and
+$\log\binom{k}{r}=r\log k-\log(r!)+o(1)$, whence
+\[
+ d_*\sim\frac{r\log k}{r-r\log r+\log(r!)}.
+\]
+For $p=r/k$ bounded away from zero and one, Stirling's formula instead
+gives $kh(p)-\log\binom{k}{r}=\tfrac12\log(2\pi kp(1-p))+o(1)$.
+In particular $d_*\sim 2k\log 2/\log(\pi k/2)$ for $r=k/2$.
+These are comparisons of the fixed-parameter thresholds as $k$ varies.
+
+\subsection*{Limits of contiguity}
+The bounded second moments give uniform integrability of $Y_r$, so
+$\|\mathsf P-\mathsf Q_r\|_{\rm TV}
+=\tfrac12\mathsf E|Y_r-1|\to\tfrac12\E|\mathcal W_H-1|>0$
+since $R/R_H>1$. Even one count distinguishes the laws.
+By Lemma~\ref{thm:5}, the probability of $X_{H+1}=0$ tends to
+$e^{-\lambda_{H+1}}$ under $\mathsf P$ and to
+$e^{-\lambda_{H+1}(1+\delta_{H+1})}$ under $\mathsf Q_r$.
+
+Contiguity also leaves open the rate of decay, relevant to quiet
+planting \cite[preprint, Definitions~4.1--4.3]{zk}. In the simple
+incidence model take 3-in-6 with $d=3<d_*$. Divide nine fixed
+constraints into triples $T_1,T_2,T_3$. Form all eighteen triples
+consisting of a pair from $T_1$ or $T_2$ and a singleton from $T_3$.
+Assign these as the neighborhoods of eighteen fixed variables in a
+specified order. This gives a component since each constraint has
+degree six. Each variable contributes zero or two incidences in
+$T_1$, whereas a solution would have to select nine.
+
+In the socket model the probability of this component is
+$(3!)^{18}(6!)^9/(3n)_{54}$. The remaining matching is uniform, so
+by Lemma~\ref{thm:5} conditioning on $A_1$ changes this probability
+by a factor tending to one. Hence the probability of unsatisfiability
+tends to zero but is at least a constant times $n^{-54}$ under
+$\mathsf P$, while it vanishes identically under $\mathsf Q_3$.
+
+\appendix
+\section{Finite checks of the counting formulas}\label{sec:7}
+\subsubsection*{Exact enumeration}
+A shape specifies $(n,k,d)$ and hence the dimensions and margins of
+the incidence matrix. The ten shapes in the archived enumeration are
+\[
+\begin{gathered}
+ (3,3,2),\ (4,4,3),\ (5,5,3),\ (6,3,2),\ (6,4,2),\\
+ (6,6,2),\ (6,6,3),\ (7,7,2),\ (8,8,2),\ (9,6,2).
+\end{gathered}
+\]
+For each shape, the program enumerates all nonnegative integer
+$m\times n$ matrices $(b_{ai})$ with row sums $k$ and column sums $d$.
+There are 404,908 matrices in total. For each shape we test every
+$1\le r<k$ for which $nr/k$ is integral. For example, $(6,4,2)$
+allows only $r=2$, while $(6,6,2)$ allows all five targets. This gives
+37 choices of $(n,k,d,r)$.
+
+A matrix represents exactly
+\[
+ \frac{(d!)^n(k!)^m}{\prod_{a,i} b_{ai}!}
+\]
+socket matchings. The script enumerates solutions of the required
+weight and checks the square identity \eqref{eq:17} on each matrix.
+Weighting by these multiplicities gives the mean and the expected
+ordered-pair count at each distance. The archived results agree in
+exact arithmetic with \eqref{eq:12} and \eqref{eq:14}.
+
+\subsubsection*{Finite sizes and the limiting constant}
+For larger sizes the script evaluates \eqref{eq:14} directly. It
+generates the integer coefficients of $G=A^m$ using $AG'=mA'G$ with
+$G(0)=1$. The four central columns give the configuration-model ratio
+$\E[Z^2]/(\E Z)^2$ at the indicated sizes. The last column is the
+limit $R$ proved in Proposition~\ref{thm:moment}.
+\begin{center}
+\small\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$ & $r$ & $d$ & $d_*$ & $n=4k$ & $16k$ & $64k$ & $256k$ & $R$ \\
+\midrule
+6 & 3 & 3 & 3.575532 & 1.437438 & 1.301297 & 1.293159 & 1.291515 & 1.290994 \\
+7 & 3 & 3 & 3.902304 & 1.249106 & 1.227677 & 1.225417 & 1.224910 & 1.224745 \\
+8 & 4 & 4 & 4.276435 & 1.628756 & 1.333745 & 1.324576 & 1.323291 & 1.322876 \\
+9 & 3 & 4 & 4.414070 & 1.342900 & 1.267188 & 1.265410 & 1.265034 & 1.264911 \\
+12 & 5 & 5 & 5.522803 & 1.282467 & 1.255104 & 1.253932 & 1.253657 & 1.253566 \\
+15 & 4 & 5 & 5.878242 & 1.185937 & 1.183084 & 1.183177 & 1.183206 & 1.183216 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All six cases have $d<d_*$. These finite calculations illustrate the
+formula without establishing convergence or a rate. In the last row
+the ratio is above the limit at $n=60$ and below it at $n=240,960,3840$.
+The archived output also compares the two tails in \eqref{eq:18},
+which agree by complementation when $k=2r$.
+
+\section{Scope of the formal verification}\label{sec:8}
+The most important distinction in reading the formal statements is
+which probability law they use. The threshold concerns uniform instances.
+The planting comparison changes that law by weighting each instance by
+its number of solutions. The fluctuation theorem divides the count by
+the mean under the specified cycle conditioning. The archive includes the definitions of both laws.
+
+\subsubsection*{Models}
+Theorem~\ref{thm:1} in Lean includes two existence checks. Admissible
+sizes are unbounded, and for every sufficiently large such size there
+is a simple graph with the prescribed degrees. Below threshold the event
+requires both $Z>0$ and the stated accuracy of $(\log Z)/n$.
+Thus no convention for $\log 0$ can count a failure as a success.
+The same conditions hold for the configuration model.
+The special cases include \texttt{exact\_cover}, which gives the $r=1$
+formula, and \texttt{three\_in\_six}, which proves $3<d_*<4$ for 3-in-6.
+
+\subsubsection*{The one-sided bound}
+In the formal proof, \texttt{firstDiff} sums
+$(x-x_0)W_n(j)$ and is nonpositive by \lean{Occupy.weighted_sign}.
+Subtracting \texttt{firstDiff} divided by $\Delta$ gives the weighted
+sum in Section~\ref{sec:4.1}. In \lean{Occupy.collar_bound}, $u$
+is the radius. The multiplier $1+t$ and additive error $t$ give
+\eqref{eq:19} as $t\downarrow0$.
+
+\subsubsection*{Short cycles}
+\lean{Occupy.dirty_count} deletes one unmarked edge and counts paths.
+The forest argument here uses $e\ge v+1$ to give the same $O(m^{-1})$ bound.
+The formalization identifies the joint limit in \lean{Occupy.joint_limit}
+with the positive infinite product and treats both simple models.
+
+\subsubsection*{The three corollaries}
+For the dual model, the formalization uses sets of distinct $d$-subsets
+of $m$ labelled vertices. The planting comparison covers both conditioning
+on short cycles and sampling sets of edges.
+Both log bounds count $Z=0$ as failure. The explicit rate for repeated
+edges, parity examples, $k=2$ and large-$k$ comparisons are proved only in the text.
+
+The three projects on occupation, planting and fluctuations use Lean~4.36.0.
+
+\subsubsection*{Proof checks}
+Lean, Lean4Lean and Nanoda accepted all three exports with only
+propositional extensionality, classical choice and quotient soundness.
+The three exports contain 609, 141 and 40 named proofs, respectively.
+
+\raggedbottom
+\section*{Paper-to-Lean Traceability Table}
+\label{trace}
+
+\begingroup
+\fontsize{8.85}{9.6}\selectfont
+\renewcommand{\arraystretch}{1.02}
+\setlength{\LTpre}{.65em}
+\setlength{\LTpost}{.55em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}@{\hspace{1em}}>{\raggedright\arraybackslash}p{\dimexpr0.680\linewidth-1em\relax}@{}}
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration or scope of the proof}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper result} & \textbf{Verification scope (continued)}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:1} & \lean{Occupy.Statement.occupation}\newline \lean{Occupy.Statement.configuration} \\[1pt]
+Exact cover and 3-in-6 & \lean{Occupy.Statement.exact_cover}\newline \lean{Occupy.Statement.three_in_six} \\[1pt]
+Lemma~\ref{thm:2}, \eqref{eq:4} for $x>0$ and all of \eqref{eq:5} & \lean{Occupy.factor_dec}\newline \lean{Occupy.tilt}\newline \lean{Occupy.coefficient_bound} \\[1pt]
+Endpoint and entropy remarks & In the text only. Infimum at $x=0$, curvature at $u=0$ and discussion of \eqref{eq:4}. \\[1pt]
+Lemma~\ref{thm:3} & \lean{Occupy.pairN_div}\newline \lean{Occupy.pair_average}\newline \lean{Occupy.E_Y_sq} \\[1pt]
+Lemma~\ref{thm:4} & \lean{Occupy.overlap}\newline \lean{Occupy.diff_sign}\newline \lean{Occupy.weighted_sign} \\[1pt]
+Tail estimates \eqref{eq:16}, \eqref{eq:19} & \lean{Occupy.left_exp}\newline \lean{Occupy.collar_bound} \\[1pt]
+Lemma~\ref{thm:mix} & \lean{Occupy.res_uniform} \\[1pt]
+Upper bound \eqref{eq:21} & \lean{Occupy.center_bound}\newline \lean{Occupy.sum_W_bound}\newline \lean{Occupy.wiring_second_upper} \\[1pt]
+Lemma~\ref{thm:5}, two laws & \lean{Occupy.bias}\newline \lean{Occupy.ordinary_generating}\newline \lean{Occupy.planted_generating} \\[1pt]
+Lemma~\ref{thm:5}, cycle counts & \lean{Occupy.spacing_limit}\newline \lean{Occupy.planted_spacing}\newline \lean{Occupy.poisson_from_pgf} \\[1pt]
+Isolation estimate & \lean{Occupy.dirty_count} (missing edge). The text gives a different proof using forests. \\[1pt]
+Proposition~\ref{thm:moment} & \lean{Occupy.wiring_second}\newline \lean{Occupy.gapSq_limit} \\[1pt]
+Positivity and log count & \lean{Occupy.predictor_inv_limit}\newline \lean{Occupy.wiring_below} \\[1pt]
+Simple incidence mean & \lean{Occupy.Statement.expected_solutions} \\[1pt]
+Finite products & \lean{Occupy.joint_limit}\newline \lean{Occupy.Statement.fluctuations} \\[1pt]
+Theorem~\ref{thm:fluctuations}, joint limit & \lean{Occupy.Statement.infinite_product}\newline \lean{Occupy.Statement.incidence_product} \\[1pt]
+Degree two, $H=2$ & \lean{Occupy.Statement.degree_two_conditioned} \\[1pt]
+Corollary~\ref{thm:dual}, dual $r$-factors & \lean{Occupy.Statement.dual_factors}\newline \lean{Occupy.Statement.dual_product}\newline \lean{Occupy.Dual.wire_sum}\newline \lean{Occupy.Dual.factors_eq} \\[1pt]
+Repeated edges & \lean{Occupy.Dual.no_duplicates}\newline \lean{Occupy.Dual.twins_iff}. The explicit rate is proved only in the text. \\[1pt]
+Corollary~\ref{thm:planting}, conditioned matchings & \lean{Occupy.Statement.planting}\newline \lean{Occupy.Statement.same_instance}\newline \lean{Occupy.Planting.close_scaled} \\[1pt]
+Corollary~\ref{thm:planting}, simple hypergraphs & \lean{Occupy.Statement.dual_planting}\newline \lean{Occupy.Statement.dual_same_instance} \\[1pt]
+Corollary~\ref{thm:pairs} & \lean{Occupy.Statement.typical}\newline \lean{Occupy.Statement.dual_planting}\newline \lean{Occupy.Planting.offset_limit} \\[1pt]
+Limits of contiguity & Comparison in the text and parity example. \\[1pt]
+\end{longtable}
+\endgroup
+
+\section*{Declarations}
+
+\subsubsection*{Data and code availability}
+The \archive{} contains the Lean sources, the enumeration script, its results and instructions for reproducing the checks. The computations use no external data.
+
+\subsubsection*{Funding}
+This research received no external funding.
+
+\subsubsection*{Competing interests}
+The author declares no competing interests.
+
+\subsubsection*{Acknowledgments and AI use}
+OpenAI Codex (GPT-6.3 Astra) was the primary tool for proof development,
+Lean formalization, computational checks and drafting.
+Google Gemini (Gemini 4 Neon) and Anthropic Claude (Claude Fable 5.2)
+assisted with review and revision. The formal proofs use
+Lean~4~\cite{lean} and Mathlib~\cite{mathlib} and were also checked
+with Lean4Lean~\cite{lean4lean} and Nanoda~\cite{nanoda}.
+We thank the developers and maintainers of these tools.
+The author takes full responsibility for the content of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\baselineskip}{9.5pt}
+\bibitem{ah} K.~Adler and S.~Haber, \emph{The number of $k$-factors of a random regular graph}, preprint, 18 November 2026, \arxiv{2611.24593}.
+
+\bibitem{nanoda} C.~Bailey, \emph{Nanoda}, external type checker for Lean~4, \href{https://github.com/ammkrn/nanoda_lib}{software repository}.
+
+\bibitem{barg} A.~M.~Barg and D.~Yu.~Nogin, \emph{Spectral approach to linear programming bounds on codes}, Probl. Inf. Transm. \textbf{42} (2006), no.~2, 77--89, \doi{10.1134/S0032946006020025}. Preprint version \arxiv{cs/0512025}.
+
+\bibitem{boll} B.~Bollob\'as, \emph{A probabilistic proof of an asymptotic formula for the number of labelled regular graphs}, European J. Combin. \textbf{1} (1980), 311--316, \doi{10.1016/S0195-6698(80)80030-8}.
+
+\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: Verifying a typechecker for Lean, in Lean}. \emph{TYPES 2025}, LIPIcs \textbf{384} (2026), 2:1--2:23, \doi{10.4230/LIPIcs.TYPES.2025.2}.
+
+\bibitem{cfmr} C.~Cooper, A.~Frieze, M.~Molloy and B.~Reed, \emph{Perfect matchings in random $r$-regular, $s$-uniform hypergraphs}, Combin. Probab. Comput. \textbf{5} (1996), 1--14, \doi{10.1017/S0963548300001796}.
+
+\bibitem{delsarte} P.~Delsarte, \href{https://users.wpi.edu/~martin/RESEARCH/philips.pdf}{\emph{An algebraic approach to the association schemes of coding theory}}, Philips Res. Rep. Suppl. (1973), no.~10.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635, \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{fp} A.~Frieze and X.~P\'erez-Gim\'enez, \emph{Contiguity of unions of perfect matchings and random regular uniform hypergraphs}, preprint, 12 November 2026, \arxiv{2611.16160}.
+
+\bibitem{janson} S.~Janson, \emph{Random regular graphs: asymptotic distributions and contiguity}, Combin. Probab. Comput. \textbf{4} (1995), 369--405, \doi{10.1017/S0963548300001735}.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, \doi{10.1145/3372885.3373824}.
+
+\bibitem{mrww} M.~S.~O.~Molloy, H.~Robalewska, R.~W.~Robinson and N.~C.~Wormald, \href{https://doi.org/10.1002/(SICI)1098-2418(199705)10:3%3C305::AID-RSA1%3E3.0.CO;2-%23}{\emph{1-factorizations of random regular graphs}}, Random Structures Algorithms \textbf{10} (1997), no.~3, 305--321.
+
+\bibitem{moore} C.~Moore, \emph{The phase transition in random regular exact cover}, Ann. Inst. Henri Poincar\'e D \textbf{3} (2016), 349--362, \doi{10.4171/aihpd/31}, \arxiv{1502.07591}.
+
+\bibitem{nie} G.~Nie, D.~Xu, X.~Wang and X.~Wang, \emph{The phase transition analysis for the random regular exact $2$-$(d,k)$-SAT problem}, Symmetry \textbf{13} (2021), no.~7, 1231, \doi{10.3390/sym13071231}.
+
+\bibitem{pp} K.~Panagiotou and M.~Pasch, \emph{Satisfiability thresholds for regular occupation problems}, Combin. Probab. Comput. \textbf{34} (2025), no.~4, 491--527, \doi{10.1017/S0963548324000440}. Preprint version \arxiv{1811.00991}.
+
+\bibitem{thesis} M.~Pasch, \emph{Phase Transitions in Factor Graph Models}, Ph.D. thesis, Ludwig-Maximilians-Universit\"at M\"unchen, 2023, \doi{10.5282/edoc.33111}.
+
+\bibitem{petersen} J.~Petersen, \emph{Die Theorie der regul\"aren graphs}, Acta Math. \textbf{15} (1891), 193--220, \doi{10.1007/BF02392606}.
+
+\bibitem{rob} H.~D.~Robalewska, \emph{2-factors in random regular graphs}, J. Graph Theory \textbf{23} (1996), no.~3, 215--224, \doi{10.1002/(SICI)1097-0118(199611)23:3<215::AID-JGT1>3.0.CO;2-V}.
+
+\bibitem{rw} R.~W.~Robinson and N.~C.~Wormald, \emph{Almost all cubic graphs are Hamiltonian}, Random Structures Algorithms \textbf{3} (1992), 117--125, \doi{10.1002/rsa.3240030202}.
+
+\bibitem{tang} M.~Tang, X.~Zhou and X.~Wang, \emph{Phase transition phenomenon in the random regular exact $t$-$(k,s)$-SAT problem}, in \emph{Advanced Intelligent Computing Technology and Applications} (ICIC 2026), Commun. Comput. Inf. Sci. \textbf{3041}, Springer, Singapore, 2027, 193--205. First online 15 July 2026, \doi{10.1007/978-981-92-3560-5_16}.
+
+\bibitem{wang3} X.~Wang, A.~Tang, Q.~Peng, D.~Yan, Y.~Hua, F.~He and J.~Wang, \emph{Satisfiable phase transition in random regular $3$-$(d,k)$-SAT problem}, J. Huazhong Univ. Sci. Technol. (Nat. Sci. Ed.) \textbf{53} (2025), no.~10, 42--48, 83 (in Chinese, \href{https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120251200887330}{English abstract}), \doi{10.13245/j.hust.251098}.
+
+\bibitem{wormald} N.~C.~Wormald, \emph{Models of random regular graphs}, in \emph{Surveys in Combinatorics, 1999}, London Math. Soc. Lecture Note Ser. \textbf{267}, Cambridge University Press, Cambridge, 1999, 239--298, \doi{10.1017/CBO9780511721335.010}.
+
+\bibitem{zk} L.~Zdeborov\'a and F.~Krzakala, \emph{Quiet planting in the locked constraint satisfaction problems}, SIAM J. Discrete Math. \textbf{25} (2011), 750--770, \doi{10.1137/090750755}, \arxiv{0902.4185}.
+
+\bibitem{zmprl} L.~Zdeborov\'a and M.~M\'ezard, \emph{Locked constraint satisfaction problems}, Phys. Rev. Lett. \textbf{101} (2008), 078702, \doi{10.1103/PhysRevLett.101.078702}.
+
+\bibitem{zm} L.~Zdeborov\'a and M.~M\'ezard, \emph{Constraint satisfaction problems with isolated solutions are hard}, J. Stat. Mech. Theory Exp. (2008), P12004, \doi{10.1088/1742-5468/2008/12/P12004}.
+\end{thebibliography}
+\end{document}

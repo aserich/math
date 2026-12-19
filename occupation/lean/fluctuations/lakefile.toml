@@ -1,0 +1,11 @@
+name = "fluctuations"
+version = "1.0.0"
+defaultTargets = ["Fluctuations"]
+[[require]]
+name = "occupation"
+path = "../occupation/lean"
+[[require]]
+name = "planting"
+path = "../planting"
+[[lean_lib]]
+name = "Fluctuations"
