@@ -1,0 +1,129 @@
+\section{Concavity of a Poisson star}\label{sec:site}
+
+In this section $A\le a_0<1$. A list $B$ of independent unary marks
+specifies the spin weight $\prod_{i\in B}(1+\epsilon_i A_i Y_i\sigma)$.
+Write $\ell(B)$ for its expected hierarchical log partition function
+with uniform spin measure, and $r(B)$ for the even moments of the
+spin under the corresponding tilted path law. Counts and marks may
+be random at the root. Set $\ell(\varnothing)=0$.
+Both quantities depend only on the moment vectors of the individual
+marks when the list is deterministic in length with independent labels.
+Indeed for $\ell$ one can divide the partition weight by a constant
+to use \eqref{eq:series}. In its expansion each field label must occur
+an even number of times after sign averaging. By consistency of the
+trees, the expectation uses only even moment functions restricted
+to subtrees. For $r$ the same conclusion follows from
+\begin{equation}\label{eq:derivtest}
+ \ell(B+Y)-\ell(B)=-\ip{r(B)}{y},
+\end{equation}
+which is \eqref{eq:series} for one more independent unary mark $Y$.
+Indeed $r(B)\in\cD_\mesh$, so testing two putative moment vectors
+against both of them gives equality. These arguments also prove
+continuity by compactness.
+
+Let $B_y$ be a Poisson list of mean $d$ with i.i.d.\ marks of vector $y$,
+and define $S(y)=\ell(B_y)$ and $\cR(y)=r(B_y)$.
+For a mixture $y_t=(1-t)y+tz$, the add-one formula gives
+\begin{equation}\label{eq:sitegrad}
+ \frac{\mathrm d}{\mathrm dt} S(y_t)
+     =-d\ip{\cR(y_t)}{z-y}.
+\end{equation}
+The formula includes one-sided derivatives. All Poisson
+differentiations here follow by differentiating the count series,
+since the logarithms grow at most linearly in the count.
+
+\begin{lemma}[Joining lists]\label{lem:join}
+For independent lists $B,C$ with bounded lengths,
+\begin{equation}\label{eq:join}
+ \ell(B+C)-\ell(B)-\ell(C)
+ =-\sum_{k\ge2,\ k\ \mathrm{even}}\frac{1}{k}
+    \E_{\bQ_k^\mesh} r_k(B)r_k(C).
+\end{equation}
+Consequently $S$ is strictly concave on $\cD_\mesh$ if
+$d>0$ and $\PP(A>0)>0$.
+\end{lemma}
+
+\begin{proof}
+At the last auxiliary level let $u,v$ be the two Gibbs means for
+the two separate lists. The ratio of the combined partition
+function to their product is $1+uv$. The separate tilted kernels
+are independent by multiplicativity of each power mean on independent
+labels. Thus we can insert $1+uv$ into these kernels. Both means
+are bounded away from $\pm1$ for bounded list lengths.
+Equation \eqref{eq:series} applies and simultaneous reversal of the
+signs in either list removes the odd terms. This proves \eqref{eq:join}.
+It extends to Poisson lists, with a square-summable feature vector
+in the inner product on the right. Indeed applying the formula to
+two independent copies of any fixed-length list bounds its squared
+norm by a constant times the length. One can now mix lengths by
+linearity and the triangle inequality.
+
+\proofstep{From the Gram identity to strict concavity}
+The Hilbert space for the next calculation measures a spin product
+at two stars. Its weights omit the coupling moments.
+For fixed $y,z$, let $F(n)$ be the log value and $R(n)$ the vector
+of moments of the list with counts $n=(n_1,n_2)$ of marks of the
+two types. Use the Hilbert space with weights $\bQ_k^\mesh(T)/k$
+on even tree coordinates, \emph{without} the additional factor
+$\E A^k$ of \eqref{eq:inner}. Thus
+\[
+  F(n+m)=F(n)+F(m)-(R(n),R(m)).
+\]
+Write $P_r g(n)=\E g(n+M_r)$ for translation by the two independent
+Poisson counts of means $r=(r_1,r_2)$, and
+$U(r)=\E R(M_r)$. Set $r_t=d(1-t,t)/2$. Splitting into independent
+halves in the preceding formula gives the exact midpoint identity
+\begin{equation}\label{eq:midpoint}
+  2 S(y_{(s+t)/2})-S(y_s)-S(y_t)=\nr{U(r_s)-U(r_t)}^2.
+\end{equation}
+This proves concavity by continuity.
+
+To see strictness write $e_1,e_2$ for the unit counts and
+$g(n)=F(n+e_2)-F(n+e_1)$. This is bounded by a constant $B$
+by the add-one log bound. Also
+\begin{align}
+  g(e_1)-g(e_2)&=\nr{R(e_1)-R(e_2)}^2=:D, \label{eq:strictK}\\
+  P_r g(n)&=g(n)-(R(n+e_2)-R(n+e_1),U(r)).\notag
+\end{align}
+For one field the Gibbs mean is $\epsilon A Y$ and the partition
+function is one. Hence $D$ is the sum of
+$(\E A^k)^2\E_{\bQ_k^\mesh}(z_k-y_k)^2/k$ over even $k\ge2$,
+strictly positive for distinct vectors when $\PP(A>0)>0$.
+
+Each $P_r$ is injective on bounded functions. For $r_1+r_2\le1/4$,
+$\nr{P_r g-g}_\infty\le 2(r_1+r_2)\nr{g}_\infty$ by the probability
+of a nonempty list. Split a general $r$ into finitely many such
+rates and compose. Suppose equality holds in \eqref{eq:midpoint}
+for $s<t$. Then $P_{r_s}g=P_{r_t}g$. Cancel the common rates
+$d(1-t,s)/2$ to get $P_{b e_1}g=P_{b e_2}g$ with $b=d(t-s)/2$.
+But at zero the first function minus the second is at least
+\[
+ b e^{-b}D-4B b(1-e^{-b})\ \ge\ b\big[D-b(D+4B)\big].
+\]
+Indeed the one-jump contribution is exact and the expected count
+on the event of at least two jumps is $b(1-e^{-b})$.
+Thus midpoint inequality is strict on all sufficiently short
+nondegenerate segments. Equality at any interior point of any
+chord of a concave function would force affinity on the chord.
+This proves strictness for $d>0$.
+\end{proof}
+
+Define the functions of moment vectors
+\[
+ G(x,y)=S(y)+d\ip{x}{y}-\lambda H(x),\qquad
+ J(x)=G(x,x^{p-1}).
+\]
+The following two consequences will be useful throughout.
+First, concavity gives
+\begin{equation}\label{eq:gap}
+ 0\le \max_z G(x,z)-J(x)
+ \le d\max_z\ip{x-\cR(x^{p-1})}{z-x^{p-1}} .
+\end{equation}
+Second, for $x$ on a given mesh, the maximum of $G(x,\cdot)$ is
+unchanged by any refinement. Indeed the gradient at a coarse
+maximizer $y$ is represented by $d(x-\cR(y))$ on the coarse mesh.
+The same representation holds on a refinement since the unused
+levels make no change to the tilted spin. Testing this gradient
+against $z-y$ is equivalent to testing against the projection of
+$z$ minus $y$. Lemma~\ref{lem:projection} makes this a feasible
+coarse comparison. Concavity finishes the argument.

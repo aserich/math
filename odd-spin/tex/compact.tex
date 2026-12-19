@@ -1,0 +1,263 @@
+\section{A common space of moments}\label{sec:compact}
+
+We place every mesh in the same space. Grow a tree $\bQ_k$ on
+heights in $[0,1]$ as in Section~\ref{sec:trees}, starting with one
+line. With $n$ leaves, start the next line with density $1/n$ on
+each open segment or with mass $(b_v-1)t_v/n$ at an existing
+branch vertex of height $t_v$ and degree $b_v$ towards the leaves.
+The total mass is one by telescoping the segment lengths.
+Compressing the heights in $[m_j,m_{j+1})$ to depth $j$ gives
+$\bQ_k^\mesh$ by the same telescoping, so a mark on a mesh gives
+step functions on these trees. On each labeled topology with
+unary vertices suppressed, the density in the distinct branching
+heights (ordered along ancestry) is
+\begin{equation}\label{eq:densityQ}
+   \frac1{(k-1)!}\prod_v (b_v-2)!\,t_v^{\,b_v-2}.
+\end{equation}
+This follows by recording the first divergence creating a vertex
+and all later divergences there. As before the laws are exchangeable
+and projective.
+
+Let $\cD$ be the closure of the finite mark vectors under convergence
+in $L^2(\bQ_k)$ for every even $k$. We write $x_2(t)$ for the
+pair coordinate, as the pair split time is uniform on $[0,1]$.
+This coordinate is a nondecreasing function in $[0,1]$ up to null
+sets. On a mesh it is the expected square of the conditional mean
+of the mark given the prefix at the split. Every such monotone
+profile can be approximated by feasible ones. For a step profile,
+choose a random revelation level at the root with cumulative
+probabilities given by the profile. Reveal an independent fair
+sign at that level and take it as the mark, using zero if there
+is no revelation. Independent randomization at the root is allowed.
+
+\begin{lemma}[Compactness and changes of time]\label{lem:BV}
+The set $\cD$ is compact, convex, and stable under multiplication.
+Let $s$ be an increasing bi-Lipschitz bijection of $[0,1]$.
+Moving all mesh points by $s$ induces a bijection $x\mapsto x^s$
+of $\cD$, acting by replacing the heights in each moment function
+by their inverse images. For an absolute constant $C$,
+\begin{equation}\label{eq:timebound}
+ \E_{\bQ_k}|x_k^s-x_k|\le C k^4 \nr{s-\mathrm{id}}_\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a fixed ordering of the branching heights, consider a finite
+trial and vary just one height. The moment takes the form
+$\E Z\prod_{i=1}^{b} M_i(t)$, where $Z$ is bounded by one and
+measurable before the varying split, and $M_i$ are bounded
+martingales along the common stem. Indeed the conditional expected
+product in each child subtree is a conditional expectation from its
+next split, with the other heights fixed. Factors off the stem
+can be integrated given its earlier prefix. This also applies if
+several heights collapse into the same mesh cell, since no new
+randomness is sampled within a cell.
+For a change from $t$ to $t'$ the linear terms in the martingale
+increments vanish in expectation. The product remainder is bounded
+by $\sum_{i<j}|\Delta M_i\Delta M_j|$ by telescoping twice.
+Summing over a partition and using orthogonality shows that the
+variation on this coordinate slice is at most $k^2$.
+
+For fixed $k$ this yields total boundedness in $L^1$ on every
+ordered simplex. For example extend by zero to the cube, adding
+at most two to the slice variation. Successive averaging over grid
+cells of side $1/n$ in each coordinate costs $O_k(1/n)$ in $L^1$
+by the slice bound, and the averaged functions form a bounded
+finite-dimensional set. The density \eqref{eq:densityQ} is bounded
+for fixed $k$, and the functions are bounded by one. This proves
+compactness in the stated topology by diagonal extraction.
+Convexity and multiplication follow by common refinement.
+
+To keep the constants in the time estimate polynomial in $k$,
+introduce $b_v-2$ dummy coordinates uniform in the volume below
+$t_v$ for each vertex, representing $t_v^{b_v-2}$ by the volume
+of a cube. The resulting density is constant on each allowed
+ordering of the $k-1$ coordinates. Conditional on such an ordering
+they are uniform order statistics. Move the actual heights that
+increase under $s^{-1}$ in descending order, then those that decrease
+in ascending order. This preserves their order at each move.
+For an actual coordinate, condition on all the other original
+coordinates. Its distribution is uniform on a gap of length $D$
+between its neighbors, including the endpoints if necessary.
+For the given ordering all the other actual heights used during
+its move are fixed, since a coordinate scheduled to move in one
+direction can be left unchanged if it has the other sign.
+On an interval, the integral of the change in a function of variation
+$V$ under a displacement of at most $\delta$ is bounded by
+$2\delta V$, by integrating the variation measure. The conditional
+bound for either pass is thus $2k^2\nr{s-\mathrm{id}}_\infty/D$.
+For $k-2$ other coordinates under this conditioning the gap
+containing the removed order statistic has $\E(1/D)=k-1$, by the
+order-statistic density (also true for $k=2$). Summing proves
+\eqref{eq:timebound}. The action extends to the closure by
+absolute continuity under the change of heights and boundedness
+of the functions. Its inverse is induced by $s^{-1}$.
+\end{proof}
+
+\subsection{Continuity and the boundary of the trial space}
+All inner products now use $\bQ_k$ in \eqref{eq:inner}.
+For a nonzero coupling law the induced norm metrizes this compact
+space. For bounded couplings, the proof preceding \eqref{eq:derivtest}
+extends $\ell$ continuously for each fixed list of mark vectors in
+$\cD$. In detail, at every fixed order the sign average leaves a
+finite sum of products of even moments on restricted trees.
+These are continuous in $L^1$ by projectivity. The tail after
+rescaling the multiplier is uniform at each fixed list length.
+Poisson lists follow by the linear log bound. The response $r(B)$
+extends by compactness, since \eqref{eq:derivtest} identifies every
+subsequential limit against all the finite marks and hence all of
+$\cD$. The joining and strict concavity arguments extend as well.
+For a fixed list length $j$ the spin mean is at most
+$\tanh(j\artanh a_0)$ in absolute value, giving uniform summability
+in \eqref{eq:join} before mixing the counts.
+
+For integrable couplings the logarithms still have continuous
+extensions by the truncation estimate of Section~\ref{sec:pressure}.
+For the response one can couple the entire Poisson list before and
+after truncation. It agrees except on an event of probability
+at most $d\PP(|J_{\rm c}|>B)$ at cutoff $B$. Each moment changes by at
+most twice this quantity, independent of the trial and the mesh.
+This proves continuity and convergence of the responses.
+Concavity and \eqref{eq:sitegrad} follow by taking limits, or directly
+by the Poisson formula. 
+
+\begin{lemma}[Strict concavity for integrable disorder]\label{lem:strict}
+For $\PP(A>0)>0$ the extension of $S$ is strictly concave on $\cD$.
+\end{lemma}
+\begin{proof}
+We explain why strictness survives removal of the cutoff. Suppose
+there is an affine segment between different vectors $y,z$.
+Use the counts, functions $g$ and operators $P_r$ of
+Lemma~\ref{lem:join} on this segment. Use a superscript $B$
+for a coupling truncated at magnitude $B$.
+Then $g^B\to g$ at each fixed count by the truncation estimate. All these differences are bounded, uniformly in the
+counts and cutoff, by $4\beta\E|J_{\rm c}|$.
+
+For fixed $s<t$, affinity and \eqref{eq:midpoint} imply that
+$\nr{U^B(r_s)-U^B(r_t)}\to0$ in the joining norm. At fixed
+$n$, the norms of $R^B(n+e_i)$ in this same space are bounded
+independently of $B$. Apply \eqref{eq:join} to two independent
+lists with these counts and use the linear expected log bound
+$2\beta(|n|+1)\E|J_{\rm c}|$ for one list.
+By \eqref{eq:strictK}, Cauchy--Schwarz and bounded convergence,
+$P_{r_s}g=P_{r_t}g$. But
+\[
+ g(e_1)-g(e_2)=\lim_{B\to\infty}\{g^B(e_1)-g^B(e_2)\}>0,
+\]
+since a single even coordinate on which $y,z$ differ gives a
+strictly positive lower bound in the limit. The injectivity and
+one-jump argument of Lemma~\ref{lem:join} now contradict the
+equality for $t-s$ sufficiently small.
+\end{proof}
+
+For fixed $x\in\cD$, the choice $y=x^{p-1}$ in the game gives
+$J(x)$. Maximizing over $y\in\cD$ gives the envelope $\phys$.
+To test stationarity at the boundary we extend the site term $S$
+by its supporting planes, whose slopes are $-d\cR(z)$ by
+\eqref{eq:sitegrad}. This gives the two envelopes
+\begin{align}
+ \phys(x)&=\max_{y\in\cD}\{S(y)+d\ip{x}{y}-\lambda H(x)\},\label{eq:physical}\\
+ \Tbar(y)&=\min_{z\in\cD}\{S(z)-d\ip{\cR(z)}{y-z}\},\label{eq:extend}\\
+ \Phi(x)&=\max_{y\in\cD+\cD-\cD}
+      \{\Tbar(y)+d\ip{x}{y}-\lambda H(x)\}.\label{eq:phi}
+\end{align}
+The last maximization is a restricted Legendre transform of
+$-\Tbar$. Only the contact test needs the larger domain.
+The probabilistic argument in Section~\ref{sec:pressure} uses
+actual marks.
+
+\begin{proposition}[Contact and stationarity]\label{prop:contact}
+On $\cD$ one has $J\le\phys\le\Phi$, with
+$\Phi(x)=J(x)$ exactly when $x=\cR(x^{p-1})$.
+\end{proposition}
+\begin{proof}
+The supporting planes in \eqref{eq:extend} depend continuously
+on their base points. Their minimum agrees with $S$ on $\cD$ by
+concavity and \eqref{eq:sitegrad}. The domains in
+\eqref{eq:extend}--\eqref{eq:phi} are compact, so the new values
+are continuous and the two inequalities follow by restriction.
+
+Set $u=x^{p-1}$. Strict concavity implies that $u$ alone minimizes
+\eqref{eq:extend} at $y=u$, since a second supporting plane based
+at $z\ne u$ with equality would make $S$ affine on $[u,z]$.
+For any feasible displacement $h$, let $z_t$ be a minimizing
+base point at $u+th$. Then $z_t\to u$ by compactness. Testing at
+$u$ and at $z_t$ gives, for $t>0$,
+\[
+ -d\ip{\cR(z_t)}h
+ \le\frac{\Tbar(u+th)-\Tbar(u)}t
+ \le -d\ip{\cR(u)}h .
+\]
+In particular $h=x-\cR(u)$ is allowed, since
+$u+t(x-\cR(u))\in\cD+\cD-\cD$ for $0\le t\le1$.
+The directional derivative of the expression maximized in
+\eqref{eq:phi} is $d\nr{x-\cR(u)}^2$.
+It is positive unless the trial is fixed. Conversely when $x=\cR(u)$
+the plane based at $u$ bounds that expression by $J(x)$ throughout
+the larger domain.
+\end{proof}
+
+\begin{samepage}
+\begin{remark}[Why the test domain matters]
+\leavevmode\label{rem:boundary}%
+For the original game, contact at $u=x^{p-1}$ means precisely
+$\ip{x-\cR(u)}{z-u}\le0$ for every $z\in\cD$, by concavity.
+Take the constant mark one. All its coordinates and those of $u$
+are one. The residual is coordinatewise nonnegative and $z-u$
+is coordinatewise nonpositive, so $\phys(x)=J(x)$.
+Nevertheless a star with no incident edges has zero spin mean,
+and this event has probability $e^{-d}>0$. In particular the pair
+coordinate of $\cR(u)$ is strictly below one. The extension changes
+the contact test while preserving the minimum.
+\end{remark}
+\end{samepage}
+
+\begin{proof}[Proof of Theorem~\ref{th:pressure}]
+For the game over marks we have
+\begin{equation}\label{eq:value}
+ \lim_{N\to\infty}f_N
+   =\inf_{\mesh,X}\max_{Y\ {\rm on}\ \mesh}G_\mesh(X,Y)
+   =\min_{x\in\cD}\phys(x).
+\end{equation}
+The replacement and cavity bounds in Section~\ref{sec:pressure}
+give the first equality. For the second, fix a finite mark $X$
+with vector $x$. Any finite second mark can be placed on a common
+refinement with $X$. By the argument after \eqref{eq:gap}, this
+refinement leaves the maximum unchanged. Density and continuity
+first extend the maximum to all $y\in\cD$, giving $\phys(x)$,
+and then identify the infimum over finite marks $X$ with
+$\min_{x\in\cD}\phys(x)$.
+
+For bounded couplings, compactness applied to the sequence in
+Proposition~\ref{prop:cavity} gives a limit $x_*$ with
+$x_*=\cR(x_*^{p-1})$ and $J(x_*)=f$. For an integrable coupling,
+take such fixed points for successive nonzero truncations and
+use compactness again. The uniform truncation estimates for $J$
+and the response give the same conclusion. On every fixed point
+both maxima equal $J$ by Proposition~\ref{prop:contact}, so its
+value is at least $f$. The fixed point $x_*$ attains $f$ in both
+games. Density gives the unrestricted infimum and
+Proposition~\ref{prop:even} proves the even case.
+\end{proof}
+
+\begin{remark}[Annealed check]\label{rem:annealed}
+For $x=0$ the input vanishes and the star returns zero, hence
+$f\le J(0)=0$. This recovers Jensen's bound directly from the
+formula. Conditional on the graph and the magnitudes the sign
+average of the normalized partition function is one.
+\end{remark}
+
+\subsection{The one-step projection}\label{sec:projection}
+For Part II let $\Pi_m$ be the orthogonal projection which
+conditions in each coordinate on the partition of the leaves at
+height $m\in(0,1)$, then sets the answer to zero on all partitions
+with an odd-sized block. These operations commute. The image of
+$\cD$ under $\Pi_m$ is precisely the set of one-step trials with
+symmetric conditional laws. Indeed Lemma~\ref{lem:projection}
+applies after adjoining $m$ to a finite mesh, and symmetrizing the
+conditional law at each root removes exactly the stated moments.
+The one-step image is compact, so the assertion passes to $\cD$.
+The range within $\cD$ is preserved by positive integer powers and
+by $\cR$. For the latter, reversing all the conditional mark signs
+at a site preserves their law and the spin partition weight, while
+reversing the spin mean.

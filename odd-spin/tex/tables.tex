@@ -1,0 +1,239 @@
+\section{Random literals and general interactions}\label{sec:tables}
+
+The product proof used powers at two places. In the upper bound
+we needed a telescoping difference of interactions. In the lower
+bound we needed a way to compare the response with the input.
+Both have versions that use a single open position of a table.
+
+\subsection{The finite-table game}
+Take a uniform label $e$ in a nonempty finite set, and a real table
+$F(e,s_1,\ldots,s_p)$ on spins. Labels are independent over clauses
+and of the Poisson count and locations of Section~\ref{sec:statements}.
+We use the uniform spin prior and the supplied log table, so
+\[
+ \raw_N(F)=N^{-1}\E\log\av_\sigma
+          \exp\left(\sum_{a=1}^M F(e_a,\sigma_{i_{a1}},\ldots,\sigma_{i_{ap}})\right).
+\]
+For fair unit products the table $\beta e\prod_i s_i-\log\cosh\beta$
+gives exactly $f_N$. Adding any constant to a log table shifts the
+pressure and the game value by $\lambda$ times that constant.
+
+Use $L$ steps including the terminal spin, $m_j=j/L$. A trial
+$q$ is the law of the whole hierarchy of a mark, with an independent
+terminal spin of conditional mean $X$. A finite trial has finite
+support at every level, including the root, and $|X|<1$. The field
+in this representation is $h=\artanh X$. Allow arbitrary laws on
+the compact interval in the outer infimum. Finite trials are dense
+at each fixed depth by successive approximation of probability laws.
+
+A control $v$ chooses a position $j$ to leave open and fixes one
+finite root type for each other position. A root type specifies all
+conditional laws below the root. At the last auxiliary level put
+\begin{equation}\label{eq:unary}
+ U_v(e,s)=
+ \sum_{t:\,t_j=s} e^{F(e,t)}
+           \prod_{i\ne j}\frac{1+t_i X_i}{2}.
+\end{equation}
+For a finite distribution $V$ on controls define
+\begin{align*}
+ H_F(q)&=-\cL_\mesh\big(e^{F(e,s_1,\ldots,s_p)}\big),\\
+ C_F(q,V)&=-\E_{v\sim V}\cL_\mesh\big(U_v(e,s)\big),\\
+ S_F(V)&=\E_{B\sim\Pois(dV)}\,\ell_F(B),\qquad
+ \ell_F(B)=\cL_\mesh\left(\av_{s=\pm1}\prod_{v\in B} U_v(e_v,s)\right).
+\end{align*}
+In the first two lines average the terminal spins \emph{before}
+the auxiliary power means, using independent marks of law $q$ in
+all $p$ positions or just the open one. Each occurrence in $B$
+has independent auxiliary draws and a fresh label. The notation
+$\Pois(dV)$ means a Poisson list of mean $d$ with i.i.d.\ entries
+of law $V$. Define
+\begin{equation}\label{eq:tablegame}
+ \Gq_L(q,V)=S_F(V)+d C_F(q,V)-\lambda H_F(q),
+ \qquad v_L(F)=\inf_q\sup_V\Gq_L(q,V).
+\end{equation}
+The same supremum results if we allow arbitrary control laws. Indeed the control space with compact mark endpoints
+is a finite union of compact products of iterated probability-law
+spaces. Backward integration gives continuity at each fixed count,
+and the log cost per entry is at most $\|F\|_\infty$. The Poisson
+tail is uniform. This argument also gives uniform approximation of
+$q$ over all controls. For products, setting all but one partner to
+the constant one realizes any incoming mark in the closure.
+
+For a finite trial $q$ let $V_q$ open the first position and draw the $p-1$
+other roots independently from $q$. Then $C_F(q,V_q)=H_F(q)$.
+The diagonal value and the response test are
+\begin{align}
+ \Jq_L(q)&=S_F(V_q)+(p-1)\lambda H_F(q),\label{eq:tableJ}\\
+ \err_L(q)&=\sup_v\left|
+ \E_{B\sim\Pois(dV_q)}[\ell_F(B+v)-\ell_F(B)]+C_F(q,\delta_v)\right|.
+ \label{eq:error}
+\end{align}
+This test compares the logarithmic gain of a single field on the
+star with its gain against one trial input. Denote by $\mathcal E_F$
+the limits of $\Jq_{L_j}(q_j)$ for finite $q_j$, $L_j\to\infty$
+and $\err_{L_j}(q_j)\to0$.
+
+\begin{proposition}[Table formula]\label{th:main}
+For every finite table,
+$\limsup_N\raw_N(F)\le\liminf_L v_L(F)$. If its law is invariant
+under permutations of the inputs and under changing the sign of
+any one input, then
+\begin{equation}\label{eq:tablelimit}
+ \lim_{N\to\infty}\raw_N(F)=\lim_{L\to\infty}v_L(F)=\min\mathcal E_F .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{Upper bound}
+For trial laws $x,q$, replace $q$ by $x$ successively in the $p$
+positions of $H_F$. The difference in each position is an average
+of $C_F(x,\delta_v)-C_F(q,\delta_v)$ with the other roots held
+fixed. Mix these $p$ control laws equally, obtaining $V$ with
+\[
+ H_F(x)-H_F(q)=p\{C_F(x,V)-C_F(q,V)\}.
+\]
+Continuity permits finite approximation, or one may use the laws
+directly and approximate the final mixture. Apply the slot argument
+of Proposition~\ref{prop:upper}. A physical insertion now gives
+$-H_F(x)$, a unary insertion $-C_F(x,V)$, and the same telescoping
+gives \eqref{eq:slot} with $C_F(q,V)$ in place of the inner product.
+General laws cause no change in the uniform insertion bound.
+Indeed \eqref{eq:unary} lies between $e^{-\|F\|_\infty}$ and
+$e^{\|F\|_\infty}$, so the same cost bound holds for both insertions.
+At the endpoint $V$ is the average of the selected control laws. This proves the assertion without a symmetry
+assumption.
+
+\proofstep{Concavity and the residual}
+For two independent lists the combined spin sum still has ratio
+$1+uv$ to the two separate sums, where $u,v$ are the terminal spin
+means. A flip of the open spin in every factor of the second list
+preserves its law and its separate partition weight. The partner marks in \eqref{eq:unary} stay unchanged under
+this flip. Thus the odd terms vanish in \eqref{eq:series}, just as in Lemma~\ref{lem:join}.
+This is the same Gram identity and proves concavity of $S_F$ by
+the half-star argument. Differentiating the Poisson list from
+$V_q$ toward $V$ therefore bounds the gap by
+\begin{equation}\label{eq:tablediff}
+ 0\le \sup_V\Gq_L(q,V)-\Jq_L(q)\le 2d\,\err_L(q).
+\end{equation}
+Indeed the derivative of the game is $d$ times the integral of the
+signed test in \eqref{eq:error} against $V-V_q$.
+
+\proofstep{Lower bound}
+Take the reservoir of Proposition~\ref{prop:cavity}. By permutation
+symmetry the new site can always occupy the first slot. The one-site
+trial $q$ now denotes its full conditional law. At fixed size and
+depth one can retain finitely many roots of probability at least
+$1-\delta$ and replace the rest by a constant root. All retained
+towers are finite, since the labels, auxiliary signs and spins are
+finite for any realized probe list. The spin means are interior
+by positivity of the exponential weights. At a count cutoff, for
+an insertion on $l$ independent trial inputs with log cost at most
+$B_1$, truncating the root law costs at most $2B_1 l\delta$.
+This estimate is uniform in a further control.
+
+The two basic insertions now give $-(p-1)\lambda H_F(q)$ and
+$S_F(V_q)$, up to the same vanishing errors. Adding $v$ at the new
+site gives the first increment in \eqref{eq:error}, whereas adding
+it at an old site gives $-C_F(q,\delta_v)$. Exchangeability and
+Lemma~\ref{lem:insert} give $\err_L(q)=o(1)$ uniformly over the
+current depth's controls. Choose the count cutoff and the root
+accuracy at each depth so their errors also vanish.
+Thus \eqref{eq:low} bounds $\Jq_L(q)$ above by
+$\liminf_N\raw_N(F)+1/L+o(1)$. Equation~\eqref{eq:tablediff}
+closes the squeeze and shows that the selected values attain its
+limit. Conversely \eqref{eq:tablediff} bounds every limiting
+stationary value below by the limit of the games.
+\end{proof}
+
+\begin{corollary}[Independent literal signs]\label{cor:literal}
+Take arbitrary real score tables $T_a$ with uniform index $a$ on a
+finite set and independent fair signs $\epsilon_j$. For
+\begin{equation}\label{eq:literals}
+ F_\beta(a,\epsilon;s)=\beta T_a(\epsilon_1s_1,\ldots,\epsilon_ps_p)
+\end{equation}
+the pressure has limit \eqref{eq:tablelimit}, using the table
+$\widehat F_\beta(a,\epsilon,\pi;s)=F_\beta(a,\epsilon;s\circ\pi)$
+with an extra uniform permutation $\pi$ on the right.
+\end{corollary}
+\begin{proof}
+Each literal sign is fresh even for repeated locations. Conditional
+on the labels and permutations the shuffled locations are still
+independent uniform, so the two pressures agree at every $N$.
+The shuffled table has both symmetries of Proposition~\ref{th:main}.
+\end{proof}
+
+\subsection{When the second variable can be eliminated}
+The next sufficient condition lets us compare the pressure directly
+with the diagonal value. It controls the signs of both the coefficients
+and the arguments of the tangent inequality.
+
+\begin{proposition}[Panchenko--Talagrand interpolation]\label{prop:PT}
+Suppose the table in Proposition~\ref{th:main} has both symmetries
+and admits the factorization
+\[
+ e^{F(e,s)}=a\left(1+b\prod_{i=1}^p \varphi_i(s_i)\right),
+ \qquad a>0,\quad \left|b\prod_i\varphi_i(s_i)\right|<1
+ \quad\text{a.s.}
+\]
+The $\varphi_i$ are i.i.d.\ copies of a random function $\varphi$,
+independent of $b$, and $\E(-b)^k\ge0$ for every $k\ge1$.
+If $p$ is even, or if $\varphi\ge0$ almost surely, then
+\begin{equation}\label{eq:PT}
+ \lim_L v_L(F)=\inf_{\mesh,q}\Jq_\mesh(q)
+\end{equation}
+where the right side permits arbitrary finite meshes. In particular
+the unrestricted formula holds for random $K$-SAT at any arity.
+\end{proposition}
+\begin{proof}
+Fix any mesh and trial and interpolate as in
+Proposition~\ref{prop:even}. Replace each unit of physical intensity
+by $p$ units of law $V_q$ and add $(p-1)s H_F(q)$ to the pressure
+at time $s$. For a prescribed $k$-leaf tree define
+\[
+ U=\frac1N\sum_{i=1}^N \E_\varphi\prod_{\ell=1}^k\varphi(\sigma_i^\ell),
+ \qquad
+ V=\E_{T,q,\varphi}\prod_{\ell=1}^k\varphi(\sigma^\ell).
+\]
+Here the same fresh function is used on the $k$ paths at one
+position. In $V$ the genealogy is held fixed and the paths use a
+single trial hierarchy. In $U$ we condition on the old spin paths.
+The order $k$ term of the derivative, before averaging the tree
+and old paths, is
+\[
+ \frac{\E(-b)^k}{k}
+       \big\{U^p-p U V^{p-1}+(p-1)V^p\big\}.
+\]
+Indeed a physical insertion samples $p$ independent positions,
+a unary insertion only one, and a trial edge none. The three log
+constants $\log a$ cancel for each common realization of the
+fresh factor. The displayed tangent remainder is nonnegative
+on the line for even $p$ and on the nonnegative half-line at
+any arity.
+
+For precision when the product approaches one, condition first on
+the fresh factor and replace $b$ by $t b$, $0<t<1$, in the three
+\emph{insertions} only. The series is absolutely summable with
+majorant a constant times $\sum t^k/k$. The fresh functions and
+$b$ are essentially bounded. Independence and the product bound imply
+this by restricting all but one factor to magnitudes bounded away
+from zero, when the product is nontrivial. In the trivial case the
+remainder vanishes. After cancellation
+of the common constant the combined log increment is bounded by
+$2p$ times the oscillation of the fresh log table. Indeed
+$\log((1-t)a+t e^F)$ has oscillation at most that of $F$, and
+every hierarchical log mean lies between its extreme log entries.
+Dominated convergence applies as $t\uparrow1$.
+Integration proves $\raw_N(F)\le\Jq_\mesh(q)$. The reverse limiting
+inequality follows by restricting the infimum to the stationary
+sequence in Proposition~\ref{th:main}.
+
+For $K$-SAT take the log weight $-\beta$ on a violated clause and
+zero otherwise. Each $\varphi_i$ indicates that its literal is
+false, $a=1$ and $b=e^{-\beta}-1$. Scoring a satisfied clause by
+$\beta$ instead adds the constant $\beta$ per clause.
+\end{proof}
+
+The coefficient condition $\E(-b)^k\ge0$ alone includes odd signed products.
+For these products $\varphi(s)=s$, so the signed overlap $U$ need not be
+nonnegative. Part II shows that the additional optimization cannot
+in general be omitted. For an arbitrary predicate the table game
+remains valid without deciding the sign of any tangent remainder.

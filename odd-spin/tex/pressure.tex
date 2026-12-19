@@ -1,0 +1,215 @@
+\section{The pressure on a finite hierarchy}\label{sec:pressure}
+
+First assume $A\le a_0<1$ almost surely. Write
+\[
+ v_L=\min_{x\in\cD_\mesh}\max_{y\in\cD_\mesh}G(x,y),
+ \qquad m_j=j/L .
+\]
+The star and edge values are continuous on this compact domain.
+We will prove
+\begin{equation}\label{eq:squeeze}
+ \limsup_N f_N\le\liminf_L v_L\le\limsup_L v_L\le\liminf_N f_N .
+\end{equation}
+In both directions an insertion error $o(1)$ refers to the order
+of limits in Remark~\ref{rem:order}.
+
+\subsection{Upper bound by replacement}
+\begin{proposition}\label{prop:upper}
+The first inequality of \eqref{eq:squeeze} holds for every $p\ge2$.
+\end{proposition}
+\begin{proof}
+Choose $q$ minimizing the finite game. Fix an integer $b\ge d$.
+In each of $bN$ independent slots install a physical clause with
+probability $\alpha=\lambda/b$, leaving the slot empty otherwise.
+A replacement slot will contain a unary factor
+$1+\epsilon AY\sigma_i$ with probability $\theta=p\alpha$,
+at a uniform site with fresh disorder. The law of $Y$ may differ
+from slot to slot. Use the maximum of the penalized expected
+log value $P(u)-s_NB(u)$ for each such system.
+
+\proofstep{A single slot}
+Choose maximizing probe parameters before the replacement, delete
+the chosen slot and keep these parameters. Deletion costs at most
+$B_0=-\log(1-a_0)$ at any parameters, so the retained parameters are
+within $2B_0$ of maximizing the value of the system with that slot
+absent. Let $x$ be its one-site vector and $P_0$ its penalized value
+at these parameters. Choose the new mark by mixing at its root, with
+equal probabilities, the $p$ products
+\begin{equation}\label{eq:secant}
+ x^j q^{p-1-j},\quad 0\le j<p,\qquad
+ v=\frac1p\sum_{j=0}^{p-1}x^j q^{p-1-j}.
+\end{equation}
+Here each factor in a product has independent draws. Coordinatewise
+factorization of the difference of powers gives
+\begin{equation}\label{eq:secid}
+ H(x)-H(q)=p\ip{x-q}{v}.
+\end{equation}
+This is why the direction is a probability law even for odd $p$.
+
+Let $P_{\rm old},P_{\rm new}$ be the two optimized extensive values.
+For a prescribed $\delta>0$, Lemma~\ref{lem:insert} applied with
+the slot absent gives
+\[
+ P_{\rm old}\le P_0+\alpha(-H(x)+\delta),\qquad
+ P_{\rm new}\ge P_0+\theta(-\ip{x}{v}-\delta).
+\]
+In the second estimate we may retain the old parameters as a
+competitor for the new maximum. Hence
+\begin{equation}\label{eq:slot}
+ P_{\rm old}-P_{\rm new}\le
+ -\alpha H(q)+\theta\ip{q}{v}+(\alpha+\theta)\delta .
+\end{equation}
+Only a deterministic expected value determined $v$. No individual
+spin, location or sign was used to select the replacement.
+
+\proofstep{The endpoints}
+Perform all $bN$ replacements. The empirical mixture of the chosen
+marks has moment vector $y=(bN)^{-1}\sum_i v_i\in\cD_\mesh$.
+Removing the probes and penalty at the two endpoints costs $O(s_N)$.
+Initially we may couple the binomial and Poisson counts using a
+common list. Their expected absolute difference is $O(\sqrt N)$
+by comparison with their common mean. Finally the system factors
+over spins through every power mean. At a given site each slot is
+present independently with probability $u=\theta/N$. A Poisson
+count of mean $u$ differs from its nonempty indicator by
+$u-1+e^{-u}\le u^2$ in expectation, and the discrepancy from that
+indicator to a Bernoulli of mean $u$ costs at most the same again.
+The expected log cost per site is at most $2B_0 bN u^2$.
+Superposition now gives a Poisson star of mean $d$ with input $y$.
+The sum of \eqref{eq:slot}, divided by $N$, is therefore
+\[
+ f_N\le S(y)+d\ip{q}{y}-\lambda H(q)
+                +(1+p)\lambda\delta+o_N(1)
+       \le v_L+(1+p)\lambda\delta+o_N(1).
+\]
+For every $\delta$ this holds at all large depths and then all
+large sizes. Taking the indicated limits proves the assertion.
+\end{proof}
+
+\subsection{One new spin and the stationarity test}
+\begin{proposition}\label{prop:cavity}
+The last inequality of \eqref{eq:squeeze} holds. There are trials
+on uniform meshes of increasing depth with $J(x)\to f$ and
+$\nr{x-\cR(x^{p-1})}\to0$ in the norm of \eqref{eq:inner}.
+\end{proposition}
+\begin{proof}
+Write $P_N^{\rm pr}(u)$ for the extensive expected log value of
+the Poisson model with probes, and
+$A_N=\max_u\{P_N^{\rm pr}(u)-s_NB(u)\}$. Take a maximizer $u_N$.
+Fix $L$ and let $f_-=\liminf_N f_N$. Since $A_N=N f_N+O(s_N)$,
+arbitrarily large $N$ satisfy $A_{N+1}-A_N\le f_-+1/L$.
+Otherwise summing the increments would contradict the lower limit.
+Along these sizes, testing the new maximum at $u_N$ gives
+\begin{equation}\label{eq:low}
+ \Delta_N=P_{N+1}^{\rm pr}(u_N)-P_N^{\rm pr}(u_N)
+       \le f_-+1/L+O(s_{N+1}-s_N).
+\end{equation}
+We have selected a small increment and a near maximum at the
+same parameters.
+
+\proofstep{One common reservoir}
+Keep the old probes at $u_N$ and let the old physical mean be
+\[
+ \mu_N=\lambda(N+1)\left(\frac{N}{N+1}\right)^p
+       =\lambda N-(p-1)\lambda+O(N^{-1}).
+\]
+The uniform cost of this change is at most $B_0|\lambda N-\mu_N|$.
+Thus $u_N$ is within $O(1)$ of optimality for this reservoir.
+Write $x$ for its one-site vector. To recover the $N$-site system
+add independent old clauses of mean $\lambda N-\mu_N$.
+For the $(N+1)$-site system, Poisson splitting gives exactly this
+reservoir on the old vertices. The clauses with precisely one
+new input have mean $d(N/(N+1))^{p-1}$ and independent uniform
+old partners. Those with multiple hits have mean $O(N^{-1})$.
+We may replace the two insertion means by $(p-1)\lambda$ and
+$d$, respectively, and discard multiple hits at cost $O(N^{-1})$.
+The expected number of changes of probes is bounded by
+$s_{N+1}-s_N+2s_N/(N+1)=o_N(1)$, by resampling each old probe
+to the new site with probability $1/(N+1)$ and adding the excess.
+The same bounds hold with an extra bounded test factor.
+
+\proofstep{Four insertions}
+Write $I_-$ and $I_+$ for the increments relative to the reservoir
+when adding the old clauses and the new star, respectively. Let
+$I_{\rm new}(z)$ and $I_{\rm old}(z)$ add the star together with
+one fresh unary test of mark vector $z$ on the new site and on a
+uniform old site, respectively. Put $u=x^{p-1}$ and $r_x=\cR(u)$.
+Then, uniformly in the test law on the mesh,
+\begin{align}
+ I_-&=-(p-1)\lambda H(x)+o(1),&
+ I_+&=S(u)+o(1),\label{eq:inc}\\
+ I_{\rm new}(z)&=S(u)-\ip{r_x}{z}+o(1),&
+ I_{\rm old}(z)&=S(u)-\ip{x}{z}+o(1).\label{eq:test}
+\end{align}
+Indeed, for $k$ clauses the log gain with at most one extra
+test is bounded by $(k+1)B_0$. Cut off the count first. Integrate
+the uniform new spin into the multiplier if it is present, and
+apply Lemma~\ref{lem:insert} to this \emph{joint} multiplier on
+at most $pk+1$ old sites. Only the original reservoir must
+concentrate. For independent copies the old clauses separate
+through the recursion. At the new spin each group of $p-1$ partners
+supplies one independent product mark. A test there sees the tilted
+star by \eqref{eq:derivtest}, whereas a test at the extra old
+site separates and sees $x$. This proves both lines upon removing
+the cutoff, with the Poisson tail independent of $z$.
+
+In the actual $(N+1)$-site system these two tested values are
+equal by exchangeability, before the approximations above.
+Consequently
+\begin{align}
+ \Delta_N&=I_+-I_-+o(1)=J(x)+o(1),\label{eq:ASS}\\
+ \eta_{L,N}&=\sup_{z\in\cD_\mesh}|\ip{x-r_x}{z}|=o(1),&
+ \nr{x-r_x}^2&\le 2\eta_{L,N}.\label{eq:residual}
+\end{align}
+For the norm bound take $z=x$ and $z=r_x$, both feasible on the
+same mesh. Concavity in \eqref{eq:gap} gives
+$v_L\le J(x)+2d\eta_{L,N}$. Now use \eqref{eq:low} and take the
+ordered limits. Together with Proposition~\ref{prop:upper} this
+proves \eqref{eq:squeeze}. Taking one sufficiently large allowed
+size at each successive depth produces the asserted trials.
+\end{proof}
+
+\subsection{General meshes, unbounded couplings and even arity}
+The uniform-mesh limit equals the infimum in \eqref{eq:value}.
+Indeed each $v_L$ is at least that infimum. Conversely round the
+exponents of a fixed finite trial to distinct interior grid points.
+On this fixed number of levels the maximum over the other law is
+continuous in the exponents. This follows by backward integration
+on compact iterated-law spaces at each count cutoff, then from a
+uniform Poisson tail. Reinserting unused levels up to the full mesh
+does not change the maximum, by the projection argument following
+\eqref{eq:gap}. Taking the upper limit in $L$ and then the infimum
+over the initial trial proves the converse.
+
+For integrable magnitudes couple $|J_{\rm c}|$ with a truncation
+$|J'_{\rm c}|$ using the same sign. The normalized log factors
+are $2\beta$-Lipschitz in the magnitude, uniformly in the
+magnetizations. Each is the log of a mixture of
+$e^{\pm\beta|J_{\rm c}|}$ minus $\log\cosh(\beta |J_{\rm c}|)$.
+Monotonicity and homogeneity carry the bound through the recursion.
+The errors in $f_N$, $G$ and $J$ are therefore bounded by
+$C_p\lambda\beta\E\big||J_{\rm c}|-|J'_{\rm c}|\big|$ independently
+of $N$ and the mesh. This proves the first equality in \eqref{eq:value}
+for integrable couplings.
+
+\begin{proposition}[The even tangent bound]\label{prop:even}
+For even $p$, $f_N\le J_\mesh(X)$ for every trial and every $N$,
+and $\inf_{\mesh,X}J_\mesh(X)=f$.
+\end{proposition}
+\begin{proof}
+Let $q$ denote the trial vector. Replace physical intensity
+$\lambda N$ at speed $N$ by fields of law $q^{p-1}$ at speed $pN$.
+At interpolation time $s\in[0,\lambda]$ the respective means are
+$(\lambda-s)N$ and $psN$. Differentiate the pressure per spin
+plus $(p-1)sH(q)$ by Poisson addition. At each even order $k$
+in \eqref{eq:series} the derivative has weight $\E A^k/k$ times
+the tree and Gibbs average of
+\[
+ R_{[k]}^{\,p}-p q_k(T)^{p-1}R_{[k]}+(p-1)q_k(T)^p .
+\]
+Independent sites give the power of the empirical overlap.
+The displayed expression is nonnegative by convexity on $[-1,1]$.
+At the two endpoints the corrected values are $f_N$ and $J(q)$.
+Bounded couplings suffice by truncation. Finally
+$G(x,x^{p-1})=J(x)$ gives $\inf J\le f$ by \eqref{eq:value}.
+\end{proof}

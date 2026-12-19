@@ -1,0 +1,588 @@
+Checked SHA256 for 405 OpenAI modules at d8a83e95f2784780115951f4e26343f0de305676
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (9328 jobs).
+Compiling OddLower
+'OddLower.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLower.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Prescribed
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactMGF
+Compiling ContactRoot
+Compiling ContactMax
+Compiling ContactTrees
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.trees_at_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactInsertion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_comparison_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactCounts
+Compiling ContactSlope
+Compiling ContactFee
+Compiling ContactVariation
+Compiling ContactPressure
+Compiling ContactTheorem
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactSlack
+Compiling ContactRobust
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Hybrid
+Compiling Secant
+Compiling SecantContact
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.near_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Pivot
+Compiling Insert
+Compiling UnaryTower
+Compiling Letter
+Compiling RootField
+Compiling UniformMove
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.MoveProperty.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling FreshSlot
+Compiling Packed
+Compiling Frame
+Compiling FrameMean
+Compiling FrameAccess
+Compiling FrameEdge
+Compiling FrameField
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Draw
+Compiling Attach
+Compiling Receive
+Compiling OneMove
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Balance
+Compiling Equip
+Compiling Trajectory
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PhysicalBoard
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SiteSplit
+Compiling Point
+Compiling Allocation
+Compiling Thin
+Compiling StarOrder
+Compiling Signs
+Compiling Retain
+Compiling Samples
+Compiling SetMean
+Compiling Occupancy
+Compiling Erasure
+Compiling Coupling
+Compiling Game
+Compiling Reference
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Extract
+Compiling Successes
+Compiling CountMismatch
+Compiling PoissonGraph
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Passage
+Compiling PoissonUpper
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling BlockLaw
+Compiling FairModel
+Compiling Bridge
+Compiling Extrema
+Compiling Upper
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling TaylorSign
+Compiling Feature
+Compiling GramLaw
+Compiling Envelope
+Compiling Fraction
+Compiling GramBlock
+Compiling Action
+Compiling Reversal
+Compiling Batch
+Compiling FairGram
+Compiling Split
+Compiling Halving
+Compiling Optional
+Compiling Approximation
+Compiling Influence
+Compiling Tangent
+Compiling FirstVariation
+Compiling Stationary
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Source
+Compiling Splice
+Compiling TiltedSite
+Compiling Arm
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Cloud
+Compiling Response
+Compiling Question
+Compiling Reindex
+Compiling Empirical
+Compiling Patterns
+Compiling Outside
+Compiling OutsideLog
+Compiling Compare
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Columns
+Compiling Rows
+Compiling Branches
+Compiling StarQuestion
+Compiling Rectangle
+Compiling SideBySide
+Compiling Single
+Compiling OldTest
+Compiling ExtraClauses
+Compiling PredictExtra
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Laboratory
+Compiling Buckets
+Compiling ApproxNet
+Compiling ApproxScatter
+Compiling ApproxAll
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ApproxLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PoissonBudget
+Compiling Costs
+Compiling JointTests
+Compiling Reactions
+Compiling TestCriterion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling CavityCriterion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Decor
+Compiling NewObservable
+Compiling LiftSpace
+Compiling LiftTest
+Compiling LiftReading
+Compiling LiftClause
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling FiniteImage
+Compiling PoissonImage
+Compiling EnergyLaw
+Compiling Symmetry
+Compiling CompoundTest
+Compiling RateErrors
+Compiling FixedCounts
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling MeanTest
+Compiling LocalMean
+Compiling LocalGains
+Compiling LocalExchange
+Compiling ExchangeSites
+Compiling SwapBound
+Compiling ProbeRow
+Compiling LocalSwap
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling LocatedRow
+Compiling RowEnergy
+Compiling RowMove
+Compiling ProbeLaw
+Compiling PressureRows
+Compiling PressureRate
+Compiling PressureMove
+Compiling LocalBudget
+Compiling BulkLimits
+Compiling BulkStep
+Compiling BulkSwap
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PhysicalFamily
+Compiling PhysicalNet
+Compiling PhysicalScatter
+Compiling PhysicalIntegral
+Compiling PhysicalCost
+Compiling ReadExperiments
+Compiling ReadCost
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ReadBounds
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling BestField
+Compiling BestShift
+Compiling ReservoirSelection
+Compiling ReservoirBound
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SignedFormula
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling StationaryClass
+Compiling StationaryLimit
+Compiling StationaryFormula
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Solutions
+Compiling Thermal
+Compiling Frozen
+Compiling GroundLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.energy_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SatGame
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.optimum_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Martingale
+Compiling Distance
+Compiling MeanLimit
+Compiling MaxXOR
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_ground_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_XOR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_XOR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Resample
+Compiling Collision
+Compiling Distinct
+Compiling DistinctLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Reorder
+Compiling Unshuffle
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.literal_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Objective
+Compiling ThermalCSP
+Compiling Optimum
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_csp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Predicates
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_predicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_three_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Audit
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_three_sat uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_predicate uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.distinct_csp uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.optimum_count uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_csp uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.energy_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.frozen_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.solution_bracket uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.thermal_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.squeeze uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.opt_regular uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.literal_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.pressure_shuffle uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.unary_reversal uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.slot_flip uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.switch_self uses [propext, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.shuffled uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_distinct uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_distinct uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.distinct_error uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.collision_prob uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_XOR uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_XOR uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_ground_state uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.sample_variance uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.optimum_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.energy_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.frozen_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.solution_bracket uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.thermal_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.solution_eq uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.stationary_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.near_mp uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.scatter_eq uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_star uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.new_marginal uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.reference_edge uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.signed_reversible uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.site_tangent uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.fairGram uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_identity uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Counts.poisson_site uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.terminal_endpoint uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.best_direction uses [propext,
+ Classical.choice,
+ Quot.sound]
+OddLower.cubic_lower uses [propext, Classical.choice, Quot.sound]
+OddLower.signed_lower uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_of_errors uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.pressure_continuous uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.fluctuation uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.pressure_slope uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.selectedCount_mean uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.contact_coordinate uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.penalty_bound uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.robust_error uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.close_pressures uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees uses [propext, Classical.choice, Quot.sound]
+'CheckedResults' depends on axioms: [propext, Classical.choice, Quot.sound]
+88ff9b84cf07582a6c59c22e2411ce745b80de7e7e5a539ebc8069118645548d  roots.ndjson
+ 10554181 564960612 roots.ndjson
+Nanoda replay passed
+Lean default kernel accepts the solution
+Lean kernel replay passed
+Build completed successfully (59 jobs).
+Lean4Lean fresh replay of CheckedResults passed, 65754 declarations

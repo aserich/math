@@ -1,0 +1,24 @@
+% Match the Unicode in the Lean theorem headers in both print and extracted text.
+\newcommand{\leanglyph}[2]{%
+  \leavevmode\hbox{\kern.3pt
+    \pdfliteral direct {/Span << /ActualText <FEFF#1> >> BDC}%
+    \ensuremath{#2}%
+    \pdfliteral direct {EMC}\kern.3pt}}
+\DeclareUnicodeCharacter{00AC}{\leanglyph{00AC}{\neg}}
+\DeclareUnicodeCharacter{2115}{\leanglyph{2115}{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\leanglyph{211D}{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\leanglyph{2192}{\to}}
+\DeclareUnicodeCharacter{2200}{\leanglyph{2200}{\forall}}
+\DeclareUnicodeCharacter{2203}{\leanglyph{2203}{\exists}}
+\DeclareUnicodeCharacter{2227}{\leanglyph{2227}{\wedge}}
+\DeclareUnicodeCharacter{2264}{\leanglyph{2264}{\le}}
+\DeclareUnicodeCharacter{1D4DD}{\leanglyph{D835DCDD}{\mathcal{N}}}
+\DeclareUnicodeCharacter{03B2}{\leanglyph{03B2}{\beta}}
+\DeclareUnicodeCharacter{03BA}{\leanglyph{03BA}{\kappa}}
+\DeclareUnicodeCharacter{2265}{\leanglyph{2265}{\ge}}
+\DeclareUnicodeCharacter{03B7}{\leanglyph{03B7}{\eta}}
+\DeclareUnicodeCharacter{1DA0}{\leanglyph{1DA0}{{}^{\mathrm f}}}
+\DeclareUnicodeCharacter{2080}{\leanglyph{2080}{{}_{0}}}
+\DeclareUnicodeCharacter{2083}{\leanglyph{2083}{{}_{3}}}
+\DeclareUnicodeCharacter{2208}{\leanglyph{2208}{\in}}
+\DeclareUnicodeCharacter{2A05}{\leanglyph{2A05}{\sqcap}}

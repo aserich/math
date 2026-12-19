@@ -1,0 +1,365 @@
+\section{From scores to tree concentration}\label{sec:decor}
+
+Here we detail the finite-tree implication of OpenAI~\cite[Sections
+6--8]{OAI} used in Lemma~\ref{lem:concentration}. The point of
+including the argument is to specify exactly what is needed of
+the base system when its laws depend on a deterministic maximum.
+Every expectation in this appendix includes the quenched variables.
+
+\subsection{Identities with prescribed divergences}
+Fix a tree of old paths, an anchor among its leaves, and a test $f$
+which is a product of spatial overlaps of the old spins, possibly
+the constant one. Color the anchor zero and add colors $1,\ldots,k$
+by the derivative rule of Lemma~\ref{lem:series}, starting with the
+anchor unavailable. Let $\omega$ be a history, $c_\omega$ its signed
+coefficient and $R_\omega$ the overlap of the colored leaves,
+including the anchor for a spin test and omitting it for a marker
+test. We may prescribe the split depths between any pairs of colors,
+including zero. Then, for fixed $L$,
+\begin{equation}\label{eq:identity}
+ \sum_{\omega} c_\omega \E[f R_\omega]
+     =\E f\sum_{\omega'}c_{\omega'}\E R_{\omega'} +o_N(1).
+\end{equation}
+The second sum starts from the anchor alone with the same colored
+requirements. Neither sum imposes constraints involving uncolored
+old leaves.
+
+To verify this, use \eqref{eq:scores} to replace the score on the
+anchor, divided by its count mean, by its deterministic expectation
+in the test $f$. In both expectations the Poisson add-one rule
+turns the normalized sum into a fresh copy of the mark at an
+independent uniform site $i$. With $B=1+tg\sigma_i+u g_0 S_0$,
+the left expression becomes
+\[
+  \E\left[f W_T(B)\frac{g_0^0 S_0^0}{B^0}\right].
+\]
+The right expression is $\E f$ times the single-path version
+without $f$. The superscript $0$ denotes evaluation at the anchor.
+The old system for this calculation contains all the original
+Poisson families. In particular for fixed sign specifications it
+is common to all indices $j$ in the choice of $t=1/j$.
+
+Here only the \emph{fresh} multiplier is varied. Denote the
+difference by $D_N(t,u)$ for fixed $g,g_0,S_0$, keeping the base
+system with all its parameters at their chosen values. On, for
+example, $|t|,|u|\le1/8$, the fresh multiplier lies in the disk of
+radius $1/4$ about one. The sector estimates of
+Lemma~\ref{lem:series} give a common finite bound on $D_N$ there
+depending only on $L$ and the number of old leaves. They apply also
+to the reciprocal at the anchor. Cauchy's estimate on the half-size
+bidisk gives the corresponding bound on $\partial_u D_N$.
+For each fixed $j$ sufficiently large the score identity gives
+$D_N(1/j,u_{\nu,N})=o_N(1)$ for that type. In particular
+\[
+  \limsup_N |D_N(1/j,0)|\le C_{L,T} j^{-j}
+\]
+with a constant independent of $j$, although the rate of the score
+estimate need not be uniform in the type.
+
+Every subsequence of $D_N(t,0)$ has a further subsequence converging
+uniformly on smaller disks to an analytic $D(t)$. A first nonzero
+coefficient $d_b$ would give $j^bD(1/j)\to d_b$, contradicting the
+last bound. Thus every such limit is zero. Cauchy's formula now gives
+convergence of each derivative at zero along the original sequence.
+For an order $k$ derivative in distinct directions $g_1,\ldots,g_k$,
+apply this result with $g=k^{-1}\sum_{a=1}^k\epsilon_a g_a$ and average
+against $\prod_a\epsilon_a$ over all $2^k$ sign choices. The surviving
+factor is $k!/k^k$ times the symmetric multilinear derivative.
+These rational averages are available simultaneously, with the
+\emph{same} base system for all choices. Order zero requires no
+polarization. One sign sampled at depth $s$ and placed in two
+color functions selects equality of their prefixes through $s$.
+Products with independent signs impose simultaneous conditions,
+and differences of neighboring indicators select exact split
+depths. Depth zero is always shared, and distinct positions never
+share depth $L$. The canceled anchor rule and averaging over $i$
+now give \eqref{eq:identity}.
+
+We record two coefficient calculations. Write $\delta=1/L$.
+When the next path must diverge at depth $h$ from an already
+specified group of paths using $j$ children there, its signed
+total is $m_h-jm_{h+1}$. In fact each other child contributes
+$m_{h+1}$ from its eligible leaves and all possible fresh
+continuations by telescoping \eqref{eq:density}. Adding the fresh
+choice at the vertex proves the formula. Thus the signed total
+for completing a prescribed colored tree $S$ starting from one
+reference is
+\begin{equation}\label{eq:kappa}
+  \kappa(S)=\prod_{v:\ b_v\ge2}\ \prod_{j=1}^{b_v-1}
+            (m_{h_v}-j m_{h_v+1}).
+\end{equation}
+This holds in any old tree by summing the later choices first.
+Also, if $b$ specified distinct branching vertices must occur at
+depths absent among the old branchings, the total absolute weight
+is at most $C\delta^b$, with $C$ depending only on the numbers of
+old and added paths. Each vertex must first arise at a distinct
+step by divergence at a unary vertex at its prescribed depth.
+At such a step the sum of absolute weights is at most the current
+number of paths times $\delta$. At other steps it is at most twice
+that number. Sum over the finitely many assignments of creation
+steps. This counts vertices separately even at identical depths.
+
+\subsection{Conditional covariances}
+For a topology $S$ with assigned depths put
+$A_S=(\prod_{\ell\in S}\sigma_i^\ell)_{i\le N}$ and use the normalized
+dot product $a\cdot b=N^{-1}\sum_i a_i b_i$. On the stem of $S$,
+up to and including its first split, let $\cF_h$ be the information
+in the quenched root and the common path through depth $h$. For a
+singleton use all depths before the terminal spin. Write
+\[
+ \mu_{h,S}=\E[A_S\mid\cF_h],\qquad
+ V(S,h)=N^{-2}\E\sum_{i,j}
+      \Cov(A_{S,i},A_{S,j}\mid\cF_h)^2 .
+\]
+For a bounded vector $Y$ with entries in $[-1,1]$ independent of
+the continuation given $\cF_h$,
+\begin{equation}\label{eq:contraction}
+ \nr{(A_S-\mu_{h,S})\cdot Y}_{L^2}\le V(S,h)^{1/4}.
+\end{equation}
+This follows by expanding the conditional square and applying
+Cauchy--Schwarz. For three conditionally i.i.d.\ copies $X,Y,Z$
+of $A_S$ below $h$,
+\begin{equation}\label{eq:three}
+ 2V(S,h)\le \E(X\cdot Y-X\cdot Z)^2 .
+\end{equation}
+Indeed, given the prefix the right side is
+$2N^{-2}\operatorname{tr}((C+\mu\mu^\mathsf T)C)$ for conditional
+covariance $C$ and mean $\mu$.
+
+Call a collection of distinct depth coordinates regular if their
+rescalings by $1/L$ are more than $\tau$ from the endpoints and
+from each other, for fixed $\tau>0$. Use sums over regular
+assignments divided by $L^b$ for $b$ ranged coordinates. Any
+estimate tending to zero in these averages also does so for
+positive fractional powers of a bounded nonnegative error, by
+Jensen. It is legitimate to add unused ranged coordinates since
+each has at most $L$ choices. Shifts by one use the same estimates
+with $\tau/2$ for large $L$. Limits in $N$ always precede those
+in $L$.
+
+Two continuity estimates will be used. Along a stem,
+$\sum_h\E\nr{\mu_{h+1,S}-\mu_{h,S}}_N^2\le1$ by martingale
+orthogonality, where $\nr{a}_N^2=a\cdot a$. Hence changing a
+ranged evaluation depth by one costs $O(1/L)$ in averaged mean
+square. Changing one ranged branching depth $e$ to $e+1$ has
+the same bound on the conditional mean at any earlier prefix.
+At $e$ the old conditional product of the child means is replaced
+by the conditional expectation of their product at $e+1$ along
+one common continuation. Telescope the product, apply Jensen
+and sum the preceding martingale estimate for each child.
+Propagation to an earlier prefix uses only conditional expectation
+and multiplication by bounded factors. Finitely many such moves
+obey the same bound.
+
+We prove by induction on the number of leaves that $V(S,h)$ has
+vanishing average over the branching depths of $S$ and an
+additional regular depth $h$ strictly before the first branching.
+For a singleton take two old paths split at $h$, anchor the first
+with a spin test, and require one additional color to split from
+it at $h$. Put $f=X=R_{12}$. The second old leaf has coefficient
+one. The other choices split from the second path at $\ell\ge h$
+with coefficients $-c_\ell$, where
+\[
+   c_h=2m_{h+1}-m_h,\qquad c_\ell=\delta\quad(\ell>h).
+\]
+Write $X_\ell$ for the resulting overlap with the anchor. All
+have the law of $X$. Since the sum of the $c_\ell$ is $1+\delta$,
+\eqref{eq:identity} gives
+\[
+ \tfrac12\sum_{\ell\ge h}c_\ell\E(X-X_\ell)^2
+    =\delta\Var(X)+o_N(1).
+\]
+Use the $\ell=h$ term, $c_h\ge\tau$, and \eqref{eq:three}.
+
+\proofstep{The induction step}
+For the induction let $e>h$ be the first split of $S$ with child
+shapes $S_i$. Put $a=\mu_{e,S}=\prod_i\mu_{e,S_i}$ on its stem.
+Inside a contraction with an independent side, $A_S$ can be
+replaced by $a$ with $L^2$ error at most
+$\sum_i V(S_i,e)^{1/4}$, by \eqref{eq:contraction} applied to
+each child in turn. Its average vanishes by the induction
+hypothesis. This reasoning also applies with all internal depths
+shifted by one.
+
+Use two old copies of $S$ separated at $h$, with the same depth
+coordinates for corresponding vertices. Write $a,b$ for their
+projections at $e$, and $f$ for the dot product of their unprojected
+vectors. Choose a spin anchor in the first copy. Require the
+colored reference tree to consist of two copies of $S^+$, the
+shape $S$ with every branching depth delayed by one, separated
+at $h$, with the anchor in its original position. Add the other
+colors on the first side before the second side.
+The shift makes both sets of prescribed branching vertices new,
+including those on the anchor path. Regularity keeps their depths
+clear of all old branching depths except for the deliberately
+shared split at $h$. Divide \eqref{eq:identity} by $D=\kappa(S^+)^2$.
+If $S$ has $b_0$ branches of degree at least two, then
+$|D|\ge c_{\tau,S}\delta^{2b_0}$ by \eqref{eq:kappa}.
+The $2b_0$ shifted vertices are absent at their depths in the old
+tree. The absolute coefficient bound thus remains bounded after
+division. The original identity errors vanish first at fixed $L$.
+
+In every extension, replace the two colored sides by their
+projections at $e+1$, then undo the shifts of the child shapes
+and the evaluation depth. The averaged error vanishes by the
+preceding bounds. This comparison uses only the marginal law of
+the two colored sides, hence is uniform in the extension and
+valid in a product with $|f|\le1$. The first projected side is
+$a$, since its prefix contains the anchor. Classify the first
+color of the second side by its prefix through $e$. If it diverges
+freshly from the old second stem at $h\le\ell<e$, denote its
+projection by $b_\ell$. Otherwise its projection is $b$.
+Later colors of that side share the same prefix. On retaining
+only the old paths and this prefix, all other newly sampled
+branches integrate out. Therefore the projected expectation is
+constant within each class.
+
+To compute the coefficients, first sum the remaining colors of
+the second copy. By \eqref{eq:kappa} this gives $\kappa(S^+)$
+regardless of how its first path entered the old tree. The first
+copy contributes the other factor $\kappa(S^+)$, since its new
+paths never change the second stem below $h$. After division by
+$D$, a fresh divergence at $h$ has coefficient $m_h-2m_{h+1}$,
+and a later fresh divergence before $e$ has coefficient $-\delta$.
+These are exactly $-c_\ell$. The total for the split from the
+first copy at $h$ is $m_h-m_{h+1}=-\delta$. Subtracting the fresh
+classes leaves $m_e$, since $\sum_{h\le\ell<e}c_\ell=m_e+\delta$.
+The anchor-alone side is bounded by $\delta$ in absolute value.
+Replacing $f$ by $a\cdot b$ costs a vanishing averaged error.
+As each $a\cdot b_\ell$ has the law of $a\cdot b$,
+\eqref{eq:identity} implies
+\[
+ \tfrac12\sum_{h\le\ell<e}c_\ell
+           \E(a\cdot b-a\cdot b_\ell)^2
+       \le 2\delta+\text{an error vanishing in average}.
+\]
+The three stems for $\ell=h$ are conditionally independent.
+Undoing the projection in these two contractions and using
+\eqref{eq:three} proves the induction. In the averaging there is
+one coordinate for each branching vertex of a \emph{single} copy
+and one for $h$. A child estimate uses only its own branching
+coordinates and $e$, with at most $L$ choices per unused coordinate.
+Thus no estimate has been restricted to the diagonal of two
+independently ranged copies.
+
+\subsection{The complete calculation with two leaves}\label{sec:two}
+Here we give the first nonsingleton step independently, with all
+multiplicities. Let $0\le h<e\le L-2$. In the old tree the two
+pairs $A_1,A_2$ and $B_1,B_2$ each split at $e$, and the two
+stems split at $h$. Take $A_1$ as spin anchor and use
+$f=R_{A_1A_2B_1B_2}$. Add colors $C,D,E$ in this order. Require
+$A_1,C$ and $D,E$ each to split at $e+1$, with the two pairs
+separated at $h$. Thus no constraint mentions $A_2,B_1,B_2$.
+All splits refer to depths of last common vertices.
+
+The choice of $C$ is forced, a new branch at a unary vertex with
+coefficient $-\delta$. The next choices are as follows. The last
+column specifies the prefix through $e$ of the second colored pair.
+The symbol $\ell$ in that column denotes fresh divergence from
+the $B$ stem at $\ell$, and $*$ denotes its unchanged prefix.
+\[
+\begin{array}{@{}lccc@{}}
+ \toprule
+ D & \text{multiplicity} & \text{coefficient per choice} & \text{prefix}\\
+ \midrule
+ \text{new at }h &1&-(h+2)\delta & h\\
+ \text{new on the $B$ stem at }h<\ell<e &1\text{ per }\ell&-\delta &\ell\\
+ \text{new at }e\text{ on that stem} &1&-(e+2)\delta &*\\
+ \text{new on }B_i\text{ at }e<\ell<L &2\text{ per }\ell&-\delta &*\\
+ \text{reuse }B_i &2&1&*\\
+ \bottomrule
+\end{array}
+\]
+In the first row the divergence vertex has two children. In
+particular its coefficient is $m_h-2m_{h+1}$, even though
+$A_1,C$ agree much farther down. The sum in class $*$ is
+$2-(e+2)\delta-2(L-1-e)\delta=m_e$.
+
+Usually $E$ must start a fresh branch at a unary vertex on $D$ at
+$e+1$, with coefficient $-\delta$. There are exactly two exceptional
+choices of $D$, the new branches from $B_i$ at $e+1$. Here $E$ may
+reuse $B_i$ with coefficient $1$, create a third child at $e+1$
+with coefficient $-(e+3)\delta$, or follow $B_i$ and split at
+one of the $L-2-e$ deeper internal vertices with coefficient
+$-\delta$ each. The signed sum is
+$1-(e+3)\delta-(L-2-e)\delta=-\delta$ and the absolute sum is
+$2+\delta$. This includes $e=L-2$. For all choices of $D$ the
+absolute sum in the table is $4+\delta$. Thus the total absolute
+weight, including $C$ and $E$, is exactly
+\[
+ \delta\big[\delta(4+\delta-2\delta)+2\delta(2+\delta)\big]
+    =\delta^2(8+\delta).
+\]
+The three signed totals multiply to $-\delta^3$. For the
+anchor-alone tree the three choices are all fresh and forced,
+again giving $-\delta^3$. In particular the normalization by
+$\kappa(S^+)^2=\delta^2$ leaves an absolute sum at most nine.
+
+Here are the error estimates in this calculation. Write $M_j$
+for the conditional mean vector of a single spin configuration
+along a path at depth $j$, and $a,b$ for its componentwise squares
+at $e$ on the $A,B$ stems. Write $b_\ell$ for that square at $e$
+along a fresh continuation diverging from the $B$ stem at $\ell$.
+Put $X=a\cdot b$, $X_\ell=a\cdot b_\ell$ and $X_*=X$. If
+$V_j=V(\text{singleton},j)$ and
+$w_e=\E\nr{M_{e+1}-M_e}_N^2$, then
+\[
+ \nr{f-X}_{L^2}\le4 V_e^{1/4},\qquad
+ \nr{R_{A_1CDE}-X_{\rm prefix}}_{L^2}
+       \le 4 V_{e+1}^{1/4}+4\sqrt{w_e}.
+\]
+Indeed project each of the four spins in its own tree one at a
+time by \eqref{eq:contraction}, then use $|u^2-v^2|\le2|u-v|$
+for the two colored pairs. Other leaves, even reused ones, play
+no role in these marginal estimates. Their product with the old
+test is controlled by $|f|\le1$. After projection the joint law
+of the old paths and the retained prefix is literally the same
+in each row with a given prefix designation. The extensions are
+products of probability kernels. Integrating out a fresh subtree
+gives one, and reusing a labeled leaf puts no condition on its value.
+In particular there is no bias on $B_i$ in the two exceptional
+histories.
+
+Writing $R^+$ for the four-color overlap on the anchor-alone
+side, \eqref{eq:identity} divided by $\delta^2$ now reads
+\[
+ m_e \E X^2-\sum_{h\le\ell<e}c_\ell\E XX_\ell
+   =-\delta\,\E f\,\E R^+ +\rho,
+ \qquad
+ |\rho|\le36(V_e^{1/4}+V_{e+1}^{1/4}+\sqrt{w_e})+o_N(1)
+\]
+where the $o_N(1)$ is at fixed $L$. Since $X_\ell$ has the law of
+$X$ and $\sum c_\ell=m_e+\delta$, the half weighted sum of
+$\E(X-X_\ell)^2$ is at most $2\delta+|\rho|$. For regular $h,e$
+the singleton calculation gives
+$\limsup_N V_j\le\delta/\tau$ for $j=e,e+1$, and
+$\sum_e w_e\le1$. Retain $\ell=h$ and undo the two projections
+at cost at most $8V_e^{1/4}$ in $L^2$ for the difference.
+Equation~\eqref{eq:three} then gives the claimed vanishing average
+of $V(S,h)$ for this pair.
+
+\subsection{The prefix and the full overlap}
+For a singleton the identity with spin anchor, no new colors
+and $f=R_{[1]}$ gives vanishing variance. Otherwise use the old
+tree $S$ with first split $e$, take a marker anchor, and require
+a complete new copy of $S$ to separate from the anchor at $e-1$.
+This is before the first old split, so the new copy is independent
+of the old one conditional on $\cF_{e-1}$. The coefficient on
+each side of \eqref{eq:identity} is $-\delta\kappa(S)\ne0$.
+Taking $f=R_S$ proves at fixed $L$ that
+$\Var(\E[R_S\mid\cF_{e-1}])\to0$.
+The conditional variance also vanishes in the depth average.
+Project the children at $e$ by \eqref{eq:contraction}, then move
+each projected child mean to $e-1$ by the stem estimate.
+The resulting scalar product with the all-ones vector is
+$\cF_{e-1}$-measurable.
+
+Finally, under the uniform mesh growth law a new branching
+vertex at a specified depth costs probability at most $\delta$
+per growth step. The chance of a nonregular tree is therefore
+$O_k(\tau+1/L)$, and each assignment of $b$ branching depths to
+a fixed topology costs at most $C_k L^{-b}$ by \eqref{eq:finiteQ}.
+Apply the averaged variance bounds, then Cauchy--Schwarz and
+$\tau\downarrow0$. Projectivity gives the same conclusion for
+all restrictions of the sampled tree. This proves
+Lemma~\ref{lem:concentration}.\hfill$\square$

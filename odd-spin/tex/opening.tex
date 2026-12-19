@@ -1,0 +1,240 @@
+\begin{abstract}
+For every odd $p\ge3$, Panchenko's general lower bound $f\ge\inf J$
+for the diluted Ising $p$-spin glass is strict at suitable finite
+connectivity and positive temperature, even for fair unit couplings.
+The limiting pressure $f$ is the least value of the M\'ezard--Parisi
+functional $J$ among cavity fixed points. For even $p$ this agrees
+with the unrestricted infimum. An odd perturbation with a random sign lowers the
+site term of a one-step trial while cancelling the leading edge costs. We prove that an exact one-step minimizer exists by
+perturbing a stable dense solution. The pressure formula uses a
+comparison of one interaction at a time and the concavity of a Poisson
+star. Its finite-level version also gives variational formulas for
+the limiting optima of arbitrary Boolean predicates with independent
+random literal signs.
+\end{abstract}
+\maketitle
+
+\section{The fixed-point principle and its scope}\label{sec:statements}
+
+When does minimizing the M\'ezard--Parisi functional $J$ give
+the limiting pressure $f$? For every odd $p\ge3$ we show that
+Panchenko's general lower bound $f\ge\inf J$~\cite[(2.11)]{PMP}
+is strict for some finite connectivities and positive temperatures.
+The exact prescription is to solve the cavity equation and take
+the least value of $J$ among its solutions. The difference already
+appears for three-spin interactions with independent fair signs.
+
+We first let the law entering the site vary independently of $x$.
+Maximizing over this second variable on a suitable domain gives
+an upper envelope $\Phi$ satisfying
+\begin{equation}\label{eq:picture}
+   J(x)\le\Phi(x),\qquad
+   J(x)=\Phi(x)\ \Longleftrightarrow\ x=\cR(x^{p-1}),\qquad
+   f=\min_x\Phi(x).
+\end{equation}
+Here $x^{p-1}$ encodes a product of $p-1$ independent messages,
+$\cR$ is the response of one new spin to its incoming fields,
+and $f$ is the normalized limiting pressure. At least one minimizer
+of $\Phi$ is a fixed point. The question is whether $J$ can fall
+below this common value elsewhere.
+
+\input{picture}
+\clearpage
+
+\subsection{Model and convention}
+Fix $p\ge2$, density $\lambda>0$ and inverse temperature $\beta>0$.
+Take $M\sim\Pois(\lambda N)$ and independent uniform indices
+$i_{aj}\in[N]$, allowing repetitions. The couplings $J_a$ are
+independent copies of an integrable symmetric random variable
+$J_{\rm c}$, independent of the count and indices. Define
+\[
+ H_N(\sigma)=\sum_{a=1}^M J_a\prod_{j=1}^p\sigma_{i_{aj}},
+ \qquad P_N=\frac1N\E\log\sum_{\sigma\in\{-1,1\}^N}e^{\beta H_N(\sigma)}.
+\]
+The convention throughout is
+\begin{equation}\label{eq:norm}
+ f_N=P_N-\log 2-\lambda\E\log\cosh(\beta J_{\rm c}).
+\end{equation}
+Thus we average over uniform spins and use factors
+$1+\epsilon A\prod_j\sigma_j$, where
+$A=\tanh(\beta|J_{\rm c}|)$ and $\epsilon$ is an independent fair sign.
+Each spin sees $d=p\lambda$ incident positions on average.
+We assume $\PP(A>0)>0$. In the zero model every value is zero
+and we identify all trials with the single zero vector.
+
+\subsection{The site and edge terms}
+A finite hierarchy has mesh
+$\mesh=(0=m_0<m_1<\cdots<m_r<m_{r+1}=1)$, with $r\ge0$.
+A mark $X$ is a measurable function of independent uniforms
+$(U_0,\ldots,U_r)$ taking values in $[-1,1]$. Each independent
+copy has its own uniforms. The root $U_0$, counts and couplings
+are quenched, which means we average them after the logarithm.
+For a positive weight $V$ set
+\begin{equation}\label{eq:logmean}
+ L_r=\log V,\qquad L_{j-1}=m_j^{-1}\log\E_j e^{m_j L_j}
+       \quad(j=r,\ldots,1),\qquad \cL_\mesh(V)=\E L_0 .
+\end{equation}
+At step $j$, $\E_j$ integrates the level $j$ uniforms of all marks
+conditionally on earlier draws. For a new spin with $K\sim\Pois(d)$
+independent incident fields, and for a single edge, respectively, put
+\begin{align}
+ S_\mesh(Y)&=\cL_\mesh\left(\av_{\sigma=\pm1}
+       \prod_{i=1}^{K}(1+\epsilon_i A_iY_i\sigma)\right),\label{eq:S}\\
+ C_\mesh(X_1,\ldots,X_k)&=-\cL_\mesh\left(1+\epsilon A\prod_{i=1}^k X_i\right).
+       \label{eq:C}
+\end{align}
+The $Y_i$ are independent copies of $Y$ and the $X_i$ are independent.
+Write $X^{\otimes j}$ for a product of $j$ independent copies as a
+single mark and $H_\mesh(X)$ for the edge cost with $p$ copies.
+Then
+\begin{align}
+ G_\mesh(X,Y)&=S_\mesh(Y)+d C_\mesh(X,Y)-\lambda H_\mesh(X),\label{eq:game}\\
+ J_\mesh(X)&=G_\mesh(X,X^{\otimes(p-1)})
+       =S_\mesh(X^{\otimes(p-1)})+\lambda(p-1)H_\mesh(X).\label{eq:MP}
+\end{align}
+In particular $C$ is the \emph{negative} edge log value. This accounts
+for the plus sign in the second line.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Notation & Convention\\
+\midrule
+$r,\ L=r+1$ & Auxiliary levels, then total depth including the spin draw.\\\addlinespace[2pt]
+$h,\ X=\tanh h$ & A field and its magnetization. Endpoints $\pm1$ are allowed.\\\addlinespace[2pt]
+$x,\ y$ & Even tree moments of $X,Y$. Products of independent marks
+give coordinatewise products of vectors.\\\addlinespace[2pt]
+$S(y),\ \cR(y)$ & Site log value and tilted spin moments on the Poisson star.\\\addlinespace[2pt]
+$\ip{x}{y},\ H(x)$ & $C_\mesh(X,Y)$ and $\ip{x}{x^{p-1}}$. The subscript $N$
+in $H_N$ always denotes the physical Hamiltonian.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Let $\cD$ be the compact closure of the even tree moment vectors
+of finite marks. In $\Phi(x)$ the second variable ranges slightly
+beyond $\cD$. This makes contact $\Phi(x)=J(x)$ equivalent to
+stationarity $x=\cR(x^{p-1})$ even at the boundary.
+Section~\ref{sec:compact} defines the extension by supporting planes.
+Remark~\ref{rem:boundary} shows why the extra directions matter.
+
+\begin{theorem}[Cavity formula]\label{th:pressure}
+For the model of \eqref{eq:norm} with any integrable symmetric coupling,
+\begin{equation}\label{eq:stationary}
+ f=\lim_{N\to\infty}f_N
+   =\min_{x\in\cD}\Phi(x)
+   =\min_{\substack{x\in\cD\\x=\cR(x^{p-1})}}J(x).
+\end{equation}
+The contact criterion \eqref{eq:picture} holds. In particular,
+$\inf_{\mesh,X}J_\mesh(X)=\min_{\cD}J\le f$. For even $p$ this is
+equality.
+\end{theorem}
+
+\begin{corollary}[Strict separation]\label{th:separation}
+For every odd $p\ge3$ there exists $b>0$ such that for fair
+$J_{\rm c}=\pm1$, $\lambda=b^2/a^2$ and $\beta=\artanh a$,
+all sufficiently small $a>0$ satisfy
+\begin{equation}\label{eq:strict}
+        \inf_{\mesh,X} J_\mesh(X)< f.
+\end{equation}
+A one-step hierarchy witnesses this strict inequality.
+\end{corollary}
+
+Theorems~\ref{th:tilt} and~\ref{th:existence} in Part II explain
+the mechanism and exhibit finite parameters for \emph{each} odd arity.
+
+\subsection{Scope of the comparison}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Conclusion & Sufficient hypotheses in this paper\\
+\midrule
+Game upper bound & Bounded real table, finite label space, no input symmetry.\\\addlinespace[2pt]
+Matching lower bound and stationarity & Independent fair literal signs
+and exchangeable positions, or the corresponding symmetries of the
+table law. Randomizing the positions is free for i.i.d.\ locations.\\\addlinespace[2pt]
+Compact fixed points & Product interactions with an integrable symmetric
+coupling, at any arity $p\ge2$.\\\addlinespace[2pt]
+Unrestricted minimum & The factorization and tangent condition
+in Proposition~\ref{prop:PT}. Examples include even signed products
+and random $K$-SAT at every arity $K\ge2$.\\\addlinespace[2pt]
+Strict separation & Fair signed products, odd $p\ge3$, in the regime
+of Corollary~\ref{th:separation}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The meaning of stationarity}
+In the cavity prescription of M\'ezard and Parisi~\cite{MP}, the
+messages sent into a new site should reproduce the law coming out.
+Here this is an equality of all even genealogical moments. There is
+a useful distinction between this equation and differentiating
+$J$. Writing $u=x^{p-1}$, the first variation along a feasible chord
+of direction $v$ is
+\[
+  \partial_v J(x)=d(p-1)\ip{x-\cR(u)}{x^{p-2}v}.
+\]
+The factor $x^{p-2}$ can vanish. The cavity test varies the incoming
+field independently and detects the residual $x-\cR(u)$ directly.
+This is the sense of stationarity used below.
+
+\subsection{Relation to earlier formulas}
+Franz and Leone~\cite{FL}, Franz, Leone and Toninelli~\cite{FLT}
+and Panchenko and Talagrand~\cite{PT} developed interpolation bounds
+for diluted systems. For symmetric products the classical argument
+uses a tangent inequality for $t^p$ at \emph{signed} multioverlaps.
+At odd arity the sign can be wrong. Panchenko's dense
+formula~\cite{Podd} involves the pair overlap, so the same obstruction
+does not arise there. The comparison by secants is related to that
+of Camilli, Contucci and Mingione~\cite{CCM} for dense multispecies
+systems. Critical-point representations in dense nonconvex systems
+are studied by Mourrat~\cite{Mourrat} and Chen and Mourrat~\cite{CM}.
+
+OpenAI's Theorem~2.1~\cite{OAI} gives the full formula for even arity
+under factorization and positivity. Its lower-bound argument
+\cite[\S\S5--8]{OAI} already works for bounded permutation-invariant
+clauses without the two interaction assumptions. Panchenko
+\cite[Theorem~2.1]{PMP} proves equality for even products with Gaussian
+or sign couplings and for random $K$-SAT, and the lower bound
+\cite[(2.11)]{PMP} for permutation-invariant clauses with the
+exponential moments in his (2.4). The latter includes odd unit products. The proof for
+random $K$-SAT also works for odd $K$ by nonnegativity of the
+literal indicators \cite[discussion of (2.12)]{PMP}. The finite-alphabet theorem
+\cite[Theorems~2.3--2.4]{Potts} gives a general lower bound and
+equality for antiferromagnetic Potts interactions, including odd
+hyperedge sizes. The interaction matters as much as its arity.
+
+Our unrestricted class has the same infimum as the trial class
+of~\cite[(2.6)--(2.9)]{PMP}, after the normalization \eqref{eq:norm}.
+Indeed the cascade averaging rule gives \eqref{eq:logmean}, and
+independence separates the Poisson edge corrections. To remove a
+quenched root draw, make it the first auxiliary draw with exponent
+tending to zero. Its log mean tends to the mean log by bounded
+convergence at fixed counts and bounded coupling. Truncation then
+removes both bounds. Clipping $X$ away from $\pm1$ gives the same
+infimum over finite fields. The spin-distribution and hierarchical
+exchangeability results of~\cite{Pspin,AP,Phier,Pone,Pfinite}
+explain the role of shared prefixes. The characterization in
+\cite[Theorem~1.1]{PFDS} concerns the weak closure of hierarchical
+\emph{spin arrays} satisfying the Franz--De Sanctis identities.
+Membership in that class does not enforce the cavity equation for
+a specified interaction.
+
+\subsection{Proof strategy}
+Part I proves the two bounds on the same uniform grids. In the upper
+bound we replace each interaction by a field chosen at a deterministic
+maximum. A secant gives the direction even when no tangent has the
+right sign. For the lower bound we add one spin and test a fresh field
+at the new and old sites. Exchangeability supplies stationarity,
+and the Gram identity of Lemma~\ref{lem:join} makes the star concave.
+Sections~\ref{sec:tables} and~\ref{sec:optima} extend the argument
+to random literals and take the zero-temperature limit.
+
+Part II starts with the short signed perturbation. The longer
+argument establishes the exact one-step hypothesis it needs.
+Appendix~\ref{sec:decor} proves the prescribed-tree result used in
+Part~I. Appendix~\ref{sec:verify} describes the formal proofs,
+including the deduction of strict separation from the finite graph
+model.

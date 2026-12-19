@@ -1,0 +1,157 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.012}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum{%
+    \pdfmdfivesum file{odd-spin.tex}%
+    \pdfmdfivesum file{glyphs.tex}%
+    \pdfmdfivesum file{opening.tex}%
+    \pdfmdfivesum file{picture.tex}%
+    \pdfmdfivesum file{trees.tex}%
+    \pdfmdfivesum file{site.tex}%
+    \pdfmdfivesum file{concentration.tex}%
+    \pdfmdfivesum file{pressure.tex}%
+    \pdfmdfivesum file{compact.tex}%
+    \pdfmdfivesum file{tables.tex}%
+    \pdfmdfivesum file{optima.tex}%
+    \pdfmdfivesum file{mechanism.tex}%
+    \pdfmdfivesum file{weak.tex}%
+    \pdfmdfivesum file{dense.tex}%
+    \pdfmdfivesum file{phase.tex}%
+    \pdfmdfivesum file{decorrelation.tex}%
+    \pdfmdfivesum file{certificate.tex}%
+    \pdfmdfivesum file{acknowledgments.tex}%
+    \pdfmdfivesum file{references.tex}%
+  }}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=28mm,vmargin=26.5mm,headheight=14pt,footskip=25pt]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,xurl,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\definecolor{blueink}{HTML}{123851}
+\definecolor{pine}{HTML}{006660}
+\definecolor{lightink}{HTML}{E8F0F5}
+\definecolor{lightpine}{HTML}{E3F3F0}
+\hypersetup{linkcolor=blueink,urlcolor=pine,citecolor=pine,
+  pdftitle={Cavity fixed points and the Mézard–Parisi formula for diluted spin glasses},
+  pdfauthor={Amund S. Erichsen},
+  pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}},
+  pdfsubject={Pressure, parity and strict separation in Poisson spin glasses},
+  pdfkeywords={Diluted spin glasses, cavity equations, Mézard–Parisi functional, Max-XOR}}
+\urlstyle{tt}
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25421389}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{odd-spin-release}\else
+  \href{\ArchiveURL}{\texttt{odd-spin-release}}\fi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\artanh}{arctanh}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\E}{{\mathbb E}}
+\newcommand{\PP}{{\mathbb P}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\ind}{{\mathbf 1}}
+\newcommand{\cD}{{\mathcal D}}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\cR}{{\mathcal R}}
+\newcommand{\cJ}{{\mathcal J}}
+\newcommand{\cG}{{\mathcal G}}
+\newcommand{\cF}{{\mathcal F}}
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\cP}{{\mathcal P}}
+\newcommand{\bQ}{{\mathsf Q}}
+\newcommand{\bP}{{\mathsf P}}
+\newcommand{\bG}{{\mathsf G}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\mesh}{{\boldsymbol m}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nr}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\phys}{\Phi_{\rm mark}}
+\newcommand{\Tbar}{\widehat S}
+\newcommand{\Sq}{\mathsf S}
+\newcommand{\Dq}{\mathsf D}
+\newcommand{\Aq}{\mathsf A}
+\newcommand{\Gq}{\mathsf G}
+\newcommand{\Jq}{\mathsf J}
+\newcommand{\X}{\mathsf X}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\trial}{\mathsf v}
+\newcommand{\raw}{\mathsf p}
+\newcommand{\epspin}{\epsilon}
+\newcommand{\parthead}[2]{\par\addvspace{17pt}%
+  \phantomsection\pdfbookmark[0]{Part #1. #2}{part#1}%
+  \noindent\begin{minipage}{\linewidth}\centering
+  \textcolor{pine}{\small\bfseries Part #1}\par\vspace{3pt}
+  {\large\bfseries #2\par}\vspace{1pt}%
+  \end{minipage}\par\nobreak}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+\input{glyphs}
+\title[Cavity fixed points in diluted spin glasses]{Cavity fixed points and the M\'ezard--Parisi formula\\
+for diluted spin glasses}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{}
+\subjclass[2020]{82B44, 60K35, 90C27}
+\keywords{Diluted spin glasses, cavity equations, hierarchical order parameters, random constraint satisfaction}
+\begin{document}
+% Initialize the 9 pt operator font before the bibliography first uses it.
+\begingroup\fontencoding{OT1}\fontsize{9}{11}\selectfont\endgroup
+\input{opening}
+\parthead{I}{The variational formula}
+\input{trees}
+\input{site}
+\input{concentration}
+\input{pressure}
+\input{compact}
+\input{tables}
+\input{optima}
+\clearpage
+\parthead{II}{Failure of the unrestricted infimum at odd arity}
+\input{mechanism}
+\input{weak}
+\input{dense}
+\input{phase}
+\par\addvspace{14pt}\phantomsection\pdfbookmark[0]{Appendices and references}{backmatter}
+\appendix
+\input{decorrelation}
+\clearpage
+\input{certificate}
+\clearpage
+\input{acknowledgments}
+\input{references}
+\end{document}

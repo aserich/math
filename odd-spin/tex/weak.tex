@@ -1,0 +1,226 @@
+\section{Many weak clauses}\label{sec:weak}
+
+We now prove Theorem~\ref{th:existence}. Let $A=a$ be deterministic,
+let $c>0$ be fixed, and set
+\[
+  \lambda=\frac{c}{pa^2},\qquad d=\frac{c}{a^2},\qquad b^2=c/p .
+\]
+Subscripts $a$ indicate these parameters. Use the rescaled Hilbert
+inner product
+\begin{equation}\label{eq:scaled}
+ (u,v)_a=\frac{2}{a^2}\ip{u}{v}
+     =\sum_{k\ge2,\ k\ \mathrm{even}}\frac{2a^{k-2}}{k}
+               \E_{\bQ_k}u_kv_k,\qquad \nr{u}_a^2=(u,u)_a .
+\end{equation}
+The pair coordinate has precisely its $L^2[0,1]$ norm.
+
+For a nondecreasing step profile $w:[0,1]\to[0,1]$ consider the
+Gaussian one-site weight
+\begin{equation}\label{eq:Gaussian}
+   \exp\big(\sigma Z-cw(1-)/2\big).
+\end{equation}
+Along the path, $Z$ is a sum of independent centered Gaussian
+increments of variances $c$ times the jumps of $w$, including the
+initial value as a jump at zero. Thus two paths splitting at $t$
+have covariance $c w(t)$ with the right-continuous convention.
+Denote its log value by $S_{\bG}(w)$ and its tilted spin moments
+by $r^{\bG}(w)$. The value has a continuous extension to monotone
+profiles in $L^1$, as also follows below.
+
+\begin{lemma}[Gaussian comparison]\label{lem:gauss}
+For a finite vector $y$ and every fixed even $k$, uniformly on trees
+of $k$ old paths and uniformly in the mesh,
+\begin{align}
+ |S_a(y)-S_{\bG}(y_2)|&\le C a^2, \label{eq:gaussS}\\
+ |(\cR_a(y))_k(T)-r_k^{\bG}(y_2)(T)|&\le C_k a^2, \label{eq:gaussR}\\
+ |r_k^{\bG}(w)(T)-r_k^{\bG}(w')(T)|&\le C_k\nr{w-w'}_\infty
+                      \label{eq:gausslip}
+\end{align}
+for all sufficiently small $a$, taking common refinements.
+For general $y\in\cD$ and a fixed step profile $w$,
+\begin{equation}\label{eq:uniformR}
+ \nr{(\cR_a(y))_k-r_k^{\bG}(w)}_\infty
+       \le C_k(a^2+\nr{y_2-w}_\infty)
+\end{equation}
+in essential supremum. Put $D_a(y)=S_a(y)-S_{\bG}(y_2)$. Then
+\begin{equation}\label{eq:L1gradient}
+ |D_a(y)-D_a(z)|\le C\left(a^2\nr{y_2-z_2}_1+
+   \sum_{k\ge4,\ k\ \mathrm{even}}\frac{a^{k-2}}{k}
+        \E_{\bQ_k}|y_k-z_k|\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider either the log value or the expectation of the spin product
+on $k$ prescribed old paths of an arbitrary one-site background.
+After adding one independent field $1+a\epsilon Y\sigma$, expand the
+change in powers of $a$. By Lemma~\ref{lem:series} the odd orders
+vanish by the sign, the sum from order four is $O_k(a^4)$ for
+$a\le1/4$, and the second coefficient is a linear form in
+$y_2$ with absolute coefficient sum bounded by a constant depending
+only on $k$. Indeed its two colored positions are distinct paths,
+and averaging the fresh marks gives $y_2$ at their split. The same
+assertion for the log uses just \eqref{eq:series}. Denote this form,
+which depends on the background, by $D[y_2]$.
+
+For a quantitative bound set $b_{k,n}=2^n\binom{k+n-1}{n}$.
+At a step in the differentiation rule, the sum of the fresh
+weights is the number of paths, even when most of the vertices
+on each path are unary. This follows by cancellation of the
+intermediate exponents in \eqref{eq:density}. The unused-leaf
+choices have at most the same total. Thus the absolute second
+coefficient is at most $b_{k,2}$ and at $a\le1/4$ the tail after
+degree three is bounded by
+\[
+ a^4\sum_{n\ge4} b_{k,n}4^{4-n}\le 4^4 2^k a^4.
+\]
+At $a\le 1/(4(k+1))$ the sharper bound $2b_{k,4}a^4$
+follows by the ratio of successive terms. The log bounds follow
+with $1/n$ in place of $b_{k,n}$. All these estimates are
+conditional on the old variables, and none counts the number of
+levels.
+
+Adding an independent Gaussian field of covariance $h c w$ and log
+normalization $-h c w(1-)/2$ has right derivative $cD[w]$ at $h=0$.
+To verify this at fixed mesh, differentiate in $\sqrt h$ at zero.
+The quadratic single-path term
+$(Z^2-c w(1-))/2$ has zero mean at each occurrence, while the
+two linear terms on different paths give $c w$ at the split.
+The differentiation is legitimate also for the unbounded Gaussian
+marks. Conditional on the old variables, the multiplier and its
+inverse are bounded by $\exp(C+|Z|)$ for $0\le h\le1$.
+At every prefix the new backward ratios and their inverses are
+bounded by $\exp(C_L+|Z_{\rm prefix}|)$ by monotonicity and
+independence of the future increments. Differentiating the finitely
+many powers and integrals twice therefore uses only Gaussian
+exponential moments times polynomials, uniformly in the old
+background. More explicitly, on a fixed mesh expand in $s=\sqrt h$
+with one new multiplication by
+$\exp(sZ\sigma-s^2 c w(1-)/2)$. At every backward step Jensen's
+inequality for negative powers bounds the reciprocal power mean
+by the corresponding mean of reciprocals. Both estimates propagate
+by bounding each future factor by $e^{C+|\Delta Z|}$. In a derivative
+of order at most two, powers of these ratios or reciprocals
+are multiplied by at most two differentiated factors. Induction
+and the Gaussian moments give an integrable majorant for the
+derivatives on each fixed mesh. This majorant may depend on the
+mesh. It is discarded after the derivative at $s=0$ has been
+identified. Its value is never multiplied by a diverging intensity
+or used in a mesh limit.
+
+Interpolate using a Poisson intensity $td$ and Gaussian covariance
+$(1-t)c y_2$. Independent Gaussian lists add by addition of
+covariances, including their log normalizations. To compare $t$
+and $t+h$ take the common background with intensity $td$ and
+covariance $(1-t-h)c y_2$. The two alternatives add respectively
+an independent Gaussian field of covariance $hc y_2$ or a Poisson
+list of mean $hd$. For fixed mesh and $a$, the second and later
+Poisson jumps give $O_{a,k}(h^2)$ in the increment, by boundedness
+of the test or the linear log bound. The Gaussian second derivative
+in $s$ is continuous at zero also along these backgrounds, by the
+same domination, coupling the Gaussian increments by scaling fixed
+normals and cutting off the old count. Thus in the derivative
+$d a^2D[y_2]$ cancels $cD[y_2]$ exactly. The absolute derivative
+left over is at most $d\sum_{n\ge4}b_{k,n}a^n$ for a spin test
+and $d\sum_{n\ge4}a^n/n$ for the log. This is the first point
+where we require a uniform estimate on the interpolation itself.
+Continuity at the endpoints and the mean value theorem suffice.
+This proves \eqref{eq:gaussS}--\eqref{eq:gaussR}.
+Interpolating two Gaussian covariances gives \eqref{eq:gausslip}.
+For the log value the derivative in the profile direction $v$ is
+$-(c/2)\int_0^1 r^{\bG}_2(w)(t)v(t)\dd t$ by \eqref{eq:series}.
+Thus the log value is $c/2$-Lipschitz in $L^1$.
+Subtract this derivative from \eqref{eq:sitegrad} on the segment
+from $y$ to $z$ and use \eqref{eq:gaussR} for the pair and the
+bound one for the other coordinates. This proves
+\eqref{eq:L1gradient}, which passes to $\cD$ by continuity.
+
+For \eqref{eq:uniformR} take conditional projections onto increasing
+meshes containing the jumps of $w$ and having vanishing mesh size.
+These projections are feasible by Lemma~\ref{lem:projection} and
+compactness of each mesh space. They converge in every $L^2$ by
+martingale convergence, since the trees are determined up to null
+sets by their successive compressions. The projected pair error
+against $w$ does not increase in supremum norm. Apply the finite
+bounds and pass to the limit using continuity of $\cR_a$.
+\end{proof}
+
+We require one operator estimate. For $r\in\cD$ define a bilinear
+form on pair functions by
+\begin{equation}\label{eq:B}
+ \mathcal B_r(u,v)=
+ \E_{\bQ_2}u_{12}v_{12}
+ -4\E_{\bQ_3}u_{13}v_{23}r_{12}
+ +3\E_{\bQ_4}u_{12}v_{34}r_{1234}.
+\end{equation}
+Here $u_{ij}=u(t_{ij})$ for the split height of $i,j$, and $r_I$
+denotes the moment on the indicated restriction.
+By projectivity and Cauchy--Schwarz its norm is at most eight.
+
+\begin{lemma}[Linear response]\label{lem:Hessian}
+For $y,z\in\cD$, $h=z-y$, $y_t=y+th$, and $v$ in the linear
+span of $\cD$,
+\begin{equation}\label{eq:Hessian}
+ \left|(\cR_a(z)-\cR_a(y),v)_a
+   - c\int_0^1 \mathcal B_{\cR_a(y_t)}(h_2,v_2)\dd t\right|
+ \le C a\nr{h}_a\nr{v}_a
+\end{equation}
+for sufficiently small $a$.
+\end{lemma}
+
+\begin{proof}
+It suffices first to use finite meshes.
+Represent $v$ by a signed mixture of singleton laws of mass zero,
+padding with the zero mark if needed. The derivative of the left
+pairing along $y_t$, before subtracting the integral, is
+$-2d/a^2$ times the mixed add-two log difference for the directions
+$h,v$, by \eqref{eq:derivtest}. With the background already tilted,
+expand the two inserted factors as one,
+\[
+  1+D=(1+a\epsilon U\sigma)(1+a\epsilon' V\sigma).
+\]
+In \eqref{eq:series} record separately the degrees $i,j$ of $U,V$.
+The two signs force them to be even, and the mixed difference
+retains $i,j\ge2$. Each term uses $h_i$ and $v_j$ on restrictions
+of the sampled tree, multiplied by a spin moment bounded by one.
+Its absolute expectation is bounded by
+$\nr{h_i}_{L^2(\bQ_i)}\nr{v_j}_{L^2(\bQ_j)}$. The sum of the
+absolute combinatorial coefficients at these degrees is at most
+$4^{i+j}$, by counting words in the three nonconstant terms of $D$.
+The expansion is absolutely convergent for sufficiently small $a$.
+
+The $(2,2)$ coefficient before the factor $-2d/a^2$ is
+$-a^4\mathcal B_{\cR_a(y_t)}(h_2,v_2)/2$. The terms with two,
+three and four positions in the logarithm have respective
+coefficients $-1/2,2,-3/2$. They use two double occurrences, a
+double and two single occurrences, or four single occurrences.
+At a double occurrence the spin disappears since $\sigma^2=1$.
+These are exactly the three terms of \eqref{eq:B}.
+For all other pairs use
+$\nr{h_i}_2\le\sqrt{i/2}\,a^{1-i/2}\nr{h}_a$ and the same
+estimate for $v_j$. After multiplication by $2c/a^4$ the bound
+is a constant times
+\[
+   \nr{h}_a\nr{v}_a
+    \sum_{i,j\ge2,\ i+j\ge6}4^{i+j}\sqrt{ij}\,a^{(i+j)/2-2}
+       =O(a)\nr{h}_a\nr{v}_a .
+\]
+Indeed, at total degree $l$ the scalar summand after grouping is
+bounded by $l^2 4^l a^{l/2-2}$, a majorant whose consecutive ratio
+is at most $8\sqrt a$ for $l\ge6$. No lower bound on the weights
+of individual trees is involved. The signed representations of
+$h,v$ have disappeared before this norm estimate. In particular
+the constant is independent of the total variation of a signed
+representation and of the length of a plateau on the mesh.
+
+Integration gives \eqref{eq:Hessian}. To pass to the closure use
+finite approximations of $y,z$ and each of the finitely many trial
+vectors in a linear decomposition of $v$, on common refinements.
+For each fixed $a>0$ the norms converge by the summable weights.
+In \eqref{eq:B} the pair inputs converge in $L^2$, hence their
+products on the sampled trees converge in $L^1$ by projectivity.
+The remaining moments are bounded by one and converge in measure
+at each $t$. The integral of the product converges by truncating
+the fixed $L^1$ factor. The uniform bound eight on the bilinear
+operator justifies the final integral in $t$.
+\end{proof}

@@ -1,0 +1,32 @@
+% Schematic with a common horizontal tangent at the selected fixed point.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    env/.style={line width=1.05pt,blueink},
+    diag/.style={line width=.9pt,pine,densely dashed},
+    base/.style={black!49,line width=.38pt,dash pattern=on 1pt off 2pt}]
+  \foreach \panelx/\captiontext in {0/{Even product},7.45/{Odd product in the separation regime}}{
+    \begin{scope}[shift={(\panelx,0)}]
+      \node[font=\small\bfseries] at (3.15,2.76) {\captiontext};
+      \draw[base] (0.08,0.86) -- (6.14,0.86);
+      \node[left,inner sep=1.2pt] at (.06,.86) {$f$};
+      \draw[env] plot[smooth,samples=61,domain=-1:1] ({3.1+2.75*\x},{.86+1.37*\x*\x});
+      \node[blueink,above right,inner sep=1.7pt] at (5.85,2.2) {$\Phi$};
+      \ifdim \panelx pt<1pt
+          \draw[diag] plot[smooth,samples=61,domain=-1:1] ({3.1+2.75*\x},{.86+.55*\x*\x});
+          \node[pine,right] at (5.86,1.42) {$J$};
+          \node at (3.1,.19) {$\min J=f$};
+      \else
+          \draw[diag] plot[smooth,samples=111,domain=-1:1] ({3.1+2.75*\x},{.86+\x*\x*(.8-.55*exp(-5*(\x+1)^2)-2.18*exp(-11*(\x-.52)^2))});
+          \node[pine,right] at (5.86,1.5) {$J$};
+          \node at (2.18,.19) {$\min J<f$};
+      \fi
+      \fill[blueink] (3.1,.86) circle[radius=1.9pt];
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Schematic sections through a minimizing cavity fixed point
+(dot). The solid curve is the extended envelope. In the odd example
+a change of trial can lower the dashed curve below the pressure.}
+\label{fig:envelope}
+\end{figure}

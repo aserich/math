@@ -1,0 +1,66 @@
+\section{Formal verification}\label{sec:verify}
+
+The Lean~4.36.0 proof of Corollary~\ref{th:separation} starts with
+the Poisson graph in \eqref{eq:norm}. Its only hypotheses are
+$p\ge3$ and oddness. It includes a port of the finite-game proof
+of the pressure limit, the passage to compact cavity fixed points for
+weak fair signs, and Theorems~\ref{th:tilt} and~\ref{th:existence}.
+The Lean kernel, Lean4Lean and Nanoda checked this proof and the
+separate Lean~4.34.1 development of the finite-table and optimization
+results. Both audits allow only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+The finite-game statements \texttt{signed\_formula} and
+\texttt{stationary\_formula} use $p-1$ partners. The bridge restores
+the spin count and subtracts $\log 2+\lambda\log\cosh\beta$.
+Thus the limit in the last statement is the normalized graph pressure
+itself. The archive gives the complete statements and definitions.
+
+In the following signatures $p$ is the arity and \texttt{Mark} is a
+measurable function of two independent uniform draws.
+The constants and neighbourhood in \texttt{conditional\_separation}
+are uniform in $m\in[\eta,1-\eta]$. The predicate \texttt{ExactPhase}
+includes exact minimization, convergence of $m_a$ and the $L^2$
+moment limits. The dense argument uses Gaussian heat kernels.
+In \texttt{corollary\_one\_one}, \texttt{FiniteTrial} allows every
+finite mesh. The two minima are over compact trials with and
+without the cavity equation, respectively.
+
+\begingroup
+\fontsize{9.7}{11.8}\selectfont
+\setlength{\parskip}{0pt}\setlength{\topsep}{4pt}
+\begin{verbatim}
+theorem conditional_separation (hp : Odd p) (h₃ : 3 ≤ p) (hb : 0 < b)
+    (hη : 0 < η) (hκ : 0 < κ) :
+    ∃ cs > (0:ℝ), ∃ ce > (0:ℝ), ∀ᶠ a : ℝ in 𝓝[>] 0,
+    ∀ (m : ℝ) (hm : m ∈ Ioo (0:ℝ) 1), η ≤ m → m ≤ 1-η →
+      ∀ X : Literal.Mark, ConditionallySymmetric X →
+      η ≤ volume.real (good X.base κ) →
+      ∃ Y : Literal.Mark,
+        J (Y.one hm) p b a ≤ J (X.one hm) p b a - cs*a^((12:ℝ)-8/p) + ce*a^12 ∧
+        unrestricted p b a ≤ J (Y.one hm) p b a ∧
+        J (Y.one hm) p b a < J (X.one hm) p b a
+
+theorem exact_one_step (p : ℕ) (hp : 3 ≤ p) :
+    ∃ b m₀ v m X, Literal.ExactPhase p b m₀ v m X
+
+theorem corollary_one_one (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+    ∃ b > (0:ℝ), ∀ᶠ a : ℝ in 𝓝[>] 0,
+      a ∈ Set.Ioo (0:ℝ) 1 ∧ 0 < b^2/a^2 ∧ 0 < Real.artanh a ∧
+      ∃ (f m : ℝ) (hm : m ∈ Set.Ioo (0:ℝ) 1) (X Y : Literal.Mark) (x : Box forest),
+        Tendsto (normalized p (b^2/a^2) (Real.artanh a)) atTop (𝓝 f) ∧
+        Symmetric X ∧ HasOneStepLaw x m X ∧ LeastFixed (p-1) (p*b^2) a x ∧
+        Literal.J (X.one hm) p b a = f ∧
+        IsLeast (fixedValues p b a) f ∧
+        IsLeast (allValues p b a) (⨅ Z : FiniteTrial, Literal.J Z.trial p b a) ∧
+        (⨅ Z : FiniteTrial, Literal.J Z.trial p b a) ≤ Literal.J (Y.one hm) p b a ∧
+        Literal.J (Y.one hm) p b a < f
+\end{verbatim}
+\endgroup
+
+For the comparison with~\cite{PMP}, the formal proof starts after the
+classical cascade averaging identity. It checks the two Poisson terms,
+the normalization and the limit as the first exponent tends to zero.
+The use of the cascade identity, the extension to general integrable
+symmetric couplings, the supporting-plane construction of $\Phi$ and
+the energetic formula \eqref{eq:ground} remain outside the certificate.

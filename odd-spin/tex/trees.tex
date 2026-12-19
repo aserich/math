@@ -1,0 +1,158 @@
+\section{Tree moments and insertion}\label{sec:trees}
+
+We use the sampling rule of~\cite[\S3]{OAI} to read the same trial on
+several replicas. Their common history is a tree. The reason for
+this particular tree law is that its moments are the coefficients
+of the logarithm of a new factor.
+Write $L=r+1$. A path starts at a quenched random root and uses
+conditional probability kernels $K_1,\ldots,K_L$, each allowed to
+depend on the whole preceding path. The last step samples a spin
+or a spin configuration. To sample a tree with labeled leaves at
+depth $L$, use the kernels independently for different children
+given their common prefix. Keep all intermediate vertices, including
+those with a single child.
+
+For the partition function recursion the kernels at levels $j<L$
+are obtained from the prior kernels $P_j$ by
+\[
+  K_j=e^{m_j(L_j-L_{j-1})}P_j .
+\]
+Here $L_r$ is the log partition function with the later spin already
+summed out, and $K_L$ is its Gibbs law. A new independent mark
+can be appended using its original priors. For a terminal multiplier
+$B>0$, set $B_L=B$ and $B_{j-1}=(K_j B_j^{m_j})^{1/m_j}$.
+The root logarithm changes by $\log B_0$ and the new kernels are
+$(B_j/B_{j-1})^{m_j}K_j$. In particular the density on a tree $T$ is
+\begin{equation}\label{eq:density}
+ W_T(B)=\prod_{\ell\text{ leaf}}B^\ell
+         \prod_{v\text{ internal}} B_{j(v)}(v)^{-\gamma_v},
+ \qquad
+ \gamma_v=b_v m_{j(v)+1}-m_{j(v)} ,
+\end{equation}
+where $j(v)$ and $b_v$ are depth and number of children.
+The exponents telescope to $\sum_v\gamma_v=k$ for $k$ leaves.
+In particular $W_T(B)\le(\sup B/\inf B)^k$ independently of depth.
+
+\subsection{The growth law}
+Let $\bQ_k^\mesh$ be the law obtained by starting with one path and,
+when there are $n$ leaves, starting a fresh path at vertex $v$ with
+probability $\gamma_v/n$. For a fixed tree the probability is
+\begin{equation}\label{eq:finiteQ}
+ \frac1{(k-1)!}\prod_{v\text{ internal}}
+       \prod_{i=1}^{b_v-1}(i m_{j(v)+1}-m_{j(v)}).
+\end{equation}
+Indeed, deletion of the last leaf recovers the previous tree and
+records the vertex of divergence. In particular these laws are
+exchangeable and consistent under restriction to any subset of leaves.
+They are consistent also under deletion of mesh points. On suppressing
+one level, the probabilities of divergence in a collapsed vertex
+sum by telescoping to the probability for that vertex.
+
+\begin{lemma}[Insertion series]\label{lem:series}
+For $\|D\|_\infty<1$ and $B=1+D$,
+\begin{equation}\label{eq:series}
+ \E\log B_0=\sum_{k\ge1}\frac{(-1)^{k-1}}k
+     \E_{\bQ_k^\mesh}\E_T\prod_{\ell=1}^k D^\ell ,
+\end{equation}
+where $\E_T$ includes the quenched root. For any bounded test of $k$
+old paths, differentiating its expectation under $1+tD$ at $0$
+gives a sum over extensions. One differentiation uses an unused old
+leaf with coefficient $1$, or a fresh path at $v$ with coefficient
+$-\gamma_v$. It puts a copy of $D$ at that leaf and makes the leaf
+unavailable for further use. An old leaf whose multiplier has
+already been canceled by its reciprocal starts unavailable.
+At order $n$ the absolute sum of coefficients divided by $n!$
+is at most $2^n\binom{k+n-1}{n}$.
+\end{lemma}
+
+\begin{proof}
+Differentiation of a backward step gives the conditional expectation
+of the next logarithmic derivative under the updated kernel.
+Thus $\partial_t\log B_j$ is the expectation of $D/(1+tD)$ on
+one updated continuation. Differentiating \eqref{eq:density} gives
+the stated rule, since the reciprocal cancels the factor at the used
+leaf. The sum of the absolute choices is at most twice the current
+number of leaves. For the logarithm the first derivative uses one
+unavailable path with its factor $D/(1+tD)$. All subsequent choices
+are fresh, giving \eqref{eq:series}.
+For each fixed mesh the functions are analytic for
+$|t|\|D\|_\infty<1$. On smaller closed disks all values start in
+a sector $|\arg z|\le\theta<\pi/2$, bounded above and separated
+from zero. A power mean of exponent $m$ preserves the sector
+and reduces a modulus lower bound by at most a factor
+$\cos(m\theta)^{1/m}$. This justifies the differentiations and
+the Taylor identity. The real series in \eqref{eq:series} has
+tail bounded by $\sum_{k>K}\|D\|_\infty^k/k$ after order $K$.
+\end{proof}
+
+\subsection{Moment coordinates}
+For a mark $X$ put $x_k(T)=\E_T\prod_{\ell=1}^k X^\ell$, using its
+prior law on the tree with the last transition unused.
+Equivalently draw an independent terminal spin of mean $X$ at
+each leaf and take its product moment. We retain only even $k$.
+Let $\cD_\mesh$ denote the resulting set of vectors. It is compact
+in the coordinate topology. Indeed the laws are successive spaces
+of probability measures starting with $[-1,1]$, compact metrizable
+at every step, and each tree moment is continuous by integration
+from the bottom up. Mixing at the root and multiplying independent
+marks show that $\cD_\mesh$ is convex and closed under pointwise
+products. It contains $0$ and $1$. A law on any finite-depth system
+with arbitrary standard Borel path variables and a terminal spin
+gives such a mark. Use its conditional mean at level $r$ and the
+successive conditional laws of that mean, then of those laws.
+Conditioning on the first branches of each subtree proves the
+claim simultaneously for all trees.
+
+Write
+\begin{equation}\label{eq:inner}
+ \ip{x}{y}=\sum_{\substack{k\ge2\\ k\ \mathrm{even}}}
+    \frac{\E A^k}{k}\E_{\bQ_k^\mesh} x_k(T)y_k(T),
+ \qquad H(x)=\ip{x^{p-1}}{x}.
+\end{equation}
+The weights sum to $\E\log\cosh(\beta J_{\rm c})<\infty$.
+Except in the trivial case $J_{\rm c}=0$ almost surely, all are positive.
+Equation \eqref{eq:series} and sign symmetry give
+$C_\mesh(X,Y)=\ip{x}{y}$ and $H_\mesh(X)=H(x)$, initially for
+bounded couplings. Refining a mesh and doing nothing at the new
+levels preserves the functionals and inner products. One samples
+the original variables only at their original levels.
+We omit the mesh from subscripts when it is understood.
+
+\begin{lemma}[Projection to fewer levels]\label{lem:projection}
+Let $\mesh'$ refine $\mesh$. In each even coordinate condition on
+the tree obtained by collapsing the additional levels under
+$\bQ_k^{\mesh'}$. This orthogonal projection sends
+$\cD_{\mesh'}$ into $\cD_\mesh$.
+\end{lemma}
+
+\begin{proof}
+It suffices to remove one level $v$ between consecutive retained
+levels $u<w$. At a collapsed vertex, the $b$ children at $w$ are
+grouped according to their parent at $v$. Conditional on a new
+child being created at $w$ in this vertex, the chance of starting
+a new group is $(g v-u)/(b w-u)$ if there are $g$ existing groups.
+The chance of joining group $j$ of size $b_j$ is
+$(b_j w-v)/(b w-u)$. The first child starts the first group.
+This follows from the growth rule. Choices forming these groups
+can thus be made independently at the collapsed vertices, after
+the full coarse tree is drawn. Their probabilities do not depend
+on the sizes of the subtrees below the children.
+This is the two-parameter Chinese restaurant rule with
+discount $v/w$ and strength $-u/w$. The grouping is exchangeable in the children. Multiplying the
+successive probabilities gives the factors
+$\prod_{i=1}^{g-1}(iv-u)$ and
+$\prod_j\prod_{i=1}^{b_j-1}(iw-v)$ over
+$\prod_{i=1}^{b-1}(iw-u)$, invariant under relabeling.
+
+Given the retained prefix, use the rule for an infinite sequence
+of children. Draw an independent intermediate variable for each
+new group, then draw each child's variable from its conditional
+law in that group. The resulting sequence of child types, including
+their laws for all further descendants, is exchangeable.
+By de Finetti it is conditionally i.i.d.\ given a random directing
+law. Include this law at the retained parent. It can be taken as
+the empirical weak limit of the types in the compact iterated-law
+space. When $w=1$ the children are terminal spins and only their
+conditional mean is needed. This construction realizes all the
+conditional moments by a single coarser mark.
+\end{proof}

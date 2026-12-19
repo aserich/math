@@ -1,0 +1,2823 @@
+CAVITY FIXED POINTS AND THE MÉZARD–PARISI FORMULA FOR DILUTED SPIN GLASSES
+Verification records
+
+Proof export                  Lean      Roots    Lean4Lean declarations
+Original finite game          4.34.1       96    65,754
+Full OddSpin and bridge       4.36.0      374    73,574
+Corollary 1.1 alone           4.36.0        1    68,062
+
+Each export passed the Lean kernel, Lean4Lean and Nanoda. Counts include
+dependencies and overlap. The approved axioms are propext, Classical.choice
+and Quot.sound. The original 4.34.1 record and source trees are unchanged.
+The two 4.36.0 runs were performed for this release. The 4.36.0 project
+contains a source port of the Part I proof and checks the graph limit in
+the same development as the exact one-step minimizer and strict separation.
+
+Start at lean/odd-spin/OddSpin/Separation.lean for Corollary 1.1. Appendix B
+and README.md explain the precise statement and the external conventions.
+The full archive manifest covers the sources, PDF and both transcripts.
+    shasum -a 256 -c SHA256SUMS
+
+lean/odd-spin/VERIFICATION.txt
+SHA-256  fc790d355b7f6d79f6556a0b46e379dc9ecf7d03af0481a875fca94c1debd531
+----------------------------------------------------------------------------
+ODDSPIN  |  PART II AND THE FINITE-GAME BRIDGE
+Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Local build from source, 17 December 2026 UTC
+
+Scope
+The full audit checks 374 named roots. Lean4Lean reported 73,574 declarations
+including dependencies. The isolated run exports only the declaration
+OddSpin.Statement.corollary_one_one
+and its proof dependencies. Lean4Lean reported 68,062 declarations on that
+input. Both exports were checked by Lean's kernel, Lean4Lean and Nanoda.
+The isolated count overlaps the full audit count.
+
+The one-root conclusion assumes p odd and p >= 3. It includes the limit
+of the normalized graph pressure, a symmetric minimizing fixed point,
+the unrestricted minimum and a strictly better unrestricted competitor.
+The full audit also covers the uniform perturbation for arbitrary input
+marks, the standalone estimates of Sections 10-12, and the positive-level
+counting convention after applying the classical cascade averaging rule.
+See Appendix B and README.md for the precise scope.
+
+The finite-game input in this proof is rebuilt from the 4.36.0 source
+port under compat/. No theorem from an earlier kernel is an axiom in
+this proof. The two checkers in addition to the Lean kernel use the
+same proof export in each run. Audit.lean checks the axiom set of each
+full-audit root. Nanoda rejects any axiom outside propext, Classical.choice
+and Quot.sound. The extra one-root inspection script checks the exported
+axioms and the presence of the named intermediate theorems.
+
+Proof source identification
+The project directory was copied to an empty build directory. The pinned
+package sources and their cached build products were available under
+.lake/packages. There were no prior local project build products there.
+The .lake directory and generated exports are excluded from this release.
+The proof project and its dependencies are identified independently of
+the generated export digests, which are recorded below.
+
+Files in lean/odd-spin/ excluding VERIFICATION.txt: 996
+SHA256 of the sorted project manifest: 2791c0d2601e03e7ed7888a0e12cdcd9551d7a4e9a0eca6247b411c85effdaca
+Reproduce that digest from the release root after checking SHA256SUMS:
+    sed -n '/  lean\/odd-spin\//{ /  lean\/odd-spin\/VERIFICATION.txt$/d; s@  lean/odd-spin/@  @p; }' SHA256SUMS | LC_ALL=C sort -k2 | shasum -a 256
+
+Dependency revisions (tracked files clean)
+mathlib             fc4f59e577feb1a4956671bc04ac18aaaf8cd842  clean
+plausible           054b228ce0ac61d767c6e71ba73a24728f191b72  clean
+LeanSearchClient    4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9  clean
+importGraph         8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0  clean
+proofwidgets        2f0f3520daeac2d9310ff25b7a877a0e5cdaa203  clean
+aesop               66ff77cf0c4c898799e4b94d14db55f7a02d0c5a  clean
+Qq                  ff055a2fcc835935e0ae607339b455a5f5896b4b  clean
+batteries           b4b25a3886a16daacaf6615c2eea7170a6e8f458  clean
+Cli                 50810f72af7618bee62fe9800dc26e806c188703  clean
+
+Port source comparison
+    python3 compat/port_diff.py
+Checked 405 original Family 221 hashes. Compared 570 modules. Differences in 33 plus 2 new helpers.
+
+Versions and SHA256 of the local executables
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e  lean
+a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe  lake
+f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897  leanexport
+30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092  leanchecker
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c  nanoda_bin
+
+Build and replay commands, with the working directory set to the project copy
+    export LEAN_NUM_THREADS=3
+    ./verify.sh --replay
+    ./verify.sh --corollary
+
+The full and single-root transcripts below include the build summaries,
+axiom diagnostics, export digests and the three checker results.
+----------------------------------------------------------------------------
+FULL AUDIT
+----------------------------------------------------------------------------
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6378/6463] Built OddSpin.Softmax (3.5s)
+✔ [6379/6463] Built OddSpin.Counts (3.6s)
+✔ [6388/6463] Built OddSpin.Twist (4.4s)
+✔ [6394/6463] Built OddSpin.Polar (1.8s)
+✔ [6396/6463] Built OddSpin.FourStates (2.2s)
+✔ [6397/6463] Built OddSpin.Midpoint (2.1s)
+✔ [6398/6463] Built OddSpin.TwoLeaf (1.8s)
+✔ [6402/6463] Built OddSpin.Secant (1.8s)
+✔ [6405/6463] Built OddSpin.SignGap (2.0s)
+✔ [6410/6463] Built OddSpin.Curvature (1.7s)
+✔ [6413/6467] Built OddSpin.FourStatesGap (2.3s)
+✔ [6414/6471] Built OddSpin.Joining (1.9s)
+✔ [6421/6471] Built OddSpin.Average (1.7s)
+✔ [6423/6477] Built OddSpin.Nakano (1.6s)
+✔ [6427/6479] Built OddSpin.Gram (2.0s)
+✔ [6431/6485] Built OddSpin.Injective (2.1s)
+✔ [6439/6485] Built OddSpin.Binomial (1.9s)
+✔ [6445/6495] Built OddSpin.Weighted (1.7s)
+✔ [6500/6725] Built OddSpin.Axes (1.8s)
+✔ [6502/6725] Built OddSpin.Remainder (1.8s)
+✔ [6508/6725] Built OddSpin.Negative (1.5s)
+✔ [6514/6735] Built OddSpin.ReplicaKernel (1.7s)
+✔ [6516/6735] Built OddSpin.Distinct (1.8s)
+✔ [6518/6739] Built OddSpin.Bivariate (2.3s)
+✔ [6528/6739] Built OddSpin.PairPowers (1.9s)
+✔ [6530/6739] Built OddSpin.NegativeGap (3.6s)
+✔ [6539/6741] Built OddSpin.Strict (2.1s)
+✔ [6541/6747] Built OddSpin.Moments (1.9s)
+✔ [6546/6747] Built OddSpin.TwoMarginals (1.9s)
+✔ [6548/6747] Built OddSpin.HjScalar (1.8s)
+✔ [6555/6747] Built OddSpin.Kernel (1.9s)
+✔ [6557/6755] Built OddSpin.SplitLaw (1.8s)
+✔ [6561/6755] Built OddSpin.SiteEstimate (2.1s)
+✔ [6562/6755] Built OddSpin.HjMGF (1.6s)
+✔ [6563/6759] Built OddSpin.FiniteLaw (1.8s)
+✔ [6573/6759] Built OddSpin.SplitIntegral (1.8s)
+✔ [6575/6765] Built OddSpin.Ultrametric (1.8s)
+✔ [6576/6767] Built OddSpin.Uniform (2.1s)
+✔ [6578/6767] Built OddSpin.HjQuadratic (1.0s)
+✔ [6586/6767] Built OddSpin.HjField (2.7s)
+✔ [6588/6771] Built OddSpin.Hierarchy (1.8s)
+✔ [6591/6771] Built OddSpin.TreeLaw (1.7s)
+✔ [6598/6771] Built OddSpin.RootLaw (1.9s)
+✔ [6600/6771] Built OddSpin.Cubic (2.2s)
+✔ [6601/6771] Built OddSpin.HjProfile (2.4s)
+✔ [6604/6771] Built OddSpin.BranchMass (1.8s)
+✔ [6611/6793] Built OddSpin.Evaluation (1.7s)
+✔ [6612/6793] Built OddSpin.Direct (1.8s)
+✔ [6614/7007] Built OddSpin.HjPDE (1.9s)
+✔ [6622/7007] Built OddSpin.HjGaussianBlock (1.7s)
+✔ [6625/7007] Built OddSpin.TwoGrowth (1.7s)
+✔ [6626/7007] Built OddSpin.ChooseTilt (1.9s)
+✔ [6627/7007] Built OddSpin.Message (1.7s)
+✔ [6629/7007] Built OddSpin.Algebra (1.7s)
+✔ [6637/7007] Built OddSpin.ReplicaAction (1.7s)
+✔ [6638/7007] Built OddSpin.HjBarrier (2.1s)
+✔ [6640/7007] Built OddSpin.HjPatterns (1.0s)
+✔ [6641/7007] Built OddSpin.TwoBranches (1.4s)
+✔ [6642/7007] Built OddSpin.Groups (1.9s)
+✔ [6645/7007] Built OddSpin.Bundle (1.6s)
+✔ [6651/7007] Built OddSpin.TiltedNormal (2.2s)
+✔ [6653/7007] Built OddSpin.Lists (1.5s)
+✔ [6654/7007] Built OddSpin.Replicon (1.7s)
+✔ [6655/7007] Built OddSpin.HjPhysical (1.0s)
+✔ [6656/7007] Built OddSpin.ShapeLaw (1.6s)
+✔ [6659/7007] Built OddSpin.HjComparison (2.2s)
+✔ [6664/7007] Built OddSpin.Columns (1.7s)
+✔ [6666/7007] Built OddSpin.ProbBounds (1.7s)
+✔ [6668/7007] Built OddSpin.Growth (1.8s)
+✔ [6669/7009] Built OddSpin.Relabel (1.4s)
+✔ [6670/7009] Built OddSpin.Bound (1.8s)
+✔ [6675/7009] Built OddSpin.MomentSpace (1.7s)
+✔ [6677/7013] Built OddSpin.HjGap (2.0s)
+✔ [6680/7013] Built OddSpin.EdgeIntegral (1.9s)
+✔ [6683/7013] Built OddSpin.GramMargin (2.0s)
+✔ [6684/7013] Built OddSpin.Literal (1.6s)
+✔ [6689/7013] Built OddSpin.GaussIntegral (1.7s)
+✔ [6690/7013] Built OddSpin.LastSwap (1.7s)
+✔ [6692/7013] Built OddSpin.RandomLaw (1.5s)
+✔ [6697/7013] Built OddSpin.MomentRules (1.6s)
+✔ [6698/7013] Built OddSpin.HjNormal (1.7s)
+✔ [6700/7013] Built OddSpin.PairPower (1.6s)
+✔ [6702/7013] Built OddSpin.Assembly (1.5s)
+✔ [6707/7013] Built OddSpin.HeatParam (1.5s)
+✔ [6708/7013] Built OddSpin.OldSwap (1.4s)
+✔ [6710/7015] Built OddSpin.Fiber (1.6s)
+✔ [6712/7015] Built OddSpin.HjRows (1.6s)
+✔ [6715/7015] Built OddSpin.PairLoss (1.9s)
+✔ [6716/7015] Built OddSpin.HeatDerivative (1.6s)
+✔ [6718/7015] Built OddSpin.BoundedMessage (1.8s)
+✔ [6723/7023] Built OddSpin.Exchange (1.8s)
+✔ [6725/7027] Built OddSpin.HjAxes (1.9s)
+✔ [6727/7027] Built OddSpin.Cut (1.9s)
+✔ [6729/7027] Built OddSpin.CutPattern (1.9s)
+✔ [6733/7027] Built OddSpin.Background (2.2s)
+✔ [6735/7027] Built OddSpin.HeatFlow (2.1s)
+✔ [6739/7027] Built OddSpin.HjCommon (1.8s)
+✔ [6740/7027] Built OddSpin.NormalComponent (1.8s)
+✔ [6742/7027] Built OddSpin.PatternGrowth (1.9s)
+✔ [6747/7027] Built OddSpin.StarIntegral (1.6s)
+✔ [6749/7027] Built OddSpin.Contraction (1.7s)
+✔ [6751/7027] Built OddSpin.HeatLeaf (1.9s)
+✔ [6757/7037] Built OddSpin.HjDisorder (1.6s)
+✔ [6759/7037] Built OddSpin.PartitionLaw (1.6s)
+✔ [6763/7037] Built OddSpin.Quenched (1.7s)
+✔ [6767/7037] Built OddSpin.StepJet (1.8s)
+✔ [6768/7037] Built OddSpin.HjModel (1.7s)
+✔ [6770/7043] Built OddSpin.Empirical (1.6s)
+✔ [6774/7049] Built OddSpin.Cohorts (1.5s)
+✔ [6775/7049] Built OddSpin.Drawing (1.7s)
+✔ [6779/7049] Built OddSpin.StarGap (1.7s)
+✔ [6782/7051] Built OddSpin.HjReduction (1.7s)
+✔ [6785/7051] Built OddSpin.StepBounds (1.9s)
+✔ [6786/7055] Built OddSpin.EmpiricalMoment (1.0s)
+✔ [6793/7055] Built OddSpin.BranchSets (1.7s)
+✔ [6797/7055] Built OddSpin.PoissonLoss (2.2s)
+✔ [6798/7055] Built OddSpin.HjSix (1.0s)
+✔ [6807/7055] Built OddSpin.HeatStep (2.0s)
+✔ [6810/7055] Built OddSpin.NameLift (1.9s)
+✔ [6813/7057] Built OddSpin.Tape (1.8s)
+✔ [6819/7065] Built OddSpin.Mechanism (1.9s)
+✔ [6822/7065] Built OddSpin.HjPrior (1.8s)
+✔ [6827/7065] Built OddSpin.Maximum (2.4s)
+✔ [6828/7073] Built OddSpin.Tower (1.6s)
+✔ [6834/7077] Built OddSpin.GaussianCriterion (1.6s)
+✔ [6837/7077] Built OddSpin.MeshLevels (1.7s)
+✔ [6839/7077] Built OddSpin.HjHeat (1.8s)
+✔ [6844/7085] Built OddSpin.Comparison (2.2s)
+✔ [6846/7087] Built OddSpin.TestRule (1.6s)
+✔ [6851/7087] Built OddSpin.BlockLimit (1.7s)
+✔ [6856/7087] Built OddSpin.PowerRange (1.7s)
+✔ [6859/7087] Built OddSpin.HjLoading (1.6s)
+✔ [6865/7087] Built OddSpin.Joint (1.9s)
+✔ [6871/7087] Built OddSpin.Reweight (1.6s)
+✔ [6873/7089] Built OddSpin.Stability (1.8s)
+✔ [6876/7089] Built OddSpin.HjBackward (1.6s)
+✔ [6880/7089] Built OddSpin.MeshValue (2.9s)
+✔ [6882/7089] Built OddSpin.Control (1.9s)
+✔ [6886/7089] Built OddSpin.VaryTest (1.5s)
+✔ [6889/7089] Built OddSpin.PhaseProjection (1.6s)
+✔ [6890/7089] Built OddSpin.HjAffine (1.7s)
+✔ [6894/7093] Built OddSpin.LocalFamily (1.6s)
+✔ [6897/7097] Built OddSpin.LeafBranch (1.7s)
+✔ [6899/7097] Built OddSpin.PressureBridge (1.8s)
+✔ [6905/7105] Built OddSpin.HjTerminal (1.7s)
+✔ [6913/7109] Built OddSpin.Profiles (1.7s)
+✔ [6916/7115] Built OddSpin.HeatTest (1.9s)
+✔ [6921/7127] Built OddSpin.FreshOps (1.5s)
+✔ [6923/7131] Built OddSpin.HjTower (1.7s)
+✔ [6926/7131] Built OddSpin.CutCode (1.6s)
+✔ [6935/7143] Built OddSpin.Window (1.6s)
+✔ [6943/7143] Built OddSpin.InsertTest (1.7s)
+✔ [6946/7143] Built OddSpin.HjPaths (1.7s)
+✔ [6954/7143] Built OddSpin.Compress (1.6s)
+✔ [6957/7143] Built OddSpin.BranchMassRule (1.5s)
+✔ [6963/7143] Built OddSpin.Gamma (1.8s)
+✔ [6967/7143] Built OddSpin.HjCompact (1.8s)
+✔ [6971/7143] Built OddSpin.FirstVariation (1.8s)
+✔ [6975/7143] Built OddSpin.Cuts (1.9s)
+✔ [6979/7145] Built OddSpin.HjInitial (1.8s)
+✔ [6984/7153] Built OddSpin.ForwardDerivative (1.0s)
+✔ [6991/7163] Built OddSpin.HeatGrid (1.9s)
+✔ [6997/7173] Built OddSpin.HjEquation (1.9s)
+✔ [7005/7183] Built OddSpin.FreshReads (1.9s)
+✔ [7011/7183] Built OddSpin.StepStability (1.9s)
+✔ [7015/7183] Built OddSpin.HjLift (1.0s)
+✔ [7021/7183] Built OddSpin.Steps (1.7s)
+✔ [7027/7183] Built OddSpin.Duhamel (1.8s)
+✔ [7033/7183] Built OddSpin.HjCounterexample (1.8s)
+✔ [7037/7183] Built OddSpin.Geometric (1.7s)
+✔ [7041/7183] Built OddSpin.Terminal (1.7s)
+✔ [7045/7183] Built OddSpin.HjPhysicalLimit (1.6s)
+✔ [7047/7187] Built OddSpin.TreeTaylor (1.8s)
+✔ [7051/7191] Built OddSpin.OneCut (1.6s)
+✔ [7058/7379] Built OddSpin.Covariance (1.7s)
+✔ [7115/7411] Built OddSpin.Marks (1.7s)
+✔ [7117/7411] Built OddSpin.Switch (1.7s)
+✔ [7129/7535] Built OddSpin.Euler (1.8s)
+✔ [7136/7535] Built OddSpin.Evolution (1.6s)
+✔ [7144/7535] Built OddSpin.GammaIdentity (1.8s)
+✔ [7149/7535] Built OddSpin.OneToss (2.3s)
+✔ [7151/7535] Built OddSpin.Filled (1.9s)
+✔ [7153/7535] Built OddSpin.Variation (1.8s)
+✔ [7155/7535] Built OAI.Core36 (2.1s)
+✔ [7157/7535] Built OddSpin.SignWalk (2.1s)
+✔ [7159/7535] Built OddSpin.LogMoment (2.3s)
+✔ [7161/7535] Built OddSpin.StepTangent (1.8s)
+✔ [7163/7535] Built OAI.Probability.DilutedSpin.Model (1.8s)
+✔ [7165/7535] Built OddSpin.WalkWeights (1.7s)
+✔ [7167/7535] Built OddSpin.EvenTerms (2.2s)
+✔ [7169/7535] Built OddSpin.HeatLimit (1.0s)
+✔ [7171/7535] Built OAI.Probability.DilutedSpin.FiniteLaw (2.7s)
+✔ [7172/7535] Built OddSpin.HeatDice (1.8s)
+✔ [7173/7535] Built OddSpin.L2Mean (1.8s)
+✔ [7177/7535] Built OddSpin.Colors (1.4s)
+✔ [7179/7535] Built OddSpin.DenseTangent (1.5s)
+✔ [7181/7535] Built OddSpin.WalkMoments (1.4s)
+✔ [7182/7535] Built OddSpin.LabelSet (1.3s)
+✔ [7185/7535] Built OAI.Probability.DilutedSpin.KernelTower (2.7s)
+✔ [7186/7535] Built OddSpin.RS (1.6s)
+✔ [7189/7535] Built OddSpin.TapeExtension (1.4s)
+✔ [7190/7535] Built OddSpin.SignedInsertion (1.7s)
+✔ [7193/7535] Built OddSpin.Spread (1.6s)
+✔ [7195/7535] Built OAI.Probability.DilutedSpin.TreeSampling (2.4s)
+✔ [7197/7535] Built OddSpin.ObservedTape (1.5s)
+✔ [7198/7535] Built OddSpin.PairStep (1.4s)
+✔ [7201/7535] Built OddSpin.ShockSlope (1.8s)
+✔ [7203/7535] Built OAI.Probability.DilutedSpin.FiniteProducts (1.7s)
+✔ [7205/7535] Built OddSpin.TapeMass (1.6s)
+✔ [7206/7535] Built OddSpin.ColoredBound (1.7s)
+✔ [7209/7535] Built OddSpin.Crossing (1.8s)
+✔ [7210/7535] Built OAI.Probability.DilutedSpin.TreeDerivatives (2.2s)
+✔ [7213/7535] Built OddSpin.FanPaths (1.3s)
+✔ [7215/7535] Built OddSpin.TapeSampling (1.5s)
+✔ [7216/7535] Built OddSpin.Coordinates (1.7s)
+✔ [7218/7535] Built OAI.Probability.DilutedSpin.PoissonMoments (2.1s)
+✔ [7221/7535] Built OddSpin.Barrier (1.6s)
+✔ [7223/7535] Built OddSpin.FanMatrix (1.6s)
+✔ [7225/7535] Built OddSpin.Interactions (1.5s)
+✔ [7227/7535] Built OddSpin.Support (1.7s)
+✔ [7229/7535] Built OAI.Probability.DilutedSpin.MarkedPoisson (2.2s)
+✔ [7231/7535] Built OddSpin.ResponseSeries (1.9s)
+✔ [7233/7535] Built OddSpin.FindReference (1.6s)
+✔ [7235/7535] Built OAI.Probability.DilutedSpin.ProductTowers (1.8s)
+✔ [7237/7535] Built OddSpin.ResponseBound (1.7s)
+✔ [7239/7535] Built OddSpin.Layers (1.7s)
+✔ [7241/7535] Built OddSpin.OldPair (1.6s)
+✔ [7243/7535] Built OAI.Probability.DilutedSpin.PoissonVariance (2.4s)
+✔ [7245/7535] Built OddSpin.DenseCost (1.0s)
+✔ [7247/7535] Built OddSpin.SecondPaths (1.9s)
+✔ [7249/7535] Built OddSpin.DenseMinimum (1.7s)
+✔ [7251/7535] Built OAI.Probability.DilutedSpin.Perturbations (2.4s)
+✔ [7253/7535] Built OddSpin.Leading (1.6s)
+✔ [7255/7539] Built OddSpin.MassSlope (1.0s)
+✔ [7257/7539] Built OAI.Probability.DilutedSpin.MixtureMeasures (1.9s)
+✔ [7259/7539] Built OddSpin.TestNorm (1.8s)
+✔ [7261/7539] Built OddSpin.MassGap (1.9s)
+✔ [7263/7539] Built OAI.Probability.DilutedSpin.PatternComparison (2.4s)
+✔ [7264/7539] Built OddSpin.WeakInsertion (1.7s)
+✔ [7267/7539] Built OddSpin.DenseSplit (1.9s)
+✔ [7269/7561] Built OAI.Probability.DilutedSpin.ConvexBounds (3.7s)
+✔ [7291/7561] Built OAI.Probability.DilutedSpin.DeviationLimitTools (1.9s)
+✔ [7293/7577] Built OddSpin.DenseStability (1.8s)
+✔ [7295/7577] Built OAI.Probability.DilutedSpin.ConcentrationRate (2.3s)
+✔ [7297/7577] Built OAI.Probability.DilutedSpin.ReservoirVariance (2.1s)
+✔ [7299/7577] Built OddSpin.TimeShift (2.1s)
+✔ [7301/7599] Built OAI.Probability.DilutedSpin.CavityIndex (2.2s)
+✔ [7307/7607] Built OAI.Probability.DilutedSpin.HeterogeneousMarks (1.8s)
+✔ [7309/7607] Built OddSpin.Clock (1.8s)
+✔ [7311/7607] Built OAI.Probability.DilutedSpin.CountableReservoir (1.8s)
+✔ [7313/7679] Built OAI.Probability.DilutedSpin.Polarization (2.2s)
+✔ [7315/7679] Built OddSpin.ClockLaw (1.6s)
+✔ [7317/7679] Built OAI.Probability.DilutedSpin.MarkInsertion (1.8s)
+✔ [7319/7701] Built OAI.Probability.DilutedSpin.CountableTagSelection (1.6s)
+✔ [7335/7701] Built OddSpin.GaussianGame (1.8s)
+✔ [7339/7701] Built OAI.Probability.DilutedSpin.Core (1.5s)
+✔ [7341/7701] Built OAI.Probability.DilutedSpin.CompoundPoisson (1.8s)
+✔ [7343/7701] Built OddSpin.TimeVariation (1.6s)
+✔ [7344/7701] Built OAI.Probability.DilutedSpin.Uniform36 (1.4s)
+✔ [7345/7701] Built OAI.Probability.DilutedSpin.GeneralRootArrayLaw (1.6s)
+✔ [7346/7701] Built OAI.Probability.DilutedSpin.PhysicalIndex (1.8s)
+✔ [7347/7701] Built OAI.Probability.DilutedSpin.FinitePiInjective (1.6s)
+✔ [7348/7701] Built OAI.Probability.DilutedSpin.PoissonRateCoupling (1.7s)
+✔ [7349/7701] Built OAI.Probability.DilutedSpin.HeterogeneousVariance (1.8s)
+✔ [7350/7701] Built OAI.Probability.DilutedSpin.ShapeMean (1.7s)
+✔ [7351/7701] Built OAI.Probability.DilutedSpin.FiniteProjection (1.9s)
+✔ [7353/7701] Built OAI.Probability.DilutedSpin.AnchorExtension (2.5s)
+✔ [7363/7701] Built OAI.Probability.DilutedSpin.CompoundSuperposition (2.1s)
+✔ [7364/7701] Built OAI.Probability.DilutedSpin.HistoryGeometry (3.4s)
+✔ [7365/7701] Built OddSpin.EulerTest (1.9s)
+✔ [7366/7701] Built OAI.Probability.DilutedSpin.PhysicalAverages (2.0s)
+✔ [7369/7703] Built OAI.Probability.DilutedSpin.UniformIndexCoupling (1.9s)
+✔ [7373/7703] Built OAI.Probability.DilutedSpin.HeterogeneousProjection (1.9s)
+✔ [7374/7703] Built OAI.Probability.DilutedSpin.FiniteAnalytic (1.9s)
+✔ [7375/7703] Built OAI.Probability.DilutedSpin.TreeMarkLaw (1.0s)
+✔ [7376/7703] Built OAI.Probability.DilutedSpin.SplitDepthContinuity (2.2s)
+✔ [7377/7707] Built OddSpin.MoveLimit (2.5s)
+✔ [7383/7707] Built OAI.Probability.DilutedSpin.ActualCharging (2.9s)
+✔ [7384/7707] Built OAI.Probability.DilutedSpin.HeterogeneousTwoPoisson (2.9s)
+✔ [7385/7707] Built OAI.Probability.DilutedSpin.ColoredAnchor (2.1s)
+✔ [7388/7707] Built OAI.Probability.DilutedSpin.RetainedHistory (2.2s)
+✔ [7391/7707] Built OAI.Probability.DilutedSpin.SizeSpinRoot (2.1s)
+✔ [7392/7707] Built OddSpin.Attainment (1.7s)
+✔ [7395/7717] Built OAI.Probability.DilutedSpin.HeterogeneousFullVariance (1.9s)
+✔ [7397/7717] Built OAI.Probability.DilutedSpin.ActualTreeSelector (1.4s)
+✔ [7398/7717] Built OAI.Probability.DilutedSpin.ColorIterate (1.6s)
+✔ [7399/7727] Built OddSpin.TimeReduction (1.5s)
+✔ [7403/7727] Built OAI.Probability.DilutedSpin.ActualPrefix (1.9s)
+✔ [7404/7727] Built OAI.Probability.DilutedSpin.JointRootLaw (1.8s)
+✔ [7405/7731] Built OAI.Probability.DilutedSpin.ColorSymmetry (1.8s)
+✔ [7407/7731] Built OAI.Probability.DilutedSpin.TreeSampleProjection (1.8s)
+✔ [7411/7731] Built OddSpin.TailBound (1.7s)
+✔ [7413/7731] Built OAI.Probability.DilutedSpin.ParameterProduct (1.9s)
+✔ [7415/7731] Built OAI.Probability.DilutedSpin.SpinRootData (1.9s)
+✔ [7416/7743] Built OAI.Probability.DilutedSpin.CountedSpinMean (2.1s)
+✔ [7418/7743] Built OAI.Probability.DilutedSpin.ShapeEmbedding (2.9s)
+✔ [7419/7743] Built OAI.Probability.DilutedSpin.ColorPolarization (3.1s)
+✔ [7423/7743] Built OddSpin.InteractionLog (2.8s)
+✔ [7424/7743] Built OddSpin.WeakGame (4.3s)
+✔ [7425/7743] Built OAI.Probability.DilutedSpin.RootAE (3.4s)
+✔ [7427/7745] Built OAI.Probability.DilutedSpin.RegularDepth (5.9s)
+✔ [7429/7745] Built OAI.Probability.DilutedSpin.CountedSizeCoupling (4.4s)
+✔ [7433/7745] Built OAI.Probability.DilutedSpin.ShapeMarginal (4.3s)
+✔ [7434/7745] Built OAI.Probability.DilutedSpin.LabeledColorHistory (4.0s)
+✔ [7435/7745] Built OddSpin.CompoundTilt (2.0s)
+✔ [7436/7745] Built OddSpin.WeakLimit (2.0s)
+✔ [7441/7751] Built OAI.Probability.DilutedSpin.ActualRootVariance (2.6s)
+✔ [7443/7751] Built OAI.Probability.DilutedSpin.JointRootParam (2.6s)
+✔ [7444/7751] Built OAI.Probability.DilutedSpin.CountedSteps (3.1s)
+✔ [7447/7751] Built OAI.Probability.DilutedSpin.HistorySelector (3.2s)
+✔ [7449/7751] Built OAI.Probability.DilutedSpin.ForkTree (3.2s)
+✔ [7450/7751] Built OddSpin.Thermal (3.4s)
+✔ [7451/7751] Built OAI.Probability.DilutedSpin.FullCountCorrection (3.4s)
+✔ [7452/7751] Built OAI.Probability.DilutedSpin.SelectedRegularity (3.8s)
+✔ [7453/7751] Built OAI.Probability.DilutedSpin.SpinBaseComparison (3.0s)
+✔ [7456/7765] Built OAI.Probability.DilutedSpin.PerturbedSizeCoupling (3.9s)
+✔ [7461/7765] Built OAI.Probability.DilutedSpin.ShapeCharging (3.1s)
+✔ [7462/7765] Built OAI.Probability.DilutedSpin.SelectorPolarization (3.2s)
+✔ [7463/7769] Built OddSpin.Backwards (3.2s)
+✔ [7467/7775] Built OAI.Probability.DilutedSpin.ActualNegligible (4.2s)
+✔ [7469/7775] Built OAI.Probability.DilutedSpin.FullSelectedRegularity (5.7s)
+✔ [7471/7775] Built OAI.Probability.DilutedSpin.TripleMarginal (4.1s)
+✔ [7472/7775] Built OAI.Probability.DilutedSpin.FullSelectedThermal (4.3s)
+✔ [7475/7775] Built OAI.Probability.DilutedSpin.HistoryDistinct (2.7s)
+✔ [7476/7775] Built OAI.Probability.DilutedSpin.FullSelectedConcentration (4.0s)
+✔ [7478/7779] Built OAI.Probability.DilutedSpin.FullThermalAverage (1.8s)
+✔ [7481/7779] Built OAI.Probability.DilutedSpin.ActualLowIncrement (1.0s)
+✔ [7483/7783] Built OAI.Probability.DilutedSpin.ProfileHistory (2.2s)
+✔ [7485/7783] Built OAI.Probability.DilutedSpin.FullSelectedRawConcentration (2.2s)
+✔ [7487/7795] Built OAI.Probability.DilutedSpin.MatrixHistory (1.9s)
+✔ [7489/7795] Built OddSpin.Packet (17s)
+✔ [7491/7795] Built OAI.Probability.DilutedSpin.MatrixNormalization (1.7s)
+✔ [7493/7795] Built OddSpin.AddOne (1.6s)
+✔ [7495/7849] Built OAI.Probability.DilutedSpin.HistoryRetained (1.6s)
+✔ [7497/7855] Built OAI.Probability.DilutedSpin.FullSelectedError (4.9s)
+✔ [7499/7855] Built OddSpin.JumpEstimate (1.6s)
+✔ [7501/7867] Built OAI.Probability.DilutedSpin.CountableFullSupport (1.6s)
+✔ [7503/7873] Built OAI.Probability.DilutedSpin.TreeAnchor (1.8s)
+✔ [7505/7873] Built OAI.Probability.DilutedSpin.GlobalSelectedError (1.9s)
+✔ [7506/7873] Built OddSpin.PoissonPath (2.1s)
+✔ [7509/7873] Built OAI.Probability.DilutedSpin.ProductEvaluationContinuity (2.1s)
+✔ [7510/7873] Built OAI.Probability.DilutedSpin.TreeMeasurable (1.7s)
+✔ [7511/7873] Built OAI.Probability.DilutedSpin.GlobalSelectedAverage (2.4s)
+✔ [7512/7873] Built OddSpin.Unshift (2.0s)
+✔ [7513/7873] Built OddSpin.OrderCounts (1.0s)
+✔ [7519/7873] Built OddSpin.PacketOrder (2.2s)
+✔ [7521/7881] Built OAI.Probability.DilutedSpin.ParameterScoreMeasurable (5.7s)
+✔ [7523/7881] Built OAI.Probability.DilutedSpin.SelectedTree (1.7s)
+✔ [7525/7891] Built OAI.Probability.DilutedSpin.GlobalSelectedConcentration (1.8s)
+✔ [7527/7891] Built OddSpin.ExpectedBox (1.5s)
+✔ [7529/7895] Built OAI.Probability.DilutedSpin.PairSquare (1.9s)
+✔ [7531/7895] Built OAI.Probability.DilutedSpin.PhysicalSelectedConcentration (1.6s)
+✔ [7532/7895] Built OddSpin.PoissonStar (1.7s)
+✔ [7534/7895] Built OAI.Probability.DilutedSpin.MatrixPair (1.8s)
+✔ [7537/7895] Built OAI.Probability.DilutedSpin.GeneralPairSquare (1.8s)
+✔ [7538/7895] Built OAI.Probability.DilutedSpin.FullTreeScore (1.7s)
+✔ [7539/7903] Built OddSpin.CompareStars (1.4s)
+✔ [7543/7903] Built OddSpin.PoissonCount (1.4s)
+✔ [7544/7903] Built OAI.Probability.DilutedSpin.MatrixConstant (1.5s)
+✔ [7546/7903] Built OAI.Probability.DilutedSpin.SelectedPalm (1.5s)
+✔ [7549/7903] Built OAI.Probability.DilutedSpin.SingletonRoot (1.9s)
+✔ [7551/7903] Built OddSpin.Translated (1.5s)
+✔ [7552/7903] Built OAI.Probability.DilutedSpin.FullPalm (1.7s)
+✔ [7553/7903] Built OAI.Probability.DilutedSpin.MatrixEnergy (2.1s)
+✔ [7556/7907] Built OAI.Probability.DilutedSpin.MeasurableEnergy (2.0s)
+✔ [7559/7907] Built OAI.Probability.DilutedSpin.UniformRootDecorrelation (2.0s)
+✔ [7560/7907] Built OAI.Probability.DilutedSpin.ParameterConcentration (1.8s)
+✔ [7561/7913] Built OddSpin.AveragedLinear (1.8s)
+✔ [7565/7913] Built OAI.Probability.DilutedSpin.FullRootPalm (1.8s)
+✔ [7567/7915] Built OAI.Probability.DilutedSpin.MatrixRoot (1.7s)
+✔ [7569/7915] Built OAI.Probability.DilutedSpin.ParameterRate (1.8s)
+✔ [7570/7915] Built OddSpin.Supporting (1.4s)
+✔ [7573/7915] Built OAI.Probability.DilutedSpin.PalmError (1.5s)
+✔ [7575/7915] Built OAI.Probability.DilutedSpin.ShapeMatrix (1.5s)
+✔ [7576/7917] Built OAI.Probability.DilutedSpin.ExternalTaylor (1.9s)
+✔ [7578/7917] Built OAI.Probability.DilutedSpin.MatrixTriple (2.2s)
+✔ [7581/7927] Built OddSpin.StrictCost (2.1s)
+✔ [7583/7931] Built OAI.Probability.DilutedSpin.RootMatrixTriple (2.4s)
+✔ [7585/7943] Built OAI.Probability.DilutedSpin.ConcreteReservoir (5.9s)
+✔ [7587/7945] Built OAI.Probability.DilutedSpin.ShapeProjectionEnergy (2.0s)
+✔ [7589/7951] Built OddSpin.Singleton (2.9s)
+✔ [7591/7951] Built OAI.Probability.DilutedSpin.TwoSideProjection (2.3s)
+✔ [7593/7957] Built OddSpin.GapFormula (2.1s)
+✔ [7595/7961] Built OAI.Probability.DilutedSpin.ExternalRoot (3.2s)
+✔ [7597/7961] Built OAI.Probability.DilutedSpin.ShiftedTree (2.2s)
+✔ [7598/7961] Built OddSpin.Thinning (2.1s)
+✔ [7599/7961] Built OAI.Probability.DilutedSpin.ExternalAverageTaylor (2.1s)
+✔ [7602/7965] Built OAI.Probability.DilutedSpin.DictionaryPalm (5.2s)
+✔ [7605/7965] Built OAI.Probability.DilutedSpin.ConcreteSelection (1.9s)
+✔ [7606/7965] Built OAI.Probability.DilutedSpin.ExternalFreshLaw (5.0s)
+✔ [7607/7965] Built OAI.Probability.DilutedSpin.StemTwoSideProjection (1.7s)
+✔ [7610/7975] Built OAI.Probability.DilutedSpin.ScheduledTopology (1.7s)
+✔ [7613/7975] Built OddSpin.BlendRule (1.6s)
+✔ [7614/7975] Built OAI.Probability.DilutedSpin.ExternalCovariance (1.0s)
+✔ [7617/7989] Built OAI.Probability.DilutedSpin.ExternalCoefficientLaw (1.7s)
+✔ [7619/7989] Built OAI.Probability.DilutedSpin.StemCoupling (1.7s)
+✔ [7620/7989] Built OddSpin.ProbeUniform (1.6s)
+✔ [7622/7989] Built OAI.Probability.DilutedSpin.ScheduledContinuity (1.7s)
+✔ [7625/7989] Built OAI.Probability.DilutedSpin.NormalizedPalm (1.4s)
+✔ [7626/7989] Built OAI.Probability.DilutedSpin.CommonFresh (1.4s)
+✔ [7629/7989] Built OAI.Probability.DilutedSpin.DoubledStemProjection (1.6s)
+✔ [7631/7989] Built OAI.Probability.DilutedSpin.ScheduledGeometry (1.5s)
+✔ [7632/7989] Built OddSpin.SiteDifference (1.7s)
+✔ [7634/7989] Built OAI.Probability.DilutedSpin.ParameterPalm (1.9s)
+✔ [7637/7997] Built OAI.Probability.DilutedSpin.ShiftedFrameGeometry (1.7s)
+✔ [7638/7997] Built OAI.Probability.DilutedSpin.StemCovarianceTransfer (1.7s)
+✔ [7641/8017] Built OddSpin.Removal (2.1s)
+✔ [7643/8017] Built OAI.Probability.DilutedSpin.DictionaryAnalytic (1.9s)
+✔ [7645/8075] Built OAI.Probability.DilutedSpin.MatrixLeafProjection (1.6s)
+✔ [7649/8075] Built OddSpin.PairProfile (1.7s)
+✔ [7651/8075] Built OAI.Probability.DilutedSpin.DictionaryExtraction (1.9s)
+✔ [7653/8075] Built ContactMGF (1.9s)
+✔ [7655/8081] Built OddSpin.Rises (2.1s)
+✔ [7657/8081] Built OAI.Probability.DilutedSpin.VertexContinuity (2.2s)
+✔ [7659/8081] Built ContactRoot (2.1s)
+✔ [7660/8087] Built OddSpin.RisingHeat (1.9s)
+✔ [7663/8087] Built OAI.Probability.DilutedSpin.ConcreteAnalyticSelection (1.7s)
+✔ [7664/8093] Built OAI.Probability.DilutedSpin.AdmissibleInterval (1.7s)
+✔ [7667/8093] Built OddSpin.RisingWalk (1.8s)
+✔ [7669/8099] Built ContactMax (2.3s)
+✔ [7672/8806] Built OAI.Probability.DilutedSpin.UniversalDictionary (1.8s)
+✔ [7674/8806] Built OAI.Probability.DilutedSpin.CoordinateFiber (1.6s)
+✔ [7675/8806] Built OddSpin.ScalarSteps (1.6s)
+✔ [7678/8806] Built OddSpin.ReplicaClip (1.7s)
+✔ [7679/8806] Built OddSpin.VariancePotential (1.6s)
+✔ [7680/8806] Built OAI.Probability.DilutedSpin.TargetEvaluationContinuity (1.7s)
+✔ [7681/8806] Built OAI.Probability.DilutedSpin.RegularScheduleShift (1.8s)
+✔ [7686/8806] Built OAI.Probability.DilutedSpin.PrefixProjection (2.1s)
+✔ [7688/8806] Built OddSpin.WalkSite (2.1s)
+✔ [7690/8806] Built OddSpin.ReplicaL2 (1.9s)
+✔ [7692/8806] Built OAI.Probability.DilutedSpin.SimultaneousShift (2.3s)
+✔ [7694/8806] Built OAI.Probability.DilutedSpin.MultileafMatrixPointwise (2.3s)
+✔ [7696/8806] Built OddSpin.Bias (1.9s)
+✔ [7698/8806] Built OAI.Probability.DilutedSpin.SpatialScheduledContinuity (1.7s)
+✔ [7700/8806] Built OddSpin.SignalLevel (1.5s)
+✔ [7702/8806] Built OAI.Probability.DilutedSpin.RootMultileafMatrix (2.3s)
+✔ [7704/8806] Built OAI.Probability.DilutedSpin.DepthChildMoment (1.7s)
+✔ [7705/8806] Built OAI.Probability.DilutedSpin.TargetScheduleContinuity (1.7s)
+✔ [7708/8806] Built OddSpin.JumpRealization (1.0s)
+✔ [7710/8806] Built OddSpin.Signals (2.0s)
+✔ [7712/8806] Built OAI.Probability.DilutedSpin.ConcreteHistory (2.4s)
+✔ [7714/8806] Built OAI.Probability.DilutedSpin.ProperChildScheduleContinuity (2.2s)
+✔ [7716/8806] Built OddSpin.LocalFields (2.2s)
+✔ [7718/8806] Built OAI.Probability.DilutedSpin.ScheduledEvaluationContinuity (1.8s)
+✔ [7720/8806] Built OAI.Probability.DilutedSpin.ShapeRoot (2.6s)
+✔ [7722/8806] Built OddSpin.FieldSwap (2.2s)
+✔ [7724/8806] Built OAI.Probability.DilutedSpin.ConditionalScheduledMean (1.9s)
+✔ [7726/8806] Built OAI.Probability.DilutedSpin.ZeroShape (2.1s)
+✔ [7728/8806] Built OddSpin.SmallMarkLimit (2.1s)
+✔ [7730/8806] Built OAI.Probability.DilutedSpin.FirstSplitSchedule (1.8s)
+✔ [7732/8806] Built OAI.Probability.DilutedSpin.PhysicalPairConnection (2.1s)
+✔ [7733/8806] Built OAI.Probability.DilutedSpin.CompleteShapeSelection (1.8s)
+✔ [7736/8806] Built OddSpin.MarkedAncestors (1.6s)
+✔ [7738/8806] Built OddSpin.SingleHeight (1.5s)
+✔ [7740/8806] Built OAI.Probability.DilutedSpin.ConditionalSpatialContinuity (1.9s)
+✔ [7742/8806] Built OAI.Probability.DilutedSpin.PhysicalPairEnergy (1.9s)
+✔ [7744/8806] Built OAI.Probability.DilutedSpin.ShapeMatrixPhysical (1.7s)
+✔ [7746/8806] Built OddSpin.MarkedResponse (1.9s)
+✔ [7747/8806] Built OAI.Probability.DilutedSpin.EarliestChildDepth (1.4s)
+✔ [7750/8806] Built OddSpin.ThermalLimit (2.4s)
+✔ [7752/8806] Built OAI.Probability.DilutedSpin.PhysicalSingleton (1.4s)
+✔ [7754/8806] Built OAI.Probability.DilutedSpin.MatrixPhysical (1.4s)
+✔ [7756/8806] Built OddSpin.CompactWeight (1.4s)
+✔ [7758/8806] Built OddSpin.Padding (1.4s)
+✔ [7760/8806] Built OAI.Probability.DilutedSpin.SingletonSelection (1.4s)
+✔ [7762/8806] Built OddSpin.WalkTests (1.6s)
+✔ [7764/8806] Built OddSpin.CommonGrid (1.4s)
+✔ [7766/8806] Built OAI.Probability.DilutedSpin.FullCubeConditionalContinuity (1.0s)
+✔ [7768/8806] Built OddSpin.HeatResponses (1.4s)
+✔ [7769/8806] Built OddSpin.UniformMetric (1.6s)
+✔ [7772/8806] Built OAI.Probability.DilutedSpin.SingletonAverage (2.1s)
+✔ [7774/8806] Built OAI.Probability.DilutedSpin.ProjectionShiftError (1.8s)
+✔ [7776/8806] Built OddSpin.MovingTilt (1.6s)
+✔ [7777/8806] Built OAI.Probability.DilutedSpin.RootProjectionShiftError (1.9s)
+✔ [7780/8806] Built OddSpin.ProductJump (1.0s)
+✔ [7782/8806] Built OAI.Probability.DilutedSpin.MeasurableProjector (1.8s)
+✔ [7784/8806] Built OddSpin.JointWalk (1.5s)
+✔ [7786/8806] Built OAI.Probability.DilutedSpin.HeightTransport (1.5s)
+✔ [7787/8806] Built OddSpin.SplitCredit (1.5s)
+✔ [7790/8806] Built OAI.Probability.DilutedSpin.RootShiftIntegrability (1.8s)
+✔ [7792/8806] Built OAI.Probability.DilutedSpin.MeasurableProjectionError (2.3s)
+✔ [7794/8806] Built OAI.Probability.DilutedSpin.MeasurableShapeEnergy (2.4s)
+✔ [7796/8806] Built OAI.Probability.DilutedSpin.ScheduledFrameError (1.0s)
+✔ [7797/8806] Built OddSpin.ColumnBudget (1.0s)
+✔ [7800/8806] Built OAI.Probability.DilutedSpin.RootProjectionIntegrability (2.3s)
+✔ [7802/8806] Built OAI.Probability.DilutedSpin.RootShapeEnergy (2.1s)
+✔ [7804/8806] Built OAI.Probability.DilutedSpin.ScheduledMultileafMatrix (2.4s)
+✔ [7806/8806] Built OAI.Probability.DilutedSpin.ScheduledCovariance (2.0s)
+✔ [7808/8806] Built OddSpin.Slice (1.6s)
+✔ [7810/8806] Built OAI.Probability.DilutedSpin.RootChildSumIntegrability (1.5s)
+✔ [7812/8806] Built OAI.Probability.DilutedSpin.ScheduledRootMultileaf (1.7s)
+✔ [7814/8806] Built OddSpin.Turn (1.4s)
+✔ [7816/8806] Built OAI.Probability.DilutedSpin.RootChildMoment (1.5s)
+✔ [7818/8806] Built OAI.Probability.DilutedSpin.PhysicalScheduledMultileaf (1.4s)
+✔ [7820/8806] Built OAI.Probability.DilutedSpin.ScheduledSingleton (1.6s)
+✔ [7822/8806] Built OddSpin.FixedSuffix (1.8s)
+✔ [7824/8806] Built OAI.Probability.DilutedSpin.PhysicalMultileafMoments (2.0s)
+✔ [7826/8806] Built OddSpin.GridMove (1.5s)
+✔ [7828/8806] Built OAI.Probability.DilutedSpin.ScheduledFrameGeometry (1.6s)
+✔ [7830/8806] Built OddSpin.CoordinatesLimit (1.4s)
+✔ [7832/8806] Built OAI.Probability.DilutedSpin.TwoPointLabeling (1.7s)
+✔ [7834/8806] Built OAI.Probability.DilutedSpin.ScheduledRegularFrame (1.8s)
+✔ [7836/8806] Built OAI.Probability.DilutedSpin.PhysicalTreeMatrix (1.6s)
+✔ [7837/8806] Built OddSpin.L1Box (1.5s)
+✔ [7840/8806] Built OAI.Probability.DilutedSpin.CanonicalRegularMultileaf (1.6s)
+✔ [7842/8806] Built OAI.Probability.DilutedSpin.ScheduledRelativeCharge (1.5s)
+✔ [7844/8806] Built OAI.Probability.DilutedSpin.JointPhysicalSelection (1.4s)
+✔ [7846/8806] Built OddSpin.Rounded (1.5s)
+✔ [7848/8806] Built OAI.Probability.DilutedSpin.TopologyChargeBound (1.6s)
+✔ [7850/8806] Built OAI.Probability.DilutedSpin.JointGridSelection (1.4s)
+✔ [7852/8806] Built OddSpin.TreeCompact (1.3s)
+✔ [7854/8806] Built OAI.Probability.DilutedSpin.RegularPhysicalShift (1.7s)
+✔ [7856/8806] Built OAI.Probability.DilutedSpin.PhysicalGridMultileaf (1.8s)
+✔ [7857/8806] Built OAI.Probability.DilutedSpin.AveragedMatrixSelection (1.8s)
+✔ [7860/8806] Built OddSpin.TimePush (1.3s)
+✔ [7862/8806] Built OAI.Probability.DilutedSpin.RegularFrameExtraction (1.4s)
+✔ [7864/8806] Built OAI.Probability.DilutedSpin.PhysicalScheduledStep (1.5s)
+✔ [7866/8806] Built OddSpin.TimeGrid (1.2s)
+✔ [7868/8806] Built OAI.Probability.DilutedSpin.ScheduledProtectedLabels (1.3s)
+✔ [7870/8806] Built OAI.Probability.DilutedSpin.ScheduledEnergyBound (1.4s)
+✔ [7872/8806] Built OddSpin.TimeModulus (1.2s)
+✔ [7874/8806] Built OAI.Probability.DilutedSpin.ScheduledSelection (1.3s)
+✔ [7876/8806] Built OddSpin.BoxAlgebra (1.3s)
+✔ [7878/8806] Built OAI.Probability.DilutedSpin.ReservoirTrees (1.4s)
+✔ [7880/8806] Built OddSpin.DomainMean (1.3s)
+✔ [7881/8806] Built OAI.Probability.DilutedSpin.PhysicalScoreRate (1.4s)
+✔ [7883/8806] Built OAI.Probability.DilutedSpin.RegularNodeGeometry (1.5s)
+✔ [7886/8806] Built OAI.Probability.DilutedSpin.PoissonSmoothing (1.6s)
+✔ [7888/8806] Built OAI.Probability.DilutedSpin.ScoreIncrement (1.4s)
+✔ [7890/8806] Built OAI.Probability.DilutedSpin.RegularNodeEstimates (1.7s)
+✔ [7892/8806] Built OddSpin.StarLimit (2.4s)
+✔ [7894/8806] Built OAI.Probability.DilutedSpin.ReservoirRate (1.6s)
+✔ [7896/8806] Built OddSpin.ChordIntegral (1.5s)
+✔ [7898/8806] Built OAI.Probability.DilutedSpin.RegularNodeProducer (2.1s)
+✔ [7900/8806] Built OddSpin.ContactLimit (1.2s)
+✔ [7902/8806] Built OAI.Probability.DilutedSpin.RegularNodeAverage (1.2s)
+✔ [7904/8806] Built OddSpin.CommonStar (1.2s)
+✔ [7906/8806] Built OAI.Probability.DilutedSpin.RegularCovarianceLimit (1.3s)
+✔ [7908/8806] Built OddSpin.ResponseLimit (1.4s)
+✔ [7910/8806] Built OddSpin.ExactGradient (1.4s)
+✔ [7912/8806] Built OAI.Probability.DilutedSpin.RegularCovarianceConvergence (1.8s)
+✔ [7914/8806] Built OddSpin.JointLimit (1.5s)
+✔ [7916/8806] Built OddSpin.RefCheck (1.5s)
+✔ [7918/8806] Built OAI.Probability.DilutedSpin.FullRegularSelection (1.7s)
+✔ [7919/8806] Built OddSpin.ObservableProjection (1.3s)
+✔ [7920/8806] Built OddSpin.PrescribedHeat (1.3s)
+✔ [7921/8806] Built OddSpin.ReadTriple (1.4s)
+✔ [7926/8806] Built OddSpin.AtomicLaw (1.4s)
+✔ [7928/8806] Built OddSpin.SpinSample (1.5s)
+✔ [7930/8806] Built OAI.Probability.DilutedSpin.MarkerHistory (1.7s)
+✔ [7931/8806] Built OddSpin.FiniteSupport (1.7s)
+✔ [7933/8806] Built OddSpin.ReadFour (1.8s)
+✔ [7936/8806] Built OddSpin.PictureWeights (1.9s)
+✔ [7938/8806] Built OddSpin.FourthMoment (1.8s)
+✔ [7940/8806] Built OAI.Probability.DilutedSpin.MarkerHistoryTransport (1.8s)
+✔ [7942/8806] Built OddSpin.ArrayLaw (1.4s)
+✔ [7944/8806] Built OddSpin.TapeSpins (1.4s)
+✔ [7946/8806] Built OAI.Probability.DilutedSpin.MarkerJointHistory (1.5s)
+✔ [7947/8806] Built OddSpin.ProjectionTests (1.5s)
+✔ [7949/8806] Built OddSpin.FanJoin (1.4s)
+✔ [7952/8806] Built OddSpin.DenseAtomic (1.4s)
+✔ [7953/8806] Built OddSpin.Blocks (1.4s)
+✔ [7956/8806] Built OAI.Probability.DilutedSpin.MarkerGeometry (1.4s)
+✔ [7958/8806] Built OAI.Probability.DilutedSpin.MarkerNormalization (1.5s)
+✔ [7960/8806] Built OddSpin.FanCollision (1.4s)
+✔ [7961/8806] Built OddSpin.IteratedLaws (1.3s)
+✔ [7964/8806] Built OddSpin.ThermalTests (1.4s)
+✔ [7966/8806] Built OAI.Probability.DilutedSpin.MarkerRootIdentity (1.4s)
+✔ [7968/8806] Built OddSpin.ContinuousForm (1.4s)
+✔ [7970/8806] Built OddSpin.FanEvaluate (1.5s)
+✔ [7972/8806] Built OAI.Probability.DilutedSpin.MarkerPhysicalBridge (1.6s)
+✔ [7974/8806] Built OddSpin.MovingMark (1.5s)
+✔ [7976/8806] Built OddSpin.FanSample (1.5s)
+✔ [7978/8806] Built OddSpin.EmpiricalCut (1.5s)
+✔ [7980/8806] Built OAI.Probability.DilutedSpin.MarkerConcrete (1.6s)
+✔ [7982/8806] Built OddSpin.ClosedChord (2.8s)
+✔ [7984/8806] Built OddSpin.BorelTesting (1.3s)
+✔ [7986/8806] Built OAI.Probability.DilutedSpin.MarkerVariance (1.4s)
+✔ [7988/8806] Built OddSpin.ResponsePath (1.4s)
+✔ [7990/8806] Built OddSpin.ExactTest (1.3s)
+✔ [7992/8806] Built OddSpin.RefineProjection (1.6s)
+✔ [7994/8806] Built OAI.Probability.DilutedSpin.RootOverlapVariance (1.5s)
+✔ [7996/8806] Built OddSpin.LinearResponse (1.5s)
+✔ [7998/8806] Built OddSpin.Rectangles (1.6s)
+✔ [8000/8806] Built OddSpin.BorelDomain (1.3s)
+✔ [8002/8806] Built OAI.Probability.DilutedSpin.MixedDeviation (1.6s)
+✔ [8003/8806] Built OAI.Probability.DilutedSpin.RootMarkerEstimate (1.4s)
+✔ [8006/8806] Built OddSpin.Fan (1.3s)
+✔ [8008/8806] Built OddSpin.HilbertMesh (1.5s)
+✔ [8010/8806] Built OAI.Probability.DilutedSpin.RootOverlapBounds (1.5s)
+✔ [8012/8806] Built OAI.Probability.DilutedSpin.PhysicalMarkerControl (1.3s)
+✔ [8014/8806] Built OddSpin.BalancedFields (1.3s)
+✔ [8016/8806] Built OAI.Probability.DilutedSpin.ScheduledMarkerEstimate (1.5s)
+✔ [8018/8806] Built OAI.Probability.DilutedSpin.OverlapDepthAverage (1.5s)
+✔ [8020/8806] Built OddSpin.PowerKernel (1.4s)
+✔ [8022/8806] Built OAI.Probability.DilutedSpin.MarkerScheduledIdentity (1.3s)
+✔ [8024/8806] Built OddSpin.EdgeLaw (1.4s)
+✔ [8026/8806] Built OAI.Probability.DilutedSpin.RegularOverlapGeometry (1.8s)
+✔ [8028/8806] Built OddSpin.ProductIntegral (1.2s)
+✔ [8030/8806] Built OAI.Probability.DilutedSpin.PhysicalOverlapConcentration (1.4s)
+✔ [8032/8806] Built OddSpin.UniformMark (1.4s)
+✔ [8034/8806] Built OddSpin.PowerTests (1.4s)
+✔ [8036/8806] Built OAI.Probability.DilutedSpin.PhysicalOverlapAverage (1.2s)
+✔ [8038/8806] Built OddSpin.Toss (1.4s)
+✔ [8039/8806] Built OddSpin.FanPrice (1.4s)
+✔ [8041/8806] Built OAI.Probability.DilutedSpin.PhysicalOverlapLimit (1.5s)
+✔ [8044/8806] Built OAI.Probability.DilutedSpin.QTreeLaw (1.4s)
+✔ [8045/8806] Built OddSpin.DoubleShift (1.5s)
+✔ [8048/8806] Built OAI.Probability.DilutedSpin.RegularBadMass (1.6s)
+✔ [8049/8806] Built OddSpin.SiteLaw (1.4s)
+✔ [8050/8806] Built OAI.Probability.DilutedSpin.HierarchyBasic (1.6s)
+✔ [8053/8806] Built OddSpin.SamplingLaw (1.8s)
+✔ [8056/8806] Built OAI.Probability.DilutedSpin.CavityBounds (1.4s)
+✔ [8057/8806] Built OddSpin.Evaluate (1.4s)
+✔ [8060/8806] Built OAI.Probability.DilutedSpin.FiniteLogExpansion (1.7s)
+✔ [8061/8806] Built OddSpin.SampledProducts (1.2s)
+✔ [8064/8806] Built OddSpin.PhaseReal (1.3s)
+✔ [8066/8806] Built OAI.Probability.DilutedSpin.MeasureHierarchy (1.6s)
+✔ [8068/8806] Built OAI.Probability.DilutedSpin.QTopologyBound (1.4s)
+✔ [8070/8806] Built OddSpin.SampledSpin (1.3s)
+✔ [8072/8806] Built OddSpin.PhasePoint (1.2s)
+✔ [8074/8806] Built OddSpin.UniformStarLaw (1.3s)
+✔ [8076/8806] Built OAI.Probability.DilutedSpin.SubsetTree (1.3s)
+✔ [8078/8806] Built OddSpin.UniformMeshes (1.1s)
+✔ [8080/8806] Built OAI.Probability.DilutedSpin.FiniteEncoding (3.4s)
+✔ [8082/8806] Built OddSpin.UniformBounds (1.3s)
+✔ [8084/8806] Built OAI.Probability.DilutedSpin.TerminalInterior (1.6s)
+✔ [8086/8806] Built OAI.Probability.DilutedSpin.QSubtreePotential (1.8s)
+✔ [8087/8806] Built OAI.Probability.DilutedSpin.MeasurableEncoding (1.5s)
+✔ [8090/8806] Built OddSpin.UniformOne (1.5s)
+✔ [8092/8806] Built OAI.Probability.DilutedSpin.PhysicalEncodingInterior (1.5s)
+✔ [8094/8806] Built OAI.Probability.DilutedSpin.RootOverlapDeviation (1.4s)
+✔ [8096/8806] Built OAI.Probability.DilutedSpin.FiniteHierarchyDense (1.6s)
+✔ [8097/8806] Built OddSpin.UniformEvaluation (1.5s)
+✔ [8100/8806] Built OAI.Probability.DilutedSpin.TopologyDecay (1.9s)
+✔ [8102/8806] Built OAI.Probability.DilutedSpin.RootEncoding (1.3s)
+✔ [8104/8806] Built OAI.Probability.DilutedSpin.TrialPhysical (1.4s)
+✔ [8105/8806] Built OddSpin.UniformSeparation (1.4s)
+✔ [8108/8806] Built OAI.Probability.DilutedSpin.ProductTower (1.8s)
+✔ [8109/8806] Built OAI.Probability.DilutedSpin.PhysicalSubtreeConcentration (1.4s)
+✔ [8111/8806] Built OAI.Probability.DilutedSpin.FunctionalContinuity (1.4s)
+✔ [8113/8806] Built OddSpin.ConditionalLaw (1.4s)
+✔ [8114/8806] Built OAI.Probability.DilutedSpin.SpinLogContinuous (1.4s)
+✔ [8117/8806] Built OAI.Probability.DilutedSpin.RealEncoding (1.7s)
+✔ [8120/8806] Built OAI.Probability.DilutedSpin.BranchingEvaluation (1.3s)
+✔ [8121/8806] Built OddSpin.ConditionalSeparation (1.2s)
+✔ [8123/8806] Built OAI.Probability.DilutedSpin.QSubsetDeviation (1.5s)
+✔ [8126/8806] Built OAI.Probability.DilutedSpin.IntegralError (1.2s)
+✔ [8127/8806] Built OddSpin.SampleMoments (1.3s)
+✔ [8130/8806] Built OAI.Probability.DilutedSpin.ProductPatterns (1.4s)
+✔ [8132/8806] Built OAI.Probability.DilutedSpin.MixedPatterns (1.6s)
+✔ [8133/8806] Built OAI.Probability.DilutedSpin.PhysicalFieldOrder (1.5s)
+✔ [8134/8806] Built OAI.Probability.DilutedSpin.PhysicalShapeError (1.6s)
+✔ [8138/8806] Built OddSpin.UniformPhase (1.2s)
+✔ [8139/8806] Built OddSpin.WeakMeasure (1.5s)
+✔ [8141/8806] Built OAI.Probability.DilutedSpin.FunctionalStability (1.9s)
+✔ [8144/8806] Built OAI.Probability.DilutedSpin.RootPatternComparison (1.5s)
+✔ [8146/8806] Built OAI.Probability.DilutedSpin.PressureLiminf (1.2s)
+✔ [8147/8806] Built OAI.Probability.DilutedSpin.RootPatternProduct (1.3s)
+✔ [8148/8806] Built OAI.Probability.DilutedSpin.RootDeviationDistance (1.2s)
+✔ [8152/8806] Built OAI.Probability.DilutedSpin.QIntegration (1.2s)
+ℹ [8154/8806] Built Prescribed (3.3s)
+info: compat/Prescribed.lean:1640:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8156/8806] Built OAI.Probability.DilutedSpin.FiniteTowerPi (1.5s)
+ℹ [8158/8806] Built ContactTrees (1.5s)
+info: compat/ContactTrees.lean:108:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.trees_at_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8160/8806] Built OAI.Probability.DilutedSpin.RootCoefficients (1.5s)
+✔ [8162/8806] Built OAI.Probability.DilutedSpin.ReservoirShapeLimit (1.3s)
+✔ [8164/8806] Built OAI.Probability.DilutedSpin.SameInsertionAverage (1.4s)
+✔ [8166/8806] Built OAI.Probability.DilutedSpin.TowerPadding (1.2s)
+✔ [8168/8806] Built OAI.Probability.DilutedSpin.RootLogComparison (1.4s)
+✔ [8170/8806] Built OAI.Probability.DilutedSpin.TowerSum (1.1s)
+✔ [8172/8806] Built OAI.Probability.DilutedSpin.PhysicalInsertionComparison (1.2s)
+✔ [8174/8806] Built OAI.Probability.DilutedSpin.PhysicalInsertionLimit (1.1s)
+✔ [8176/8806] Built OAI.Probability.DilutedSpin.InsertionStability (1.3s)
+ℹ [8178/8806] Built ContactInsertion (1.5s)
+info: compat/ContactInsertion.lean:178:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_comparison_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8179/8806] Built OAI.Probability.DilutedSpin.CompoundMoment (1.8s)
+✔ [8182/8806] Built OAI.Probability.DilutedSpin.NormalizationSymmetry (1.8s)
+✔ [8184/8806] Built OAI.Probability.DilutedSpin.RandomInsertion (1.9s)
+✔ [8186/8806] Built OAI.Probability.DilutedSpin.CompoundCoupling (1.8s)
+✔ [8188/8806] Built OAI.Probability.DilutedSpin.FullRootCounts (1.7s)
+✔ [8190/8806] Built OAI.Probability.DilutedSpin.NormalizedCutoff (1.9s)
+✔ [8192/8806] Built OAI.Probability.DilutedSpin.CompoundRate (1.5s)
+✔ [8194/8806] Built OAI.Probability.DilutedSpin.UpperMoments (1.7s)
+✔ [8195/8806] Built OAI.Probability.DilutedSpin.CenteredPressure (1.8s)
+✔ [8198/8806] Built OAI.Probability.DilutedSpin.TerminalMarginal (1.3s)
+✔ [8199/8806] Built OAI.Probability.DilutedSpin.CompoundPhysicalMean (1.4s)
+✔ [8202/8806] Built OAI.Probability.DilutedSpin.ClippedModelFacts (1.4s)
+✔ [8204/8806] Built OAI.Probability.DilutedSpin.FinitePoissonSplit (1.6s)
+✔ [8205/8806] Built OAI.Probability.DilutedSpin.CenteredTrialLocal (1.5s)
+✔ [8208/8806] Built OAI.Probability.DilutedSpin.SpinMarginal (1.5s)
+✔ [8210/8806] Built OAI.Probability.DilutedSpin.PhysicalInsertionIdentity (1.5s)
+✔ [8211/8806] Built OAI.Probability.DilutedSpin.UpperReplicaPatterns (1.5s)
+✔ [8212/8806] Built OAI.Probability.DilutedSpin.PoissonCountThinning (2.3s)
+✔ [8216/8806] Built OAI.Probability.DilutedSpin.RootProductLaw (1.5s)
+✔ [8218/8806] Built OAI.Probability.DilutedSpin.CavitySplit (1.6s)
+✔ [8220/8806] Built OAI.Probability.DilutedSpin.RawPatternIdentity (1.5s)
+✔ [8222/8806] Built OAI.Probability.DilutedSpin.MarkSiteCoupling (1.7s)
+✔ [8224/8806] Built OAI.Probability.DilutedSpin.CavityRateLimits (1.9s)
+✔ [8226/8806] Built OAI.Probability.DilutedSpin.InsertionCoefficient (1.5s)
+✔ [8228/8806] Built OAI.Probability.DilutedSpin.CavityErrorLimit (1.3s)
+✔ [8230/8806] Built OAI.Probability.DilutedSpin.CountBridgeTools (1.3s)
+✔ [8232/8806] Built OAI.Probability.DilutedSpin.InsertionPoint (1.2s)
+✔ [8234/8806] Built OAI.Probability.DilutedSpin.ProductComparison (1.5s)
+✔ [8235/8806] Built OAI.Probability.DilutedSpin.CommonTreeSample (1.6s)
+✔ [8237/8806] Built OAI.Probability.DilutedSpin.CompoundSample (1.6s)
+✔ [8240/8806] Built OAI.Probability.DilutedSpin.CountArrayBridge (1.5s)
+✔ [8242/8806] Built OAI.Probability.DilutedSpin.RegularizedNormalization (1.6s)
+✔ [8244/8806] Built OAI.Probability.DilutedSpin.TowerArraySplit (1.4s)
+✔ [8246/8806] Built OAI.Probability.DilutedSpin.TowerTerminalPad (1.4s)
+✔ [8248/8806] Built OAI.Probability.DilutedSpin.PhysicalCountLaw (1.5s)
+✔ [8250/8806] Built OAI.Probability.DilutedSpin.UpperCommonCoefficient (1.5s)
+✔ [8252/8806] Built OAI.Probability.DilutedSpin.PerturbedEnergyMean (1.4s)
+✔ [8254/8806] Built OAI.Probability.DilutedSpin.CavityInsertionAlgebra (1.5s)
+✔ [8256/8806] Built OAI.Probability.DilutedSpin.UpperRegularized (1.6s)
+✔ [8258/8806] Built OAI.Probability.DilutedSpin.OneNewLaw (1.4s)
+✔ [8260/8806] Built OAI.Probability.DilutedSpin.AveragedEnergyRoot (1.4s)
+✔ [8262/8806] Built OAI.Probability.DilutedSpin.CavityTrialIdentity (1.5s)
+✔ [8264/8806] Built OAI.Probability.DilutedSpin.NormalizedInsertion (1.4s)
+✔ [8266/8806] Built OAI.Probability.DilutedSpin.PoissonInsertionLimit (1.3s)
+✔ [8268/8806] Built OAI.Probability.DilutedSpin.RootIntegralOrder (1.4s)
+✔ [8270/8806] Built OAI.Probability.DilutedSpin.MixedEnergy (1.2s)
+✔ [8272/8806] Built OAI.Probability.DilutedSpin.PhysicalCavitySplit (1.1s)
+✔ [8274/8806] Built OAI.Probability.DilutedSpin.UpperInsertion (1.3s)
+✔ [8276/8806] Built OAI.Probability.DilutedSpin.InsertionPoissonAlgebra (1.3s)
+✔ [8278/8806] Built OAI.Probability.DilutedSpin.UpperRootInsertion (1.2s)
+✔ [8280/8806] Built OAI.Probability.DilutedSpin.MarkMeanProjection (1.7s)
+✔ [8282/8806] Built OAI.Probability.DilutedSpin.PoissonReplacement (1.7s)
+✔ [8284/8806] Built OAI.Probability.DilutedSpin.CavityProxy (1.9s)
+✔ [8286/8806] Built OAI.Probability.DilutedSpin.TerminalMeanCavity (1.2s)
+✔ [8288/8806] Built OAI.Probability.DilutedSpin.UpperTrial (1.2s)
+✔ [8290/8806] Built OAI.Probability.DilutedSpin.TerminalMeanField (1.3s)
+✔ [8292/8806] Built OAI.Probability.DilutedSpin.UpperCountState (1.3s)
+✔ [8294/8806] Built OAI.Probability.DilutedSpin.PhysicalNewSpin (1.5s)
+✔ [8296/8806] Built OAI.Probability.DilutedSpin.CavityAllocation (1.4s)
+✔ [8298/8806] Built OAI.Probability.DilutedSpin.UpperDatum (1.4s)
+✔ [8300/8806] Built OAI.Probability.DilutedSpin.RootMapLaw (1.4s)
+✔ [8302/8806] Built OAI.Probability.DilutedSpin.AveragedRootBounds (1.5s)
+✔ [8304/8806] Built OAI.Probability.DilutedSpin.UpperCountMean (1.5s)
+✔ [8306/8806] Built OAI.Probability.DilutedSpin.EnergyInsertionMean (1.5s)
+✔ [8308/8806] Built OAI.Probability.DilutedSpin.UpperDatumIntegral (1.5s)
+✔ [8310/8806] Built OAI.Probability.DilutedSpin.CavitySeparable (1.6s)
+✔ [8312/8806] Built OAI.Probability.DilutedSpin.UpperFreshLocal (1.6s)
+✔ [8314/8806] Built OAI.Probability.DilutedSpin.FullRootIncrement (1.6s)
+✔ [8316/8806] Built OAI.Probability.DilutedSpin.PoissonSiteThinning (1.6s)
+✔ [8318/8806] Built OAI.Probability.DilutedSpin.UpperConditional (1.4s)
+✔ [8320/8806] Built OAI.Probability.DilutedSpin.PhysicalInsertionEnergy (1.4s)
+✔ [8322/8806] Built OAI.Probability.DilutedSpin.PoissonRootSelection (1.4s)
+✔ [8324/8806] Built OAI.Probability.DilutedSpin.PhysicalCavityPoisson (1.4s)
+✔ [8325/8806] Built OAI.Probability.DilutedSpin.CavityMaskEnergy (1.4s)
+✔ [8328/8806] Built OAI.Probability.DilutedSpin.UpperCountLocal (1.5s)
+✔ [8330/8806] Built OAI.Probability.DilutedSpin.ReservoirInsertionEnergy (1.2s)
+✔ [8332/8806] Built OAI.Probability.DilutedSpin.OldEnergyEmbedding (1.3s)
+✔ [8334/8806] Built OAI.Probability.DilutedSpin.CavityPack (1.3s)
+✔ [8336/8806] Built OAI.Probability.DilutedSpin.UpperPoissonBound (1.1s)
+✔ [8338/8806] Built OAI.Probability.DilutedSpin.CavityOldNewMean (1.2s)
+✔ [8340/8806] Built OAI.Probability.DilutedSpin.UpperRealEndpoint (1.4s)
+✔ [8342/8806] Built OAI.Probability.DilutedSpin.CavitySiteMean (1.2s)
+✔ [8344/8806] Built OAI.Probability.DilutedSpin.FirstMomentUpper (1.3s)
+✔ [8346/8806] Built OAI.Probability.DilutedSpin.ReservoirSiteTransport (1.5s)
+✔ [8348/8806] Built OAI.Probability.DilutedSpin.PhysicalReservoirIncrement (1.7s)
+✔ [8350/8806] Built OAI.Probability.DilutedSpin.FirstMomentFresh (1.6s)
+✔ [8352/8806] Built OAI.Probability.DilutedSpin.ReservoirInsertionOnEnergy (1.3s)
+✔ [8354/8806] Built OAI.Probability.DilutedSpin.FirstMomentConditional (1.3s)
+✔ [8356/8806] Built OAI.Probability.DilutedSpin.RootSplit (1.3s)
+✔ [8358/8806] Built OAI.Probability.DilutedSpin.CavityDatumProjection (1.2s)
+✔ [8360/8806] Built OAI.Probability.DilutedSpin.FirstMomentCount (1.2s)
+✔ [8362/8806] Built OAI.Probability.DilutedSpin.CavityAllocatedMean (1.2s)
+✔ [8364/8806] Built OAI.Probability.DilutedSpin.ReservoirEnergyBounds (1.5s)
+✔ [8366/8806] Built OAI.Probability.DilutedSpin.CavityEndpointCount (1.7s)
+✔ [8368/8806] Built OAI.Probability.DilutedSpin.CompoundRateAverage (1.6s)
+✔ [8370/8806] Built OAI.Probability.DilutedSpin.ExtendedExponents (1.5s)
+✔ [8372/8806] Built OAI.Probability.DilutedSpin.TerminalPiRoot (1.6s)
+✔ [8374/8806] Built OAI.Probability.DilutedSpin.CavityInsertionFunctional (1.8s)
+✔ [8376/8806] Built OAI.Probability.DilutedSpin.CavityPoissonEndpoint (1.5s)
+✔ [8378/8806] Built OAI.Probability.DilutedSpin.ReservoirBondEnergy (1.5s)
+✔ [8380/8806] Built OAI.Probability.DilutedSpin.PhysicalCavityRate (1.6s)
+✔ [8382/8806] Built OAI.Probability.DilutedSpin.CavityGapFubini (1.2s)
+✔ [8384/8806] Built OAI.Probability.DilutedSpin.ReservoirSitePoisson (1.3s)
+✔ [8386/8806] Built OAI.Probability.DilutedSpin.IntegratedFiniteUpper (1.3s)
+✔ [8388/8806] Built OAI.Probability.DilutedSpin.DenseUpper (1.2s)
+✔ [8390/8806] Built OAI.Probability.DilutedSpin.ClippedCavityProxy (1.3s)
+✔ [8392/8806] Built OAI.Probability.DilutedSpin.VariationalUpper (1.2s)
+✔ [8394/8806] Built OAI.Probability.DilutedSpin.ClippedProxyRate (1.2s)
+✔ [8396/8806] Built OAI.Probability.DilutedSpin.ProxyRateIncrement (1.1s)
+✔ [8398/8806] Built OAI.Probability.DilutedSpin.GridIncrementSupport (1.1s)
+✔ [8400/8806] Built OAI.Probability.DilutedSpin.IncrementCavityProxy (1.2s)
+✔ [8402/8806] Built OAI.Probability.DilutedSpin.IncrementErrorLimit (1.1s)
+✔ [8404/8806] Built OAI.Probability.DilutedSpin.BoundedCavityLower (1.2s)
+✔ [8406/8806] Built OAI.Probability.DilutedSpin.SymmetricTrialLower (1.3s)
+✔ [8408/8806] Built OAI.Probability.DilutedSpin.ExactVariationalLower (1.0s)
+✔ [8410/8806] Built OAI.Probability.DilutedSpin.Main (1.1s)
+ℹ [8412/8806] Built OddLower (1.2s)
+info: compat/OddLower.lean:79:0: 'OddLower.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: compat/OddLower.lean:80:0: 'OddLower.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8414/8806] Built ContactCounts (1.3s)
+✔ [8416/8806] Built ContactSlope (1.3s)
+✔ [8418/8806] Built ContactFee (1.4s)
+✔ [8420/8806] Built ContactVariation (1.4s)
+✔ [8422/8806] Built ContactPressure (1.1s)
+ℹ [8424/8806] Built ContactTheorem (1.0s)
+info: compat/ContactTheorem.lean:86:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ContactTheorem.lean:87:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: compat/ContactTheorem.lean:88:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8426/8806] Built ContactSlack (1.6s)
+ℹ [8428/8806] Built ContactRobust (1.3s)
+info: compat/ContactRobust.lean:108:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8430/8806] Built Pivot (1.2s)
+✔ [8432/8806] Built Hybrid (1.3s)
+✔ [8434/8806] Built Secant (1.1s)
+✔ [8436/8806] Built Insert (1.3s)
+ℹ [8438/8806] Built SecantContact (1.3s)
+info: compat/SecantContact.lean:71:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.near_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8440/8806] Built UnaryTower (1.1s)
+✔ [8442/8806] Built Letter (1.0s)
+✔ [8444/8806] Built RootField (1.1s)
+ℹ [8446/8806] Built UniformMove (1.1s)
+info: compat/UniformMove.lean:89:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/UniformMove.lean:90:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.MoveProperty.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8448/8806] Built FreshSlot (1.0s)
+✔ [8450/8806] Built Packed (1.0s)
+✔ [8452/8806] Built Frame (1.1s)
+✔ [8454/8806] Built FrameMean (1.1s)
+✔ [8456/8806] Built FrameAccess (1.1s)
+✔ [8458/8806] Built FrameEdge (1.0s)
+ℹ [8460/8806] Built FrameField (1.1s)
+info: compat/FrameField.lean:93:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8462/8806] Built Draw (1.4s)
+✔ [8464/8806] Built Attach (1.2s)
+✔ [8466/8806] Built Receive (1.2s)
+ℹ [8468/8806] Built OneMove (1.2s)
+info: compat/OneMove.lean:66:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8470/8806] Built Balance (1.3s)
+✔ [8472/8806] Built Equip (1.3s)
+ℹ [8474/8806] Built Trajectory (1.9s)
+info: compat/Trajectory.lean:74:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8476/8806] Built PhysicalBoard (1.4s)
+info: compat/PhysicalBoard.lean:109:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8478/8806] Built SiteSplit (1.2s)
+✔ [8480/8806] Built Point (1.2s)
+✔ [8482/8806] Built Allocation (1.2s)
+✔ [8484/8806] Built Thin (1.2s)
+✔ [8486/8806] Built StarOrder (1.1s)
+✔ [8488/8806] Built Signs (1.1s)
+✔ [8490/8806] Built Retain (1.2s)
+✔ [8492/8806] Built Samples (1.1s)
+✔ [8494/8806] Built SetMean (1.1s)
+✔ [8496/8806] Built Occupancy (1.1s)
+✔ [8498/8806] Built Erasure (1.1s)
+✔ [8500/8806] Built Coupling (1.1s)
+✔ [8502/8806] Built Game (1.2s)
+ℹ [8504/8806] Built Reference (1.2s)
+info: compat/Reference.lean:51:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8506/8806] Built Extract (1.2s)
+✔ [8508/8806] Built Successes (1.3s)
+✔ [8510/8806] Built CountMismatch (1.2s)
+ℹ [8512/8806] Built PoissonGraph (1.1s)
+info: compat/PoissonGraph.lean:64:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8514/8806] Built Passage (1.1s)
+ℹ [8516/8806] Built PoissonUpper (1.2s)
+info: compat/PoissonUpper.lean:56:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8518/8806] Built BlockLaw (1.1s)
+✔ [8520/8806] Built FairModel (1.2s)
+✔ [8522/8806] Built Bridge (1.0s)
+✔ [8524/8806] Built OddSpin.ActualGraph (1.3s)
+✔ [8526/8806] Built Extrema (1.3s)
+ℹ [8528/8806] Built Upper (1.1s)
+info: compat/Upper.lean:80:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/Upper.lean:81:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8530/8806] Built TaylorSign (1.2s)
+✔ [8532/8806] Built Feature (1.1s)
+✔ [8534/8806] Built GramLaw (1.1s)
+✔ [8536/8806] Built Envelope (1.1s)
+✔ [8538/8806] Built Fraction (1.1s)
+✔ [8540/8806] Built GramBlock (1.2s)
+✔ [8542/8806] Built Action (1.4s)
+✔ [8544/8806] Built Reversal (1.3s)
+✔ [8546/8806] Built Batch (1.2s)
+✔ [8548/8806] Built FairGram (1.0s)
+✔ [8550/8806] Built Split (1.0s)
+✔ [8552/8806] Built Halving (1.1s)
+✔ [8554/8806] Built Optional (1.1s)
+✔ [8556/8806] Built Approximation (1.1s)
+✔ [8558/8806] Built Influence (1.1s)
+✔ [8560/8806] Built Tangent (1.2s)
+✔ [8562/8806] Built FirstVariation (1.1s)
+ℹ [8564/8806] Built Stationary (1.2s)
+info: compat/Stationary.lean:76:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8566/8806] Built Source (1.1s)
+✔ [8568/8806] Built Splice (1.1s)
+✔ [8570/8806] Built TiltedSite (1.2s)
+ℹ [8572/8806] Built Arm (1.1s)
+info: compat/Arm.lean:75:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8574/8806] Built Cloud (1.1s)
+✔ [8576/8806] Built Response (993ms)
+✔ [8578/8806] Built Question (1.1s)
+✔ [8580/8806] Built Reindex (1.0s)
+✔ [8582/8806] Built Empirical (1.2s)
+✔ [8584/8806] Built Patterns (1.1s)
+✔ [8586/8806] Built Outside (1.0s)
+✔ [8588/8806] Built OutsideLog (1.1s)
+ℹ [8590/8806] Built Compare (1.1s)
+info: compat/Compare.lean:67:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8592/8806] Built Columns (1.1s)
+✔ [8594/8806] Built Rows (1.0s)
+✔ [8596/8806] Built Branches (999ms)
+✔ [8598/8806] Built StarQuestion (1000ms)
+✔ [8600/8806] Built Rectangle (999ms)
+✔ [8602/8806] Built SideBySide (991ms)
+✔ [8604/8806] Built Single (975ms)
+✔ [8606/8806] Built OldTest (1.2s)
+✔ [8608/8806] Built ExtraClauses (1.0s)
+ℹ [8610/8806] Built PredictExtra (985ms)
+info: compat/PredictExtra.lean:69:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/PredictExtra.lean:70:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8612/8806] Built Laboratory (990ms)
+✔ [8614/8806] Built Buckets (1.0s)
+✔ [8616/8806] Built ApproxNet (1.0s)
+✔ [8618/8806] Built ApproxScatter (1.0s)
+ℹ [8620/8806] Built ApproxAll (958ms)
+info: compat/ApproxAll.lean:55:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8622/8806] Built ApproxLimit (959ms)
+info: compat/ApproxLimit.lean:73:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8624/8806] Built PoissonBudget (977ms)
+✔ [8626/8806] Built Costs (948ms)
+✔ [8628/8806] Built JointTests (978ms)
+✔ [8630/8806] Built Reactions (1.1s)
+ℹ [8632/8806] Built TestCriterion (1.2s)
+info: compat/TestCriterion.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8634/8806] Built CavityCriterion (1.0s)
+info: compat/CavityCriterion.lean:56:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8636/8806] Built Decor (970ms)
+✔ [8638/8806] Built NewObservable (939ms)
+✔ [8640/8806] Built LiftSpace (1.0s)
+✔ [8642/8806] Built LiftTest (1.1s)
+✔ [8644/8806] Built LiftReading (978ms)
+ℹ [8646/8806] Built LiftClause (1.0s)
+info: compat/LiftClause.lean:63:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/LiftClause.lean:64:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8648/8806] Built FiniteImage (961ms)
+✔ [8650/8806] Built PoissonImage (983ms)
+✔ [8652/8806] Built EnergyLaw (994ms)
+✔ [8654/8806] Built Symmetry (1.0s)
+✔ [8656/8806] Built CompoundTest (1.1s)
+✔ [8658/8806] Built RateErrors (1.1s)
+ℹ [8660/8806] Built FixedCounts (1000ms)
+info: compat/FixedCounts.lean:68:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/FixedCounts.lean:69:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8662/8806] Built MeanTest (971ms)
+✔ [8664/8806] Built LocalMean (997ms)
+✔ [8666/8806] Built LocalGains (1.0s)
+✔ [8668/8806] Built LocalExchange (1.1s)
+✔ [8670/8806] Built ExchangeSites (1.1s)
+✔ [8672/8806] Built SwapBound (1.1s)
+✔ [8674/8806] Built ProbeRow (1.1s)
+ℹ [8676/8806] Built LocalSwap (1.2s)
+info: compat/LocalSwap.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8678/8806] Built LocatedRow (1.1s)
+✔ [8680/8806] Built RowEnergy (1.1s)
+✔ [8682/8806] Built RowMove (1.4s)
+✔ [8684/8806] Built ProbeLaw (1.2s)
+✔ [8686/8806] Built PressureRows (1.3s)
+✔ [8688/8806] Built PressureRate (1.1s)
+✔ [8690/8806] Built PressureMove (1.2s)
+✔ [8692/8806] Built LocalBudget (1.1s)
+✔ [8694/8806] Built BulkLimits (1.1s)
+✔ [8696/8806] Built BulkStep (1.1s)
+ℹ [8698/8806] Built BulkSwap (1.2s)
+info: compat/BulkSwap.lean:54:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/BulkSwap.lean:55:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8700/8806] Built PhysicalFamily (1.2s)
+✔ [8702/8806] Built PhysicalNet (1.1s)
+✔ [8704/8806] Built PhysicalScatter (1.1s)
+✔ [8706/8806] Built PhysicalIntegral (1.1s)
+✔ [8708/8806] Built PhysicalCost (1.1s)
+✔ [8710/8806] Built ReadExperiments (1.1s)
+ℹ [8712/8806] Built ReadCost (1.2s)
+info: compat/ReadCost.lean:66:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8714/8806] Built ReadBounds (1.1s)
+info: compat/ReadBounds.lean:51:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ReadBounds.lean:52:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8716/8806] Built BestField (1.2s)
+✔ [8718/8806] Built BestShift (1.1s)
+✔ [8720/8806] Built ReservoirSelection (1.1s)
+ℹ [8722/8806] Built ReservoirBound (1.1s)
+info: compat/ReservoirBound.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ReservoirBound.lean:83:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8724/8806] Built SignedFormula (1.0s)
+info: compat/SignedFormula.lean:59:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:60:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:61:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:62:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8726/8806] Built StationaryClass (1.1s)
+✔ [8728/8806] Built StationaryLimit (1.1s)
+ℹ [8730/8806] Built StationaryFormula (1.1s)
+info: compat/StationaryFormula.lean:76:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8732/8806] Built OddSpin.PartOne (1.1s)
+✔ [8734/8806] Built OddSpin.PathField (1.1s)
+✔ [8736/8806] Built OddSpin.MenuPower (1.1s)
+✔ [8738/8806] Built OddSpin.Boltzmann (1.1s)
+✔ [8740/8806] Built OddSpin.EdgeField (1.1s)
+✔ [8742/8806] Built OddSpin.TreeEnergy (1.2s)
+✔ [8744/8806] Built OddSpin.StarSampling (1.1s)
+✔ [8746/8806] Built OddSpin.UniformStar (1.2s)
+✔ [8748/8806] Built OddSpin.BoundedField (1.4s)
+✔ [8750/8806] Built OddSpin.EmbedExponents (1.4s)
+✔ [8752/8806] Built OddSpin.ApproximateGames (1.1s)
+✔ [8754/8806] Built OddSpin.MeshCompletion (1.4s)
+✔ [8756/8806] Built OddSpin.ContactGame (1.4s)
+✔ [8758/8806] Built OddSpin.PhysicalLimit (1.1s)
+✔ [8760/8806] Built OddSpin.PartTwo (1.3s)
+✔ [8762/8806] Built OddSpin.AllMinima (1.3s)
+✔ [8764/8806] Built OddSpin.MinimizerCost (1.1s)
+✔ [8766/8806] Built OddSpin.SelectedPressure (1.1s)
+✔ [8768/8806] Built OddSpin.FinitePrefix (1.1s)
+✔ [8770/8806] Built OddSpin.BorelSeeds (1.4s)
+✔ [8772/8806] Built OddSpin.PositiveLevels (1.6s)
+✔ [8774/8806] Built OddSpin.MarkedHierarchy (1.2s)
+✔ [8776/8806] Built OddSpin.Factorization (1.3s)
+✔ [8778/8806] Built OddSpin.BorelProduct (1.5s)
+✔ [8780/8806] Built OddSpin.MeshResponse (1.6s)
+✔ [8782/8806] Built OddSpin.CountingMesh (1.5s)
+✔ [8784/8806] Built OddSpin.BorelGames (1.2s)
+✔ [8786/8806] Built OddSpin.CountShift (1.2s)
+✔ [8788/8806] Built OddSpin.BorelLog (1.1s)
+✔ [8790/8806] Built OddSpin.BorelEdge (1.1s)
+✔ [8792/8806] Built OddSpin.BorelRows (1.1s)
+✔ [8794/8806] Built OddSpin.BorelFees (1.0s)
+✔ [8796/8806] Built OddSpin.BorelSite (1.1s)
+✔ [8798/8806] Built OddSpin.BothMinima (1.1s)
+✔ [8800/8806] Built OddSpin.Separation (1.1s)
+✔ [8802/8806] Built OddSpin.PositiveGap (1.1s)
+✔ [8804/8806] Built OddSpin (1.1s)
+Build completed successfully (8806 jobs).
+OddSpin.Twist.cancel_13 uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.residual_135 uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.mixed_coeff uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.mixed_scale uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.edge_identity uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.edge_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.fourGap_lower uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.integrated_separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.uniform_threshold uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.common_loss uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.signed_average uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.group_moment uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.edge_expectation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.signed_site uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.projected_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.cubic_constant uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.cubic_site uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.cubic_separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Binomial.hasSum uses [propext, Classical.choice, Quot.sound]
+OddSpin.Binomial.signed_sum uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.join_weights uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.sign_series uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.odd_moment uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.Joining.midpoint uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.Expansion.concave uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.Expansion.strict uses [propext, Classical.choice, Quot.sound]
+OddSpin.Kernel.gap_gram uses [propext, Classical.choice, Quot.sound]
+OddSpin.Kernel.poisson_concave uses [propext, Classical.choice, Quot.sound]
+OddSpin.Kernel.poisson_strict uses [propext, Classical.choice, Quot.sound]
+OddSpin.Contact.secant uses [propext, Classical.choice, Quot.sound]
+OddSpin.Contact.product_secant uses [propext, Quot.sound]
+OddSpin.Contact.product_feasible uses [propext, Quot.sound]
+OddSpin.Contact.arity uses [propext]
+OddSpin.Contact.admissible uses []
+OddSpin.Contact.boundary uses [propext, Classical.choice, Quot.sound]
+OddSpin.Contact.low_increment uses [propext, Classical.choice, Quot.sound]
+OddSpin.Contact.response_norm uses [propext, Classical.choice, Quot.sound]
+OddSpin.Contact.contraction uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.coefficients uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.absolute_weight uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.signed_classes uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.singleton uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.polarized_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.square_average uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.retain uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.logit_posDef uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.logit_deriv uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.covariance_deriv uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.covariance_second uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.curvature_entry uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.square_trace uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.cov_polar uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.contract_normalized uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.cancel_density uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.weighted_nakano uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.observable_deriv uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.weighted_half uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.pointwise_polar uses [propext, Classical.choice, Quot.sound]
+OddSpin.Vector.variance_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.pgf uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.log_part_int uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.midpoint_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.endpoint_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.midpoint_failure uses [propext, Classical.choice, Quot.sound]
+OddSpin.Cross.nonconcave uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.g_le uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.g_ge uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.gaussian_quadratic uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.one_large uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.one_small uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.normal_moments uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.profile uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.pattern_estimate uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.total_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.moment_budget uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.fractional_sum uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.log_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.physical_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_upper uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.no_local uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.evolve uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.restart_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.endpoint_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prediction uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.finite_gap uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_limits uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.value_change uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.normalized_log uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.conditional_message uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.literal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.literal_difference uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.secant uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.split_slot uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.one_position uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.signed_table_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.signed_table_secant uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.outgoing_legal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Boolean.signed_table_admissible uses [propext, Classical.choice, Quot.sound]
+OddSpin.Regular.input_nonnegative uses [propext, Classical.choice, Quot.sound]
+OddSpin.Regular.arm_distribution uses [propext, Classical.choice, Quot.sound]
+OddSpin.Regular.negative_output uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.dot_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.gramAt_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.signs_integrated uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prior_normalized uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.prior_identity uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.read_write uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.read_injective uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.psi_heat uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.psi_pure uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.radius_compact uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.initial_from_recursion uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.ham_vector uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.projected_subsolution uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.six_state_counterexample uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.limit_counterexample uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.strict_at_every_size uses [propext, Classical.choice, Quot.sound]
+OddSpin.HJ.hj_false uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.choose_tilt uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.product_mix uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.debias uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.append_pair uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.edge_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.pair_gain uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.site_loss uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.gaussian_form_pos uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.most_good uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.gaussian_witness uses [propext, Classical.choice, Quot.sound]
+OddSpin.Mesh.diagonal_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.Mesh.le_one_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Physical.normalize uses [propext, Classical.choice, Quot.sound]
+OddSpin.Physical.strict_of_phase uses [propext, Classical.choice, Quot.sound]
+OddSpin.Physical.strict_of_attainment uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.BlockEstimates.root_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Replica.replicon uses [propext, Classical.choice, Quot.sound]
+OddSpin.Replica.perturbed uses [propext, Classical.choice, Quot.sound]
+OddSpin.Replica.mean_zero uses [propext, Classical.choice, Quot.sound]
+OddSpin.Replica.pair_secant uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.exact_projection uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.projection_and_moments uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.strict_of_chords uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.normal_id uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.near_proj uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.Stable.eventual uses [propext, Classical.choice, Quot.sound]
+OddSpin.OneStep.atMoment_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.stein uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.H_add_time uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.variance uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.flow uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.dt_value uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.dt_gain uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.susc_lo uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.susc_hi uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.add_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.comparison uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Joint.step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.value_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Leaf.feedback_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Window.derivative uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Window.overlap uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Window.transport uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.continuous_gamma uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.continuous_curvature uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.gamma_deriv uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.curv_cut uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.gamma_cut uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.gamma_le uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.site_lip uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.step_convex uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.site_ref uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.variation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.tangent uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.strict_ratio uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.spread uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.elasticity_mono uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.shock uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.stable_reference uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.find_reference uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.cdf_pair uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.support_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.tilt_strict uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.mass_exact uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.convergence uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.dense_point uses [propext, Classical.choice, Quot.sound]
+OddSpin.Clock.balance uses [propext, Classical.choice, Quot.sound]
+OddSpin.Clock.change uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.euler uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.no_plateau uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.Chosen.movable uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.locate uses [propext, Classical.choice, Quot.sound]
+OddSpin.Moment.locate_of_weak uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.fresh_ball uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.sample uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.marginal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.exchange_two uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.given_sample uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.draw_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.two_draws uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.projecting uses [propext, Classical.choice, Quot.sound]
+OddSpin.Tree.compress uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.actual_pressure uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.witnesses uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.upper_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.testD uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.evolves uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.remainder uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.expand uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.extra_rule uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.logSeries uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.signedSeries uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.local_replace uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.uniform_hessian uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.insert_log uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.log_replace uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.scaled_pairing uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.rms_slot_le uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.encode_post uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.posterior_add uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.revenue_add uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.Lips.deriv uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.compare_values uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.compare_old uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.poisson_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.support_end uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.Joining.uniform uses [propext, Classical.choice, Quot.sound]
+OddSpin.Join.no_discrepancy uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.axis_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.contact_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.thinner uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.mixture_posterior uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.finite_uniform uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.cost_difference uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.count_error uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.dePoisson_value uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.dePoisson_post uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Three.clt uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.dice_error uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.obs_clt uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.pair_cdf uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.decompose uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.site_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.builds uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.revenue uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.one_swap uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.all_swap uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.small_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.site_value uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.site_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.thermal_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.merge_grids uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Pad.same_reply uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.all_response_lip uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.all_support uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.slice_variation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.displacement uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.domain_compact uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.domain_acts uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.arena uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.time_estimate uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.time_modulus uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.domain_mul uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.domain_mix uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Graph.contact uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.completed_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.game_regular uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.strict_touch uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.near_thermal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.test_reference uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.read_three uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.read_four uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.test_form uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.thermal_tests uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.closed_chord uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.has_chord uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.sample_rows uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.project_mark uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.approximate_direct uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.read_cylinder uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.sym_mem uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.projected_mem uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.sym_power uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.project_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.edge_value uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.fan_price uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.site_value_at uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.evaluate uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.project_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.realize_phase uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Phase.separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.dictionary uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.balance uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.partners_pow uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.limit_point uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.best uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.physical_equilibrium uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.cavity_pressure uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.exact_one_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.strict_separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.strict_at_finite_parameters uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.sample uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.Samples.independent uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.Samples.cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.lower_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.one_step_tilt uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.phase_witness uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.one_step_witness uses [propext, Classical.choice, Quot.sound]
+OddSpin.Replica.replicon_L2 uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.span_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.linear_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.weighted_gradient uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.domain_convex uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.undo uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.finite_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.lipschitz uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.near uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.weak_limit uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Rises.variance_mark uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.observe_orthogonal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.Record.spinArray uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.projection_to_fewer_levels uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.projection_from_closure uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.borel_mem uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.compact_in_mean_square uses [propext, Classical.choice, Quot.sound]
+OddSpin.Link.domain_iff_mesh_closure uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.conditional_separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.Samples.hasLaw uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.ExactPhase.gap uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.realize_phase uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.directing_phase uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.attained_for uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.least_iff_solution uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.project_every uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.splitMass_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.every_selection uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.detect_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.faithful uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.diagonal uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.pressure_of_minimizer uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.conditional_pressure_gap uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.pressure_is_least uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.fixed_point_separation uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.prefix_cost uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.unrestricted_finite uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.variance_change uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.Reference.variance_support uses [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.strict_one_step uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.encode uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.decode uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.represents_box uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.uniform_box uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.closure_iff uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.projection_onto_mesh uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.product_law uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.times_box uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.signedBond_dot uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.bond_value uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.price_row uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.fee_star uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.mesh_identity uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.fixed_subset uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.unrestricted_is_least uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.separation_of_minima uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.finite_mesh_response uses [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.finite_comparison uses [propext, Classical.choice, Quot.sound]
+OddSpin.Statement.corollary_one_one uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.log_moment_zero uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.unrestricted_positive uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.roll_shift uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.independent_roll uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.PositiveTrial.functional_eq uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.positive_identity uses [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.strict_counting_bound uses [propext, Classical.choice, Quot.sound]
+OddSpin.Twist.integrated_separation.{u_1, u_2} {Ω : Type u_1} {Ξ : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ξ]
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ξ} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {p : ℕ} (hp : 1 ≤ p) {a b k K δ m S S' H H' : ℝ} {I D : Ξ → ℝ} {g : Ω → ℝ}
+  {U : Set Ω} (hU : MeasurableSet U) (hδ : δ ≤ μ.real U) (hk : 0 ≤ k) (hm : 1 / 2 ≤ m) (ha : 0 < a) (ha' : a ≤ 1 / 8)
+  (hsmall : 2 * K * a ^ (2 / ↑p) ≤ k) (hsmall' : 32 * b ^ 2 * (↑p - 1) * a ^ (8 / ↑p) < δ * (k ^ 2 / 128))
+  (hsite : S - S' = ∫ (x : Ω), g x ∂μ) (hgi : MeasureTheory.Integrable g μ) (hgn : ∀ (x : Ω), 0 ≤ g x)
+  (hdata : ∀ x ∈ U, OddSpin.Twist.SiteData p a k K (g x))
+  (hedge : H' - H = ∫ (y : Ξ), OddSpin.Twist.edgeGap m (I y) (D y) ∂ν) (hI : ∀ (y : Ξ), 1 / 2 ≤ I y)
+  (hD : ∀ (y : Ξ), |D y| ≤ 2 * a ^ 7) : S' + b ^ 2 / a ^ 2 * (↑p - 1) * H' < S + b ^ 2 / a ^ 2 * (↑p - 1) * H
+OddSpin.Twist.cubic_separation {a S S' H H' : ℝ} (ha : 0 < a) (hc : a ≤ 1 / 10 ^ 1024) (he : H' - H ≤ 32 * a ^ 14)
+  (hs : 1 / 10 ^ 190 * a ^ (28 / 3) ≤ S - S') :
+  S' + 1.085544 ^ 2 / a ^ 2 * 2 * H' + 1 / 10 ^ 191 * a ^ (28 / 3) ≤ S + 1.085544 ^ 2 / a ^ 2 * 2 * H
+OddSpin.Kernel.poisson_concave {ms : List ℝ} {C : ℝ} {μ ν : OddSpin.Kernel.Roots ms} (ho : OddSpin.Kernel.ordered ms)
+  (hμ : OddSpin.Kernel.supported C ms μ) (hν : OddSpin.Kernel.supported C ms ν) (sμ : OddSpin.Kernel.Symmetric ms μ)
+  (sν : OddSpin.Kernel.Symmetric ms ν) (d : NNReal) :
+  ConcaveOn ℝ (Set.Icc 0 1) (OddSpin.Join.site (OddSpin.Kernel.star ms μ ν) d)
+OddSpin.Join.Expansion.strict.{u_2} {F : OddSpin.Join.Counts → ℝ} {C B : ℝ} {ι : Type u_2}
+  {M : OddSpin.Join.Counts → ι → ℝ} {k : ι → ℕ} {w : ι → ℝ} (h : OddSpin.Join.Expansion F M k w C)
+  (hb : ∀ (n : OddSpin.Join.Counts), |OddSpin.Join.diff F n| ≤ B)
+  (hd : ∃ i, 0 < w i ∧ M OddSpin.Join.left i ≠ M OddSpin.Join.right i) {d : NNReal} (hd0 : 0 < ↑d) :
+  StrictConcaveOn ℝ (Set.Icc 0 1) (OddSpin.Join.site F d)
+OddSpin.Contact.product_secant.{u_1} {R : Type u_1} [CommRing R] (pre : R) (l : List (R × R)) :
+  (List.map (fun v => (v.1.1 - v.1.2) * v.2) (OddSpin.Contact.messages pre l)).sum =
+    pre * ((List.map Prod.fst l).prod - (List.map Prod.snd l).prod)
+OddSpin.Tree.coefficients {L e h : ℕ} (hh : h < e) (he : e + 2 ≤ L) {δ : ℝ} (hd : ↑L * δ = 1) :
+  have stem := (↑h + 2) * δ + ↑(e - h - 1) * δ;
+  have fork := (↑e + 2) * δ;
+  have deep := 2 * ↑(L - 1 - e) * δ;
+  have exceptional := (↑e + 3) * δ + ↑(L - 2 - e) * δ;
+  stem = ↑e * δ + δ ∧
+    2 - fork - deep = ↑e * δ ∧ stem + fork + deep + 2 = 4 + δ ∧ 1 - exceptional = -δ ∧ 1 + exceptional = 2 + δ
+OddSpin.Vector.weighted_half {ι : Type} [Fintype ι] [DecidableEq ι] (x r : ι → ℝ) {D A : Matrix ι ι ℝ}
+  (hD : D.PosSemidef) (hA : A.transpose = A) (U : Matrix ι ι ℝ) :
+  have C := OddSpin.Vector.cov (OddSpin.Vector.prob x);
+  2 * (U.transpose * C * A * C).trace - OddSpin.Vector.contract (OddSpin.Vector.weighted x r D) U ≤
+    (A * C * A * C).trace / 2
+OddSpin.Vector.variance_bound {ι : Type} [Fintype ι] [DecidableEq ι] {D A : Matrix ι ι ℝ} (hD : D.PosSemidef)
+  (hA : A.transpose = A) (r : (ι → ℝ) → ι → ℝ) (μ : MeasureTheory.Measure (ι → ℝ))
+  (hi :
+    MeasureTheory.Integrable
+      (fun x => (A * OddSpin.Vector.cov (OddSpin.Vector.prob x) * A * OddSpin.Vector.cov (OddSpin.Vector.prob x)).trace)
+      μ)
+  {V : ℝ} (hBL : V ≤ ∫ (x : ι → ℝ), OddSpin.Vector.matrixPolar x (r x) D A ∂μ) :
+  V -
+      (∫ (x : ι → ℝ),
+          (A * OddSpin.Vector.cov (OddSpin.Vector.prob x) * A * OddSpin.Vector.cov (OddSpin.Vector.prob x)).trace ∂μ) /
+        2 ≤
+    0
+OddSpin.Cross.nonconcave : ¬ConcaveOn ℝ (Set.Icc 0 1) OddSpin.Cross.pressure
+OddSpin.HJ.evolve.{u_1} {Q : Type u_1} [TopologicalSpace Q] {b t τ : ℝ} {D : OddSpin.HJ.Projection Q} {f : ℝ → Q → ℝ}
+  (hb : OddSpin.HJ.Small b) (hf : OddSpin.HJ.Subsolution b D f) (A : OddSpin.HJ.Coeff) (hτ : 0 ≤ τ) (hτ' : τ ≤ 1)
+  (hinit : ∀ (q : Q), f τ q ≤ A.layer b 0 (D.x q) (D.y q) (D.z q)) (ht : 0 ≤ t) (ht' : t ≤ 1) (q : Q) :
+  f (τ + t) q ≤ A.layer b t (D.x q) (D.y q) (D.z q)
+OddSpin.HJ.finite_gap.{u_1, u_2} {Q : Type u_1} {Ω : Type u_2} [TopologicalSpace Q] [MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} {b : ℝ} {D : OddSpin.HJ.Projection Q} {f : ℝ → Q → ℝ} {N : ℕ}
+  [MeasureTheory.IsProbabilityMeasure P] (hb : OddSpin.HJ.Small b) (hf : OddSpin.HJ.Subsolution b D f)
+  (h0 : OddSpin.HJ.Initial b D f) (q : Q) (hx : D.x q = 0) (hy : D.y q = 0) (hz : D.z q = 0) (hN : 0 < N)
+  (G : OddSpin.HJ.Blocks N P) : f 1 q + b ^ 2 / 100 ≤ OddSpin.HJ.physical b G
+OddSpin.HJ.strict_at_every_size {K : ℕ} [NeZero K] {N : ℕ} {b : ℝ} {f : ℝ → OddSpin.HJ.PointK K → ℝ}
+  (hb : OddSpin.HJ.Small b) (hN : 0 < N) (hf : OddSpin.HJ.GridSubsolution b f) (h0 : OddSpin.HJ.StartsAt b f) :
+  f 1 (OddSpin.HJ.originK K) + b ^ 2 / 100 ≤ OddSpin.HJ.literalFreeEnergy N b
+OddSpin.HJ.hj_false (F : (n : ℕ) → ℝ → OddSpin.HJ.PointK (n + 1) → ℝ)
+  (hf : ∀ (n : ℕ), OddSpin.HJ.GridSubsolution (1 / 1000000) (F n))
+  (h0 : ∀ (n : ℕ), OddSpin.HJ.StartsAt (1 / 1000000) (F n)) :
+  ¬∃ a,
+      Filter.Tendsto (fun n => F n 1 (OddSpin.HJ.originK (n + 1))) Filter.atTop (nhds a) ∧
+        Filter.Tendsto (fun n => OddSpin.HJ.literalFreeEnergy n (1 / 1000000)) Filter.atTop (nhds a)
+OddSpin.Boolean.signed_table_admissible {ms : List ℝ} {p : ℕ} (ho : OddSpin.Kernel.ordered ms)
+  {W : OddSpin.Boolean.Table p} {r : ℝ} (hr : 0 < r) (h : ∀ (t : OddSpin.Boolean.Pattern p), r ≤ W t ∧ W t ≤ 1)
+  (x q : OddSpin.Boolean.Trials ms p) :
+  ∃ y,
+    (∀ (i : Fin p), OddSpin.Boolean.Realized ((1 - r) / (1 + r)) (y i)) ∧
+      OddSpin.Boolean.energy W x - OddSpin.Boolean.energy W q =
+        ∑ i, (OddSpin.Boolean.cost ms (y i) (x i) - OddSpin.Boolean.cost ms (y i) (q i))
+OddSpin.OneStep.separation.{u_1, u_2} {Ω : Type u_1} {S : Type u_2} [MeasurableSpace Ω] [MeasurableSpace S] {p : ℕ}
+  {b η κ : ℝ} (hp : Odd p) (hp₃ : 3 ≤ p) (hb : 0 < b) (hη : 0 < η) (hκ : 0 < κ) :
+  ∃ cs > 0,
+    ∃ ce > 0,
+      ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (m : ℝ),
+          η ≤ m →
+            m ≤ 1 - η →
+              ∀ (X : OddSpin.OneStep.Base Ω S),
+                η ≤ X.outer.real (OddSpin.OneStep.good X κ) →
+                  ∃ t,
+                    OddSpin.OneStep.Targeted X t κ (OddSpin.OneStep.target p m (OddSpin.OneStep.amplitude κ) a) ∧
+                      OddSpin.OneStep.J X t p b a m ≤
+                          OddSpin.OneStep.J X 0 p b a m - cs * a ^ (12 - 8 / ↑p) + ce * a ^ 12 ∧
+                        OddSpin.OneStep.J X t p b a m < OddSpin.OneStep.J X 0 p b a m
+OddSpin.Physical.strict_of_attainment {p : ℕ} {b : ℝ} {Ω S : Type} [MeasurableSpace Ω] [MeasurableSpace S] (hp : Odd p)
+  (hp₃ : 3 ≤ p) (hb : 0 < b) {m : ℝ → ℝ} {m₀ v : ℝ} {X : ℝ → OddSpin.OneStep.Base Ω S}
+  (h : OddSpin.OneStep.Converges X m m₀ v) {game : ℝ → ℝ}
+  (hlimit :
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      Filter.Tendsto (OddSpin.Physical.counting p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+        (nhds (Real.log 2 + game a)))
+  (hattain :
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      game a - b ^ 2 / a ^ 2 * Real.log (Real.cosh (Real.artanh a)) = OddSpin.OneStep.J (X a) 0 p b a (m a)) :
+  ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), OddSpin.Physical.Separates p b a
+OddSpin.Replica.replicon {u v : ℝ → ℝ} {m Q T C D : ℝ} (hm : 0 ≤ m) (hm' : m ≤ 1) (hQ : |Q| ≤ 1) (hT : |T| ≤ 1)
+  (hu : Measurable u) (hv : Measurable v) (bu : ∀ (t : ℝ), |u t| ≤ C) (bv : ∀ (t : ℝ), |v t| ≤ D)
+  (hz : ∫ (t : ℝ) in m..1, u t = 0) :
+  OddSpin.Replica.form (OddSpin.Replica.ref3 m Q) (OddSpin.Replica.ref4 m Q T) (OddSpin.Replica.upper m u) v =
+    (1 - 2 * Q + T) * ∫ (t : ℝ) in m..1, u t * v t
+OddSpin.Moment.projection_and_moments {H : OddSpin.Moment.Space} {Ω S : Type} [MeasurableSpace Ω] [MeasurableSpace S]
+  {x : ℝ → OddSpin.Moment.Box H} {p : ℕ} {m₀ v c q C D : ℝ} {m δ : ℝ → ℝ} {F : ℝ → OddSpin.Moment.Branches H}
+  {R : ℝ → OddSpin.Moment.Box H → OddSpin.Moment.Box H} {f : ℝ → OddSpin.Moment.Box H → OddSpin.Replica.Tr → ℝ}
+  {g : ℝ → OddSpin.Moment.Box H → OddSpin.Replica.Qu → ℝ} {X : ℝ → OddSpin.OneStep.Base Ω S} (hp : 3 ≤ p) (hc : 0 ≤ c)
+  (hq : q ∈ Set.Icc 0 1) (hm : m₀ ∈ Set.Ioo 0 1) (hv : 0 < v) (h : OddSpin.Moment.Stable p c q m₀ v) (hC : 0 ≤ C)
+  (hD : 0 ≤ D) (ht : Filter.Tendsto m (nhdsWithin 0 (Set.Ioi 0)) (nhds m₀))
+  (hd : Filter.Tendsto δ (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) (hδ : ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 ≤ δ a)
+  (htest :
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      OddSpin.Moment.Chord p c a (m a) q v (δ a) C D (F a) (R a) (f a) (g a) (x a))
+  (hs : OddSpin.Moment.Sampling p v m δ X F R x) :
+  (∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), OddSpin.Moment.Same (x a) (OddSpin.Moment.proj (F a) (m a) (x a))) ∧
+    ∀ (j : ℕ),
+      1 ≤ j →
+        Filter.Tendsto (fun a => OddSpin.OneStep.error (X a) (OddSpin.OneStep.gaussianMoment m₀ v) j)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+OddSpin.Heat.dense_point (k : ℕ) (hk : 2 ≤ k) :
+  ∃ A,
+    (∀ (q : ℝ → ℝ), OddSpin.Heat.CDF q → OddSpin.Heat.cost k A.c A.star ≤ OddSpin.Heat.cost k A.c q) ∧
+      (∀ (q : ℝ → ℝ),
+          OddSpin.Heat.CDF q →
+            OddSpin.Heat.cost k A.c q = OddSpin.Heat.cost k A.c A.star → q =ᵐ[OddSpin.Replica.unit] A.star) ∧
+        ∀ (y : ℝ → ℝ → ℝ),
+          (∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), OddSpin.Heat.CDF (y a)) →
+            Filter.Tendsto (fun a => OddSpin.Heat.cost k A.c (y a)) (nhdsWithin 0 (Set.Ioi 0))
+                (nhds (OddSpin.Heat.cost k A.c A.star)) →
+              Filter.Tendsto (fun a => ↑(A.mark (y a))) (nhdsWithin 0 (Set.Ioi 0)) (nhds ↑A.m) ∧
+                Filter.Tendsto (fun a => OddSpin.Heat.diff (y a) A.star) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+OddSpin.Moment.locate {H : OddSpin.Moment.Space} {D : Set (OddSpin.Moment.Box H)} {k : ℕ}
+  {τ : OddSpin.Clock.Warp → OddSpin.Moment.Box H → OddSpin.Moment.Box H}
+  {F : ℝ → OddSpin.Moment.Box H → OddSpin.Moment.Box H → ℝ} {y : ℝ → OddSpin.Moment.Box H} {r : ℝ → ℝ}
+  (A : OddSpin.Heat.Reference k) (hk : 0 < k) (hD : OddSpin.Moment.Arena D τ)
+  (hr : Filter.Tendsto r (nhdsWithin 0 (Set.Ioi 0)) (nhds 0))
+  (h :
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      OddSpin.Moment.ContinuousGame D (F a) ∧
+        OddSpin.Moment.Chosen D (F a) (y a) (y a ^ k) ∧
+          OddSpin.Moment.Osc D τ k A.c (F a) (r a) ∧
+            OddSpin.Moment.DiagonalBound D (F a) k A.c (r a) ∧ OddSpin.Moment.TestAt D (F a) k A.star (r a)) :
+  ∃ δ,
+    Filter.Tendsto δ (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+      Filter.Tendsto (fun a => ↑(A.mark (OddSpin.Moment.pair (y a)))) (nhdsWithin 0 (Set.Ioi 0)) (nhds ↑A.m) ∧
+        ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          0 ≤ δ a ∧ OddSpin.Moment.Near (y a) (↑(A.mark (OddSpin.Moment.pair (y a)))) A.q (δ a)
+OddSpin.Tree.sample {n l : ℕ} {σ : ℕ → ℕ} (h : n ≤ l) (hv : ∀ i < n, σ i < l) (hi : Set.InjOn σ (Set.Iio n)) :
+  MeasureTheory.MeasurePreserving (OddSpin.Tree.pick n σ) (OddSpin.Tree.law l) (OddSpin.Tree.law n)
+OddSpin.Link.physical_equilibrium {k : ℕ} (hk : 0 < k) {a b : ℝ} (hb : 0 < b) (ha : OddSpin.Layer.Tiny a) :
+  OddSpin.Layer.Attained k ((↑k + 1) * b ^ 2) b a
+OddSpin.Layer.Phase.exact {p : ℕ} {b m₀ v : ℝ} {m : ℝ → ℝ} {z : ℝ → OddSpin.Tree.Directing}
+  (self : OddSpin.Layer.Phase p b m₀ v m z) :
+  ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    m a ∈ Set.Ioo 0 1 ∧
+      OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a (OddSpin.Tree.symmetric (m a) (z a)) ∧
+        Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+          (nhds (OddSpin.OneStep.J (OddSpin.Tree.generate (z a)) 0 p b a (m a)))
+OddSpin.Layer.Phase.moments {p : ℕ} {b m₀ v : ℝ} {m : ℝ → ℝ} {z : ℝ → OddSpin.Tree.Directing}
+  (self : OddSpin.Layer.Phase p b m₀ v m z) (j : ℕ) :
+  1 ≤ j →
+    Filter.Tendsto
+      (fun a => OddSpin.OneStep.error (OddSpin.Tree.generate (z a)) (OddSpin.OneStep.gaussianMoment m₀ v) j)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+OddSpin.Statement.cavity_pressure (p : ℕ) (hp : 2 ≤ p) {b a : ℝ} (hb : 0 < b) (ha : OddSpin.Layer.Tiny a) :
+  ∃ x,
+    OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a x ∧
+      Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+        (nhds (OddSpin.Moment.game (p - 1) (↑p * b ^ 2) a (OddSpin.Layer.S (↑p * b ^ 2) a) x (x ^ (p - 1))))
+OddSpin.Statement.exact_one_step (p : ℕ) (hp : 3 ≤ p) : ∃ b m₀ v m X, OddSpin.Literal.ExactPhase p b m₀ v m X
+OddSpin.Statement.strict_separation (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      0 < b ^ 2 / a ^ 2 ∧
+        0 < Real.artanh a ∧
+          ∃ f,
+            Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+              OddSpin.Literal.unrestricted p b a < f
+OddSpin.Statement.strict_at_finite_parameters (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∃ a ∈ Set.Ioo 0 1,
+      ∃ f,
+        Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+          OddSpin.Literal.unrestricted p b a < f
+'OddSpin.OneStep.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.cavity_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.exact_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.one_step_tilt {p : ℕ} {b η κ : ℝ} (hp : Odd p) (h₃ : 3 ≤ p) (hb : 0 < b) (hη : 0 < η) (hκ : 0 < κ) :
+  ∃ cs > 0,
+    ∃ ce > 0,
+      ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (m : ℝ),
+          η ≤ m →
+            m ≤ 1 - η →
+              ∀ (z : OddSpin.Tree.Directing),
+                η ≤ (↑z).real (OddSpin.OneStep.good (OddSpin.Tree.generate z) κ) →
+                  ∃ (hm : m ∈ Set.Ioo 0 1),
+                    ∃ X Y,
+                      OddSpin.Literal.Symmetric X ∧
+                        OddSpin.Literal.J (X.one hm) p b a = OddSpin.OneStep.J (OddSpin.Tree.generate z) 0 p b a m ∧
+                          OddSpin.Literal.J (Y.one hm) p b a ≤
+                              OddSpin.Literal.J (X.one hm) p b a - cs * a ^ (12 - 8 / ↑p) + ce * a ^ 12 ∧
+                            OddSpin.Literal.J (Y.one hm) p b a < OddSpin.Literal.J (X.one hm) p b a
+OddSpin.Statement.one_step_witness (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∃ cs > 0,
+      ∃ ce > 0,
+        ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∃ m,
+            ∃ (hm : m ∈ Set.Ioo 0 1),
+              ∃ X Y,
+                OddSpin.Literal.Symmetric X ∧
+                  Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+                      (nhds (OddSpin.Literal.J (X.one hm) p b a)) ∧
+                    OddSpin.Literal.J (Y.one hm) p b a ≤
+                        OddSpin.Literal.J (X.one hm) p b a - cs * a ^ (12 - 8 / ↑p) + ce * a ^ 12 ∧
+                      OddSpin.Literal.unrestricted p b a ≤ OddSpin.Literal.J (Y.one hm) p b a ∧
+                        OddSpin.Literal.J (Y.one hm) p b a < OddSpin.Literal.J (X.one hm) p b a
+'OddSpin.Statement.one_step_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.conditional_separation {p : ℕ} {b η κ : ℝ} (hp : Odd p) (h₃ : 3 ≤ p) (hb : 0 < b) (hη : 0 < η)
+  (hκ : 0 < κ) :
+  ∃ cs > 0,
+    ∃ ce > 0,
+      ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (m : ℝ) (hm : m ∈ Set.Ioo 0 1),
+          η ≤ m →
+            m ≤ 1 - η →
+              ∀ (X : OddSpin.Literal.Mark),
+                OddSpin.Literal.ConditionallySymmetric X →
+                  η ≤ MeasureTheory.volume.real (OddSpin.OneStep.good X.base κ) →
+                    ∃ Y,
+                      OddSpin.Literal.J (Y.one hm) p b a ≤
+                          OddSpin.Literal.J (X.one hm) p b a - cs * a ^ (12 - 8 / ↑p) + ce * a ^ 12 ∧
+                        OddSpin.Literal.unrestricted p b a ≤ OddSpin.Literal.J (Y.one hm) p b a ∧
+                          OddSpin.Literal.J (Y.one hm) p b a < OddSpin.Literal.J (X.one hm) p b a
+OddSpin.Literal.ExactPhase.exact {p : ℕ} {b m₀ v : ℝ} {m : ℝ → ℝ} {X : ℝ → OddSpin.Literal.Mark}
+  (self : OddSpin.Literal.ExactPhase p b m₀ v m X) :
+  ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∃ (hm : m a ∈ Set.Ioo 0 1),
+      ∃ x,
+        OddSpin.Literal.Symmetric (X a) ∧
+          OddSpin.Literal.HasOneStepLaw x (m a) (X a) ∧
+            OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a x ∧
+              OddSpin.Moment.game (p - 1) (↑p * b ^ 2) a (OddSpin.Layer.S (↑p * b ^ 2) a) x (x ^ (p - 1)) =
+                  OddSpin.Literal.J ((X a).one hm) p b a ∧
+                Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+                  (nhds (OddSpin.Literal.J ((X a).one hm) p b a))
+OddSpin.Literal.ExactPhase.moments {p : ℕ} {b m₀ v : ℝ} {m : ℝ → ℝ} {X : ℝ → OddSpin.Literal.Mark}
+  (self : OddSpin.Literal.ExactPhase p b m₀ v m X) (j : ℕ) :
+  1 ≤ j →
+    Filter.Tendsto (fun a => OddSpin.OneStep.error (X a).base (OddSpin.OneStep.gaussianMoment m₀ v) j)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'OddSpin.Literal.conditional_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.strict_at_finite_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.every_selection {k : ℕ} (A : OddSpin.Heat.Reference k) (hk : 2 ≤ k)
+  (u : ℝ → OddSpin.Moment.Box OddSpin.Tree.forest)
+  (hu : ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), OddSpin.Layer.LeastFixed k A.c a (u a)) :
+  have m := fun a => OddSpin.Layer.splitMass A.q (u a);
+  Filter.Tendsto m (nhdsWithin 0 (Set.Ioi 0)) (nhds ↑A.m) ∧
+    (∀ ε > 0, ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0), OddSpin.Moment.Near (u a) (m a) A.q ε) ∧
+      ∃ z,
+        (∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            m a ∈ Set.Ioo 0 1 ∧
+              OddSpin.Moment.Same (u a) (OddSpin.Moment.proj (OddSpin.Tree.forestCut (m a)) (m a) (u a)) ∧
+                OddSpin.Moment.Same (u a) (OddSpin.Tree.symmetric (m a) (z a))) ∧
+          ∀ (j : ℕ),
+            1 ≤ j →
+              Filter.Tendsto
+                (fun a =>
+                  OddSpin.OneStep.error (OddSpin.Tree.generate (z a)) (OddSpin.OneStep.gaussianMoment (↑A.m) A.v) j)
+                (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+OddSpin.Layer.project_every {k : ℕ} (A : OddSpin.Heat.Reference k) (hk : 2 ≤ k) :
+  ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (x : OddSpin.Moment.Box OddSpin.Tree.forest),
+      OddSpin.Layer.LeastFixed k A.c a x →
+        have m := ↑(A.mark (OddSpin.Moment.pair x));
+        m ∈ Set.Ioo 0 1 ∧
+          OddSpin.Moment.Same x (OddSpin.Moment.proj (OddSpin.Tree.forestCut m) m x) ∧
+            ∃ z, OddSpin.Moment.Same x (OddSpin.Tree.symmetric m z)
+OddSpin.Literal.conditional_pressure_gap {b η κ : ℝ} {p : ℕ} (hp : Odd p) (h₃ : 3 ≤ p) (hb : 0 < b) (hη : 0 < η)
+  (hκ : 0 < κ) :
+  ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (m : ℝ) (hm : m ∈ Set.Ioo 0 1),
+      η ≤ m →
+        m ≤ 1 - η →
+          ∀ (X : OddSpin.Literal.Mark),
+            OddSpin.Literal.ConditionallySymmetric X →
+              η ≤ MeasureTheory.volume.real (OddSpin.OneStep.good X.base κ) →
+                ∀ (x : OddSpin.Moment.Box OddSpin.Tree.forest),
+                  OddSpin.Literal.HasOneStepLaw x m X →
+                    OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a x →
+                      Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop
+                          (nhds (OddSpin.Literal.J (X.one hm) p b a)) ∧
+                        OddSpin.Literal.unrestricted p b a < OddSpin.Literal.J (X.one hm) p b a
+OddSpin.Statement.pressure_is_least (p : ℕ) (hp : 2 ≤ p) {b a : ℝ} (hb : 0 < b) (ha : OddSpin.Layer.Tiny a) :
+  ∃ f,
+    Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+      IsLeast (OddSpin.Statement.fixedValues p b a) f
+OddSpin.Statement.fixed_point_separation (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      a ∈ Set.Ioo 0 1 ∧
+        0 < b ^ 2 / a ^ 2 ∧
+          0 < Real.artanh a ∧
+            ∃ f,
+              Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+                IsLeast (OddSpin.Statement.fixedValues p b a) f ∧ OddSpin.Literal.unrestricted p b a < f
+'OddSpin.Layer.project_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Literal.conditional_pressure_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.fixed_point_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Heat.strict_one_step (p : ℕ) (hp : 3 ≤ p) :
+  ∃ A,
+    (∀ (y : ℝ → ℝ), OddSpin.Heat.CDF y → OddSpin.Heat.cost (p - 1) A.c A.star ≤ OddSpin.Heat.cost (p - 1) A.c y) ∧
+      (∀ (y : ℝ → ℝ),
+          OddSpin.Heat.CDF y →
+            OddSpin.Heat.cost (p - 1) A.c y = OddSpin.Heat.cost (p - 1) A.c A.star →
+              y =ᵐ[OddSpin.Replica.unit] A.star) ∧
+        A.v = A.c * A.q ^ (p - 1) ∧
+          OddSpin.Heat.potential (p - 1) A.c A.m A.v A.v = 0 ∧
+            (∀ s ∈ Set.Ioc 0 A.c, s ≠ A.v → OddSpin.Heat.potential (p - 1) A.c A.m A.v s < 0) ∧
+              A.q = OddSpin.OneStep.gaussianMoment (↑A.m) A.v 1 ∧
+                A.c * (↑p - 1) * A.q ^ (p - 2) * OddSpin.OneStep.atMoment (↑A.m) A.v < 1
+'OddSpin.Heat.strict_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.unrestricted_finite (p : ℕ) (b a : ℝ) :
+  OddSpin.Literal.unrestricted p b a = ⨅ X, OddSpin.Literal.J X.trial p b a
+'OddSpin.Literal.unrestricted_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.closure_iff {x : OddSpin.Moment.Box OddSpin.Tree.forest} (hx : OddSpin.Moment.Cube x)
+  (hp : OddSpin.Heat.CDF (OddSpin.Moment.pair x)) :
+  x ∈ OddSpin.Layer.domain ↔
+    ∃ X z, (∀ (j : ℕ), OddSpin.Literal.RepresentsBox (X j) (z j)) ∧ OddSpin.Layer.InMeanSquare z x
+'OddSpin.Literal.closure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.mesh_identity {a b c : ℝ} {k : ℕ} {X : OddSpin.Literal.Trial}
+  {x : OddSpin.Moment.Box OddSpin.Tree.forest} (h : OddSpin.Literal.RepresentsBox X x) (ha : OddSpin.Layer.Tiny a)
+  (hk : 0 < k) (hc : c = ↑(k + 1) * b ^ 2) :
+  OddSpin.Literal.J X (k + 1) b a = OddSpin.Moment.game k c a (OddSpin.Layer.S c a) x (x ^ k)
+OddSpin.Statement.unrestricted_is_least {a : ℝ} (p : ℕ) (hp : 2 ≤ p) (b : ℝ) (ha : OddSpin.Layer.Tiny a) :
+  IsLeast (OddSpin.Statement.allValues p b a) (OddSpin.Literal.unrestricted p b a)
+OddSpin.Statement.separation_of_minima (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      a ∈ Set.Ioo 0 1 ∧
+        0 < b ^ 2 / a ^ 2 ∧
+          0 < Real.artanh a ∧
+            ∃ f,
+              Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+                IsLeast (OddSpin.Statement.fixedValues p b a) f ∧
+                  IsLeast (OddSpin.Statement.allValues p b a) (OddSpin.Literal.unrestricted p b a) ∧
+                    OddSpin.Literal.unrestricted p b a < f
+'OddSpin.Literal.mesh_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.unrestricted_is_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.separation_of_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Layer.finite_comparison {a c : ℝ} {ms : List ℝ} (h : OddSpin.Layer.Ladder 0 (ms ++ [1])) (hc : 0 < c)
+  (ha : OddSpin.Layer.Tiny a) (x : OddSpin.Layer.Nested (OddSpin.Layer.mesh ms)) :
+  ∃ s y,
+    s.total ≤ 1 ∧
+      (∀ t ∈ Set.Ico 0 1, OddSpin.Moment.pair (OddSpin.Layer.borelBox x) t = s.up t) ∧
+        OddSpin.Moment.Same (OddSpin.Layer.borelBox y) (OddSpin.Layer.R c a (OddSpin.Layer.borelBox x)) ∧
+          |OddSpin.Moment.remSite c (OddSpin.Layer.S c a) (OddSpin.Layer.borelBox x)| ≤
+              max (3 * c / 2) (OddSpin.Layer.errCoeff c) * a ^ 2 ∧
+            ∀ (i : ℕ) (T : OddSpin.Tree.Shape),
+              OddSpin.Layer.Good (OddSpin.Tree.degree i) T →
+                |OddSpin.Layer.borelMoment y (OddSpin.Tree.degree i) T - s.spin c (OddSpin.Tree.degree i) T| ≤
+                  c * (2 ^ OddSpin.Tree.degree i * 8192 * a ^ 2)
+OddSpin.Statement.corollary_one_one (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      a ∈ Set.Ioo 0 1 ∧
+        0 < b ^ 2 / a ^ 2 ∧
+          0 < Real.artanh a ∧
+            ∃ f m,
+              ∃ (hm : m ∈ Set.Ioo 0 1),
+                ∃ X Y x,
+                  Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+                    OddSpin.Literal.Symmetric X ∧
+                      OddSpin.Literal.HasOneStepLaw x m X ∧
+                        OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a x ∧
+                          OddSpin.Literal.J (X.one hm) p b a = f ∧
+                            IsLeast (OddSpin.Statement.fixedValues p b a) f ∧
+                              IsLeast (OddSpin.Statement.allValues p b a) (⨅ Z, OddSpin.Literal.J Z.trial p b a) ∧
+                                ⨅ Z, OddSpin.Literal.J Z.trial p b a ≤ OddSpin.Literal.J (Y.one hm) p b a ∧
+                                  OddSpin.Literal.J (Y.one hm) p b a < f
+'OddSpin.Layer.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Statement.corollary_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddSpin.Literal.unrestricted_positive {p : ℕ} {a : ℝ} (hp : 1 ≤ p) (b : ℝ) (ha : OddSpin.Layer.Tiny a) :
+  OddSpin.Literal.unrestricted p b a = ⨅ X, OddSpin.Literal.J X.trial p b a
+OddSpin.Literal.PositiveTrial.functional_eq {p : ℕ} {a β : ℝ} (X : OddSpin.Literal.PositiveTrial) (hp : 1 ≤ p) (b : ℝ)
+  (ha : OddSpin.Layer.Tiny a) (hβ : Real.tanh β = a) :
+  X.functional p (b ^ 2 / a ^ 2) β = OddSpin.Physical.shift (b ^ 2 / a ^ 2) β + OddSpin.Literal.J X.trial p b a
+OddSpin.Literal.strict_counting_bound (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      a ∈ Set.Ioo 0 1 ∧
+        0 < b ^ 2 / a ^ 2 ∧
+          0 < Real.artanh a ∧
+            ∃ P,
+              Filter.Tendsto (OddSpin.Physical.counting p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds P) ∧
+                ⨅ X, X.functional p (b ^ 2 / a ^ 2) (Real.artanh a) < P
+'OddSpin.Literal.unrestricted_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Literal.PositiveTrial.functional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSpin.Literal.strict_counting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Number of exported roots: 374
+Bytes in replay input: 650647221
+SHA256 of replay input: 3bd1c7dbdb9940e6c6013cdb8f665267c9f766b5cd96f7bbc0d650bfe0913f3a
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 73574 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+
+----------------------------------------------------------------------------
+ISOLATED REPLAY OF COROLLARY 1.1
+----------------------------------------------------------------------------
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ℹ [7959/8243] Replayed Prescribed
+info: compat/Prescribed.lean:1640:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [7967/8243] Replayed ContactTrees
+info: compat/ContactTrees.lean:108:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.trees_at_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8278/8673] Replayed ContactInsertion
+info: compat/ContactInsertion.lean:178:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_comparison_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8280/8673] Replayed ContactTheorem
+info: compat/ContactTheorem.lean:86:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ContactTheorem.lean:87:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: compat/ContactTheorem.lean:88:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8284/8673] Replayed ContactRobust
+info: compat/ContactRobust.lean:108:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8298/8673] Replayed SecantContact
+info: compat/SecantContact.lean:71:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.near_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8302/8673] Replayed UniformMove
+info: compat/UniformMove.lean:89:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/UniformMove.lean:90:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.MoveProperty.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8316/8673] Replayed FrameField
+info: compat/FrameField.lean:93:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8324/8673] Replayed OneMove
+info: compat/OneMove.lean:66:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8330/8673] Replayed Trajectory
+info: compat/Trajectory.lean:74:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8332/8673] Replayed PhysicalBoard
+info: compat/PhysicalBoard.lean:109:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8360/8673] Replayed Reference
+info: compat/Reference.lean:51:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8368/8673] Replayed PoissonGraph
+info: compat/PoissonGraph.lean:64:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8372/8673] Replayed PoissonUpper
+info: compat/PoissonUpper.lean:56:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8376/8673] Replayed OddLower
+info: compat/OddLower.lean:79:0: 'OddLower.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: compat/OddLower.lean:80:0: 'OddLower.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8386/8673] Replayed Upper
+info: compat/Upper.lean:80:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/Upper.lean:81:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8422/8673] Replayed Stationary
+info: compat/Stationary.lean:76:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8430/8673] Replayed Arm
+info: compat/Arm.lean:75:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8448/8673] Replayed Compare
+info: compat/Compare.lean:67:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8490/8673] Replayed PredictExtra
+info: compat/PredictExtra.lean:69:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/PredictExtra.lean:70:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8500/8673] Replayed ApproxAll
+info: compat/ApproxAll.lean:55:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8502/8673] Replayed ApproxLimit
+info: compat/ApproxLimit.lean:73:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8512/8673] Replayed TestCriterion
+info: compat/TestCriterion.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8514/8673] Replayed CavityCriterion
+info: compat/CavityCriterion.lean:56:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8526/8673] Replayed LiftClause
+info: compat/LiftClause.lean:63:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/LiftClause.lean:64:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8540/8673] Replayed FixedCounts
+info: compat/FixedCounts.lean:68:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/FixedCounts.lean:69:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8556/8673] Replayed LocalSwap
+info: compat/LocalSwap.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8578/8673] Replayed BulkSwap
+info: compat/BulkSwap.lean:54:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/BulkSwap.lean:55:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8592/8673] Replayed ReadCost
+info: compat/ReadCost.lean:66:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8594/8673] Replayed ReadBounds
+info: compat/ReadBounds.lean:51:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ReadBounds.lean:52:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8602/8673] Replayed ReservoirBound
+info: compat/ReservoirBound.lean:82:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/ReservoirBound.lean:83:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8604/8673] Replayed SignedFormula
+info: compat/SignedFormula.lean:59:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:60:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:61:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: compat/SignedFormula.lean:62:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8610/8673] Replayed StationaryFormula
+info: compat/StationaryFormula.lean:76:0: 'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8673 jobs).
+OddSpin.Statement.corollary_one_one (p : ℕ) (hp : Odd p) (h₃ : 3 ≤ p) :
+  ∃ b > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      a ∈ Set.Ioo 0 1 ∧
+        0 < b ^ 2 / a ^ 2 ∧
+          0 < Real.artanh a ∧
+            ∃ f m,
+              ∃ (hm : m ∈ Set.Ioo 0 1),
+                ∃ X Y x,
+                  Filter.Tendsto (OddSpin.Physical.normalized p (b ^ 2 / a ^ 2) (Real.artanh a)) Filter.atTop (nhds f) ∧
+                    OddSpin.Literal.Symmetric X ∧
+                      OddSpin.Literal.HasOneStepLaw x m X ∧
+                        OddSpin.Layer.LeastFixed (p - 1) (↑p * b ^ 2) a x ∧
+                          OddSpin.Literal.J (X.one hm) p b a = f ∧
+                            IsLeast (OddSpin.Statement.fixedValues p b a) f ∧
+                              IsLeast (OddSpin.Statement.allValues p b a) (⨅ Z, OddSpin.Literal.J Z.trial p b a) ∧
+                                ⨅ Z, OddSpin.Literal.J Z.trial p b a ≤ OddSpin.Literal.J (Y.one hm) p b a ∧
+                                  OddSpin.Literal.J (Y.one hm) p b a < f
+'OddSpin.Statement.corollary_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Number of exported roots: 1
+Bytes in replay input: 573634539
+Sole export root: OddSpin.Statement.corollary_one_one
+Axioms in export: Classical.choice, Quot.sound, propext
+Theorems present in this single-root export:
+  OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula
+  OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.stationary_formula
+  OddSpin.Link.actual_pressure
+  OddSpin.Link.physical_equilibrium
+  OddSpin.Tree.compress
+  OddSpin.Layer.domain_compact
+  OddSpin.Layer.thermal_limit
+  OddSpin.Layer.uniform_hessian
+  OddSpin.Heat.find_reference
+  OddSpin.Heat.Reference.no_plateau
+  OddSpin.Moment.projection_and_moments
+  OddSpin.Layer.project_one
+  OddSpin.Statement.exact_one_step
+  OddSpin.OneStep.separation
+  OddSpin.Literal.conditional_separation
+  OddSpin.Literal.unrestricted_finite
+  OddSpin.Literal.mesh_identity
+  OddSpin.Statement.unrestricted_is_least
+  OddSpin.Statement.corollary_one_one
+SHA256 of replay input: e26f44736369a2f49f5becff0e75d263ace795c5b83630d1c734d5ddab110668
+Lean default kernel accepts the solution
+Lean kernel replay passed
+checked 68062 declarations
+Lean4Lean replay passed
+Nanoda replay passed
+
+lean/finite-game/VERIFICATION.txt
+SHA-256  9d0b84d5c812bb6224c4ef77206c03f0c897cd56c5a8c2619cf1cdefb66679b0
+----------------------------------------------------------------------------
+Checked SHA256 for 405 OpenAI modules at d8a83e95f2784780115951f4e26343f0de305676
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (9328 jobs).
+Compiling OddLower
+'OddLower.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLower.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Prescribed
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactMGF
+Compiling ContactRoot
+Compiling ContactMax
+Compiling ContactTrees
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.trees_at_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactInsertion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_comparison_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactCounts
+Compiling ContactSlope
+Compiling ContactFee
+Compiling ContactVariation
+Compiling ContactPressure
+Compiling ContactTheorem
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ContactSlack
+Compiling ContactRobust
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Hybrid
+Compiling Secant
+Compiling SecantContact
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.near_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Pivot
+Compiling Insert
+Compiling UnaryTower
+Compiling Letter
+Compiling RootField
+Compiling UniformMove
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.MoveProperty.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling FreshSlot
+Compiling Packed
+Compiling Frame
+Compiling FrameMean
+Compiling FrameAccess
+Compiling FrameEdge
+Compiling FrameField
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Draw
+Compiling Attach
+Compiling Receive
+Compiling OneMove
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Balance
+Compiling Equip
+Compiling Trajectory
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PhysicalBoard
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SiteSplit
+Compiling Point
+Compiling Allocation
+Compiling Thin
+Compiling StarOrder
+Compiling Signs
+Compiling Retain
+Compiling Samples
+Compiling SetMean
+Compiling Occupancy
+Compiling Erasure
+Compiling Coupling
+Compiling Game
+Compiling Reference
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Extract
+Compiling Successes
+Compiling CountMismatch
+Compiling PoissonGraph
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Passage
+Compiling PoissonUpper
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling BlockLaw
+Compiling FairModel
+Compiling Bridge
+Compiling Extrema
+Compiling Upper
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling TaylorSign
+Compiling Feature
+Compiling GramLaw
+Compiling Envelope
+Compiling Fraction
+Compiling GramBlock
+Compiling Action
+Compiling Reversal
+Compiling Batch
+Compiling FairGram
+Compiling Split
+Compiling Halving
+Compiling Optional
+Compiling Approximation
+Compiling Influence
+Compiling Tangent
+Compiling FirstVariation
+Compiling Stationary
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Source
+Compiling Splice
+Compiling TiltedSite
+Compiling Arm
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Cloud
+Compiling Response
+Compiling Question
+Compiling Reindex
+Compiling Empirical
+Compiling Patterns
+Compiling Outside
+Compiling OutsideLog
+Compiling Compare
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Columns
+Compiling Rows
+Compiling Branches
+Compiling StarQuestion
+Compiling Rectangle
+Compiling SideBySide
+Compiling Single
+Compiling OldTest
+Compiling ExtraClauses
+Compiling PredictExtra
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Laboratory
+Compiling Buckets
+Compiling ApproxNet
+Compiling ApproxScatter
+Compiling ApproxAll
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ApproxLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PoissonBudget
+Compiling Costs
+Compiling JointTests
+Compiling Reactions
+Compiling TestCriterion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling CavityCriterion
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Decor
+Compiling NewObservable
+Compiling LiftSpace
+Compiling LiftTest
+Compiling LiftReading
+Compiling LiftClause
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling FiniteImage
+Compiling PoissonImage
+Compiling EnergyLaw
+Compiling Symmetry
+Compiling CompoundTest
+Compiling RateErrors
+Compiling FixedCounts
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling MeanTest
+Compiling LocalMean
+Compiling LocalGains
+Compiling LocalExchange
+Compiling ExchangeSites
+Compiling SwapBound
+Compiling ProbeRow
+Compiling LocalSwap
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling LocatedRow
+Compiling RowEnergy
+Compiling RowMove
+Compiling ProbeLaw
+Compiling PressureRows
+Compiling PressureRate
+Compiling PressureMove
+Compiling LocalBudget
+Compiling BulkLimits
+Compiling BulkStep
+Compiling BulkSwap
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling PhysicalFamily
+Compiling PhysicalNet
+Compiling PhysicalScatter
+Compiling PhysicalIntegral
+Compiling PhysicalCost
+Compiling ReadExperiments
+Compiling ReadCost
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling ReadBounds
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling BestField
+Compiling BestShift
+Compiling ReservoirSelection
+Compiling ReservoirBound
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SignedFormula
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling StationaryClass
+Compiling StationaryLimit
+Compiling StationaryFormula
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Solutions
+Compiling Thermal
+Compiling Frozen
+Compiling GroundLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.energy_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling SatGame
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.optimum_game' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Martingale
+Compiling Distance
+Compiling MeanLimit
+Compiling MaxXOR
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_ground_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_XOR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_XOR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Resample
+Compiling Collision
+Compiling Distinct
+Compiling DistinctLimit
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Reorder
+Compiling Unshuffle
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.literal_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Objective
+Compiling ThermalCSP
+Compiling Optimum
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_csp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Predicates
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_predicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_three_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling Audit
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_three_sat uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_predicate uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.distinct_csp uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.optimum_count uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.max_csp uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.energy_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.frozen_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.solution_bracket uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.thermal_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.squeeze uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.opt_regular uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.literal_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.pressure_shuffle uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.unary_reversal uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.slot_flip uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.switch_self uses [propext, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.CSP.shuffled uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_distinct uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_distinct uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.distinct_error uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.collision_prob uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.max_three_XOR uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_XOR uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.signed_ground_state uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.sample_variance uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.optimum_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.energy_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.frozen_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.solution_bracket uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.thermal_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Ground.solution_eq uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.signed_stationary uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.stationary_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Stationary.near_mp uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_formula uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.counting_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_formula uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.value_limit uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.graph_limit uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.increment uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.result_weighted uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.scatter_eq uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.exchange_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.step_bound uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.gain_row uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.old_approx uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.new_approx uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_old uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Bulk.combined_fresh uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.cavity_criterion uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.test_criterion uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.physical_approximation uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.fit_from_scatter uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_bonds uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_old uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.predict_star uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.finite_comparison uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.new_marginal uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.expand_cost uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Cavity.reference_edge uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.stationary_upper uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.signed_reversible uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.site_tangent uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Fusion.fairGram uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.cubic_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.signed_identity uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.poisson_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_poisson_game uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_game uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.Counts.poisson_site uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.terminal_endpoint uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.finite_upper uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_all uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.replace_one uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.select uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.uniform_move uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.Replacement.best_direction uses [propext,
+ Classical.choice,
+ Quot.sound]
+OddLower.cubic_lower uses [propext, Classical.choice, Quot.sound]
+OddLower.signed_lower uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertionLog_of_errors uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.pressure_continuous uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.fluctuation uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.pressure_slope uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.selectedCount_mean uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.contact_coordinate uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.penalty_bound uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.robust_error uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.close_pressures uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.reservoir_insertion uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.insertion_at_penalized_maxima uses [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.all_trees uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.exists_maximum uses [propext, Classical.choice, Quot.sound]
+OAI.DilutedSpinGlass.UniversalDictionary.Flexible.prescribed_trees uses [propext, Classical.choice, Quot.sound]
+'CheckedResults' depends on axioms: [propext, Classical.choice, Quot.sound]
+88ff9b84cf07582a6c59c22e2411ce745b80de7e7e5a539ebc8069118645548d  roots.ndjson
+ 10554181 564960612 roots.ndjson
+Nanoda replay passed
+Lean default kernel accepts the solution
+Lean kernel replay passed
+Build completed successfully (59 jobs).
+Lean4Lean fresh replay of CheckedResults passed, 65754 declarations

@@ -1,0 +1,197 @@
+\section{A signed perturbation of a one-step trial}\label{sec:twist}
+
+A one-step law allows us to change three odd moments independently
+at the same root. The site detects two incoming changes, whereas an
+edge detects their product over all $p$ positions. We first exploit
+this difference, then prove that a minimizing fixed point has the
+required one-step structure.
+
+Take fair unit couplings, $a=\tanh\beta$ and
+$\lambda=b^2/a^2$ with $b>0$ fixed. Attach a subscript $a$ to
+the functionals in this regime. A symmetric one-step trial at
+$m\in(0,1)$ first draws a probability measure $\mu$ on $[-1,1]$
+at the root, then a magnetization $s$ from $\mu$ at level $m$.
+The symmetry required here holds \emph{conditionally}: almost
+every $\mu$ is invariant under $s\mapsto-s$. Put
+$w(s)=(s,s^3,s^5)^{\mathsf T}$ and
+$M_\mu=\int w(s)w(s)^{\mathsf T}\mu(\dd s)$.
+
+\begin{theorem}[Conditional separation mechanism]\label{th:tilt}
+Fix odd $p\ge3$, $b>0$, $0<\eta<1/2$ and $\kappa>0$.
+Suppose $x$ is a symmetric one-step trial with
+$\eta\le m\le 1-\eta$ and
+$\PP(M_\mu\succeq\kappa I_3)\ge\eta$.
+For all sufficiently small $a>0$, uniformly over these trials,
+there is a one-step trial $\widetilde x$ with
+\begin{equation}\label{eq:loss}
+ J_a(\widetilde x)\le J_a(x)-c_{\rm s}a^{12-8/p}+C_{\rm e}a^{12},
+ \qquad c_{\rm s}>0.
+\end{equation}
+In particular, if $x$ minimizes $J_a$ among cavity fixed points,
+then $\inf J_a<f$.
+\end{theorem}
+
+The nondegeneracy hypothesis gives independent control of three
+odd moments. Symmetry alone would allow the zero trial, at which
+the construction below has no such directions.
+
+\begin{proof}
+\proofstep{Choosing the perturbation}
+Call a root good if $M_\mu\succeq\kappa I_3$. Choose a small
+$u>0$ independently of $a$. At each good root choose an odd
+polynomial $l_\mu$ in the span of $s,s^3,s^5$ with
+\begin{equation}\label{eq:twist}
+ \tau_j=\int s^j l_\mu(s)\mu(\dd s),\qquad
+ \tau_1=u\left(\frac{\binom m3}{m}\right)^{1/p}a^{2/p},
+ \qquad \tau_3=-u,\qquad \tau_5=0 .
+\end{equation}
+The coefficient vector is $M_\mu^{-1}(\tau_1,\tau_3,0)^{\mathsf T}$.
+It is measurable and has norm at most $2u/\kappa$, so we can
+ensure $\nr{l_\mu}_\infty\le1/2$. Put $l_\mu=0$ and $\tau_j=0$
+on bad roots. Draw an additional independent fair sign $\zeta$
+at the root and replace $\mu$ by
+\[
+        \widetilde\mu(\dd s)=(1+\zeta l_\mu(s))\,\mu(\dd s).
+\]
+Symmetry makes this a probability measure. Its single-draw even
+moments at that root are unchanged, but its \emph{tree} moments
+change. If the pair splits below $m$, its two draws are independent
+given the root and each has mean $\zeta\tau_1(\mu)$. Thus
+$\widetilde x_2(t)=\E_\mu[\tau_1(\mu)^2]>0=x_2(t)$ for $t<m$.
+Above $m$ the old pair moment is unchanged.
+
+\proofstep{Cancellation at an edge}
+Given the $p$ old root laws and the coupling sign, the power integral
+at the edge is now
+\[
+ I+\epsilon\prod_{i=1}^p\zeta_i\, D,\qquad
+ D=\sum_{j\ge1,\ j\ \mathrm{odd}}\binom mj a^j\prod_{i=1}^p\tau_{j,i},
+\]
+where $I$ is the old power integral, at least $(1-a)^m$.
+If any root is bad, $D=0$. Otherwise the terms $j=1$ and $3$
+cancel by \eqref{eq:twist} since $p$ is odd and $\binom m3>0$.
+The fifth term vanishes. The recursion
+$\binom{m}{j+1}=\binom mj(m-j)/(j+1)$ gives $|\binom mj|\le1$,
+so $|D|\le a^7/(1-a)\le2a^7$ for $a\le1/2$.
+Averaging the logarithm over the signs therefore gives
+\begin{equation}\label{eq:edgecost}
+ 0\le \lambda(p-1)(H(\widetilde x)-H(x))
+   =-\frac{\lambda(p-1)}{2m}\E\log(1-D^2/I^2)
+      \le C a^{12}.
+\end{equation}
+
+
+\proofstep{A strict loss at a site}
+Averaging the fresh signs before the site logarithm recovers
+the old power integral, by independence and linearity of each
+conditional law. Jensen's inequality therefore has the required
+direction at every site. For strictness require at least two
+incident clauses and good roots for the first two groups of
+$p-1$ partners. This event has probability at least
+$\PP(\Pois(p\lambda)\ge2)\eta^{2(p-1)}$, bounded away from zero.
+Average out all other new signs first, by Jensen. Condition on the
+old roots and the couplings.
+
+With the remaining clauses alone let $z\in[-1,1]$ be the spin
+mean at the last auxiliary level. Divide their powered partition
+weight by its integral to use it as a probability density in the
+remaining marks. The two retained groups multiply the power
+integral, relative to this background, by the average of
+\begin{equation}\label{eq:twosite}
+       [1+z(h+h')+hh']^m,\qquad
+ h=a\epsilon_1\prod_{i=1}^{p-1}s_i,\qquad
+ h'=a\epsilon_2\prod_{i=1}^{p-1}s'_i .
+\end{equation}
+For each group, all its new signs enter only through their product,
+denoted $\xi,\xi'$ respectively. In fact the $j$th moment of the
+product of the $s_i$ for odd $j$ is $\xi\prod_i\tau_{j,i}$,
+and every even moment is unchanged. The two signs are independent
+and fair.
+
+Write the relative integral as $I_0+\xi I_1+\xi'I_2+\xi\xi'I_{12}$.
+It lies between $(1-a)^{2m}$ and $(1+a)^{2m}$.
+Here is a real-variable bound on the remainder. Write $c_j=\binom mj$
+and let $P$ denote the projection to terms odd in both $h,h'$,
+the quarter alternating sum over their four sign choices. For
+$|h|,|h'|\le a\le1/8$ we have
+\begin{align}
+ P[1+z(h+h')+hh']^m
+ &= m(1+(m-1)z^2)hh' \notag\\
+ &\quad +(3c_3 z^2+4c_4 z^4)(h^3h'+hh'^3) + E,
+       \qquad |E|\le1532a^6 .\label{eq:quartic}
+\end{align}
+Indeed $|z(h+h')+hh'|\le3a$. Truncation at the fifth binomial
+power costs at most $2(3a)^6$ also after projection. The terms of
+total degree at least six left in that polynomial are
+\[
+ (c_3+12c_4 z^2+30c_5 z^4)h^3h'^3+
+ c_5\big[5z^4(h^5h'+hh'^5)+10z^2(h^5h'^3+h^3h'^5)+h^5h'^5\big].
+\]
+Their absolute sum is bounded by $74a^6$.
+
+The signed measures for each of the two groups are odd, with
+total variation norm at most one. Hence $I_{12}$ uses exactly
+this projection. The quadratic coefficient is at least $m^2$
+for every $z$. Its contribution has sign $\epsilon_1\epsilon_2$
+and absolute value at least
+\[
+       m^2 a^2 \tau_1^{2(p-1)}\ \ge\ c_1 a^{6-4/p}.
+\]
+The remaining terms cost at most
+$14a^4|\tau_1\tau_3|^{p-1}+1532a^6\le1546a^{6-2/p}$, using
+$u\le1$ and $(c_3/m)^{1/p}\le1$. These bounds are uniform
+under averaging over the background. Hence
+$|I_{12}|\ge c_2 a^{6-4/p}$ for small $a$.
+
+The curvature of $-\log$ on the displayed range of the relative
+integral is bounded below by a positive constant. Its Jensen gap
+therefore bounds a constant times the variance, which is at least
+$I_{12}^2$. Averaging over the good event, including the factor
+$1/m$ of the power mean, yields
+\begin{equation}\label{eq:siteloss}
+ S_a(x^{p-1})-S_a(\widetilde x^{p-1})\ge c_{\rm s} a^{12-8/p}.
+\end{equation}
+Combining \eqref{eq:edgecost} and \eqref{eq:siteloss} proves
+\eqref{eq:loss}. At a minimizing fixed point $J_a(x)=f$ by
+Theorem~\ref{th:pressure}, and $12-8/p<12$. The strict inequality
+persists after clipping to finite fields at this fixed $a$.
+\end{proof}
+
+At even arity the $p$th power of the negative third moment has
+the wrong sign for \eqref{eq:twist} to cancel the first moment.
+For $p=3$ the competing powers are $a^{28/3}$ and $a^{12}$.
+We require only a sufficiently small positive $a$ and draw no
+conclusion about the onset of separation at moderate connectivity.
+
+\subsection{The remaining existence problem}
+\begin{theorem}[An exact one-step minimizer]\label{th:existence}
+For each integer $p\ge3$ there exist $b>0$, $m_*\in(0,1)$
+and $v_*>0$ such that for fair unit couplings, $\lambda=b^2/a^2$
+and $\beta=\artanh a$, a minimizing cavity fixed point is a symmetric
+one-step trial for every sufficiently small $a>0$. Its exponent $m_a$ tends to $m_*$.
+For each fixed $j\ge1$, its conditional $2j$th moment converges in
+$L^2$ over the root to that of $\tanh(\sqrt{v_*}Z)$, where
+$Z$ is standard Gaussian tilted by $\cosh^{m_*}(\sqrt{v_*}Z)$.
+\end{theorem}
+
+\begin{proof}[Deduction of Corollary~\ref{th:separation} from Theorems~\ref{th:tilt} and~\ref{th:existence}]
+The limiting law has support $[-1,1]$, so every nonzero
+linear combination of $s,s^3,s^5$ has positive second moment.
+The limiting Gram matrix is positive definite. Convergence for
+$j=1,\ldots,5$ implies that for some $\kappa>0$ the probability
+of a good root tends to one. Since $m_*$ is interior, we can fix
+$\eta>0$ and apply Theorem~\ref{th:tilt}.
+\end{proof}
+
+\proofstep{Route to Theorem~\ref{th:existence}}
+Lemmas~\ref{lem:gauss}
+and~\ref{lem:Hessian} compare a weak Poisson star and its linear
+response with a Gaussian star, uniformly in the depth. Next
+Lemma~\ref{lem:dense} gives a dense minimizer with two isolated
+support points and a strictly stable upper plateau.
+Lemma~\ref{lem:time} uses a change of time to exclude even very
+short intervals of intermediate overlap. Finally
+Lemma~\ref{lem:replicon} and Proposition~\ref{prop:one} give a
+strict contraction on the part orthogonal to the one-step trial
+space. An additive approximation alone would not suffice in
+\eqref{eq:loss}.

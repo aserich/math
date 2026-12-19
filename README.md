@@ -86,6 +86,17 @@ Even with just two target laws, minimizing before evolution can give a
 strictly smaller value than minimizing afterwards. A second example uses
 three species of centered ternary spins.
 
+### [Cavity fixed points and the Mézard–Parisi formula for diluted spin glasses](odd-spin/odd-spin.pdf)
+
+December 2026 · 38 pages · [Zenodo](https://doi.org/10.5281/zenodo.25421389) · [Proofs and reproduction guide](odd-spin/README.md) · [Replay log](odd-spin/VERIFICATION.txt)
+
+For every odd arity at least three, Panchenko's lower bound for the diluted
+Ising spin glass is strict at suitable finite connectivity and positive
+temperature. The limiting pressure is the least value of the Mézard–Parisi
+functional among cavity fixed points. For even arity this agrees with the
+unrestricted infimum. The Lean developments use Lean 4.36.0 and 4.34.1 and
+include ported modules from OpenAI's Family 221 under Apache 2.0.
+
 ## Verification
 
 Each directory is a standalone package with a manuscript, LaTeX sources,
@@ -103,6 +114,7 @@ To check the files from the repository root, run
 (cd sockets && shasum -a 256 -c SHA256SUMS)
 (cd ue && shasum -a 256 -c SHA256SUMS)
 (cd hj && shasum -a 256 -c SHA256SUMS)
+(cd odd-spin && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

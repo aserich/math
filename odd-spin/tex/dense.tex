@@ -1,0 +1,222 @@
+\section{A stable dense reference point}\label{sec:dense}
+
+We need two strict inequalities inside the one-step phase
+studied by Zhou~\cite{Zhou,Zhou2}. The argument below derives them
+at one particular parameter for each $p$. For the general uniqueness
+and first-variation results see Auffinger and Chen~\cite{AC} and
+Jagannath and Tobasco~\cite[Lemmas~3.2 and~3.5]{JT}. We give the
+uniform remainder here because our maximizing profile will move
+with the variation.
+
+\subsection{The Gaussian site in variance coordinates}
+For a monotone profile $w$ let $B$ be the distribution function of
+$c w(U)$ for $U$ uniform on $[0,1]$. Write $U_B(t,x)$ for the backward
+Gaussian recursion on $[0,c]$ with terminal $\log\cosh x$ and
+coefficient $B$. For step $B$ it solves
+\begin{equation}\label{eq:PDE}
+ \partial_t U_B=-\tfrac12\big((U_B)_{xx}+B(t)(U_B)_x^2\big).
+\end{equation}
+On an interval of constant coefficient $m$, the step of length $s$
+takes $f$ to $m^{-1}\log\E\exp(m f(x+\sqrt s Z))$, with ordinary
+expectation for $m=0$ and $Z$ standard normal. This proves
+\eqref{eq:PDE} by the heat equation. The terminal interval of
+coefficient one adds half its length to $\log\cosh$. Thus
+\begin{equation}\label{eq:GA}
+ S_{\bG}(w)=U_B(0,0)-c/2 .
+\end{equation}
+
+Write $u_B=(U_B)_x$, $v_B=(U_B)_{xx}$. Differentiating a backward
+step shows $|u_B|\le1$ and $0\le v_B\le1-u_B^2$. The new second
+derivative is the tilted mean of the old one plus $m$ times the
+variance of the old first derivative. With $W$ a standard Brownian
+motion, put
+\[
+  \dd X_t=\dd W_t+B(t)u_B(t,X_t)\dd t,\qquad X_0=0,
+  \qquad \Gamma_B(t)=\E u_B(t,X_t)^2 .
+\]
+The bounded Lipschitz drift defines the process uniquely. It\^o's
+formula shows that $u_B(t,X_t)$ is a martingale with stochastic
+differential $v_B(t,X_t)\dd W_t$, whence
+\begin{equation}\label{eq:Gamma}
+ \Gamma_B'(t)=\E v_B(t,X_t)^2,\qquad \Gamma_B(0)=0 .
+\end{equation}
+Derivatives in $x$ match at the step boundaries. On an interval
+of constant coefficient $m$ the transition kernel for $X$ is
+the Brownian kernel multiplied by
+$\exp(m[U_B(t',x')-U_B(t,x)])$ for times $t<t'$ within the interval.
+This follows by the heat equation for $\exp(m U_B)$ or the
+exponential martingale formula.
+
+For later use the tangent formula is
+\begin{equation}\label{eq:tangent}
+ U_C(0,0)-U_B(0,0)\ \ge\
+        \tfrac12\int_0^c(C-B)(t)\Gamma_B(t)\dd t .
+\end{equation}
+Indeed, for any adapted control $|\alpha_t|\le1$,
+\begin{equation}\label{eq:control}
+ U_C(0,0)\ge
+ \E\log\cosh\left(W_c+\int_0^c C(t)\alpha_t\dd t\right)
+        -\tfrac12\E\int_0^c C(t)\alpha_t^2\dd t
+\end{equation}
+by It\^o's formula and completing the square. Equality holds for
+the feedback control with coefficient $C$. Use instead the one
+with coefficient $B$, expand the terminal function by convexity,
+and condition its derivative at time $t$ using the martingale
+property. This proves \eqref{eq:tangent}. It is strict if the two
+terminal arguments for this same control differ with positive
+probability.
+
+We give the mesh-independent extension explicitly. For arbitrary
+step coefficients with a common refinement, put $h=\nr{B-C}_1$.
+The control representation from any $(t,x)$ gives
+$\nr{U_B-U_C}_\infty\le3h/2$. The terminal argument changes by at
+most $h$ for a fixed control, $\log\cosh$ is one-Lipschitz and the
+running cost changes by at most $h/2$. A forward difference of
+length $r$ approximates each first derivative within $r/2$
+by the second derivative bound. Taking $r=\sqrt h$ gives
+$\nr{u_B-u_C}_\infty\le4\sqrt h$, with equality of the functions
+when $h=0$. Under a common Brownian motion the integral equations
+and the spatial Lipschitz bound give, pathwise,
+\[
+  \sup_{s\le t}|X_s^B-X_s^C|
+   \le h+4c\sqrt h+\int_0^t\sup_{s\le v}|X_s^B-X_s^C|\dd v .
+\]
+Consequently
+\begin{equation}\label{eq:gammauniform}
+ \nr{\Gamma_B-\Gamma_C}_\infty
+    \le 8\sqrt h+2 e^c(h+4c\sqrt h).
+\end{equation}
+The same estimates apply to arbitrary distribution functions by
+$L^1$ approximation. The limits of the values and the first spatial
+derivatives agree by the fundamental theorem of calculus, the
+bounded Lipschitz drifts give the limiting diffusion, and
+\eqref{eq:GA} and \eqref{eq:tangent} pass to the limit. The identity
+$\nr{B-C}_1=c\nr{w-w'}_1$ for monotone quantiles follows by
+integrating the area between the graphs.
+
+In particular, applying \eqref{eq:tangent} with its arguments
+interchanged gives the quantitative differential estimate
+\begin{equation}\label{eq:diffuniform}
+ 0\le U_C(0,0)-U_B(0,0)-\tfrac12\int_0^c(C-B)\Gamma_B
+   \le \tfrac12 h\,\nr{\Gamma_C-\Gamma_B}_\infty .
+\end{equation}
+Neither endpoint of this comparison needs to be a fixed coefficient
+as $h\to0$. This fact will be used at moving maximizers.
+
+\subsection{The dense variational problem}
+For a monotone pair profile $q$ write $B_q$ for the distribution
+function of $c q(U)^{p-1}$, and $z(t)=(t/c)^{1/(p-1)}$.
+The dense analogue of the diagonal value is
+\begin{align}
+ J_{\bG}(q)
+  &=S_{\bG}(q^{p-1})+\frac{c(p-1)}{2p}\int_0^1 q(s)^p\dd s \notag\\
+  &=U_{B_q}(0,0)-\frac{c}{2p}
+                 -\tfrac12\int_0^c B_q(t)z(t)\dd t .
+       \label{eq:denseJ}
+\end{align}
+The second equality follows by integrating the distribution
+function. Define
+\begin{equation}\label{eq:potential}
+    F_B(v)=\tfrac12\int_0^v(\Gamma_B(t)-z(t))\dd t .
+\end{equation}
+
+\begin{lemma}[Strict one-step point]\label{lem:dense}
+For each integer $p\ge3$ one can choose $c>0$, $m_*,q_*\in(0,1)$
+and $v_*=c q_*^{p-1}$ with the following properties. Put
+$q^*(s)=q_*\ind_{\{s\ge m_*\}}$ and $B_*=B_{q^*}$.
+Then $q^*$ uniquely minimizes \eqref{eq:denseJ} up to null sets,
+\begin{align}
+ F_{B_*}(v)&<0\quad(0<v\le c,\ v\ne v_*),\quad F_{B_*}(v_*)=0,
+                  \label{eq:strictsupport}\\
+ q_*&=\E_*\tanh^2(\sqrt{v_*}Z),\qquad
+ \rho_*=c(p-1)q_*^{p-2}\E_*\sech^4(\sqrt{v_*}Z)<1, \label{eq:AT}
+\end{align}
+where $\E_*$ tilts the standard normal law by
+$\cosh^{m_*}(\sqrt{v_*}Z)$ with its normalizing constant.
+\end{lemma}
+
+\begin{proof}
+For $v>0$ and $m$ near one write
+\[
+ L(m,v)=m^{-1}\log\E\cosh^m(\sqrt v Z),\qquad
+ Q_m(v)=\frac{\E\cosh^m(\sqrt v Z)\tanh^2(\sqrt v Z)}
+                 {\E\cosh^m(\sqrt v Z)}.
+\]
+Set $q=Q_m(v)$ and $c=v/q^{p-1}$. For the coefficient $B$
+equal to $m$ below $v$ and $1$ above, the transition formula
+gives $\Gamma_B(v)=q$ and
+$\Gamma_B'(v)=\E_m\sech^4(\sqrt v Z)$ with the indicated tilt.
+Varying the coefficient on $[0,v)$ with $v,c$ fixed in
+\eqref{eq:diffuniform} gives, from the left when $m=1$,
+\[
+ F_B(v)=\partial_m L(m,v)-\frac{p-1}{2p}v Q_m(v)=:D(m,v).
+\]
+Here the partial derivative of $L$ holds $v$ fixed.
+
+We first find a simple root at $m=1$. Put $Q=Q_1$. Then
+\[
+ Q(v)=1-e^{-v/2}\E\sech(\sqrt v Z),\qquad
+ \partial_v L(m,v)=\tfrac12(1+(m-1)Q_m(v)).
+\]
+The second formula is Gaussian integration by parts. Hence
+\begin{equation}\label{eq:Dprime}
+ \partial_v D(1,v)=\frac{Q(v)-(p-1)vQ'(v)}{2p}.
+\end{equation}
+We check that the numerator changes sign just once.
+The Fourier transform of $\sech$ and the product for $\cosh$ give
+\begin{align*}
+ Q'(v)&=\tfrac14\int_{\R}
+       (1+s^2)\sech(\pi s/2)e^{-v(1+s^2)/2}\dd s,\\
+ g(s)&=(1+s^2)\sech(\pi s/2)
+     =\prod_{j\ge1}\left(1+\frac{s^2}{(2j+1)^2}\right)^{-1}.
+\end{align*}
+For example the transform follows from the beta integral after
+substitution $u=e^{2x}$, and the product from Euler's sine product.
+The quantity $-vQ''(v)/Q'(v)$ is $v/2$ plus half the mean of $t^2$
+under density proportional to $g(t/\sqrt v)e^{-t^2/2}$.
+For $v_2>v_1$ the ratio $g(t/\sqrt{v_2})/g(t/\sqrt{v_1})$
+is nondecreasing in $|t|$ by the product formula. Thus this mean
+is nondecreasing by the covariance inequality. It follows that
+$-vQ''/Q'$ increases strictly from zero to infinity.
+The derivative of the numerator in \eqref{eq:Dprime} has the sign
+of $(p-1)(-vQ''/Q')-(p-2)$. The numerator starts at zero, is
+initially negative and tends to one, proving the claim.
+Since $D(1,0)=0$, \eqref{eq:Dprime} now gives a unique positive
+root $v_0$ with strictly positive derivative.
+
+At this root put $c_0=v_0/Q(v_0)^{p-1}$. For the coefficient one
+we have $\Gamma_B(t)=Q(t)$ for all $t$, and the function
+$Q(t)/t^{1/(p-1)}$ first increases and then decreases strictly,
+by the same numerator test. The root $v_0$ is on the decreasing
+side. Thus $Q(t)-(t/c_0)^{1/(p-1)}$ is negative near zero,
+positive just before $v_0$ and negative afterwards, with just
+one sign change in $(0,v_0)$. Its integral to $v_0$ is zero.
+This proves \eqref{eq:strictsupport} at the limiting parameters
+and $Q'(v_0)<z'(v_0)$.
+
+By the implicit function theorem there is a root $v(m)$ for
+$m<1$ sufficiently close to one, with $q=Q_m(v(m))$ and
+$c=v(m)/q^{p-1}$. The strict derivative inequality at the root
+persists and is exactly \eqref{eq:AT} by \eqref{eq:Gamma}.
+For clarity, $\Gamma_B$ and $\Gamma_B'$ vary continuously with
+these parameters, including at the join. Below $v$ this follows
+by differentiating the Gaussian step with terminal $\log\cosh$,
+and above $v$ the two spatial derivatives are $\tanh$ and $\sech^2$.
+The transition laws converge by the bounded drift representation.
+Near zero $\Gamma_B(t)\le t$ by \eqref{eq:Gamma}, giving the
+strict sign uniformly there. Near $v(m)$ the strict derivative
+inequality and $F_B(v(m))=F_B'(v(m))=0$ suffice. On the remaining
+compact set the strict sign persists by continuity. Fix such an
+$m=m_*$ and denote the other parameters by $q_*,c,v_*$.
+
+Finally \eqref{eq:tangent} and \eqref{eq:denseJ} bound
+$J_{\bG}(q)-J_{\bG}(q^*)$ below by
+$-\int_0^1 F_{B_*}(c q(s)^{p-1})\dd s$.
+Equality of the two objectives therefore requires the new law
+to be supported on $\{0,v_*\}$. If its weight at zero changes,
+the terminal arguments in \eqref{eq:control} for the old feedback
+differ by a nonzero constant times $\int_0^{v_*}u_{B_*}(t,X_t)\dd t$.
+This has positive variance by the martingale property and
+$\Gamma_{B_*}(v_*)>0$. Strict convexity of $\log\cosh$ makes
+\eqref{eq:tangent} strict in that case. Uniqueness follows.
+\end{proof}

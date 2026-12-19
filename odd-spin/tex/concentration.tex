@@ -1,0 +1,181 @@
+\section{Concentration at the comparison point}\label{sec:contact}
+An interaction uses independent uniform sites. Their Gibbs spins
+are dependent, even when all indices are different. Our comparison
+replaces the sites by independent copies of a \emph{whole}
+one-site hierarchy, including its quenched data. We need the
+replacement where an expected log value is largest, since this is
+where the proof chooses the next unary field.
+
+Fix a uniform mesh $m_j=j/L$ with $L=r+1\ge2$. The basic system
+has $N$ binary sites, independent priors for the auxiliary variables,
+and the terminal uniform spin measure tilted by the weight. Its
+independent root labels have bounded log cost per addition or
+deletion. They form at most $bN$ slots or a Poisson family of
+mean $O(N)$, or a combination of these. The bounds may depend
+on $L$ and are uniform in $N$. The laws may depend on both indices.
+The parameters of these laws are deterministic, even if selected by
+a maximization. All couplings are bounded until the truncation step
+in Section~\ref{sec:pressure}.
+
+\subsection{Perturbations}
+Use the following family from~\cite[Section 6]{OAI}.
+Choose finitely many independent signs sampled at assigned levels
+in $\{1,\ldots,L-1\}$. They are shared on a common prefix.
+Choose two rational-valued functions $g,g_0$ of these signs in
+$[-1,1]$ and $S_0$ equal to $1$ or $\sigma_i$. Include the case
+of no signs. For each specification and every integer $j\ge4$
+include one type $\nu$ with
+\[
+ t_\nu=1/j,\qquad I_\nu=[j^{-j},2j^{-j}],\qquad u_\nu\in I_\nu.
+\]
+Choose $c_\nu>0$ summing to one and put $s_N=N^{3/4}$.
+Independently for each type insert $n_\nu\sim\Pois(c_\nu s_N)$
+copies of the factor
+\begin{equation}\label{eq:probe}
+  \psi_\nu=1+t_\nu g\sigma_i+u_\nu g_0 S_0
+\end{equation}
+at independent uniform sites with independent auxiliary signs.
+All factors lie in $[1/2,3/2]$. Let $X$ denote the random root log
+partition function, $P=\E X$ its expectation, both extensive, and
+$D_\nu$ the sum of $g_0 S_0/\psi_\nu$ over the type on one tilted
+path. Write $\langle\cdot\rangle$ for conditional expectation along
+such a path given the root. Set
+\[
+ B(u)=\sum_\nu \frac{4c_\nu}{|I_\nu|}
+       (u_\nu-\operatorname{mid} I_\nu)^2.
+\]
+This is a bounded continuous function of the product parameters.
+The perturbation and penalty change the expected pressure per spin
+by $O(s_N/N)$ uniformly. The actual number of factors is finite
+almost surely. The expected log partition function is continuous
+in $u$ by the summable uniform Lipschitz bounds for its coordinates.
+
+
+\begin{lemma}[Scores near a maximum]\label{lem:near}
+Suppose $P(u)-s_NB(u)$ is within $C\sqrt N$ of its maximum over $u$.
+For each fixed $L$ and each fixed type $\nu$, with $h_\nu=c_\nu s_N$,
+\begin{equation}\label{eq:scores}
+ \frac1{h_\nu}\E\langle|D_\nu-\E\langle D_\nu\rangle|\rangle
+       =O_{L,\nu,C}(N^{-1/8}).
+\end{equation}
+The constant also depends on the stated bounds for the basic system.
+\end{lemma}
+
+\begin{proof}
+Fix the coordinate and abbreviate its data by $u,h,I,D$.
+Varying $u$ by $l$ costs at most $2h|l|$ in expected log value.
+Outside the middle half of $I$, moving to the nearer quarter point
+lowers the penalty by $2h|l|+4hl^2/|I|$. Since $h=c_\nu N^{3/4}$,
+the near-maximum condition places $u$ at distance at least $|I|/8$
+from either endpoint for large $N$. Put $\rho=N^{-1/8}$ and let
+$b_\nu$ be the derivative of the extensive penalty at $u$.
+For either sign the comparison with $u\pm\rho$ gives
+\[
+ X(u\pm\rho)-X(u)\le \pm b_\nu\rho+R,\quad
+ R=\frac{4h\rho^2}{|I|}+C\sqrt N+
+       \sum_{v\in\{u-\rho,u,u+\rho\}}|X(v)-\E X(v)|.
+\]
+Here $\E R=O(\sqrt N)$. Conditional on the counts the variance is
+bounded by a constant times the number of labels, by resampling
+one independent label at a time. The conditional mean is Lipschitz
+in each count by deletion. The variances of these independent
+Poisson counts sum to $O(N)$, with the entire probe process viewed
+as one Poisson count with i.i.d.\ types. These estimates apply at
+each deterministic choice of $v$.
+
+Let $n$ count all probes. Each second derivative of a probe log has
+absolute value at most four, so the path log increments are bounded
+below by $\pm\rho D-2n\rho^2$. For any added log weight $W$, the
+increment of $X$ is at least $c^{-1}\log\langle e^{cW}\rangle$
+where $c=1/L$. In the increment recursion all transitions are
+already tilted. Lowering each exponent to $c$ decreases every
+power mean, and with equal exponents the nested integrals collapse
+to a single path expectation. Hence
+\[
+ \left\langle \exp\{c[\pm\rho(D-b_\nu)-R-2n\rho^2]\}\right\rangle
+        \le1 .
+\]
+Taking the larger exponential inside the expectation costs a factor
+at most two. Jensen's inequality gives
+$\rho\langle|D-b_\nu|\rangle\le R+2n\rho^2+c^{-1}\log2$.
+Average, use $\E n=s_N$, and divide by $\rho h$.
+Centering at $\E\langle D\rangle$ costs a factor at most two.
+\end{proof}
+
+\subsection{The finite-tree input}
+For a tree of $k$ paths let
+\[
+ R_I=\frac1N\sum_{i=1}^N\prod_{\ell\in I}\sigma_i^\ell,
+ \qquad \varnothing\ne I\subseteq[k].
+\]
+The next implication is the part of~\cite[\S\S6--8]{OAI} we need, applied to a varying basic system.
+
+\begin{lemma}[Prescribed-tree concentration]\label{lem:concentration}
+Suppose \eqref{eq:scores} holds for every fixed type along a
+sequence for each fixed $L$. Then for each $k$,
+\begin{equation}\label{eq:concentrate}
+ \lim_{L\to\infty}\limsup_{N\to\infty}
+   \E_{\bQ_k^\mesh}\sum_{\varnothing\ne I\subseteq[k]}
+       \E_T |R_I-\E_T R_I|=0 .
+\end{equation}
+The inner limit may run over a different subsequence at each $L$.
+\end{lemma}
+
+
+\begin{proof}
+Appendix~\ref{sec:decor} proves the implication starting from
+\eqref{eq:scores}. It uses no parity, factorization or positivity
+condition on the interactions of the basic system.
+\end{proof}
+
+\subsection{Replacing several sites at once}
+The one-site law $x$ has a fresh copy of the disorder and a uniform
+site at its root. Its mark is the conditional spin mean before the
+terminal spin draw, with the preceding variables sampled from
+the tilted kernels. The construction in Section~\ref{sec:trees}
+makes this a trial. For the product model we also write $x$ for its
+even moment vector. For general tables we keep the whole law.
+
+\begin{lemma}[Finite insertions]\label{lem:insert}
+Under Lemma~\ref{lem:near}, insert one log weight of absolute value
+at most $B_1$ on at most $b_1$ independent uniform sites with fresh
+independent disorder and auxiliary variables. The expected log
+increment differs by $o(1)$ from the same calculation on independent
+copies of the one-site law. Uniformly for fixed $B_1,b_1$ and
+fixed bounds on the basic systems, the error $e_{L,N}$ satisfies
+$\lim_{L\to\infty}\limsup_{N\to\infty}|e_{L,N}|=0$.
+\end{lemma}
+
+\begin{proof}
+Here put $R_\varnothing=1$. Conditional on the paths, a fresh uniform site has pattern
+probabilities $2^{-k}\sum_I R_I\prod_{\ell\in I}a_\ell$ at
+$a\in\{\pm1\}^k$. Independent copies of
+$x$ use the same formula with $R_I$ replaced by $\E_T R_I$.
+Telescoping the product of $b_1$ pattern probabilities in $\ell^1$
+gives a comparison error bounded by $b_1$ times the sum in
+\eqref{eq:concentrate} for tests bounded by one. The independent auxiliary
+system is sampled on the same prescribed tree for both tests.
+
+
+For the logarithm divide the multiplier by $\cosh B_1$ and write
+it as $1+D$ with $|D|\le\tanh B_1$. The constant cancels when
+we subtract the two increments. The order $k$ test
+$\prod_{\ell=1}^k D^\ell$ of Lemma~\ref{lem:series} has absolute
+value at most one. Its error therefore vanishes by
+\eqref{eq:concentrate}. The tail on each side is bounded by
+$\sum_{k>k_0}(\tanh B_1)^k/k$ independently of $L,N$ and of the
+test. First fix the cutoff for a prescribed accuracy, then use the
+tree estimate at the finitely many orders required.
+\end{proof}
+
+\begin{remark}[Order of limits]\label{rem:order}
+For every tolerance, there is $L_0$ such that for every $L\ge L_0$
+there is $N_0(L)$ valid for all the deterministic choices above.
+Otherwise we could choose offending systems at arbitrarily large
+sizes for an unbounded sequence of depths, and fill the remaining
+entries with trivial systems. The resulting family would contradict
+Lemma~\ref{lem:insert}. In particular a comparison costing at most
+$\delta$ in the \emph{extensive} log value at each of $bN$ replacements
+costs at most $b\delta$ per spin. No convergence rate in the depth
+or union bound over a random sequence of maximizers is required.
+\end{remark}

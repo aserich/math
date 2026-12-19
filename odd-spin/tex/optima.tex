@@ -1,0 +1,194 @@
+\section{Optima and checks on the formula}\label{sec:optima}
+\subsection{Random constraint satisfaction}
+For a real score table $T_a$ with $|T_a|\le1$, use the literal law
+of \eqref{eq:literals}. Let $\operatorname{OPT}_N(T)$ be the maximum
+sum of scores. For a predicate the score is one for satisfaction
+and zero otherwise.
+
+\begin{corollary}[Random literals and Max-$3$-SAT]\label{th:predicate}
+Under either a Poisson count of mean $\lambda N$ or the fixed
+count $\lfloor\lambda N\rfloor$, with uniform locations sampled
+either independently or distinctly within each clause,
+\[
+ \frac{\operatorname{OPT}_N(T)}{N}\ \xrightarrow{L^1}\
+ g_T=\sup_{\beta>0}\frac{\raw(\beta)}{\beta},\qquad
+ \raw(\beta)=\lim_L v_L(\widehat F_\beta).
+\]
+In particular, taking $T(s)=1-2^{-3}\prod_{i=1}^3(1-s_i)$
+gives the limiting Max-$3$-SAT count per variable.
+\end{corollary}
+
+\begin{proof}
+For the original Poisson law the uniform spin average gives
+\[
+ \frac{\raw_N(F_\beta)}{\beta}\le
+ \frac{\E\operatorname{OPT}_N(T)}N\le
+ \frac{\raw_N(F_\beta)+\log 2}{\beta}.
+\]
+Taking the lower and upper limits at each $\beta$ and using
+Corollary~\ref{cor:literal} puts both limits in intervals of width
+$\log 2/\beta$. Their common value is the indicated supremum.
+At fixed count $k$, resampling one entry changes the optimum
+by at most two, giving variance at most $2k$ by Efron--Stein.
+Coupling counts by a common list costs at most $\sqrt{\lambda N}+1$
+in mean absolute difference. For $N\ge p$ redrawing each tuple
+containing a collision costs at most $2k\binom p2/N$ in expectation
+and produces the distinct law. Division by $N$ proves all assertions.
+\end{proof}
+
+For $K$-SAT, $K\ge2$, Panchenko~\cite[Theorem~2.2]{PSat} gives a zero-temperature
+infimum for the negative minimum number of violations, which in
+our units is $g_T-\lambda$. His Theorem~1.1 for $K\ge3$ also
+identifies the threshold by a deletion argument. Our limit alone
+does not distinguish zero violations from a positive sublinear count.
+
+\begin{corollary}[Max-$p$-XOR]\label{cor:xor}
+For fair $J_{\rm c}=\pm1$, let $g_p(\lambda)$ be $g_T$ for the
+product score $T(s)=\prod_j s_j$. Under all four sampling conventions,
+\[
+  \frac{\max_\sigma H_N(\sigma)}N\xrightarrow{L^1} g_p(\lambda),
+  \qquad \frac{\#\text{equations satisfied at optimum}}N
+       \xrightarrow{L^1}\frac{\lambda+g_p(\lambda)}2 .
+\]
+Moreover $(f+\lambda\log\cosh\beta)/\beta$ underestimates
+$g_p(\lambda)$ by at most $\log 2/\beta$.
+\end{corollary}
+\begin{proof}
+The product of the literal signs is a fair sign. Each satisfied
+equation contributes $1$ and each violation $-1$ to $H_N$.
+Apply Corollary~\ref{th:predicate} and its two exponential bounds,
+using \eqref{eq:norm}. The order of the distinct inputs does
+not affect a product.
+\end{proof}
+
+Bayati, Gamarnik and Tetali~\cite{BGT} obtain scaling limits for
+several sparse and regular models, including Max-SAT.
+Hassani, Macris and Urbanke~\cite[Theorem~5]{HMU} prove convergence
+for even XORSAT and point out the sign difficulty for odd arity.
+Here the fixed-density formula applies to odd XOR as well and
+gives a variational value for the entire random-literal class.
+It concerns one system. An overlap gap would require further
+control on constrained pairs of solutions, as in the even-arity
+analysis of~\cite{CGPR}.
+
+\subsection{An energetic formula for XOR}\label{sec:zero}
+In this section $J_{\rm c}=\pm1$ with equal probabilities. Use an arbitrary
+finite list $0<\gamma_1<\cdots<\gamma_r<\infty$, including the
+empty list. For a terminal payoff $V$, write $[V]_\gamma$ for
+\eqref{eq:logmean} starting with $L_r=V$ and using $\gamma_j$ in
+place of $m_j$. Use marks $U,W$ in $[-1,1]$ as before. Define
+\begin{align*}
+ S_\gamma^0(W)&=
+   \left[\left|\sum_{j=1}^K\epsilon_j W_j\right|
+                   -\sum_{j=1}^K|W_j|\right]_\gamma,\\
+ C_\gamma^0(U_1,\ldots,U_k)
+   &=-\left[-2\min_i|U_i|\ \ind_{\{\epsilon\prod_i U_i<0\}}
+                                                  \right]_\gamma .
+\end{align*}
+The counts and independent mark conventions are those of
+\eqref{eq:S}--\eqref{eq:C}.
+
+\begin{proposition}\label{th:zero}
+The energy in Corollary~\ref{cor:xor} is
+\begin{equation}\label{eq:ground}
+ g_p(\lambda)=\lambda+
+ \inf_{\gamma,U}\ \max_{W\text{ on }\gamma}
+ \left\{S_\gamma^0(W)+d C_\gamma^0(U,W)
+        -\lambda C_\gamma^0(U_1,\ldots,U_p)\right\}.
+\end{equation}
+In the last term the $U_i$ are independent copies of $U$.
+The value obtained by restricting $\gamma_r<\beta$ differs
+from \eqref{eq:ground} by at most $C(p,\lambda)/\beta$.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:xor} it suffices to compare the two games
+at a finite inverse temperature and let $\beta$ grow. For a mark $X$ let $U$ be
+$\beta^{-1}\artanh X$ clipped to $[-1,1]$, including the natural
+values at the endpoints. Every $U$ has a preimage.
+Uniformly for $k$ inputs,
+\[
+ \left|\frac1\beta\log(1+\epsilon\tanh\beta\prod_i X_i)
+       +2\min_i |U_i|\ \ind_{\{\epsilon\prod_i U_i<0\}}\right|
+       \le \frac{\log(2k+2)}{\beta}.
+\]
+Indeed in the unfavorable sign the deficit of a product of
+numbers in $[0,1]$ lies between the largest individual deficit
+and their sum. Include $\tanh\beta$ among the factors and use
+$e^{-2x}\le1-\tanh x\le2e^{-2x}$ for $x\ge0$.
+In the site expression, maximization over the central spin
+gives the payoff in $S_\gamma^0$ with an extra error at most
+$\log 2/\beta$ from replacing the normalized log sum by the maximum.
+
+Dividing the full recursion by $\beta$ changes the exponents
+to $\gamma_j=\beta m_j$. Supremum norm errors conditional on the
+root pass unchanged through all levels. Thus the finite-temperature
+game divided by $\beta$ differs from its restricted payoff game
+by at most
+\[
+  \big(\log2+ d\log4+d\log6+\lambda\log(2p+2)\big)/\beta .
+\]
+The bound holds for every pair of trials, and the clipped maps
+are surjective on each mesh. The restricted outer domains
+increase to the full one while each inner domain stays fixed.
+Using \eqref{eq:norm} proves \eqref{eq:ground} and the error claim.
+Continuity on the compact iterated-law spaces gives the indicated
+maxima, since the elementary payoffs are continuous even at zeros.
+\end{proof}
+
+For computable $\lambda$ the energy is computable. On the uniform
+mesh the projection error per order is bounded by $12k^4/L$ in
+$L^1$ by the variation estimate in Lemma~\ref{lem:BV}
+(round distinct split cells to their midpoints, charge collisions
+of the $k-1$ order statistics by $\binom{k-1}2/L$, and double the
+error for conditional expectation). The summable geometric weights
+in \eqref{eq:inner}, finite nets for successive probability laws
+and a Poisson cutoff therefore give finite approximations at each
+fixed $\beta$, and Corollary~\ref{cor:xor} controls the last limit.
+
+\subsection{Below the XORSAT threshold}
+For $p\ge3$ and $\lambda$ below the satisfiability threshold for
+random $p$-XORSAT, take distinct inputs and $M\sim\Pois(\lambda N)$.
+In the notation of \cite[Theorem~1.1]{ACGM}, $d=p\lambda$.
+With high probability the optimum satisfies all $M$ equations.
+Since $M/N\to\lambda$ in probability, Corollary~\ref{cor:xor}
+gives $g_p(\lambda)=\lambda$ under all four conventions.
+For example, at $\lambda=1/2$ in $3$-XOR the equation for
+a positive core, $-\log(1-z)=3\lambda z^2$, has no solution in
+$(0,1)$ since $-\log(1-z)>z+z^2/2>3z^2/2$. This lies below
+the threshold in the cited theorem and gives $g_3(1/2)=1/2$. For $p=2$ take the fixed count and distinct inputs. When $2\lambda<1$ the expected number
+of cycles of the random multigraph is bounded. Counting ordered
+vertices and edge positions bounds the length-$j$ contribution by
+$(2\lambda N/(N-1))^j$ for $j\ge2$, including parallel pairs.
+Deleting one edge per cycle leaves a forest, which is always
+solvable. This again gives $g_2(\lambda)=\lambda$.
+
+\subsection{The high-density limit}
+Let $Z_N(\sigma)$ be the centered Gaussian process of covariance
+$N R(\sigma,\tau)^p$, where $R=N^{-1}\sum_i\sigma_i\tau_i$.
+Write $\mathcal P_p$ for its limiting expected ground-state
+maximum per spin, in the Parisi normalization of~\cite{Podd,ACground}.
+Then
+\begin{equation}\label{eq:highdensity}
+       \lim_{\lambda\to\infty} g_p(\lambda)/\sqrt\lambda=\mathcal P_p .
+\end{equation}
+This is the large-degree scale in Sen~\cite[(1.1)]{Sen}, with
+$d=p\lambda$. To check the constant, at inverse temperature $b$
+interpolate between $\sqrt{1-t}\,Z_N$ and an independent Poisson
+Hamiltonian of density $t\lambda$ divided by $\sqrt\lambda$, by
+adding these two terms. In the derivative of the log partition
+function per spin the Gaussian term is
+$-b^2(1-\E\langle R_{12}^p\rangle)/2$ by integration by parts.
+Here the brackets sample two independent Gibbs configurations.
+For a new product with Gibbs mean $m$, sign averaging gives the
+Poisson term before averaging over sites and disorder,
+\[
+ \lambda\left(\log\cosh u+\tfrac12\log(1-m^2\tanh^2u)\right)
+     =\tfrac12 b^2(1-m^2)+O(b^4/\lambda),\qquad u=b/\sqrt\lambda .
+\]
+The remainder is uniform for $|m|\le1$, $|u|\le1/2$.
+Averaging $m^2$ over the locations gives $\langle R_{12}^p\rangle$,
+so the leading terms cancel. After integration and division by
+$b$, the two limiting ground-state values differ by at most
+$2\log 2/b+O(b^3/\lambda)$. Send $\lambda$ to infinity first,
+then $b$ to infinity.

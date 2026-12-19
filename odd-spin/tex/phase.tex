@@ -1,0 +1,293 @@
+\section{From a dense minimizer to exactly one step}\label{sec:phase}
+
+Fix $c,m_*,q_*,v_*$ as in Lemma~\ref{lem:dense}, and choose
+$b=\sqrt{c/p}$. For each small $a>0$, take a minimizing cavity
+fixed point $x=x(a)$ supplied by Theorem~\ref{th:pressure}. Write
+$q=x_2$ and $y_0=x^{p-1}$. We vary $x$ in the original game
+over marks, where it minimizes $\phys$ by \eqref{eq:value} and
+Proposition~\ref{prop:contact}. The unique maximizer against it is
+$y_0$, by strict concavity and \eqref{eq:sitegrad}.
+We never minimize $J_a$ over unrestricted trials.
+
+\subsection{Convergence of the pair profile}
+Lemma~\ref{lem:gauss} and the weights of \eqref{eq:inner} give,
+uniformly for $x,y\in\cD$,
+\begin{align}
+ G_a(x,y)&=G_0(x,y)+O(a^2),\label{eq:Gcompare}\\
+ G_0(x,y)&=S_{\bG}(y_2)
+       +\frac c2\int_0^1 x_2 y_2-\frac{c}{2p}\int_0^1 x_2^p .\notag
+\end{align}
+Indeed the terms from $k\ge4$ are bounded by a constant times
+$\sum_{k\ge4}a^{k-2}/k$. For each trial,
+$\max_y G_0(x,y)\ge J_{\bG}(x_2)$ by testing $y=x^{p-1}$.
+For any $x_2=q^*$ this is equality. To see this, take
+$w=(q^*)^{p-1}$. In the Gaussian star at $w$ two spins splitting
+before $m_*$ have independent symmetric fields. After $m_*$
+they share the field of variance $v_*$ with the tilted law of
+\eqref{eq:AT}. Thus the response pair equals $q^*$.
+The derivative of the site from Lemma~\ref{lem:gauss} cancels
+the linear term of $G_0$ at $w$. The Gaussian site is concave
+as a limit of concave sites on the convex set of profiles, so
+$w$ maximizes. This calculation applies on common step meshes
+and extends by density. A trial with pair $q^*$ is feasible by
+the revelation construction of Section~\ref{sec:compact}.
+
+It follows that $J_{\bG}(q)$ lies within $O(a^2)$ of its minimum.
+Compactness and uniqueness in Lemma~\ref{lem:dense} imply
+\begin{equation}\label{eq:L1pair}
+                    \nr{q-q^*}_1\longrightarrow0.
+\end{equation}
+This still permits a short plateau of an entirely different height.
+The next lemma rules it out by moving its endpoints.
+
+\begin{lemma}[No intermediate plateau]\label{lem:time}
+Let $m_a$ be the Lebesgue measure of $\{t:q(t)<q_*/2\}$.
+For the minimizing fixed points above, $m_a\to m_*$ and
+\begin{equation}\label{eq:suppair}
+   \nr{q-q_*\ind_{[m_a,1]}}_\infty\longrightarrow0
+\end{equation}
+in essential supremum as $a\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+\proofstep{An error proportional to displacement}
+Let $E_a=G_a-G_0$. For every increasing bi-Lipschitz
+bijection $s$ of $[0,1]$ we have
+\begin{equation}\label{eq:timeerror}
+ |E_a(x^s,y^s)-E_a(x,y)|\le C a^2\nr{s-\mathrm{id}}_\infty .
+\end{equation}
+For the site apply \eqref{eq:L1gradient} with $y^s,y$.
+The pair term there has coefficient $O(a^2)$.
+In each remaining interaction coordinate the products are
+bounded by one in absolute value, so telescoping their difference
+costs at most the sum of the changes of their factors. By
+Lemma~\ref{lem:BV} the integrated change per factor is at most
+$C k^4\nr{s-\mathrm{id}}_\infty$.
+The sum over even $k\ge4$ of $k^4a^{k-2}/k$ is $O(a^2)$.
+In particular the constant in \eqref{eq:timeerror} does not
+involve a Lipschitz bound on $s$ or its inverse.
+
+\proofstep{A variation at a moving maximum}
+Fix $a$ and $\varphi\in C^1[0,1]$ vanishing at the endpoints.
+For either sign of small $\delta$, $s(t)=t+\delta\varphi(t)$
+is admissible. Choose $y_\delta$ maximizing $G_a(x^s,y^s)$ over
+$y$. Since $y\mapsto y^s$ is onto, minimality of $x$ gives
+\[
+ 0\le G_a(x^s,y_\delta^s)-G_a(x,y_0)
+     \le G_a(x^s,y_\delta^s)-G_a(x,y_\delta).
+\]
+By \eqref{eq:timebound}, the transported vectors converge to their
+originals uniformly in the compact topology. Thus every limit
+point of $y_\delta$ maximizes at $x$, and uniqueness forces
+$y_\delta\to y_0$. No derivative of the maximizer is needed.
+
+Put $B_\delta$ equal to the distribution function of
+$c(y_\delta)_2(U)$ for $U$ uniform. Under transport it becomes
+$s\circ B_\delta=B_\delta+\delta\varphi(B_\delta)$, since each
+sublevel set is an initial interval up to a null set. This includes
+the case of atoms. The $L^1$ displacement is at most
+$c|\delta|\nr{\varphi}_\infty$. By \eqref{eq:diffuniform} and
+\eqref{eq:gammauniform}, the site increment divided by $\delta$
+differs from
+$\tfrac12\int_0^c\Gamma_{B_\delta}\varphi(B_\delta)$ by $o(1)$
+uniformly in $y_\delta$. Now
+$\nr{B_\delta-B_q}_1=c\nr{(y_\delta)_2-q^{p-1}}_1\to0$.
+The integral therefore converges to the same expression at $B_q$.
+
+The two explicit integrals in $G_0$ pick up the Jacobian
+$1+\delta\varphi'$. Their combined difference quotient tends to
+$\frac{c(p-1)}{2p}\int_0^1q^p\varphi'$, since $\varphi$ remains
+fixed and $(y_0)_2=q^{p-1}$. Equivalently, by \eqref{eq:denseJ},
+the whole derivative is
+\[
+ \frac12\int_0^c(\Gamma_{B_q}(v)-z(v))\varphi(B_q(v))\dd v
+       =-\int_0^1 F_{B_q}(c q(t)^{p-1})\varphi'(t)\dd t .
+\]
+For the equality integrate first over $t$ with $cq(t)^{p-1}>v$,
+which gives $-\varphi(B_q(v))$. Combining both signs of $\delta$
+with \eqref{eq:timeerror} yields
+\begin{equation}\label{eq:timeEL}
+ \left|\int_0^1 F_{B_q}(c q(t)^{p-1})\varphi'(t)\dd t\right|
+              \le C a^2\nr{\varphi}_\infty .
+\end{equation}
+
+\proofstep{From oscillation to support}
+Only now choose $\varphi'$ to be a difference of two smooth
+probability densities shrinking to any two interior Lebesgue points
+of $F_{B_q}(c q^{p-1})$. The primitive starting at zero also ends
+at zero and has supremum norm at most one, regardless of the
+concentration of the densities. The essential oscillation is thus
+at most $Ca^2$. By \eqref{eq:L1pair} and \eqref{eq:gammauniform},
+$F_{B_q}\to F_{B_*}$ uniformly. Since the latter vanishes at
+$0,v_*$, the composition in \eqref{eq:timeEL} tends to zero in
+measure. Its oscillation bound improves this to convergence in
+essential supremum.
+
+For any fixed radius, the complement of the two neighborhoods of
+$0,v_*$ in $[0,c]$ is compact and $F_{B_*}$ is bounded away from
+zero there by \eqref{eq:strictsupport}. Hence every essential
+value of $q$ is within $o(1)$ of $0$ or $q_*$. Monotonicity places
+the lower values on one initial interval. Its length tends to
+$m_*$ since the measure of the symmetric difference from
+$[0,m_*)$ is at most $2\nr{q-q^*}_1/q_*$. This proves
+\eqref{eq:suppair}.
+\end{proof}
+
+\subsection{The pair operator on the upper plateau}
+Let $r$ be the Gaussian spin moment vector at
+$w=q_*^{p-1}\ind_{[m,1]}$ and put
+$Q=\E_m\tanh^2(\sqrt{v_*}Z)$,
+$T=\E_m\tanh^4(\sqrt{v_*}Z)$, with tilt
+$\cosh^m(\sqrt{v_*}Z)$ normalized to have mean one.
+
+\begin{lemma}[The mean-zero directions]\label{lem:replicon}
+If $u\in L^2[0,1]$ is supported on $(m,1)$ with integral zero
+there, then for every $v\in L^2[0,1]$,
+\begin{equation}\label{eq:plateau}
+ \mathcal B_r(u,v)=(1-2Q+T)\int_0^1 u(t)v(t)\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the three-path term in \eqref{eq:B} condition on $t_{13}=t>m$.
+The response $r_{12}$ is $Q\ind_{\{t_{12}>m\}}$. By the growth rule,
+\[
+ \E[\ind_{\{t_{12}>m\}}v(t_{23})\mid t_{13}=t]
+     =\tfrac12\left(v(t)+\int_m^1 v(s)\dd s\right).
+\]
+A split on the common path between $m$ and $t$ or on the third
+path after $t$ supplies the integral. A split on the first path
+after $t$ has mass $(1-t)/2$ and the branch vertex itself has mass
+$t/2$. They supply $v(t)/2$.
+
+In the four-path term condition on $t_{12}=t>m$. The spin product
+moment is $T$ if all four paths are in the same block at $m$,
+$Q^2$ if the last two form a second block together, and zero
+otherwise. The second-block contribution is independent of $t$:
+path 3 splits before $m$ with probability $m/2$ and the subsequent
+split from path 3 after $m$ has density $1/3$. For the first block,
+conditional on the three-path tree the law of $t_{34}$ is
+\[
+ \tfrac13(\dd s+\delta_{t_{31}}+\delta_{t_{32}})
+              \quad\text{on }[0,1].
+\]
+This follows by summing the lengths and vertex masses off the third
+path. Path 3 joins the first block with probability $(2-m)/2$
+independent of $t$. On this event we retain the part $s>m$ of
+the continuous term and both atoms. The unnormalized conditional
+mean of $v(t_{31})+v(t_{32})$ on this event is
+$v(t)+\int_m^1v(s)\dd s$ by the three-path calculation.
+Thus only $T v(t)/3$ survives integration against $u(t)$.
+The three terms of \eqref{eq:B} have coefficients $1$, $-4$
+and $3$, giving the result.
+\end{proof}
+
+\subsection{Exact reduction of every moment}
+\begin{proposition}[Projection of the minimizing fixed point]\label{prop:one}
+For all sufficiently small $a$, each minimizing fixed point
+$x$ above satisfies $x=\Pi_{m_a}x$. Its representing symmetric
+root law satisfies, for every fixed $j\ge1$,
+\begin{equation}\label{eq:rootconvergence}
+ \int s^{2j}\mu(\dd s)\longrightarrow \E_*\tanh^{2j}(\sqrt{v_*}Z)
+          \quad\text{in }L^2\text{ over the root}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{The normal component}
+Write $m=m_a$, $\bar x=\Pi_m x$, $\Delta=x-\bar x$,
+$y=x^{p-1}$, $\bar y=\bar x^{p-1}$ and $h=y-\bar y$.
+The conditional expectation and the deletion of coordinates with
+odd block sizes in $\Pi_m$ are orthogonal projections for every
+choice of weights \eqref{eq:scaled}. In particular $\Delta$ is
+orthogonal to $\bar x$ and to $\cR_a(\bar y)$, since the projected
+trial space is preserved by powers and by the response. The
+fixed-point equation gives the exact identity and estimate
+\begin{equation}\label{eq:normal}
+ \nr{\Delta}_a^2=(\cR_a(y)-\cR_a(\bar y),\Delta)_a,\qquad
+ \nr h_a\le(p-1)\nr\Delta_a .
+\end{equation}
+The bound follows pointwise since all coordinates are in $[-1,1]$.
+There is no claim that $\cR_a$ commutes with projection.
+
+\proofstep{The pair component}
+The projection sets $\bar x_2$ to zero below $m$ and to the average
+of $q$ over $(m,1)$ above it. Put
+$u=\ind_{(m,1)}\Delta_2$ so that $\int u=0$. Let
+$\delta_a=\nr{q-q_*\ind_{[m,1]}}_\infty=o(1)$.
+Below $m$ we have $|h_2|\le\delta_a^{p-2}|\Delta_2|$.
+Above $m$ both arguments in the difference of powers are within
+$\delta_a$ of $q_*$. The mean value theorem gives
+\begin{equation}\label{eq:linearize}
+ h_2=(p-1)q_*^{p-2}u+e,\qquad
+ \nr e_2\le \big(\delta_a^{p-2}+(p-1)(p-2)\delta_a\big)
+                 \nr{\Delta_2}_2 .
+\end{equation}
+The subscript on a norm here means $L^2[0,1]$. This is the step
+where $p\ge3$ eliminates the lower plateau.
+
+\proofstep{Controlling the whole response}
+For $y_t=\bar y+t h$, all pair profiles are within
+$(p-1)\delta_a$ in supremum norm of $w=q_*^{p-1}\ind_{[m,1]}$.
+Thus for $k=2,4$ the $k$th coordinate of $\cR_a(y_t)$ differs
+from $r_k^{\bG}(w)$ by at most $C_k(a^2+\delta_a)$ in essential
+supremum, uniformly in $t$, by \eqref{eq:uniformR}.
+In \eqref{eq:B} each pair has uniform marginal law, including
+pairs sharing a path. Cauchy--Schwarz therefore bounds the
+operator-norm error by $(4C_2+3C_4)(a^2+\delta_a)$.
+Applying Lemma~\ref{lem:Hessian} to \eqref{eq:normal} costs at most
+$Ca(p-1)\nr\Delta_a^2$. Substitution of the Gaussian operator
+costs $O(a^2+\delta_a)\nr\Delta_a^2$, since
+$\nr{h_2}_2\le\nr h_a$. The error $e$ in \eqref{eq:linearize}
+costs $o(1)\nr\Delta_a^2$ by the norm bound eight.
+These are all \emph{relative} errors, even for an arbitrarily
+small nonzero component $\Delta$.
+
+By Lemma~\ref{lem:replicon} and
+$\int u\Delta_2=\nr u_2^2$ we obtain
+\[
+ \nr\Delta_a^2
+ \le c(p-1)q_*^{p-2}(1-2Q+T)\nr u_2^2
+                 +o(1)\nr\Delta_a^2 .
+\]
+Here $1-2Q+T=\E_m\sech^4(\sqrt{v_*}Z)$. Since $m_a\to m_*$,
+the leading coefficient tends to $\rho_*<1$ from \eqref{eq:AT}.
+Also $\nr u_2\le\nr\Delta_a$. For small $a$ the entire right side
+is at most $(1+\rho_*)\nr\Delta_a^2/2$. Hence $\Delta=0$
+in every coordinate, as each weight in \eqref{eq:scaled} is
+strictly positive at fixed $a>0$.
+
+\proofstep{The law at the root}
+Now $x=\Pi_m x$ is represented by a symmetric one-step law.
+Write $M_j(\mu)=\int s^{2j}\mu(\dd s)$. Conditional on the tree
+having one block at $m$ on $2j$ paths, the spin moment equals
+$\E M_j$. For two specified blocks of $2j$ paths each it equals
+$\E M_j^2$, since the two draws are independent given the root.
+Both events have positive probability when $0<m<1$.
+Apply \eqref{eq:uniformR} to $x=\cR_a(x^{p-1})$ on these events.
+The Gaussian law at the corresponding step has deterministic
+conditional moment $t_j(m)=\E_m\tanh^{2j}(\sqrt{v_*}Z)$, so
+$\E M_j=t_j(m)+o(1)$ and $\E M_j^2=t_j(m)^2+o(1)$.
+Continuity in $m$ proves \eqref{eq:rootconvergence}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:existence}]
+Choose the strict dense point of Lemma~\ref{lem:dense} and set
+$b=\sqrt{c/p}$. Theorem~\ref{th:pressure} gives a minimizing
+fixed point at each $a$. Lemma~\ref{lem:time} locates its split
+and Proposition~\ref{prop:one} gives exact one-step structure and
+the moment convergence. This proves the existence assertion and
+completes the separation argument.
+\end{proof}
+
+\subsection{Open questions}
+For fair signs and fixed odd $p\ge3$, what is the boundary of
+the region in the $(\lambda,\beta)$ plane where
+$f>\min_{x\in\cD}J(x)$? Corollary~\ref{th:separation} gives
+strict separation along a curve with $\lambda\to\infty$ and
+$\beta\to0$. Does the gap persist at moderate connectivity
+and inverse temperature of order one?
+
+For which nonsymmetric predicates and other finite-alphabet
+models does the unrestricted infimum fall strictly below the
+pressure?
