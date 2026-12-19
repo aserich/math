@@ -1,0 +1,356 @@
+\section{The lift and its computation trees}\label{app:lift}
+
+We prove Lemma~\ref{lem:lift} and give the encoder and message
+rules used in Proposition~\ref{prop:block}. The keys must implement
+a bijection while leaving the branches of each computation tree
+independent.
+
+\subsection{The matching}
+
+Fix a depth $a_0\ge4t$ for $t$ rounds. There is one site batch and
+one check batch at each location $(z,g)$, with $z$ on the ring and
+$g$ in a finite set $\Gamma$ to be specified. Write $M=L|\Gamma|$.
+For either type of sender $i$ label the sockets on each side by
+\[
+           \cA_i=\mathbb Z_{n_i}\times\mathbb Z_{16}.
+\]
+At a check the two coordinates are the check index and input index
+within the group. At a visible site they are the bit index and
+socket index. For punctured sites fix any bijection from $\cA_i$
+to $[k_i]\times[D_{\pv}]$.
+
+Give each site socket $(\lambda,a)$ a color $s(\lambda,a)$ and
+each check socket a color $f(\lambda,a)$, all $2C$ colors distinct.
+For each color $c$ we will have an involution $g\mapsto g[c]$ of
+$\Gamma$. At \emph{each} $h\in\Gamma$ draw an independent key
+\[
+ (j_h,\alpha_{h,1},\ldots,\alpha_{h,K})
+ \ \sim\ \mathrm{Unif}\left(\{0,\ldots,w-1\}\times\prod_i\cA_i\right).
+\]
+The keys are shared across sections. Going from site socket $a$
+at $(z,g)$ of type $\lambda=(i,b)$ to a check, use
+\begin{equation}\label{eq:route}
+\begin{aligned}
+ h&=g[s(\lambda,a)],\qquad a'=\alpha_{h,i}-a,\\
+ (z',g')&=(z+j_h,\ h[f(\lambda,a')]).
+\end{aligned}
+\end{equation}
+Use socket $a'$ of the same type at the destination. The reverse
+step takes $g'[f(\lambda,a')]$ to recover $h$, subtracts $j_h$
+from $z'$, and reflects $a'$ back to $a$ before applying the site
+involution. Thus \eqref{eq:route} is an exact matching for every
+realization. Conditional on a fresh key, the rule is deterministic.
+When the key is first sampled, the offset and opposite socket are
+independent and uniform in either direction.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.87\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+  endpoint/.style={draw=blueink,very thick,rounded corners=2pt,align=center,
+    fill=lightink,minimum width=1.95cm,minimum height=.86cm},
+  key/.style={draw=pine,very thick,rounded corners=2pt,align=center,
+    fill=lightpine,minimum width=2.42cm,minimum height=.86cm},
+  routearrow/.style={draw=blueink,thick,<->},
+  routelabel/.style={font=\footnotesize,fill=white,inner sep=1pt}]
+  \node[font=\bfseries] at (0,1.94) {Site};
+  \node[font=\bfseries] at (4.12,1.94) {Key};
+  \node[font=\bfseries] at (8.35,1.94) {Check};
+  \node[endpoint] (g) at (0,0) {$z,g$};
+  \node[key] (h1) at (4.12,.99) {$h_1$\\$j_{h_1},\alpha_{h_1,i}$};
+  \node[key] (h2) at (4.12,-.99) {$h_2$\\$j_{h_2},\alpha_{h_2,i}$};
+  \node[endpoint] (g1) at (8.35,.99) {$z+j_{h_1},g_1'$};
+  \node[endpoint] (g2) at (8.35,-.99) {$z+j_{h_2},g_2'$};
+  \draw[routearrow] (g.32)--node[routelabel] {$s(\lambda,a_1)$}(h1.west);
+  \draw[routearrow] (g.-32)--node[routelabel] {$s(\lambda,a_2)$}(h2.west);
+  \draw[routearrow] (h1.east)--node[routelabel] {$f(\lambda,a_1')$}(g1.west);
+  \draw[routearrow] (h2.east)--node[routelabel] {$f(\lambda,a_2')$}(g2.west);
+\end{tikzpicture}}
+\caption{Two calls from distinct sockets of one type. The arrows
+are color involutions. Each middle key determines both the offset and
+the opposite socket by \eqref{eq:route}. The two branches use disjoint
+sets of random data, even when the possible continuations are pooled
+over all values of the keys.}\label{fig:match}
+\end{figure}
+
+\subsection{Separating all possible branches}
+
+We require that from any $g$ a walk of length at most $a_0$ with
+no consecutive repeated color stays away from $g$ after its first
+step. Moreover, walks with different first colors must have disjoint
+sets of possible endpoints. The latter condition applies over all
+choices of the intervening keys.
+
+\begin{lemma}[Finite lift]\label{lem:cover}
+With $b_0=(4(2C+1)+2)^2$ and $m_0=2b_0^{a_0}+1$, such involutions
+exist for every positive number $R_0$ of copies, with
+\begin{equation}\label{eq:size}
+            R_0\le|\Gamma|\le R_0 m_0^4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assign color number $j$ the integer $c=4j$ for $1\le j\le 2C$.
+On each copy take the set of $2\times2$ matrices acting injectively on
+columns over $\mathbb Z_{m_0}$. It contains the identity, and
+\eqref{eq:size} follows by counting entries. Multiply on the right by
+\[
+      A_c=\begin{pmatrix} c&1-c^2\\1&-c\end{pmatrix},
+      \qquad A_c^2=\mathrm{Id}.
+\]
+These actions preserve the set. Work first on integer columns.
+The cone of $c$ is given by $y\ne0$, $|x-cy|\le|y|$. The cones
+are disjoint. The map $(x,y)\mapsto(cy'+y,y')$ with $y'=x-cy$
+takes $(1,0)$ and every other cone into the cone of $c$. Indeed
+$|y'|\ge3|y|$ on a different cone. Each step increases the
+maximum coordinate magnitude by at most a factor $b_0$.
+
+For a nonempty walk $c_1,\ldots,c_r$ as above apply
+$A_{c_1}\cdots A_{c_r}$ to $(1,0)^{\mathsf T}$ from right to left.
+The result lies in the cone of $c_1$, with both magnitudes at most
+$b_0^{a_0}$. Reduction modulo $m_0$ is injective on this box, as is
+subsequent application of the starting matrix $g$ on the residues.
+Thus the first column of the endpoint distinguishes the empty walk
+and the possible first colors. The argument works from every vertex.
+\end{proof}
+
+For $a_0\ge2$ the 32 sockets of any one check reach distinct site
+locations. Their reverse paths start with different check colors
+and the second color is a site color. Thus no bit occurs twice in a
+check. By bijectivity of the matching, the column weights in the
+binary parity matrix are exactly the socket counts per bit.
+
+\subsection{The actual sum-product rule}\label{sec:rule}
+
+We first analyze the graph with parity and public constraints.
+Section~\ref{sec:short} adds all remaining unary constraints to the
+same BP schedule. A message is a pair of nonnegative weights.
+Initialize with $(1/2,1/2)$ at private sites, and use point masses at the prescribed bits of
+public sites at all times. A check with syndrome $\xi$ sends to a
+target bit $b$ the weight
+\begin{equation}\label{eq:bpcheck}
+  \sum_{a\,:\,b\oplus\bigoplus_j a_j=\xi}\prod_j m_j(a_j),
+\end{equation}
+using the other 31 weights. Next, at a private visible site, to the
+socket of coordinate $e$ send
+\begin{equation}\label{eq:bpsite}
+         \sum_{u\,:\,u_e=b} Q(Y\mid u)\prod_j m_j(u_{e(j)}).
+\end{equation}
+Here $j$ runs over \emph{all} other sockets of the visible site,
+$e(j)$ is its coordinate, and the incoming $m_j$ are the check
+replies. For a punctured site take the product of the other
+$D_{\pv}-1$ weights at $b$. Normalize each pair by its sum, leaving
+a zero pair zero. These two steps constitute one round. All sockets on a given side
+update in parallel using the preceding half-round.
+
+At zero rounds take the initial pairs as beliefs. Otherwise in the
+last site pass use \emph{all} incoming sockets for each bit
+decision, including the target socket in the product. Decide one
+exactly when its weight is larger. This is the full BP belief.
+To see the binary-variable BP schedule inside \eqref{eq:bpsite},
+let $v_k(b)$ be the product of the available replies at bit $k$,
+omitting the target socket only for an outgoing message. Then
+\eqref{eq:bpsite} factors as
+\[
+             v_e(b)\sum_{u\,:\,u_e=b} Q(Y\mid u)
+                                \prod_{k\ne e} v_k(u_k).
+\]
+The sum is the message from the observation factor to bit $e$.
+This decomposition also holds if a unary weight at each bit is
+included in $v_k$. We first analyze the outgoing messages and
+then restore the last reply for the decisions.
+
+\begin{lemma}[Exact tree law]\label{lem:tree}
+Draw independent fair bits at all sites, use their actual parities
+and public values, and generate independent outputs through $Q$
+given the bits. Average also over the independent keys.
+For each location and type, take a uniform site socket of that type.
+The joint law of its bit and normalized outgoing pair at round $t$ is
+the joint law of the fair bit and its posterior pair for the ring
+experiment of that type at round $t$, provided $4t\le a_0$.
+\end{lemma}
+
+\begin{proof}
+We prove the stronger assertion for a \emph{fixed} root socket,
+using that particular socket in the last site update of the ideal
+experiment. The randomness being averaged includes the keys. For a
+fixed matching, a given socket need not see the window average.
+
+\emph{What a branch must return.}
+A site branch returns a bit together with its normalized pair.
+A check branch takes a specified value of the target bit as an
+external argument and returns a pair. In particular it never reads
+the target site to discover that bit. Its syndrome is formed from
+the argument and the other 31 bits. When the caller supplies the
+actual target bit this is exactly the syndrome in the graph.
+
+For any experiment on a fair bit, normalizing its two likelihoods
+gives the posterior pair on outputs of positive probability.
+Reporting a selector does not change this calculation, since its
+probability multiplies both likelihoods equally. At a check, given
+the target bit, the other 31 fair bits have a common prior weight
+$2^{-31}$ for each assignment. Summing their likelihood products
+subject to the syndrome gives \eqref{eq:bpcheck} up to a common
+factor. At a visible site the corresponding prior weight for each
+assignment of the other bits is $2^{-(n_\Sigma-1)}$. Multiplication
+by the site likelihood and summation give \eqref{eq:bpsite}. The
+punctured site has no sum over other bits. In each calculation the
+normalizations of incoming likelihoods remove factors independent of
+the candidate bit. The true assignment has positive weight almost
+surely. These observations identify the updates on an independent
+tree, including channels with zero transition probabilities.
+
+\emph{Why shared keys give the tree law.}
+Group the underlying independent random data by $g\in\Gamma$. One
+group contains the key at $g$ and all the bits and observations at
+$(z,g)$ for \emph{every} $z$. The same offset must be used at
+every section with this key, since a reverse traversal in
+\eqref{eq:route} must undo the section shift before it knows the
+original section. A fresh independent choice on the return trip
+would destroy the matching. We show that this sharing causes no
+dependence inside a computation tree.
+
+Every recursive call crosses two colored steps with a key between
+them. The two colors have different kinds, site and check. At arrival
+we omit the arrival socket, so the first color of the next call
+cannot equal the last color just used. Moreover, calls from distinct
+sockets of one node have distinct first colors
+(Figure~\ref{fig:match}). For a root $g$, remaining depth $b\le a_0$
+and first color $c$, let $V_c$ contain the endpoints of \emph{all}
+nonempty paths of length at most $b$ starting with $c$ and having
+no consecutive repeated colors. This includes intermediate key
+indices. By Lemma~\ref{lem:cover}, $g\notin V_c$ and the $V_c$ are
+pairwise disjoint. They are deterministic sets even before any keys
+have been exposed.
+
+Conditional on the root data, each branch therefore reads its own
+independent set of groups. Within a branch first expose the middle
+key. For any one value of that key the selected continuation omits
+the incoming socket. Applied at the middle vertex,
+Lemma~\ref{lem:cover} shows that the continuation avoids the middle
+group, so its law at the selected endpoint is unchanged by exposing
+the key. The same argument applies at each subsequent vertex with
+the remaining depth. This order of conditioning justifies sampling
+a fresh uniform offset and opposite socket at each call. Conditioning
+in advance on the realized graph would not justify that sampling.
+
+\emph{Induction in half-rounds.}
+At depth zero a private outgoing pair is constant and a public
+outgoing pair reveals the fair bit. These are precisely the two initial
+experiments. Suppose the site assertion holds at every section and
+every fixed socket after $r$ rounds, using depth $4r$.
+
+For a reply at a check in section $t'$, fix its target value $b$.
+For each of the 31 other sockets the reverse rule selects a uniform
+$j\in\{0,\ldots,w-1\}$ and, independently, a uniform site socket of
+the required type at $t'-j$. The site assertion and the disjoint
+groups give 31 independent bit--pair samples from the corresponding
+components of $x_{t'}$. Forming the syndrome with $b$ and using
+\eqref{eq:bpcheck} gives the reply law of $\checkto(x_{t'})$
+conditional on $b$. This uses depth $4r+2$.
+
+Now fix the outgoing site socket in section $z$. Condition on the
+site bits and the local output. Each other socket selects by the
+forward rule a check at $z+j$ and a uniform input of the same type.
+Give that check the value of the attached bit. The preceding
+half-round supplies independent replies with laws given by $y_z$,
+conditional on the bits. This remains true for several sockets at
+the same bit, since the bit is supplied externally to each branch.
+The site calculation above therefore gives the fixed-socket ideal
+pair after $r+1$ rounds, using depth $4r+4$. A public site simply
+returns its known bit. Integrating out the local data proves the
+joint assertion. Finally, averaging the outgoing socket uniformly
+gives the selector in $\siteto$, completing the induction.
+\end{proof}
+
+\subsection{Separate encoders and the affine translate}\label{sec:short}
+
+Fix nonnegative integer payloads $m_i$ satisfying \eqref{eq:room}.
+For a realized matching and each sender, form the binary linear map
+listing the $M n_i$ checks and all public bits. Its domain has
+$M(n_i+k_i)$ coordinates. There are at most
+$Mn_i+w|\Gamma|(n_i+k_i)$ independent constraints, so
+\eqref{eq:room} gives kernel dimension at least $m_i$.
+Choose $m_i$ coordinate projections
+whose joint map on the kernel is onto. For instance, as long as
+one more coordinate is needed, the kernel with the already chosen
+coordinates fixed to zero is nontrivial. A nonzero word there permits
+one more independent projection.
+
+Pin additional coordinates to zero maximally subject to maintaining
+surjectivity on these $m_i$ coordinates. The projection is now
+bijective. Otherwise a nonzero word in its kernel has a one at an
+unpinned coordinate. Adding that word when necessary permits pinning
+this coordinate without losing surjectivity. The unique preimages
+of the unit vectors give a systematic generator $G_i$. Thus the
+range of the generator is specified exactly by the sparse equations
+and unary constraints, even with redundant rows.
+
+After choosing all generators, draw an independent uniform binary
+translate $d_0$ on all the bits. For message $b_i$ sender $i$ uses
+its part of
+\[
+                  d_0+(G_1 b_1,\ldots,G_K b_K).
+\]
+Only the visible coordinates enter $Q$. The syndrome, public
+values and values at the additional pinned coordinates are those of $d_0$. They are fixed parts of the code.
+Each sender uses only its own message.
+
+Run the stated BP schedule including the additional unary constraints.
+At each private site, let $A(v)$ be the indicator that the candidate
+assignment $v$ agrees with all the pins at that site. In every site
+update, replace $Q(Y\mid u)$ by $A(u)Q(Y\mid u)$ in \eqref{eq:bpsite}
+and multiply the punctured product at $b$ by $A(b)$. The private
+initialization is still uniform. This schedule applies the extra pins
+starting with the first site update. Subtract $d_0$ from the decisions
+and read the chosen information coordinates. A binary assignment passes
+all the decoder's parity and unary tests if and only if it encodes a
+unique message tuple.
+
+\begin{lemma}[Full beliefs and pinned bits]\label{lem:pins}
+Fix a matching and any choice of additional pinned coordinates.
+Draw independent fair bits and use their actual parities, public
+values and pinned values. At depth $4t\le a_0$, the probability of
+error of the full belief at each bit with all pins is at most that
+of a decision from any of its outgoing messages without the extra pins.
+\end{lemma}
+
+\begin{proof}
+The choice of pins can depend on the entire matching. We therefore
+condition on all routing keys \emph{before} comparing the two risks.
+With the routes fixed, branches are still disjoint by
+Lemma~\ref{lem:cover}. Random bits and observations remain independent
+across distinct lift vertices. In the induction of Lemma~\ref{lem:tree}
+use the particular opposite socket and offset prescribed by each key.
+The check update is unchanged. At a private visible site the additional
+observation is the projection onto the pinned coordinates. Its
+likelihood given $u$ is precisely $A(u)$. At a private punctured site
+the additional observation either gives the bit or is constant.
+At the root of the last site pass include every socket. There is
+no incoming path to avoid there. The first colors are still distinct,
+so this change preserves disjointness and the bound of $4t$ steps.
+Thus the modified recursion computes the posterior on the fixed
+computation tree with the additional observations and the entire
+last set of branches.
+
+Deleting one branch at the root and discarding the extra observations
+throughout gives exactly the experiment for the outgoing message at
+that socket. This proves refinement at each bit. For a finite binary
+experiment $x$,
+the error of its posterior decision is
+\[
+           \tfrac12\sum_o\min\{x(o\mid0),x(o\mid1)\}.
+\]
+This cannot decrease under postprocessing, by superadditivity of
+the minimum on pairs of nonnegative numbers. Apply this comparison
+at the root. The assertion concerns the probability of each decision,
+so it does not require the two block-error events to be nested.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lift}]
+Use the matching \eqref{eq:route} with Lemma~\ref{lem:cover}.
+The factor $m_0^4$ in \eqref{eq:size} is $\exp(O_C(a_0))$,
+and the first check colors distinguish its inputs.
+Lemma~\ref{lem:tree} gives the averaged law and
+Lemma~\ref{lem:pins} gives the comparison at a fixed matching.
+\end{proof}

@@ -1,0 +1,147 @@
+\subsection{The cost of a single parity}\label{sec:parity}
+
+Let $X_1,\ldots,X_{32}$ be independent fair bits. Observe the first
+sixteen through independent copies of $x_{\pv}$ and the last sixteen
+through independent copies of $x_{\vv}$. Let $P$ list these observations,
+and let $J$ be the parity. Set
+\begin{align*}
+ u&=H(X_1\mid P,J),\qquad v=H(X_{17}\mid P,J),\\
+ \mathcal T&=16u+16v-H(X_1,\ldots,X_{32}\mid P,J).
+\end{align*}
+Thus $\mathcal T$ is the total correlation after observing the parity. For
+$b\in\{\pv,\vv\}$ let $r_b=H(\checkto(x)_b)$ denote the residual
+entropy of a check reply, suppressing the sender index.
+
+\begin{lemma}[Two groups of sixteen]\label{lem:parity}
+For all such experiments,
+\begin{equation}\label{eq:parity}
+       \Delta=\mathcal T-u-(1-u)v\ \ge\ 0 .
+\end{equation}
+For either choice of $b$ and either choice of $q$,
+\begin{equation}\label{eq:stable}
+                (1-r_q)r_b^2\le8192\,\Delta.
+\end{equation}
+In particular equality in \eqref{eq:parity} forces both replies to
+be uninformative or both to reveal the bit perfectly.
+\end{lemma}
+
+The coefficient $1-u$ in \eqref{eq:parity} will weight the senders
+outside a random subset. A linear lower bound with a smaller coefficient
+would leave a loss in the Shannon region.
+
+\begin{proof}
+\emph{The entropy series.}
+For a bit, its conditional bias is the conditional mean of $(-1)^X$.
+Let $A,B$ be independent squared biases, one from each group before
+observing $J$. For $j\ge1$ put
+\[
+ \omega_j=\frac{1}{2j(2j-1)\ln 2},\quad
+ a_j=\EE A^j,\quad b_j=\EE B^j.
+\]
+Write $t_j=\EE[(AB)^j]=a_j b_j$ by independence. For binary entropy $h_2$,
+\begin{equation}\label{eq:hseries}
+ 1-h_2((1-z)/2)=\sum_{j\ge1}\omega_j z^{2j}\qquad(|z|\le1).
+\end{equation}
+Integrate the power series for $\operatorname{arctanh}(z)/\ln 2$
+from zero on $[0,1)$, use evenness, and take a monotone limit at one.
+In particular $\sum_j \omega_j=1$.
+
+Conditional on $P$ the parity bias is the product of the individual
+biases. Write $e=H(J\mid P)$ and $e_{-\ell}$ for the analogous entropy
+with bit $\ell$ omitted. The reply to that bit has entropy $e_{-\ell}$,
+since the bit is fair and independent of the other bits. The chain rule
+gives
+\begin{align}
+ H(X_\ell\mid P,J)&=H(X_\ell\mid P)+e_{-\ell}-e,\notag\\
+ \mathcal T&=e-\sum_{\ell=1}^{32}(e-e_{-\ell}).\label{eq:tc}
+\end{align}
+At one index $j$ abbreviate $(a_j,b_j,t_j)$ by $(a,b,t)$. Substitution
+of \eqref{eq:hseries} in these identities yields
+\begin{align}
+ (\mathcal T,u,v)&=\sum_{j\ge1}\omega_j(\mathcal T_j,p_j,q_j),\label{eq:moment}\\
+ \mathcal T_j&=1-t^{16}-16(a+b-2t)t^{15},\notag\\
+ p_j&=(1-a)(1-bt^{15}),\quad q_j=(1-b)(1-at^{15}).\notag
+\end{align}
+To see the coefficients, imagine sixteen independent trials of success
+probability $a$ and sixteen of success probability $b$, all independent.
+Then $\mathcal T_j$ is the probability of at least two failures. The probability
+of that event together with failure of trial 1 is $p_j$, and with
+failure of trial 17 it is $q_j$.
+
+\emph{Small first moment.}
+From $a+b\le1+t$ we have
+\begin{equation}\label{eq:defect}
+             1-\mathcal T_j\le t^{15}(16-15t).
+\end{equation}
+Suppose $t_1\le4/5$. Since $t_j\le t_1$ and
+$t^{14}(16-15t)$ increases up to $4/5$ with value at most $4/17$
+there, $1-\mathcal T\le(4/17)t_1$. Also $1-u\ge \omega_1 a_1\ge a_1/2$
+and $1-v\ge b_1/2$. Consequently
+\[
+ \Delta=(1-u)(1-v)-(1-\mathcal T)\ \ge\ t_1/68.
+\]
+Every reply uses at least one other input of each type. By
+\eqref{eq:hseries}, $1-r_q$ is a weighted mean of products
+$a_j^{15}b_j^{16}$ or $a_j^{16}b_j^{15}$, hence is at most $t_1$.
+This proves both conclusions in this case.
+
+\emph{Large first moment.}
+Suppose $t_1>4/5$. We show $\mathcal T\ge c(u+v)$ for $c=17/16$. For
+$D_j=\mathcal T_j-c(p_j+q_j)$ we use the bounds
+\begin{equation}\label{eq:band}
+ D_j\ge
+ \begin{cases}
+ -9/8 & \text{always},\\
+ 0 & \text{if }t_j\ge1/2,\\
+ 3/8 & \text{if }1/2\le t_j\le9/10.
+ \end{cases}
+\end{equation}
+First, $p_j,q_j\le \mathcal T_j\le1$. On $[1/2,9/10]$,
+\eqref{eq:defect} and $a+b\ge2\sqrt t$ give $D_j\ge g(t)$ with
+\[
+ g(t)=1-t^{15}(16-15t)-2c(1-\sqrt t).
+\]
+This is concave, since the second derivative of $t^{15}(16-15t)$
+is $240t^{13}(14-15t)\ge0$ on this interval. At the two endpoints,
+respectively use $\sqrt t\ge707/1000$ and $\sqrt t\ge9485/10000$ to
+get $g(t)>3/8$. For $t\ge9/10$ the probability of exactly two
+failures among sixteen trials of success probability $t$ gives
+\[
+ \mathcal T_j\ge1-t^{15}(16-15t)\ge120t^{14}(1-t)^2.
+\]
+Here $p_j\le16(1-a)(1-t)$ since $bt^{15}\ge t^{16}$, and similarly
+for $q_j$. Now $1-t=(1-a)+a(1-b)$ with $a\ge9/10$. Thus
+$c(p_j+q_j)\le(170/9)(1-t)^2$ and $120(9/10)^{14}>170/9$.
+This proves \eqref{eq:band}.
+
+The sequence $t_j$ consists of moments of \emph{one} variable.
+If every $t_j\ge1/2$ we are done. Otherwise let $m$ be the first
+index with $t_m<1/2$. Jensen gives $t_3\ge t_1^3>1/2$, so $m\ge4$.
+Set $l=\lceil m/6\rceil$. For $l\le j<m$,
+\[
+   t_j\ge1/2,\qquad t_j^6\le t_{6j}\le t_m<1/2<(9/10)^6 .
+\]
+The weight of this band is at least three times that of the entire
+tail. Indeed $4\ln 2\,\omega_j=1/[j(j-1/2)]$, so telescoping gives
+\begin{align*}
+ 4\ln 2\sum_{j=l}^{m-1} \omega_j
+ &\ge\frac{1}{l-1/2}-\frac{1}{m-1/2}\ge\frac3{m-1},\\
+ 4\ln 2\sum_{j=m}^\infty \omega_j
+ &\le\sum_{j=m}^\infty\frac1{(j-1)j}=\frac1{m-1}.
+\end{align*}
+The first line uses the lower summand $1/[(j-1/2)(j+1/2)]$
+and $4(l-1/2)\le m-1$. The gain $3/8$ on the band covers the
+possible loss $9/8$ in the tail. Hence $\sum_j \omega_jD_j\ge0$ and
+$\Delta\ge(u+v)/16$.
+
+Finally $p_j\ge(1-a_j)^2$, so Jensen and \eqref{eq:moment} give
+$u\ge H(x_{\pv})^2$ and likewise $v\ge H(x_{\vv})^2$. The reply
+entropy obeys
+\begin{equation}\label{eq:rowbounds}
+ H(x_q)\le r_b\le e\le 16\big(H(x_{\pv})+H(x_{\vv})\big).
+\end{equation}
+The first two inequalities follow by adding independent inputs to
+a parity, or directly from the products of moments. The last bounds
+parity entropy by joint entropy. Thus $r_b^2\le512(u+v)$, proving
+\eqref{eq:stable} also for $t_1>4/5$.
+\end{proof}

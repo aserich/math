@@ -1,0 +1,68 @@
+\section{Universality}\label{sec:universal}
+
+Proposition~\ref{prop:block} controls the mean error over codes for
+each channel separately. We need one code with small error on every
+channel, even when their output alphabets have no common size bound.
+
+\begin{proposition}[Common realization]\label{prop:grid}
+Choose \eqref{eq:width} with $\delta=4$ and impose \eqref{eq:room}.
+For $t=T+s$ and $a_0\ge4t$ one code has block error at most
+$E_s$ simultaneously for every finite-output label channel of
+margin at least eight. Here $E_s$ in \eqref{eq:E} is $z_s$ times
+a polynomial in $M$ depending only on the batch.
+For any rule choosing the generators before the
+random translate, the probability that \emph{some} such channel has
+error greater than $u>0$ is at most $E_s/u$.
+\end{proposition}
+
+The compression and rounding in Appendix~\ref{app:tables} leave
+four bits of slack, so the sum of \eqref{eq:block} over a finite
+grid controls the error on the whole class up to a factor of $e$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:capacity} and~\ref{thm:main}]
+Fix the batch and ring and take
+\begin{equation}\label{eq:grow}
+ t=T+s,\qquad a_0=4t,\qquad R_0=2^{2^t}.
+\end{equation}
+By Lemma~\ref{lem:lift} we have, for a
+constant $c_0$,
+\begin{equation}\label{eq:length}
+     2^{2^t}\le M\le 2^{c_0 2^s}.
+\end{equation}
+Thus $2^t\le\log_2 M$ while $M^p E_s\to0$ for every fixed $p$.
+Indeed $15^s$ dominates every fixed multiple of $2^s$, so the
+decay in $z_s$ absorbs every polynomial in $M$.
+
+For all physical channels satisfying \eqref{eq:interior}, the maps
+of Proposition~\ref{prop:shape} give at least ten bits of label slack.
+The same maps and the same realization in Proposition~\ref{prop:grid}
+therefore work throughout that class. In \eqref{eq:physical},
+$m_i/N\to V_i$ and $N^p E_s\to0$ for every fixed $p$. More
+generally, for fixed $p,q\ge0$ the chance that some label channel
+of margin eight or more has error above $N^{-q}$, multiplied by
+$N^p$, is at most $N^{p+q}E_s\to0$.
+
+For $R\in\cR(\cW)$, choose a common design in \eqref{eq:region}
+with allowance $\rho$ and reduce each positive rate by $2\rho$,
+leaving zero rates unchanged. For small enough $\rho$ this gives
+\eqref{eq:interior}. As $\rho$ decreases to zero, take $s$ at
+step $j$ large enough that $N\ge j$ and $N^jE_s\le1/j$.
+This proves Theorem~\ref{thm:main}, and the singleton class gives
+Theorem~\ref{thm:capacity}.
+\end{proof}
+
+\emph{Cost.} The degree counts are those of Section~\ref{sec:binary}.
+The bound $2^t\le\log_2 M$ makes the integer precision needed for
+each BP decision polylogarithmic at fixed design, giving the gate
+bounds of Proposition~\ref{prop:cost} after diagonal selection
+(Appendices~\ref{sec:cost} and~\ref{app:limits}).
+
+\emph{Learning.} A short prefix suffices in Corollary~\ref{cor:trained}
+because at fixed design the comparison of likelihoods for one
+decision involves only a power of $\log N$ batch outputs
+(Appendix~\ref{sec:pilots}).
+
+\emph{Approach to the boundary.} The scale in
+Section~\ref{sec:intro} follows by scheduling product laws with
+bounded total loss in each cut and compressing each physical output
+before forming batches (Section~\ref{sec:scale}).

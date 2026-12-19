@@ -1,0 +1,159 @@
+\section{Shaping, output compression and the grid of tables}\label{app:tables}
+
+The two rounding steps have opposite purposes. The encoders realize
+a distribution on inputs using fair bits. The decoder replaces an
+arbitrary label channel by a member of a finite family. In both
+steps a one-sided comparison preserves the slack even at zero
+probabilities.
+
+\subsection{Two elementary comparisons}
+
+Put $\alpha_h=h/(h+1)$ for integers $h\ge1$. For a channel with input
+$U$, output $Y$ and fixed side observation $V$ independent of $Y$
+given $U$, consider the gain $I(U;Y\mid V)$.
+
+\begin{lemma}[One-sided comparison]\label{lem:dom}
+If a new input law dominates $\alpha_h$ times the old law pointwise,
+the new gain is at least $\alpha_h$ times the old gain. If instead
+a new channel dominates $\alpha_h$ times the old channel entrywise,
+the new gain is at least $\alpha_h$ times the old gain minus one bit.
+\end{lemma}
+
+\begin{proof}
+Write the dominating law as a mixture with weight $\alpha_h$ on
+the old law. For the input change, $H(Y\mid V)$ is concave in the
+joint law, as is seen by conditioning on the mixture selector, and
+$H(Y\mid U,V)$ is linear in the input law. The residual component
+has nonnegative gain. For the channel change choose the mixture
+coin independently of $(U,V)$. Revealing it gives the weighted
+average of the gains. Hiding it costs at most its entropy.
+\end{proof}
+
+We will also use a deterministic rounding rule. For a law $p$ on $r$
+letters and an integer $D'\ge(h+1)r$, assign
+\begin{equation}\label{eq:up}
+          \lfloor D'\alpha_h p(a)\rfloor+1
+\end{equation}
+counts to each letter $a$. The sum is at most $D'\alpha_h+r\le D'$.
+Give the remainder to one fixed letter. The normalized counts dominate
+$\alpha_h p$ and are realized by a deterministic map of $D'$ uniform
+labels.
+
+\subsection{Scheduling and rounding the inputs}\label{sec:shapingproof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shape}]
+Choose $h\ge1$ large enough that for all $S\subseteq\cI$,
+\[
+       \alpha_h^{K+1}(V_S+\rho)\ge V_S+\rho/2 .
+\]
+Choose $B\ge h$ with $B\ge(h+1)|\cA|$ for the time-sharing alphabet
+$\cA$ of $D$, and $B\rho/2\ge2K+10$.
+
+Use \eqref{eq:up} with denominator $B$ for the time-sharing law.
+Schedule its symbols at the $B$ coordinates according to these
+counts. First take independent inputs across coordinates with the
+scheduled product laws. Each cut information adds across coordinates,
+since the two conditional entropies of the outputs add. It is at
+least $B\alpha_h I_S(D,W)$ by nonnegativity at each time-sharing
+symbol.
+
+For sender $i$, round this law on $\cX_i^B$ by \eqref{eq:up} with
+denominator $2^{n_i}$. There is room because
+\[
+  n_i\ge B(1+|\cX_i|),\qquad
+  2^{n_i}\ge(h+1)|\cX_i|^B .
+\]
+The second bound uses $2^B\ge B+1\ge h+1$ and
+$2^{|\cX_i|}\ge|\cX_i|$. Realize the frequencies by $f_i$. The new joint law dominates
+$\alpha_h^K$ times the scheduled joint law. By the input part of
+Lemma~\ref{lem:dom} with the complement supplied, the new cut
+information is at least $B\alpha_h^{K+1} I_S(D,W)$.
+Here the same proof applies to any mixture weight in $[0,1)$.
+
+For independent labels and separate maps, the cut calculated on
+the labels is exactly the cut calculated on the induced inputs.
+Indeed, given the complementary labels, the output law depends on
+them only through the complementary inputs, since the remaining
+labels are independent. Given all labels it depends only on the
+inputs. Subtract the corresponding output entropies.
+Consequently, for each nonempty $S\subseteq\cI$,
+\begin{align*}
+ I(U_S;Y^B\mid U_{\scomp})
+ &\ge B(V_S+\rho/2)\ge \sum_{i\in S}k_i+10 .
+\end{align*}
+
+For an arbitrary $S$ reveal the inactive labels as in
+\eqref{eq:joint}. This contributes $\sum_{i\in S\setminus\cI} n_i$
+bits and leaves the previous cut for $S\cap\cI$. Each inactive
+sender in $S$ contributes $n_i-k_i\ge10$ bits of slack. This also
+covers $\cI=\varnothing$.
+\end{proof}
+
+\subsection{Compressing the observation}
+
+Write $a=|\cU|$, $h_*=k_\Sigma+10$. If $h\ge h_*$, an operation
+preserving each cut information up to the factor $\alpha_h$ and
+an additive loss of one bit reduces a margin $\delta\le10$ by at
+most two bits. Indeed the required information $\sum_{i\in S}k_i+
+\delta$ is at most $h_*$, so multiplication of this lower bound by
+$\alpha_h$ loses at most one bit.
+
+Let $\mu(y)=a^{-1}\sum_u Q(y\mid u)$. Report the cell
+\begin{equation}\label{eq:cell}
+     \pi_Q(y)_u=\left\lfloor h_* Q(y\mid u)/\mu(y)\right\rfloor,
+\end{equation}
+using the all-zero cell at $\mu(y)=0$. This gives a compressed
+channel $Q_c$ with fixed alphabet
+$\cZ=\{0,\ldots,h_*a\}^{\cU}$, of size $z_*=|\cZ|$.
+
+For analysis only, resample an output in the observed cell according
+to $\mu$ conditional on the cell. The recovered channel $Q_r$
+satisfies
+\[
+  \pi_Q(y)_u\mu(y)\le h_* Q_r(y\mid u).
+\]
+Indeed sum the lower floor inequality over the cell and multiply
+by the conditional mass of $y$. Null cells can be handled arbitrarily.
+The upper floor inequality now gives
+\[
+     h_*Q(y\mid u)\le h_*Q_r(y\mid u)+\mu(y).
+\]
+The right side divided by $h_*+1$ is a postprocessing of $Q_c$.
+Lemma~\ref{lem:dom} and data processing therefore take margin eight
+for $Q$ to margin six for $Q_c$.
+
+\subsection{The grid and the choice of a realization}
+
+Set the grid precision and dimension by
+\[
+ h_g=M+h_*,\qquad D_g=(h_g+1)z_*,\qquad b_g=a z_* .
+\]
+Round every row of $Q_c$ by \eqref{eq:up} with denominator $D_g$
+and parameter $h_g$. Call the result $Q_g$. It has margin at least
+four when $Q$ has margin at least eight. The receiver reports
+$\pi_Q(Y)$ at every location and runs \eqref{eq:bpcheck}--\eqref{eq:bpsite}
+using $Q_g$. Thus the supplied receiver needs only the cell map and a
+finite table of counts. In particular no exact real arithmetic on a
+supplied transition probability is required during decoding.
+
+With this notation, the bound in Proposition~\ref{prop:grid} is
+\begin{equation}\label{eq:E}
+             E_s=\exp(1)(D_g+1)^{b_g}MCz_s/2.
+\end{equation}
+For a fixed batch, $b_g$ is constant and $D_g$ is affine in $M$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:grid}]
+There are at most $(D_g+1)^{b_g}$ possible tables. For a realized
+code sum its matched block errors over the grid tables of margin at
+least four. Proposition~\ref{prop:block} bounds the mean of this
+sum by $E_s/\exp(1)$. Choose a realization at or below the mean.
+For every message tuple, the product law of the compressed data is
+bounded pointwise by
+\[
+         (1+1/h_g)^M\le \exp(1)
+\]
+times the law under $Q_g$. The receiver uses exactly the same rule
+on these two data spaces. Averaging the error comparison over messages
+gives the claim. For a random realization the same sum controls
+every channel, so Markov's inequality proves the last assertion.
+\end{proof}

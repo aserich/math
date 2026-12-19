@@ -1,0 +1,235 @@
+\begin{abstract}
+In our construction for multiple access, every subset of senders
+gives a belief-propagation fixed point whose Bethe cost relative to
+perfect decoding equals its Shannon slack. We prove that the least
+subset slack is the minimum cost over all fixed points and
+characterize every minimizer. Spatial
+coupling turns strict slack into a moving decoding front. Separate
+encoders and joint belief propagation achieve the full average-error
+capacity region of a finite memoryless multiple-access channel.
+One sequence of encoders works uniformly over a compound class with
+a common input design at each accuracy. The number of graph incidences
+is linear in block length. The work at each observation factor can
+grow exponentially in the inverse gap to the boundary.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Suppose a receiver sees the exclusive or of two independent fair bits.
+It learns one bit about the pair and nothing about either bit alone.
+Now give each sender three independent label bits for one bit
+of payload and observe their three pairwise sums modulo two. All
+the multiple-access inequalities have slack. Yet a decoder that starts
+by passing individual bit probabilities can repeat its first update
+forever without learning anything. Section~\ref{sec:example} gives
+this example with erasures. Figure~\ref{fig:wave} shows what changes
+when the same local update starts at a known boundary.
+
+Measure cost relative to perfect decoding. \emph{Every subset of
+senders is a fixed point whose cost is its Shannon slack.}
+
+In one batch, sender $i\in[K]$ has $k_i$ punctured bits and
+$n_i=d k_i$ visible bits $U_i$. All bits are independent and fair.
+Only the visible bits enter the joint channel $Q$ with output $Y$.
+Write $H_0=\sum_i(k_i+n_i)$ and define the slack of $S\subseteq[K]$ by
+\begin{equation}\label{eq:slack}
+  \sigma(S)=\MI(U_S;Y\mid U_{\scomp})-\sum_{i\in S}k_i .
+\end{equation}
+
+\begin{theorem}[Bethe optimum]\label{thm:exact}
+Let $\Psi$ be the Bethe potential of the uncoupled $16+16$ parity
+construction in Section~\ref{sec:binary}, with any finite $Q$ and
+positive integers $d,k_i$.
+For both kinds of bit, set the check replies $y^S$ to be uninformative
+on $S$ and perfect off $S$. These replies and the resulting site
+messages $x^S=\siteto(y^S)$ form a fixed pair, and
+\begin{equation}\label{eq:exact}
+ \Psi(x^S,y^S)-H_0=\sigma(S),\qquad
+ \min_{\text{fixed pairs}}\Psi(x,y)=H_0+\min_{S\subseteq[K]}\sigma(S).
+\end{equation}
+The minimizing pairs are exactly those from minimizing subsets,
+up to mutual postprocessing. The maximum Bethe conditional entropy
+over fixed pairs is $-\min_S\sigma(S)$.
+\end{theorem}
+
+In the example the decoder stalls at the full set, yet only the empty
+set minimizes cost. For any fixed pair, include each sender independently
+in a random subset with probability equal to the residual entropy of
+one of its punctured bits. By Lemma~\ref{lem:parity} the expected
+slack of this subset is a lower bound on the cost.
+
+\subsection{Channel and rates}\label{sec:model}
+
+Fix $K\ge1$ and finite nonempty input alphabets $\cX_i$, $i\in[K]$.
+A channel $W$ maps $\prod_i\cX_i$ stochastically to a finite nonempty
+alphabet $\cY$. In a block, $W$ is fixed and its uses are independent
+conditional on the inputs. Each sender encodes its own independent
+uniform string of $m_i$ bits. At blocklength $N$ the rates are $m_i/N$,
+and $P_{\rm e}(W)$ is the probability that the receiver gets
+\emph{any} of the strings wrong. There is no feedback or shared random
+seed during transmission. All entropies are in bits.
+
+An input design $D$ consists of a finite time-sharing variable $A$
+and a product input law $\prod_i p_i(\cdot\mid A)$.
+For $S\subseteq[K]$ write $R_S=\sum_{i\in S}R_i$ and put
+\begin{equation}\label{eq:cuts}
+ \begin{aligned}
+ I_S(D,W)&=\MI(X_S;Y\mid X_{\scomp},A)\\
+         &=H(Y\mid X_{\scomp},A)-H(Y\mid X_{[K]},A).
+ \end{aligned}
+\end{equation}
+For a nonempty channel class $\cW$ let $\cR(\cW)$ consist of the nonnegative
+vectors $R$ such that, for every $\epsilon>0$, there is a single
+design $D$ satisfying
+\begin{equation}\label{eq:region}
+  R_S\le I_S(D,W)+\epsilon
+  \quad (W\in\cW,\ S\subseteq[K]).
+\end{equation}
+For a single channel this is the usual multiple-access channel
+(MAC) region \cite{ahlswede,liao,egk}. For a compound channel
+\cite{wiese} the design is chosen before the channel. This order
+matters because different channels may need different input laws
+to attain their individual capacities.
+
+\begin{theorem}[Capacity]\label{thm:capacity}
+For a finite memoryless MAC $W$ and any $R\in\cR(\{W\})$, there are
+separate deterministic encoders of lengths $N\to\infty$ with
+$m_i/N\to R_i$ and a joint belief-propagation (BP) decoder for which
+$N^p P_{\rm e}(W)\to0$ for every integer $p\ge0$. This includes
+boundary points as limits of rates.
+\end{theorem}
+
+\begin{theorem}[Universality]\label{thm:main}
+Fix the input alphabets, a nonempty class $\cW$ of finite memoryless
+channels and $R\in\cR(\cW)$. There is a single sequence of separate
+deterministic encoders, common to the whole class, of lengths
+$N\to\infty$ with $m_i/N\to R_i$. A joint BP decoder supplied with
+the table of $W$ achieves
+\begin{equation}\label{eq:reliable}
+ N^p\sup_{W\in\cW}P_{\rm e}(W)\longrightarrow0
+ \qquad\text{for every integer }p\ge0 .
+\end{equation}
+The finite output alphabets may vary with $W$ and need no common
+size bound.
+\end{theorem}
+
+\begin{proposition}[Cost]\label{prop:cost}
+In Theorems~\ref{thm:capacity} and~\ref{thm:main}, each parity row
+meets $16$ punctured and $16$ visible bits. The respective column
+weights are $16d$ and $16$ for one integer $d$ chosen for $R$.
+Including observations and pins, the graph has $O(N)$ incidences.
+The decoder quantizes the likelihoods and uses at most
+$\log_2\log_2 N$ full rounds. On a ring of $L$ sections with coupling
+width $w$, decoding starts from $w$ sections whose bits are fixed
+as part of the code. At fixed design and positive margin the front
+crosses the ring in $O(L/w)$ rounds, followed by $O(\log\log N)$
+rounds of local decay.
+On each fixed output alphabet the decoder uses at most $N^{1+o(1)}$
+nonuniform Boolean gates. Each encoder uses at most $N^3$ gates.
+\end{proposition}
+
+\begin{corollary}[Learning the channel]\label{cor:trained}
+For any fixed finite nonempty output alphabet, the data encoders in
+Theorem~\ref{thm:main} can be chosen to work with one decoder that
+learns $W$ from $N^{o(1)}$ extra uses and retains the rate, reliability
+and circuit bounds with this prefix counted in the length.
+\end{corollary}
+
+Rate splitting~\cite{grant} and polar coding~\cite{polar2,polarM,polar}
+give other routes to the MAC region. Theorems~\ref{thm:capacity}
+and~\ref{thm:main} combine a joint decoder that updates all senders'
+messages in parallel, without choosing a decoding order, with a single
+data code for the entire compound class.
+
+\subsection{Scaling and scope}
+At a fixed positive margin $\rho$ on the active cuts, we fix the
+batch, $w$ and $L$ before increasing the number of copies in the
+graph lift. In \eqref{eq:width} we can take $J=O(w)$, so the
+crossing time is $O(L/w)$ and constant in $N$. The remaining rounds
+drive the error down doubly exponentially in their number. The
+constants in \eqref{eq:width} are large even for small alphabets.
+
+The degree bound concerns the binary parity checks. Each observation
+factor marginalizes over $2^{n_\Sigma}$ labelings of the $n_\Sigma$
+visible bits in a batch of $B$ channel uses. We can take $B=O(1/\rho)$ and
+$n_\Sigma=O(B)$ for fixed alphabets and fixed limiting rates.
+The local summation can therefore cost exponentially much in the
+inverse gap, as with exhaustive decoding of an inner code in a
+concatenated construction. Also, we choose
+$d\ge (|\cX_i|+1)/R_i$ for each positive $R_i$. As a positive rate
+goes to zero, this choice forces the punctured degree $16d$ to
+diverge. A sender at rate zero is treated separately.
+
+The bounds concern online computation once the code is fixed.
+Averaging proves existence without an efficient search algorithm.
+Section~\ref{sec:scale} gives one explicit asymptotic tradeoff.
+The rate loss is $O((\log\log N)^{-1/3})$ and the block error is at
+most $\exp(-(\ln N)^2)$ along a sequence of lifts. This gives no
+positive error exponent per channel use. We average over uniform
+messages, an essential distinction for multiple access \cite{dueck}.
+
+\noindent\emph{Converse.}
+If separate encoders approach $R$ with uniformly vanishing block
+error, then $R\in\cR(\cW)$ even for arbitrary joint decoders given
+$W$. Appendix~\ref{sec:close} gives the time-sharing
+argument~\cite{egk,wiese}.
+
+\subsection{Relation to previous work}
+
+Amraoui, Dusad and Urbanke studied joint iterative decoding for the
+two-user Gaussian MAC \cite{adu}. Kudekar and Kasai considered spatial
+coupling on an erasure adder MAC \cite{kk}, and Yedla, Nguyen, Pfister
+and Narayanan studied universality on a Gaussian MAC \cite{yedla}.
+See also \cite{yan} for sparse regression codes. Here we treat every
+face of the region for any finite channel and fixed number of senders.
+
+For one sender, Kudekar, Richardson and Urbanke proved threshold
+saturation on the binary erasure channel (BEC) and universal capacity
+achievement under BP on binary-input memoryless symmetric (BMS)
+channels \cite{kru11,kru}. Related potential arguments and nonbinary
+extensions appear in \cite{kumar,lyu}. Our two classes of bits come
+from the MacKay--Neal construction \cite{mn,ks}. Obata, Jian, Kasai
+and Pfister proved capacity achievement under BP for coupled
+MacKay--Neal ensembles with degrees $(k,2,2)$, $k\ge3$, on the BEC \cite{obata}.
+
+Two recent preprints of Kasai give particularly close comparisons.
+For $r=g=3$, integer $\ell\ge4$ and BMS capacity above $3/\ell$,
+the coupled construction in \cite{kasai} achieves vanishing average
+BP bit error. For the uncoupled ensemble in \cite{kasaimap}, the
+ensemble-average block error under maximum a posteriori decoding is
+$O(\log N/N)$. See also the coupled Hsu--Anastasopoulos construction
+in \cite{ha}. Our choice of $16+16$ inputs is a convenient sufficient
+condition for the parity inequality of Lemma~\ref{lem:parity}.
+We claim no minimality. The inequality must handle two different
+incoming experiments and control a moving profile as well as a
+stationary one.
+
+For asymmetric density evolution, coset codes and shaping see
+\cite{wkp,bb,mhu}. Our decoder uses the sum-product rule \cite{kfl}.
+Using doubly exponential decay on trees to bound block error goes
+back at least to Lentmaier, Truhachev, Zigangirov and Costello
+\cite{lentmaier,pradhan}. Our lift separates all possible branches
+of a random matching. Related Bethe formulas for prescribed degrees
+appear in \cite{sockets}. The present proof is self-contained.
+
+\subsection{How the proof works}
+Each sender has a parity graph. One observation factor per batch
+connects the graphs. Arrange the batches on a ring, spread the checks
+over windows of neighboring sections and fix the bits in a boundary
+interval, paying for them in the rate.
+
+Why must decoding spread? At a stalled front the subset bound of
+Section~\ref{sec:binary} forces a positive excess cost wherever
+uncertainty persists and the profile varies little across a window.
+But shifting the profile by one section changes only the ends of
+each window. Section~\ref{sec:wave} sums those changes to show that
+the excess cost would be too small. Once the front has crossed the
+ring, the remaining errors decay doubly exponentially.
+
+Section~\ref{sec:finite} makes the tree calculation exact after
+averaging over the matching, so we can sum the bit errors over the
+block. Each sender maps its visible labels to channel inputs.
+In Section~\ref{sec:universal} a finite grid of likelihood tables lets
+us select one code for all channels. The decoder never enumerates
+the subsets used in the proof.

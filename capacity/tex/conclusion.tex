@@ -1,0 +1,35 @@
+\section{Converse for separate encoders}\label{sec:close}
+
+\begin{proof}
+For a length-$n$ code in Section~\ref{sec:model}, let $B_i$ be
+the independent uniform messages and $m=\sum_i m_i$.
+Given the received word, the error flag costs at most one bit
+and at most $2^m$ message tuples remain possible on an error. Hence
+\[
+           H(B_1,\ldots,B_K\mid Y^n)\le 1+P_{\rm e}(W)m .
+\]
+For every $S$ it follows by independence of the messages that
+\begin{align}
+ \sum_{i\in S} m_i
+ &\le I(B_S;Y^n\mid B_{\scomp})+1+P_{\rm e}(W)m\notag\\
+ &\le\sum_{j=1}^n I(X_{S,j};Y_j\mid X_{\scomp,j})
+                  +1+P_{\rm e}(W)m .\label{eq:fano}
+\end{align}
+Indeed, by separate encoding the complement messages matter to the
+output law only through their inputs, as in Proposition~\ref{prop:shape}.
+Given all the inputs the output entropies add by memorylessness.
+For the other term use
+$H(Y^n\mid X_{\scomp}^n)\le\sum_j H(Y_j\mid X_{\scomp,j})$.
+
+A uniform time index in $[n]$ gives a common design, since the
+encoders induce a product law at each time for every channel.
+Divide \eqref{eq:fano} by $n$. With converging rates and uniformly
+vanishing error, the extra terms vanish uniformly, giving
+\eqref{eq:region}.
+\end{proof}
+
+\noindent\emph{One sender.}
+Concavity removes time sharing in \eqref{eq:region}. By compactness
+and continuity as $\epsilon\downarrow0$, the rates are exactly
+$r\ge0$ with $r\le I_p(X;Y)$ for one input law $p$ and all $W$.
+For a single channel, a diagonal sequence approaches $\max_p I_p(X;Y)$.

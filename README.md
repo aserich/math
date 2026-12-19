@@ -62,6 +62,16 @@ fixed points. Three parity checks on two bits show that dropping the
 fixed-point constraint can cost half a bit per variable. The paper also
 bounds the MAP entropy threshold of the rate-1/2 AR4JA protograph.
 
+### [Universal spatially coupled codes achieve the multiple-access capacity region under belief propagation](capacity/capacity.pdf)
+
+December 2026 · 30 pages · [Zenodo](https://doi.org/10.5281/zenodo.25421846) · [Proofs and reproduction guide](capacity/README.md) · [Lean entry point](capacity/lean/Capacity/Main.lean) · [Replay log](capacity/VERIFICATION.txt)
+
+Every subset of senders gives a belief-propagation fixed point whose Bethe
+cost is its Shannon slack, and the least slack is the optimum over all fixed
+points. With spatial coupling, separate encoders and joint belief propagation
+achieve the full capacity region of a finite memoryless multiple-access
+channel, uniformly over a compound class.
+
 ## Random constraint satisfaction
 
 ### [The satisfiability threshold for random uniquely extendable constraints](ue/ue.pdf)
@@ -128,6 +138,7 @@ To check the files from the repository root, run
 (cd hj && shasum -a 256 -c SHA256SUMS)
 (cd odd-spin && shasum -a 256 -c SHA256SUMS)
 (cd ordinary && shasum -a 256 -c SHA256SUMS)
+(cd capacity && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Versions and citations

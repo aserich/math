@@ -1,0 +1,49 @@
+\section{Approaching the boundary}\label{app:limits}
+
+\subsection{One sequence for both receivers}\label{sec:boundary}
+
+We give the simultaneous choice used in Theorems~\ref{thm:capacity}
+and~\ref{thm:main}, Proposition~\ref{prop:cost} and
+Corollary~\ref{cor:trained}.
+Let $R\in\cR(\cW)$. For any tolerance $\epsilon>0$ choose
+$\delta_0>0$ such that $2\delta_0\le\epsilon/2$ and
+$4\delta_0\le\min_i R_i^+$. Take a common design with slack
+allowance $\delta_0$ in \eqref{eq:region}. Reduce positive $R_i$
+by $2\delta_0$ to obtain $V_i$, leaving zeros unchanged. Then
+\eqref{eq:interior} holds with $\rho=\delta_0$ and
+\[
+             R_i^+/2\le V_i^+\le R_i^+.
+\]
+Thus one $d$ works throughout, for example twice an integer
+$d_1\ge11$ with $d_1 R_i^+\ge|\cX_i|+1$.
+
+The estimates in Appendices~\ref{sec:cost} and~\ref{sec:pilots}
+apply to the same realization for both decoders. We first use
+only fixed-design bounds.
+Fix $p,k\ge0$ integers and one training alphabet. At this backoff
+choose $s$ so large that $N\ge k$, $1/N\le\epsilon$, and in both modes
+all rates differ from $R_i$ by at most $\epsilon$. For length $n$
+equal to $N$ or $N_+$ as appropriate, we can simultaneously require
+\begin{equation}\label{eq:cert}
+ n^p P_{\rm e}\le\epsilon,\qquad
+ G_{\rm dec}^{\,p+1}\le n^{p+2},\qquad
+ (N_+-N)^{p+1}\le N ,
+\end{equation}
+where $G_{\rm dec}$ is the decoder gate bound. The supplied gate
+bound is imposed on all output alphabets of size at most $k$.
+Its error bound holds for every $W\in\cW$, with no size cutoff.
+Each encoder costs at most $N^3$ gates. Existence of this common
+$s$ follows from the preceding limits, since every fixed polynomial
+in $2^t$ is eventually at most $2^{2^t}\le N$. Both error bounds
+hold on the same realization chosen in Proposition~\ref{prop:grid}.
+
+Set $p=k=j$ and $\epsilon=1/(j+1)$ for $j=1,2,\ldots$. Lengths tend
+to infinity. Any fixed power of the length is eventually dominated
+by its $j$th power, giving \eqref{eq:reliable}. Equation~\eqref{eq:cert}
+gives the claimed gate and prefix exponents. The round bound follows
+from \eqref{eq:length} and the graph bound from \eqref{eq:wires}.
+Together with the degrees in Appendix~\ref{app:lift} and the
+arithmetic estimates of Appendix~\ref{sec:cost}, this proves
+Proposition~\ref{prop:cost}.
+
+\input{scale}

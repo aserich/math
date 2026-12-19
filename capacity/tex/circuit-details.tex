@@ -1,0 +1,71 @@
+% Expanded version of the paragraph on Boolean cost.
+A gate applies a Boolean function of at most three available wires,
+with free constants and copying. We count all gates, including the
+preparation of integer likelihoods from the received symbols. The
+bounds allow recomputing a message separately for every output
+that uses it.
+
+The count gives a straight-line program for each encoder and each
+receiver. For each new gate, append one instruction specifying
+its three sources and its truth table. A source is an input bit, a
+constant or the result of an earlier instruction. Copying an output
+reuses its address. Sequential composition appends the second program
+with its inputs addressed in the first, and independent computations
+can be appended in either order. Induction therefore gives the stated
+gate count as an instruction bound, with the same program for every
+word in the relevant input alphabet.
+
+\emph{Arithmetic.}
+Use the formula size $F_t$ from \eqref{eq:growth} and the histogram
+parameters $a,r,m_e$ of Appendix~\ref{sec:pilots}.
+Take an integer $b\ge1$ with $D_g\le2^b$ and $b=O(2^t)$, possible
+by \eqref{eq:length} at fixed design. Each intermediate result in
+a formula with $f$ leaves is at most $2^{bf}$. For a product the
+exponents add, and for a sum use $2^{bj}+2^{bk}\le2^{b(j+k)}$ for
+$j,k\ge1$. Thus $\ell=bF_t+1$ bits suffice for the entire formula.
+At width $\ell$, a ripple carry gives a sum, and shifted partial
+products and additions give a product. For clarity, one can compute
+each sum bit by its own carry chain for at most $\ell^2$ gates in
+total. Iterating over the bits of a multiplier adds at most
+$\ell(\ell+\ell^2)$ gates for selections and additions. A borrow
+chain decides strict comparison. Allowing both formulas,
+comparison and the translate flip gives the per-bit bound
+\begin{equation}\label{eq:gates}
+   2F_t\big[\ell^2+\ell(\ell+\ell^2)\big]+\ell+1 .
+\end{equation}
+All arithmetic may be taken modulo $2^\ell$ because the compared
+values fit. Equation~\eqref{eq:gates} is polynomial in $2^t$.
+
+\emph{Likelihood lookup.}
+Each of $Ma$ entries needs at most $\ell$ output bits. With the
+channel supplied, each bit is a function of one physical output
+tuple in $\cY^B$, since the inactive labels are fixed at that
+location. Testing each tuple and taking a disjunction costs at
+most $|\cY|^B(B+1)$ gates per bit.
+
+With training, also condition on the pilot histograms. There are at
+most $(m_e+1)^{ar}$ possible histogram tables. To test a given
+table, for every row and letter count the occurrences among its
+$m_e$ pilots. Each occurrence test is a lookup on $B$ symbols.
+A one-hot counter for $0,\ldots,m_e$ takes $m_e+1$ gates per step,
+since each new indicator selects between two old ones. Conjoin the
+specified final indicators. For each candidate table the requested
+bit is again a lookup on $B$ data symbols. Conjoin it with the table
+test and take the disjunction over tables. This enumerates counts,
+avoiding enumeration of the pilot strings. The cost per bit is
+polynomial in $m_e$ for fixed $a,r,B,|\cY|$.
+
+Both receivers thus use at most $N c(2^t)^j$ gates for some constants
+$c,j$ at fixed design and alphabet, since $\sum_i m_i=O(N)$.
+The exponent and constants can be large. For the supplied decoder
+the bound is uniform for alphabets below any fixed size cutoff.
+
+\emph{Encoding.}
+At sender $i$ a visible bit is an affine form in $m_i$ input bits.
+Evaluate the forms and use the fixed table of $f_i$ to produce each
+symbol. A bound for all its symbol indicators is
+\begin{equation}\label{eq:encode}
+  N|\cX_i|\big[2n_i(m_i+1)+2^{n_i}(n_i+1)\big].
+\end{equation}
+The prefix uses only constants. This proves an $O(N^2)$ bound
+per sender for fixed design.

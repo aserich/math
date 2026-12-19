@@ -1,0 +1,334 @@
+\section{Propagation}\label{sec:wave}
+
+With margin $\delta>0$, the subset bound in Theorem~\ref{thm:exact}
+forces a positive excess cost at a fixed pair whenever a punctured
+bit retains uncertainty. A moving front need not be fixed, so we
+repeat the subset average at a finite round, paying for variation
+across one window. Comparing the coupled profile with its translate
+then bounds how long the front can remain in place.
+
+\subsection{Two one-sided comparisons}
+
+If $y\preceq y'$ then
+\begin{equation}\label{eq:mixed}
+ 0\le I(y'\mid x)-I(y\mid x)\le I(y'\mid\nullch)-I(y\mid\nullch)
+\end{equation}
+for each type, and the difference decreases as $x$ is refined. To see
+this, realize the refinement as an extra observation on top of the old
+one. Its remaining information is the difference of two conditional
+entropies of the extra observation. Further data reduce the first
+entropy, while conditional independence given the bit keeps the second unchanged. Equivalently, the drop in the gain is the
+conditional mutual information between the two extra observations.
+For a stochastic postprocessing, generate the old
+observation from the new one and keep both. This realizes the
+refinement without changing its information.
+
+Below $\eid(y'-y,x)$ means a difference of values, and likewise in
+the other slot. For lists ordered as $y\preceq y'$ and $x\preceq x'$,
+\begin{align}
+ \vr(y')-\vr(y)&\ge \eid(y'-y,\siteto(y')),\label{eq:sitechange}\\
+ \vf(x')-\vf(x)&\ge \eid(\checkto(x'),x'-x).\label{eq:checkchange}
+\end{align}
+For \eqref{eq:sitechange} change one socket at a time. Its gain is the
+difference in \eqref{eq:mixed} with the experiment supplied by the
+rest of its site. Refining all the other data to their final laws can
+only decrease that gain. Sum and average over sockets of each type.
+For \eqref{eq:checkchange} split off the entropy of the parity given the
+distinguished bit. It is independent of the experiment used at that
+socket. The change left over is $I(y\mid x')-I(y\mid x)$ for the reply
+$y$ from the other slots. By \eqref{eq:mixed} this signed difference
+can only decrease when all the other slots are refined. This proves
+both comparisons without any hypothesis on the local channel.
+
+We also need a bound on changing the prior experiment. Write
+$H(x)$ for the conditional entropy of the bit after $x$, and $H(x,y)$
+for its entropy after two independent experiments given the bit.
+For $x\preceq x'$,
+\begin{align}
+ 0&\le H(x,y)-H(x',y)\le H(x)-H(x'),\notag\\
+ 0&\le I(y\mid x)-I(y\mid x')\le H(x)-H(x').\label{eq:prior}
+\end{align}
+The first line is \eqref{eq:mixed} with roles exchanged. Subtract the
+left difference there from the right one to get the second line.
+
+\subsection{A finite-time profile}
+
+We work directly with the iterates. This will give a bound on the number
+of rounds and only requires finite experiments. Use integer sections.
+The two windows in Figure~\ref{fig:windows} point in opposite directions.
+At a given round let $\mu_z$ denote the list of outgoing site experiments
+at $z$. Averages are mixtures with the positions observed. Write
+\[
+  x_t=\frac1w\sum_{j=0}^{w-1}\mu_{t-j},\qquad D_t=\checkto(x_t),\qquad
+  y_z=\frac1w\sum_{j=0}^{w-1}D_{z+j}.
+\]
+Hold $\mu_z=\perfect$ at $z\le0$. Initialize with $\nullch$ for $z>0$,
+and replace $\mu_z$ there by $\mu_z^+=\siteto(y_z)$ each round.
+Monotonicity gives an increasing sequence in time and a decreasing
+profile in space. In particular $x_z\succeq\mu_z$ and $D_z\succeq y_z$.
+
+\input{windows}
+
+For a list $x$ put $\mathcal H(x)=\sum_\lambda c_\lambda H(x_\lambda)$.
+The following differences are nonnegative by the two monotonicities.
+\begin{align*}
+ \tau_z&=\mathcal H(\mu_z)-\mathcal H(\mu_z^+),\\
+ a_z&=\mathcal H(\mu_z)-\mathcal H(x_z),&
+ b_z&=\mathcal H(y_z)-\mathcal H(D_z).
+\end{align*}
+Set $\tau_z=0$ at the public sites. At any one site, $\sum_{\rm rounds}\tau_z
+\le C$ by telescoping in time. At each round
+\begin{equation}\label{eq:spacebudget}
+        \sum_{z=1}^n(a_z+b_z)\le 2 C w\qquad(n\ge1)
+\end{equation}
+by telescoping in space. Indeed each window difference is the mean of
+differences over lags $0$ to $w-1$, each lag $j$ costing at most $jC$
+in the sum. Entropy is affine in a mixture with the selector observed.
+
+The shift compares the costs at two adjacent positions at the
+\emph{same} round. Its useful feature is that the time error will be
+divided by $w$. Put $J_t=\eid(D_t,\nullch)$ and
+\[
+       E_t=\vr(y_t)+\vf(x_t)-\eid(y_t,\mu_t).
+\]
+Here the incidence cost uses the site list $\mu_t$.
+
+\begin{lemma}[One shift at a finite round]\label{lem:shift}
+For every $n\ge1$ we have
+\begin{equation}\label{eq:shift}
+        E_n-H_0\ \le\ \frac{C}{w}+\frac1w\sum_{t=0}^{n-1}\tau_t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the round. The incidence belonging to the site at $t$ and
+the check at $t+j$ changes, when only the site is shifted, by
+\[
+  A_{t,j}=\eid(D_{t+j},\mu_t)-\eid(D_{t+j},\mu_{t-1}),
+  \qquad t\in\mathbb Z,\quad 0\le j<w.
+\]
+By \eqref{eq:prior}, $A_{t,j}\ge0$, and $A_{t,j}=0$ for $t\le0$.
+We will see this same difference twice, once from each end of the
+connection, with a delay of $j$ positions. This is the cancellation
+that makes the bound independent of the length of the profile.
+
+\emph{Site end.}
+Fix $t\ge1$ and write $g_t(e)=\eid(y_{t-1}-y_t,e)$.
+The site gain in \eqref{eq:sitechange} is at least
+$g_t(\siteto(y_{t-1}))$. We need the gain evaluated at the current
+message $\mu_{t-1}$ instead. Since the window selectors are observed,
+the $w-1$ common experiments cancel exactly, giving
+\[
+ w g_t(e)=\eid(D_{t-1},e)-\eid(D_{t+w-1},e).
+\]
+For $t>1$ the new site experiment
+$e^+=\siteto(y_{t-1})$ refines $e=\mu_{t-1}$. On replacing $e^+$
+by $e$, each term on the right increases by an amount in
+$[0,\mathcal H(e)-\mathcal H(e^+)]=[0,\tau_{t-1}]$, by
+\eqref{eq:prior}. The second increase is subtracted. Thus
+$g_t(e^+)\ge g_t(e)-\tau_{t-1}/w$. At $t=1$ the prescribed
+$\mu_0=\perfect$ refines $\siteto(y_0)$, so \eqref{eq:mixed} gives
+the same bound with $\tau_0=0$.
+
+Subtracting the incidence costs now leaves only the change in their
+second argument. In detail,
+\begin{align*}
+ &\vr(y_{t-1})-\vr(y_t)-\eid(y_{t-1},\mu_{t-1})+\eid(y_t,\mu_t)\\
+ &\quad\ge \eid(y_t,\mu_t)-\eid(y_t,\mu_{t-1})-\tau_{t-1}/w\\
+ &\quad=\frac1w\left(\sum_{j=0}^{w-1}A_{t,j}-\tau_{t-1}\right).
+\end{align*}
+
+\emph{Check end.}
+The backward windows differ only in their endpoints,
+$w(x_{t-1}-x_t)=\mu_{t-w}-\mu_t$ in differences of affine
+functionals. To apply \eqref{eq:checkchange} with the reply $D_t$
+instead of $D_{t-1}$, put
+$\tilde g_t(e)=\eid(D_{t-1}-D_t,e)$. By \eqref{eq:mixed},
+\[
+ 0\le \tilde g_t(e)\le \tilde g_t(\nullch)=J_{t-1}-J_t .
+\]
+Consequently $\tilde g_t(\mu_{t-w})-\tilde g_t(\mu_t)\ge-(J_{t-1}-J_t)$.
+It follows that
+\begin{align*}
+ w[\vf(x_{t-1})-\vf(x_t)]
+ &\ge \eid(D_{t-1},\mu_{t-w}-\mu_t)\\
+ &\ge \eid(D_t,\mu_{t-w}-\mu_t)-(J_{t-1}-J_t)\\
+ &=-\sum_{j=0}^{w-1}A_{t-j,j}-(J_{t-1}-J_t).
+\end{align*}
+The last equality telescopes the second argument at a \emph{single}
+check, since $(t-j)+j=t$.
+
+\emph{Summation.}
+Adding the two estimates and summing over $t=1,\ldots,n$ gives
+\[
+ w(E_0-E_n)\ge
+ \sum_{j=0}^{w-1}\sum_{t=1}^{n}(A_{t,j}-A_{t-j,j})
+ -(J_0-J_n)-\sum_{t=0}^{n-1}\tau_t.
+\]
+For each $j$ the inner sum is
+$\sum_{t=\max(1,n-j+1)}^n A_{t,j}\ge0$, including when $n<j$.
+Finally $0\le J_t\le C$ and $x_0=\mu_0=\perfect$, so
+$\vf(x_0)=\eid(y_0,\mu_0)=0$ and $E_0=\vr(y_0)\le H_0$.
+Rearranging gives \eqref{eq:shift}.
+\end{proof}
+
+\subsection{The cost away from a fixed pair}
+
+\begin{lemma}[Local lower bound]\label{lem:local}
+At any private position $z$ let $h_i=h_i(y_z)$. Then
+\begin{equation}\label{eq:local}
+ E_z-H_0\ge \delta\left[1-\prod_i(1-h_i)\right]-2(a_z+b_z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a fixed pair the bit entropy at a full site is the corresponding
+bit entropy at the check. Here these quantities come from different
+windows. We bound the error of using one in place of the other.
+
+\emph{Incidence term.}
+Suppress $z$ and write $\mu=\mu_z$, $x=x_z$, $D=\checkto(x)$
+and $y=y_z$. Spatial monotonicity gives $y\preceq D$ and
+$\mu\preceq x$. Thus by \eqref{eq:prior},
+\[
+ \eid(y,\mu)-\eid(D,x)
+ \le \eid(D,\mu)-\eid(D,x)\le\mathcal H(\mu)-\mathcal H(x)=a_z.
+\]
+Using \eqref{eq:R} and \eqref{eq:rowid}, we have
+\begin{equation}\label{eq:local-start}
+ E_z-H_0\ge \sum_i(n_i\mathcal T_i(x)-k_i h_i)-G(y)-a_z .
+\end{equation}
+
+\emph{Two posterior entropies.}
+For each socket type $\lambda$ define the nonnegative discrepancy
+\[
+ e_\lambda=H(\mu_\lambda)-H(x_\lambda)
+                     +H(y_\lambda)-H(D_\lambda).
+\]
+Its weighted sum is $\sum_\lambda c_\lambda e_\lambda=a_z+b_z$.
+A uniformly chosen socket at the site has full entropy
+$H(\siteto(y)_\lambda,y_\lambda)$, because putting back the omitted
+reply completes the site observation. Time monotonicity gives
+$\siteto(y)\succeq\mu$. Suppressing the type on the next line, we get
+\begin{align*}
+ H(\siteto(y),y)-H(x,D)
+ &\le [H(\mu,y)-H(x,y)]+[H(x,y)-H(x,D)]\\
+ &\le H(\mu)-H(x)+H(y)-H(D)=e_\lambda .
+\end{align*}
+The last step uses \eqref{eq:prior} in each argument. No order
+between $\siteto(y)$ and $x$ is needed.
+
+For sender $i$ let $u,v$ be the two check entropies $H(x,D)$.
+The two full site entropies are $h_i$ and $v_i(y)$, so they are
+at most $u+e_{i,\pv}$ and $v+e_{i,\vv}$, respectively. On the unit
+square the function $u+(1-u)v$ is increasing and has both partial
+derivatives in $[0,1]$. Applying it after clipping the upper bounds
+at one and using Lemma~\ref{lem:parity} yields
+\[
+ h_i+(1-h_i)v_i(y)
+ \le u+(1-u)v+e_{i,\pv}+e_{i,\vv}
+ \le \mathcal T_i(x)+e_{i,\pv}+e_{i,\vv}.
+\]
+
+\emph{Subset average.}
+Include $i$ independently with probability $h_i$ in
+\eqref{eq:subset}. Keeping the slack on every nonempty subset gives
+\begin{align*}
+ G(y)+\delta\left[1-\prod_i(1-h_i)\right]
+ &\le \sum_i\bigl\{n_i[h_i+(1-h_i)v_i(y)]-k_i h_i\bigr\}\\
+ &\le \sum_i(n_i\mathcal T_i(x)-k_i h_i)+\frac{a_z+b_z}{16}.
+\end{align*}
+In the last line, each of the two discrepancies is counted $n_i$
+times here and $16n_i$ times in $a_z+b_z$. Substitution in
+\eqref{eq:local-start} costs at most $a_z+(a_z+b_z)/16\le2(a_z+b_z)$,
+as required.
+\end{proof}
+
+\subsection{A uniform bound on the number of rounds}\label{sec:quant}
+
+For a finite binary experiment write
+\[
+ Z(x)=\sum_o \sqrt{x(o\mid0)x(o\mid1)}
+     =\EE\sqrt{1-\beta^2},
+\]
+where $\beta$ is its conditional bias. This Bhattacharyya parameter
+decreases under refinement by Cauchy--Schwarz, multiplies for
+independent experiments given the bit, and averages under reported
+mixtures. The bit error of a maximum likelihood decision on a fair
+bit is at most $Z(x)/2$ by $\min(a,b)\le\sqrt{ab}$.
+Also $Z(x)^2\le H(x)$ by Jensen and \eqref{eq:hseries}, since
+$\sum_j \omega_j\beta^{2j}\le\beta^2$.
+
+At a check, $Z$ of the outgoing reply is
+$\EE\sqrt{1-\prod_j\beta_j^2}$ over the 31 other inputs. It lies
+between their maximum $Z$ and their sum. At a site, keeping only
+fifteen other observations at the same bit gives an upper bound on
+the outgoing $Z$. Thus if $z$ bounds all the current type averages,
+a complete round gives the bound
+\begin{equation}\label{eq:rec}
+                        z_{\rm new}\le (31z)^{15}.
+\end{equation}
+
+Take a ring of $L$ sections numbered $1,\ldots,L$, $L\ge w$. Use the
+same windows modulo $L$ and make the last $w$ sections public.
+Public bits are held at $\perfect$, and all private messages start
+at $\nullch$. Choose the width $w$, a comparison span $J$ and
+a round count $T$ as follows.
+\begin{equation}\label{eq:width}
+\begin{aligned}
+ \eta&=\tfrac12\,31^{-4D_{\pv}},\quad\gamma=\delta\eta,\\
+ w&\ge4C/\gamma,\quad J\ge16Cw/\gamma,\quad
+ T\ge\frac{4C(L+J)}{w\gamma}.
+\end{aligned}
+\end{equation}
+The three parameters on the second line are positive integers.
+
+\begin{proposition}[Uniform decay]\label{prop:entry}
+At round $T$ every site-to-check type in every section of the ring
+has parameter at most $2\cdot31^{-2}$. At round $T+s$ it is at most
+\begin{equation}\label{eq:double}
+                         z_s=2^{-15^s}/128,\qquad s\ge0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the half-line suppose a type of user $i$ at position $L$ still has
+parameter above $2\cdot31^{-2}$ at round $T$. It has at least that
+parameter at every earlier round and at every $z\ge L$.
+For each such $z$, the window $x_{z+j}$ includes $j+1$ positions at
+or to the right of $z$. A reply to a punctured bit of user $i$ sees
+at least one socket of the specified type. Using affinity of $\bhat$
+under mixtures with observed selectors, the punctured reply in $y_z$
+therefore has parameter at least
+\[
+  \frac1w\sum_{j=0}^{w-1}\frac{j+1}{w}\,\bhat(\mu_{z,\lambda})
+                \ge \tfrac12\bhat(\mu_{z,\lambda})\ge31^{-2}.
+\]
+The full punctured bit receives $D_{\pv}$ independent copies.
+Its entropy $h_i$ is at least $31^{-4D_{\pv}}\ge\eta$.
+Thus \eqref{eq:positive} is at least $\delta h_i\ge\gamma$.
+
+Among rounds $0,\ldots,T-1$ there is one with
+$\sum_{t=0}^{L+J-1}\tau_t\le C(L+J)/T\le w\gamma/4$.
+At that round \eqref{eq:shift} gives $E_z-H_0\le\gamma/2$ throughout
+$L\le z<L+J$. By \eqref{eq:spacebudget} some such $z$ satisfies
+$2(a_z+b_z)\le4Cw/J\le\gamma/4$. The local lower bound there gives
+$E_z-H_0\ge3\gamma/4$, a contradiction.
+
+On the ring label the private interval $1,\ldots,L-w$. An update reaches
+at most $w-1$ positions in either direction and a crossing ends in the
+public interval. Induction therefore bounds the private ring profile
+from below in information by the half-line profile on the same interval.
+At time $T$ each ring position is at least as informative
+as the half-line at $L$. For the remaining rounds,
+$2\cdot31^{-2}\le z_0=1/256$. Since $31/128<1/4$,
+\[
+ (31z_s)^{15}
+ = (31/128)^{15}\,2^{-15^{s+1}}
+ \le \frac{1}{128}\,2^{-15^{s+1}}
+ =z_{s+1}.
+\]
+Induction using \eqref{eq:rec} proves the assertion.
+\end{proof}
+
+\input{evolution}

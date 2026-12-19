@@ -1,0 +1,153 @@
+\section{The label channel and the Bethe optimum}\label{sec:binary}
+
+We first work with fair binary labels. Section~\ref{sec:shaping} converts
+these labels into channel inputs separately at each encoder.
+Table~\ref{tab:symbols} distinguishes the three scales of the construction.
+
+\begin{table}[htbp]
+\caption{Notation for a batch, a coupled profile and a finite code.}
+\label{tab:symbols}
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Symbols & Meaning\\
+\midrule
+$k_i,\ n_i=d k_i$ & Punctured and visible bits of sender $i$ per batch\\
+$Q,\ \sigma(S)$ & Joint label channel and the slack of sender subset $S$\\
+$\lambda=(i,\pv)$ or $(i,\vv)$ & Socket type, with $\pv$ punctured and $\vv$ visible\\
+$c_\lambda,\ C$ & Sockets per type and their total on one side of a batch\\
+$\mathcal T_i,\ \omega_j$ & Post-parity total correlation and entropy-series weights\\
+\midrule
+$L,\ w$ & Sections of the ring and width of a coupling window\\
+$\mu_z,\ x_t,\ y_z$ & Site messages, check inputs and replies arriving at a site\\
+$T,\ s$ & Rounds for propagation and additional rounds for local decay\\
+\midrule
+$R_i,\ V_i,\ \rho$ & Limiting rate, interior target and active-cut margin per use\\
+$B,\ M,\ N=MB$ & Uses per batch, number of batches and data blocklength\\
+$N_+$ & Blocklength including the optional training prefix\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The graph in one batch}
+
+Choose integers $d,k_1,\ldots,k_K\ge1$. Write
+\[
+ n_i=d k_i,\quad D_{\pv}=16d,\quad
+ n_\Sigma=\sum_i n_i,\quad k_\Sigma=\sum_i k_i .
+\]
+A batch has $k_i$ punctured bits and $n_i$ visible bits of sender $i$.
+The visible bits $U=(U_1,\ldots,U_K)$ at a batch have a single joint
+observation $Y$ through an arbitrary finite channel
+\[
+             Q\colon\cU=\prod_i\{0,1\}^{n_i}\longrightarrow\cY_Q .
+\]
+In the analysis all bits start independent and fair. They will be
+realized by averaging an affine translate of a binary code.
+The cut slack is given by \eqref{eq:slack}.
+We call $\delta$ a margin if $\sigma(S)\ge\delta$ for all nonempty
+$S$. The empty set always has slack zero.
+
+Each check batch has $n_i$ parity checks for sender $i$. Each check
+takes sixteen punctured and sixteen visible inputs of that sender.
+Write $\lambda=(i,b)$ for a socket type, with
+$b=\pv$ for punctured and $b=\vv$ for visible. On the site side a
+punctured bit has $D_{\pv}$ sockets and a visible bit has $16$.
+There are therefore
+\begin{equation}\label{eq:sockets}
+ c_{i,\pv}=c_{i,\vv}=16 n_i,\qquad C=\sum_\lambda c_\lambda=32 n_\Sigma
+\end{equation}
+sockets on each side per batch. A matching preserves types. The
+parity values are supplied to the decoder and will be fixed by the
+code. The two sides of the matching play different roles. All
+checks are internal to one sender. Senders exchange information
+through the joint channel at a visible site (Figure~\ref{fig:types}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.87\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,
+  box/.style={draw=blueink,very thick,rounded corners=2pt,align=center,
+    fill=lightink,minimum width=2.6cm,minimum height=0.88cm},
+  arr/.style={draw=blueink,thick,->}, lbl/.style={font=\footnotesize,fill=white,inner sep=2pt}]
+  \node[font=\bfseries] at (1.45,3.55) {Site batch};
+  \node[font=\bfseries] at (5.0,3.55) {Coupling};
+  \node[font=\bfseries] at (8.55,3.55) {Check batch};
+  \node[box] (p) at (1.45,2.4) {$k_i$ punctured bits\\$16d$ sockets each};
+  \node[box] (v) at (1.45,0.83) {$n_i$ visible bits\\$16$ sockets each};
+  \node[box,fill=lightpine,draw=pine,minimum width=2.6cm,minimum height=.72cm]
+       (q) at (1.45,-.58) {Joint channel $Q$};
+  \node[box,minimum height=2.45cm] (c) at (8.55,1.615)
+       {$16$ punctured\\$+$\\$16$ visible\\[4pt]$n_i$ parities};
+  \draw[arr] (p.east) -- node[lbl] {$16n_i$ sockets} (7.23,2.4);
+  \draw[arr] (v.east) -- node[lbl] {$16n_i$ sockets} (7.23,0.83);
+  \draw[draw=pine,thick] (v.south)--(q.north);
+  \draw[draw=pine,thick,<-] (q.east)--(3.47,-.58)
+    node[right,align=left,font=\small] {visible bits of the other senders};
+  \node[font=\footnotesize] at (5,1.615) {offset $0,\ldots,w-1$};
+\end{tikzpicture}}
+\caption{Socket counts for sender $i$. Each horizontal arrow stands
+for a pool of separately routed sockets. The endpoints of a pool
+are spread over batches. The two sides have equal counts even when
+the senders have different rates.}\label{fig:types}
+\end{figure}
+
+\subsection{Messages as experiments}\label{sec:experiments}
+
+A message is a finite-output channel on a fair bit $X$. Write
+$H(x)=H(X\mid O_x)$ for the residual entropy after its output $O_x$.
+The pair $(x,y)$ uses independent observations conditional on $X$. Put
+\[
+ H(x,y)=H(X\mid O_x,O_y),\qquad
+ I(y\mid x)=H(x)-H(x,y).
+\]
+Write $x\preceq x'$ if a stochastic postprocessing of $x'$ gives $x$.
+This order is used componentwise. We identify mutually obtainable
+experiments. Denote the constant observation by $\nullch$ and the
+exact observation by $\perfect$. A mixture reports its independent
+selector as well as the selected observation. Thus $H$ and $I$ are
+affine in each experiment separately. This convention will apply
+to every window average.
+
+Use a list $x$ of site messages and a list $y$ of check replies, each
+indexed by $\lambda$. Define two updates.
+\begin{itemize}
+\item $\checkto(x)_{i,b}$ is the experiment on one input of type $(i,b)$
+at a check. Observe the parity and the other 31 inputs through
+independent copies of the corresponding $x$ experiments.
+\item $\siteto(y)_{i,b}$ chooses and reports a uniform site socket of
+that type. Observe its bit using the local data and all incoming $y$
+experiments at the site except at this socket. A punctured site is
+one bit with no local data. The visible site contains \emph{all} of
+$U$, with local data $Y$. The incoming observations are independent
+conditional on the bits and are independent of $Y$ given the bits.
+\end{itemize}
+Both operations preserve refinement by postprocessing separately
+at the sockets. They describe the two halves of one BP round.
+
+\subsection{Information accounted for at a site and a check}
+
+For site inputs $y$, let $G(y)$ denote the joint conditional entropy
+of $U$ given $Y$ and all visible replies. Let $v_i(y)$ denote the
+average conditional entropy of an individual bit of $U_i$ with the
+same conditioning. Let $h_i(y)$ be the entropy of one punctured bit
+given all $D_{\pv}$ replies. At a check of sender $i$ let $e_i(x)$ be
+the entropy of the parity given the 32 individual observations.
+Write $H_0=n_\Sigma+k_\Sigma$ and define
+\begin{align}
+ \vr(y)&=H_0-G(y)-\sum_i k_i h_i(y),\label{eq:R}\\
+ \vf(x)&=\sum_i n_i e_i(x),\qquad
+ \eid(y,x)=\sum_\lambda c_\lambda I(y_\lambda\mid x_\lambda),\label{eq:VU}\\
+ \Psi(x,y)&=\vr(y)+\vf(x)-\eid(y,x).\label{eq:Psi}
+\end{align}
+This is the information form of the Bethe potential. The site and
+check terms count information from the respective observations.
+The incidence term removes information counted at both ends.
+A fixed pair satisfies
+\begin{equation}\label{eq:fixed}
+             x=\siteto(y),\qquad y=\checkto(x)
+\end{equation}
+up to mutual postprocessing. We first compute the minimum over such
+pairs. The decoding result will use estimates at finite iterates, which
+need not be fixed pairs.

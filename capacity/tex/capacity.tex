@@ -1,0 +1,178 @@
+% Self-contained AMS-LaTeX manuscript. Typeset with pdfLaTeX (three passes).
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\pagestyle{plain}
+\raggedbottom
+\linespread{1.027}
+% Derive the PDF identifier from the source for path-independent rebuilds.
+\ifdefined\pdftrailerid
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{\pdfmdfivesum{%
+    \pdfmdfivesum file{capacity.tex}%
+    \pdfmdfivesum file{windows.tex}%
+    \pdfmdfivesum file{wave-data.tex}%
+    \pdfmdfivesum file{evolution.tex}%
+    \pdfmdfivesum file{circuit-details.tex}%
+    \pdfmdfivesum file{scale.tex}%
+    \pdfmdfivesum file{opening.tex}%
+    \pdfmdfivesum file{binary.tex}%
+    \pdfmdfivesum file{parity.tex}%
+    \pdfmdfivesum file{bethe.tex}%
+    \pdfmdfivesum file{wave.tex}%
+    \pdfmdfivesum file{finite.tex}%
+    \pdfmdfivesum file{universal.tex}%
+    \pdfmdfivesum file{shaping.tex}%
+    \pdfmdfivesum file{complexity.tex}%
+    \pdfmdfivesum file{questions.tex}%
+    \pdfmdfivesum file{lift.tex}%
+    \pdfmdfivesum file{comparison.tex}%
+    \pdfmdfivesum file{boundary.tex}%
+    \pdfmdfivesum file{conclusion.tex}%
+    \pdfmdfivesum file{pilots.tex}%
+    \pdfmdfivesum file{certificate.tex}%
+    \pdfmdfivesum file{acknowledgments.tex}%
+    \pdfmdfivesum file{references.tex}%
+    \ifdefined\FullCircuits extended\else article\fi}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,bm}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=28mm,vmargin=26.5mm,headheight=14pt,footskip=25pt]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,xurl,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\definecolor{ink}{RGB}{20,59,86}
+\usepackage[pdfencoding=auto,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\definecolor{blueink}{HTML}{123851}
+\definecolor{pine}{HTML}{006660}
+\definecolor{lightink}{HTML}{E8F0F5}
+\definecolor{lightpine}{HTML}{E3F3F0}
+\hypersetup{linkcolor=blueink,urlcolor=pine,citecolor=pine,
+  pdftitle={Universal Spatially Coupled Codes Achieve the Multiple-Access Capacity Region Under Belief Propagation},
+  pdfauthor={Amund S. Erichsen},
+  pdfinfo={AuthorEmail={amund.s.erichsen@proton.me}},
+  pdfsubject={The full average-error capacity region under joint belief propagation},
+  pdfkeywords={Multiple access, spatial coupling, belief propagation, compound channels, capacity}}
+\newcommand{\HH}{H}
+\newcommand{\MI}{I}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\scomp}{S^{\mathsf c}}
+\newcommand{\checkto}{\mathcal D}
+\newcommand{\siteto}{\mathcal B}
+\newcommand{\perfect}{\top}
+\newcommand{\nullch}{\bot}
+\newcommand{\eid}{\mathsf U}
+\newcommand{\vr}{\mathsf R}
+\newcommand{\vf}{\mathsf V}
+\newcommand{\bhat}{Z}
+\newcommand{\ts}{\textstyle}
+\newcommand{\Tag}{\Lambda}
+\newcommand{\pv}{\mathrm p}
+\newcommand{\vv}{\mathrm v}
+\urlstyle{tt}
+% Set this to the permanent public archive URL when one has been assigned.
+\newcommand*{\ArchiveURL}{https://doi.org/10.5281/zenodo.25421846}
+\newcommand{\archive}{\ifx\ArchiveURL\empty\texttt{capacity-release}\else
+  \href{\ArchiveURL}{\texttt{capacity-release}}\fi}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{definition}[lemma]{Definition}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\hyphenation{Mac-Kay Bhatt-achar-yya hypo-theses}
+
+% One typewriter column per Lean character. Preserve Unicode on copy.
+\newcommand{\leanglyph}[2]{%
+  \leavevmode\hbox to\fontcharwd\font`0{\hss
+    \pdfliteral direct {/Span << /ActualText <FEFF#1> >> BDC}%
+    \ensuremath{#2}%
+    \pdfliteral direct {EMC}\hss}}
+\DeclareUnicodeCharacter{0394}{\leanglyph{0394}{\Delta}}
+\DeclareUnicodeCharacter{03A8}{\leanglyph{03A8}{\Psi}}
+\DeclareUnicodeCharacter{03B4}{\leanglyph{03B4}{\delta}}
+\DeclareUnicodeCharacter{03B9}{\leanglyph{03B9}{\iota}}
+\DeclareUnicodeCharacter{2080}{\leanglyph{2080}{{}_{0}}}
+\DeclareUnicodeCharacter{2082}{\leanglyph{2082}{{}_{2}}}
+\DeclareUnicodeCharacter{2115}{\leanglyph{2115}{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\leanglyph{211D}{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\leanglyph{2192}{\to}}
+\DeclareUnicodeCharacter{2194}{\leanglyph{2194}{\leftrightarrow}}
+\DeclareUnicodeCharacter{21A6}{\leanglyph{21A6}{\mapsto}}
+\DeclareUnicodeCharacter{2200}{\leanglyph{2200}{\forall}}
+\DeclareUnicodeCharacter{2203}{\leanglyph{2203}{\exists}}
+\DeclareUnicodeCharacter{2227}{\leanglyph{2227}{\wedge}}
+\DeclareUnicodeCharacter{2228}{\leanglyph{2228}{\vee}}
+\DeclareUnicodeCharacter{2264}{\leanglyph{2264}{\le}}
+
+\title[Universal spatially coupled codes]{Universal spatially coupled codes achieve\\
+the multiple-access capacity region\\
+under belief propagation}
+\author{Amund S. Erichsen}
+\email{\href{mailto:amund.s.erichsen@proton.me}{amund.s.erichsen@proton.me}}
+\date{}
+\subjclass[2020]{94A15, 94A24, 94B05}
+\keywords{Multiple-access channels, compound channels, spatial coupling, belief propagation, Bethe functional}
+
+\begin{document}
+\input{opening}
+\clearpage
+\input{binary}
+\input{parity}
+\input{bethe}
+\input{wave}
+\input{finite}
+\input{shaping}
+\input{universal}
+\input{questions}
+\clearpage
+\appendix
+\input{lift}
+\input{comparison}
+\input{complexity}
+\input{boundary}
+\input{pilots}
+\ifdefined\FullCircuits\else\clearpage\fi
+\input{conclusion}
+\clearpage
+\input{certificate}
+\clearpage
+\input{acknowledgments}
+\input{references}
+\end{document}

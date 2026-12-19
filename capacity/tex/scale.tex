@@ -1,0 +1,147 @@
+\subsection{An explicit asymptotic scale}\label{sec:scale}
+
+Two constants in the preceding proof require care as the margin
+shrinks. The size of the time-sharing alphabet may grow along a
+sequence of designs, and the grid in \eqref{eq:cell} counts cells
+for a whole batch. For the explicit rates stated in Section~\ref{sec:intro},
+we change just the schedule and the output quantizer. We first
+bound the loss from scheduling, independently of the number of design
+states. We then quantize a physical output before forming batches.
+
+\begin{lemma}[Scheduling the input laws]\label{lem:schedule}
+There is a constant $A_0$, depending only on the input alphabets,
+with the following property. For any finite design $D$ and any
+positive integer $B$, we can schedule $B$ of its product laws, with
+repetition, so that the scheduled laws $p^{(1)},\ldots,p^{(B)}$
+satisfy, simultaneously for all cuts and finite channels,
+\[
+ \left|\sum_{\nu=1}^B I_S(p^{(\nu)},W)-B I_S(D,W)\right|\le A_0 ,
+\]
+where a single product law denotes a one-state design.
+\end{lemma}
+
+\begin{proof}
+Put $a_X=\prod_i|\cX_i|$. We first approximate $p\mapsto I_S(p,W)$
+uniformly by linear combinations of a common list of $d_m$ functions
+of $p$, where $d_m$ grows at most polynomially in $m$ and the error is
+$O(2^{-m})$. Normalize each nonzero output column by
+$\lambda_y=a_X^{-1}\sum_x W(y\mid x)$, and put
+$v_x=W(y\mid x)/\lambda_y\in[0,a_X]$. With $\Lambda(u)=u\log_2 u$,
+$\Lambda(0)=0$, the cut is the $\lambda_y$-average of
+\[
+ \sum_{b}p_{\scomp}(b)
+ \left[
+   \sum_{a}p_S(a)\Lambda(v_{a,b})
+   -\Lambda\left(\sum_a p_S(a)v_{a,b}\right)
+ \right].
+\]
+Here $a,b$ range over the two input subtuples. The $\log_2\lambda_y$
+terms cancel between the two output entropies. Only the last term
+inside the brackets needs approximation.
+
+For $m\ge1$ partition each coordinate $p_S(a)$ into the interval
+below $2^{-2m}$ and the $2m$ dyadic intervals above it, including
+the endpoint one. Within a resulting box discard the small coordinates
+in the inner sum. This changes its argument by at most
+$a_X^2 2^{-2m}$ and hence changes $\Lambda$ by $O(m2^{-2m})$,
+as follows by integrating $(1+\ln u)/\ln 2$ near zero. The remaining linear form $u$ lies
+in $[\xi,2\xi]$, where $\xi$ is its value at the retained lower
+endpoints. If $\xi=0$ it vanishes. Otherwise write
+$r=1-u/(2\xi)$ and expand $\ln u=\ln(2\xi)+\ln(1-r)$ through
+degree $m$ in $r$. The tail is at most $2^{-m}$ because
+$0\le r\le1/2$.
+After multiplication by $u/\ln 2$ this gives the asserted error.
+Take the box indicators times all monomials of degree at most $m+1$
+in $p_S(a)$, multiplied by $p_{\scomp}(b)$, and include the linear
+terms and the constant one. The number of coordinates and cuts is
+fixed. Both the number of boxes and the number of monomials on
+each box are polynomial in $m$. The coefficients can depend
+on the channel, but the list and the error bound do not.
+
+Start with real counts $B\Pr(A=\alpha)$ on the design states.
+At level $m=\lceil\log_2(B+1)\rceil$ preserve the weighted sums of
+all $d_m$ functions while reducing the number of fractional counts
+to at most $d_m$. Indeed, each state gives a column of $d_m$
+function values. If more than $d_m$ states have fractional counts,
+their columns are linearly dependent. Move along a dependence until a count reaches its floor
+or ceiling, keeping each count within its original unit interval and
+freezing integers. The total stays $B$. Repeat at levels $m-1,\ldots,1$,
+then round the last fractional counts preserving just the total.
+At the first level the total absolute change is at most $2B$, and
+at each subsequent level $l$ it is at most $d_{l+1}$. Since the
+approximant at each level integrates exactly against the change, the
+accumulated error is bounded by a constant times
+\[
+       B2^{-m}+\sum_{l\ge1}d_{l+1}2^{-l}+d_1 .
+\]
+This proves the scheduling assertion.
+\end{proof}
+
+\emph{Batch and ring.}
+In Proposition~\ref{prop:shape} use this schedule and choose $h=O(1/\rho)$
+so that $\alpha_h^K(V_S+\rho)\ge V_S+\rho/2$ on the active cuts.
+It suffices to take $B\ge h$ and $B\rho/2\ge A_0+2K+10$.
+After rounding the sender laws, each such cut has at least
+$\alpha_h^K[B(V_S+\rho)-A_0]\ge B V_S+2K+10$ bits. Thus we can
+use $B=O(1/\rho)$ even without a bound on the number of design states.
+
+Take $\rho=1/j$ in \eqref{eq:region} as the slack allowance, and
+$V_i=R_i-2/j$ on positive coordinates for all sufficiently large $j$,
+leaving zeros fixed. This gives \eqref{eq:interior}. Keep $d$ fixed.
+Then $B=O(j)$ and $C=O(j)$. At margin four, choose the smallest
+admissible integer $w$ in \eqref{eq:width}, then the least $L\ge w$
+with $L\ge w(n_i+k_i)$ for all $i$, and finally the least admissible
+$J,T$. Since $\gamma$ is now constant, $w=O(j)$ and $L,J,T=O(j^2)$.
+
+\emph{A smaller grid.}
+For a supplied channel apply \eqref{eq:cell} to each \emph{physical}
+use before batching, with input size $a_X$ and precision
+$H=B(h_*+1)$ in place of $h_*$. The alphabet size per use is at most
+$q_H=(Ha_X+1)^{a_X}$. The postprocessing in the proof of
+\eqref{eq:cell} dominates $\alpha_H W$. Its product over $B$ uses
+dominates $\alpha_H^B W^{\otimes B}$, and
+$\alpha_H^B\ge1-B/(H+1)\ge\alpha_{h_*}$. The same domination holds
+after shaping and adjoining the inactive labels. By
+Lemma~\ref{lem:dom} and data processing the compressed batch has
+margin at least eight. For training on the fixed alphabet $\cY$ use
+the original pilot table of Appendix~\ref{sec:pilots}, which already
+has margin eight on successful estimation.
+
+Pad either batch alphabet to size
+$r'=\max(q_H,|\cY|)^B 2^{\sum_{i\notin\cI}n_i}$ and round the
+resulting table directly by \eqref{eq:up} with $h_g=M+h_*$.
+No further compression is needed. The rounded margin is at least
+six, so the proof of Proposition~\ref{prop:grid} applies with
+$D_g=(h_g+1)r'$ and $b_g=ar'$. In particular the \emph{same}
+realization works for the two modes. The comparison for training
+still uses the unchanged decoder for each fixed pilot record.
+
+\emph{Lengths and errors.}
+Choose $s=j^3$, $t=T+s$ and use \eqref{eq:grow}.
+By \eqref{eq:size},
+\[
+ \log_2 N=2^t+O(t\log(j+1)),\quad
+ t=s+O(j^2),\quad b_g=\exp(O(j\log(j+1))).
+\]
+Thus $\log(D_g+1)=O(2^t)$ and \eqref{eq:E} gives
+\[
+ \ln E_s\le-(\ln 2)15^s+2^{s+o(s)} .
+\]
+By \eqref{eq:growth} and \eqref{eq:pilots}, $\log g_0=O(j)$, so $\log m_e=O(jt)$
+and the prefix has length $\exp(O(jt))$. The extra terms in
+\eqref{eq:trainbound} leave the same leading negative term in the
+logarithmic bound. In either mode, writing $n=N$ or $N_+$, we obtain
+for large $j$
+\[
+   \max_i |m_i/n-R_i|=O((\log\log n)^{-1/3}),\qquad
+   \sup_W P_{\rm e}(W)\le \exp\bigl(-(\ln n)^2\bigr),
+\]
+since $(\ln n)^2=2^{2s+o(s)}=o(15^s)$. The supremum is over the
+channels of the respective mode.
+
+Finally $F_t$ and the arithmetic bit lengths are $\exp(O(jt))$.
+Even the number $(m_e+1)^{ar}$ of histogram tables has logarithm
+at most $\exp(O(j))\,O(jt)=o(\log N)$. The lookup and arithmetic
+cost per decision is therefore $N^{o(1)}$ for each fixed output
+alphabet. Affine encoding and the shaping lookups cost at most
+$N^2\exp(O(j))\le N^3$ per sender for large $j$.

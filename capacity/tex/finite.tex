@@ -1,0 +1,79 @@
+\section{From profile to code}\label{sec:finite}
+
+Under strict slack, the positive cost of residual uncertainty in
+Theorem~\ref{thm:exact} drives the decoding front across the coupled
+ring in Section~\ref{sec:wave}. The doubly exponential decay that
+follows is fast enough to sum over a whole block, provided the tree
+calculation stays exact as the number of rounds grows.
+
+\subsection{A finite lift}
+
+Place $|\Gamma|$ copies of the site and check batches in each
+of the $L$ sections, giving $M=L|\Gamma|$ locations. A lift matches
+sockets of the same type, with a check in section $z+j$ for a site
+in section $z$, where $0\le j<w$ and indices are cyclic. As on the
+ring, prescribe the bits in the last $w$ sections. BP starts from
+these bits and uniform private messages. Each round updates checks
+and then sites by the sum-product rule of Section~\ref{sec:rule}.
+The final belief uses every incoming reply.
+
+\begin{lemma}[Exact finite lift]\label{lem:lift}
+Fix the batch and ring, $t\ge1$, a depth $a_0\ge4t$ and an integer
+$R_0\ge1$. There is a family of lifts indexed by random keys, with
+$R_0\le|\Gamma|\le R_0\exp(O_C(a_0))$ and no repeated bit in any
+check. Draw all bits independently and fairly, supply their actual
+parities and public values, and use independent copies of $Q$.
+
+At any location, choose a uniform outgoing site socket of a given
+type. Averaging over the keys, the joint law of its bit and its
+normalized message after $t$ rounds is exactly that of the bit and
+its posterior in the ring recursion. For each fixed matching, even
+if extra pins are chosen from that matching, the error of a full
+belief with the pins is at most the error of any outgoing message
+at that bit without them.
+\end{lemma}
+
+Appendix~\ref{app:lift} constructs the lift by separating the
+possible branches before the keys are drawn. The order of the two
+comparisons matters. We can choose the pins after seeing the matching
+and still use the averaged tree law for the messages without pins.
+
+\subsection{Separate encoders and block error}\label{sec:encoders}
+
+Fix any nonnegative integer payloads $m_i$ satisfying
+\begin{equation}\label{eq:room}
+ m_i+w|\Gamma|(n_i+k_i)\le M k_i .
+\end{equation}
+For sender $i$ the $M n_i$ parity equations and the public bits
+leave at least $m_i$ free coordinates out of $M(n_i+k_i)$.
+Choose $m_i$ information coordinates and pin enough of the others
+to make the projection onto them bijective. Section~\ref{sec:short}
+gives the construction, including the case of dependent parity rows.
+Translate the resulting linear codes by a uniform vector $d_0$ of
+all bits. Once fixed, its syndromes and pinned values are known to
+the decoder. Each sender uses its own part of the translate and
+transmits only its visible coordinates. The receiver subtracts the
+translate from the full-belief decisions and reads the information
+coordinates.
+
+\begin{proposition}[Ensemble block error]\label{prop:block}
+Choose the generators by any rule depending on the matching before
+drawing $d_0$. For every $Q$ of margin $\delta>0$ with parameters
+as in \eqref{eq:width}, $t=T+s$ and $a_0\ge4t$,
+\begin{equation}\label{eq:block}
+          \EE_{\rm keys,\,translate} P_{\rm e}(Q)\le M C z_s/2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each fixed message and matching, averaging over $d_0$ gives
+independent fair bits. An error on the messages implies an error
+on at least one full belief. Count each bit error once per incident
+socket, which can only increase the sum. At fixed matching its
+expectation is bounded by the sum of the outgoing message risks
+without the extra pins, by Lemma~\ref{lem:lift}. By the same lemma,
+after averaging over keys the sum for one location and type is $c_\lambda$ times
+the corresponding tree error. The latter is at most $z_s/2$ by
+Proposition~\ref{prop:entry}. Sum over locations and types.
+No independence between distinct decisions is required.
+\end{proof}

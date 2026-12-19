@@ -1,0 +1,60 @@
+\section{Formal verification}\label{sec:verification}
+
+The finite probability model, the coding and converse statements, the
+fixed-point identity, and the finite-tree and circuit bounds were checked
+in Lean~4.36.0, Lean4Lean and Nanoda. The quantitative choice of a
+diagonal sequence in Section~\ref{sec:scale} is a separate argument in
+the text. The plotted iteration is a numerical illustration.
+
+The following signatures come from the \texttt{Capacity} namespace.
+The sender type $\iota$ is finite and nonempty in the coding theorems,
+with input family $X$ and training alphabet $Y$. The predicate
+\texttt{CoupledSequence} requires the rate, graph, complexity and error
+bounds along the same sequence. In \texttt{Layout}, $P$ is the batch
+layout and $Q$ its label channel. In \texttt{Net}, $N$ denotes the
+network and $M$ the payload lengths. The archive's README gives
+the enclosing parameters, definitions and full correspondence.
+
+\begingroup
+\fontsize{9.45}{11.8}\selectfont
+\setlength{\parskip}{0pt}
+\setlength{\topsep}{3pt}
+\par\smallskip\noindent{\small\textbf{Capacity and the compound decoder} (\texttt{MAC}).}
+\begin{verbatim}
+theorem joint_coding (F : Class X) (R : ι → ℝ) (Y : Type) [Fintype Y] [Nonempty Y] :
+    (Approachable F R ↔ Shannon F R) ∧
+    (CoupledSequence F R Y ↔ Shannon F R)
+
+theorem joint_compound (G : Table X Y → Prop) (R : ι → ℝ) :
+    (CommonSequence G R ↔ Shannon (tables G) R) ∧
+    (CoupledSequence (tables G) R Y ↔ CommonSequence G R)
+\end{verbatim}
+\par\smallskip\noindent{\small\textbf{Exact Bethe optimum} (\texttt{Layout}).}
+\begin{verbatim}
+theorem optimum :
+    ∃ S₀ : Finset ι, (∀ S, P.slack Q S₀ ≤ P.slack Q S) ∧
+      IsLeast (Set.range (P.Ψ Q)) (P.H₀ + P.slack Q S₀) ∧
+      ∀ t : P.Fixed Q, P.Ψ Q t = P.H₀ + P.slack Q S₀ ↔
+        ∃ S : Finset ι, P.slack Q S = P.slack Q S₀ ∧ similar t.y (mask S) ∧
+          similar t.x (P.send Q (mask S))
+\end{verbatim}
+\par\smallskip\noindent{\small\textbf{One parity check} (\texttt{Row}, with \texttt{T} denoting $\mathcal T$).}
+\begin{verbatim}
+theorem parity_check (x : PairList) :
+    let u := (Ch.rowView (incoming x) (false,0)).residual fair
+    let v := (Ch.rowView (incoming x) (true,0)).residual fair
+    let T := 16*u + 16*v - Ch.joint (incoming x)
+    let Δ := T - (u+(1-u)*v)
+    0 ≤ Δ ∧ (∀ q b,(1-(out x q).residual fair)*((out x b).residual fair)^2 ≤ 8192*Δ) ∧
+    (Δ = 0 → (∀ b,out x b ≤ Ch.null B₂) ∨ ∀ b,Ch.full B₂ ≤ out x b)
+\end{verbatim}
+\par\smallskip\noindent{\small\textbf{Ensemble block error} (\texttt{Net}).}
+\begin{verbatim}
+theorem random_code (gen : ∀ K,N.Matrices K M) {δ : ℝ} {J T : ℕ}
+    (hs : N.P.Steps δ N.F.w N.F.L J T) (hm : N.P.Meets Q δ)
+    (s : ℕ) (ht : 4*(T+s) ≤ N.depth) :
+    (FD.unif N.Keys).E (fun K ↦ (FD.unif N.Sheet).E fun d ↦
+      (Code.mk K d (gen K)).failure Q (T+s)) ≤
+    Fintype.card N.Loc * (N.P.C * (tailZ s/2))
+\end{verbatim}
+\endgroup

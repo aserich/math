@@ -1,0 +1,38 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.95cm,font=\small,>=Latex,
+ point/.style={circle,draw=blueink,fill=white,thick,inner sep=0pt,minimum size=5.8pt},
+ check/.style={rectangle,draw=blueink,fill=white,thick,inner sep=0pt,minimum size=5.8pt},
+ flow/.style={line width=.76pt,postaction={decorate},
+  decoration={markings,mark=at position .47 with {\arrow{Latex[length=1.7mm]}}}},
+ pathA/.style={blueink,flow},pathB/.style={pine,flow}]
+  \fill[blueink!6] (-3.46,-.4) rectangle (.5,2.52);
+  \draw[blueink!55,dashed] (.5,-.4) -- (.5,2.52);
+  \node[blueink] at (-1.48,2.88) {Public sites};
+  \node[blueink] at (4.5,2.88) {Private sites};
+  \node[anchor=east] at (-3.62,2.1) {Site $\mu_z$};
+  \node[anchor=east] at (-3.62,0) {Check $D_t$};
+  \draw[blueink!30] (-3.65,0)--(8.65,0) (-3.65,2.1)--(8.65,2.1);
+  \fill[lightpine] (3.64,-.25) rectangle (7.36,.25);
+  \fill[blueink!13] (-1.36,1.85) rectangle (2.36,2.35);
+  \foreach \z in {-3,-2,...,8} {
+    \node[point] (s\z) at (\z,2.1) {};
+    \node[check] (c\z) at (\z,0) {};
+    \node[font=\footnotesize] at (\z,-.63) {$\z$};
+  }
+  \foreach \z in {-3,-2,-1,0} {\node[point,fill=blueink] at (\z,2.1) {};}
+  \node[check,fill=blueink] (targetc) at (2,0) {};
+  \node[point,fill=pine,draw=pine] (targets) at (4,2.1) {};
+  \foreach \z in {-1,0,1,2} {\draw[pathA] (s\z)--(targetc);}
+  \foreach \z in {4,5,6,7} {\draw[pathB] (c\z)--(targets);}
+  \node[blueink,anchor=east] at (-.73,.78) {$x_2$};
+  \node[pine,anchor=west] at (6.59,1.31) {$y_4$};
+  \node[anchor=east,font=\footnotesize] at (-3.62,-.63) {Section};
+\end{tikzpicture}
+\caption{The two coupling windows for $w=4$. Check $2$ samples sites
+$-1,\ldots,2$ for $x_2$. Site $4$ samples checks $4,\ldots,7$ for
+$y_4$. Each arrow has weight $1/4$. The half-line fixes every site
+at $z\le0$. On the ring, the last four public sites wrap around
+to supply this same left boundary.}
+\label{fig:windows}
+\end{figure}

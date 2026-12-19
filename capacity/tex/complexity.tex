@@ -1,0 +1,65 @@
+\section{Incidences, precision and Boolean circuits}\label{sec:cost}
+
+\subsection{Binary sparsity}
+
+At each of the $M$ locations there are $32 n_\Sigma$ parity incidences,
+$n_\Sigma$ observation incidences and at most $n_\Sigma+k_\Sigma$
+unary incidences, merging pins at the same bit. This is at most
+$35 n_\Sigma$. In particular, if $R_i^+$ denotes $R_i$ when positive and one otherwise,
+and $V_i^+\le R_i^+$ for all $i$, the
+total is at most
+\begin{equation}\label{eq:wires}
+                  35Nd\sum_i(R_i^++2).
+\end{equation}
+This count includes the extra shortening used to obtain exactly the
+specified number of message bits. Neither the cut averaging nor the
+choice of a grid table adds a constraint to the binary code.
+
+\subsection{Integer messages and locality}\label{sec:integer}
+
+Use unnormalized integer pairs, starting with ones or point masses,
+and likelihood counts out of $D_g$. Each incoming normalization and each
+likelihood denominator is a common factor in the two outgoing entries.
+Removing them preserves every comparison, including ties and zero
+pairs.
+
+Let $F_t=g_0^t$, where
+\begin{equation}\label{eq:growth}
+\begin{aligned}
+ g_c&=1+2^{31}(1+31),\\
+ g_v&=1+a(2+16 n_\Sigma),\quad g_p=1+2(2+D_{\pv}),\\
+ g_0&=(g_v+g_p)g_c .
+\end{aligned}
+\end{equation}
+After $t$ rounds each weight is a sum-product formula with at most
+$F_t$ leaves, each $0$, $1$ or one likelihood entry. Indeed, the
+initial weight needs one leaf. A check sums over at most $2^{31}$
+assignments with 31 factors each. At a visible site the corresponding
+bounds are $a=2^{n_\Sigma}$ assignments and $16n_\Sigma$ replies
+plus one likelihood. At a punctured site they are two assignments and
+$D_{\pv}$ replies plus one unary factor. The constants in
+\eqref{eq:growth} include initial zeros and ones and allow the full
+belief in the last pass. A decision compares two such weights and
+possibly flips the result according to the translate. With the table
+fixed, its formula reads at most $2F_t$ batch outputs.
+
+\subsection{Boolean cost with the code fixed}
+
+\ifdefined\FullCircuits
+\input{circuit-details}
+\else
+We count Boolean gates of fan-in at most three, with free copying,
+binary message wires and one-hot channel symbols. Conditional on the
+chosen table, each decision compares two integer formulas of at most
+$F_t=g_0^t$ leaves each by \eqref{eq:growth}. If $D_g\le 2^b$,
+a subformula with $f$ leaves is at most $2^{bf}$ by induction on sums
+and products. Thus $bF_t+1$ bits suffice. At fixed design $b=O(2^t)$,
+and integer arithmetic costs a polynomial in $2^t$. Each likelihood
+bit is a lookup on $B$ outputs and, for the learned decoder, one of
+at most $(m_e+1)^{ar}$ pilot histograms in the notation of
+Appendix~\ref{sec:pilots}. Counting the pilots and testing each
+histogram also costs a polynomial in $2^t$ for fixed design and output
+alphabet. The decoder therefore uses $N(\log N)^{O(1)}$ gates.
+Affine encoding followed by a fixed shaping table costs $O(N^2)$
+per sender. The archive includes the full gate counts.
+\fi

@@ -1,0 +1,75 @@
+\section{Learning the channel with a short prefix}\label{sec:pilots}
+
+We prove the training assertion of Corollary~\ref{cor:trained} at
+fixed design. Appendix~\ref{app:limits} takes the diagonal limit.
+Fix $\cY$. The receiver will estimate the entire label channel
+\eqref{eq:joint}, of output size $r=|\cY|^B 2^{\sum_{i\notin\cI} n_i}$.
+We compare the laws only on the outputs read by one decision.
+Comparing the full blocks would require much finer estimates.
+
+By Section~\ref{sec:integer}, each decision with a fixed table
+reads at most $2F_t$ batch outputs. Choose the precision and the number of pilots per row by
+\begin{equation}\label{eq:pilots}
+     h_e=h_*+2 F_t,\qquad m_e=(2 h_e r)^2\,15^s .
+\end{equation}
+For each possible joint label $u$ use $m_e$ independent pilot
+batches. The senders follow a fixed public schedule, each applying
+$f_i$ to its designated part of $u$. Supply the known inactive labels
+to each pilot observation as in \eqref{eq:joint}. The pilot data are
+independent across batches and independent of the messages and data
+block. From the empirical row frequencies $\widehat p_u$ form
+the smoothed table
+\[
+           \widehat Q_u=\alpha_{h_e}\widehat p_u+
+                         (1-\alpha_{h_e})\mathrm{Unif}_r
+\]
+and use it in place of $Q$ throughout the supplied rule, including
+the cell map and the rounding. All operations are fixed before specifying
+the channel law.
+
+\begin{proposition}[Estimated likelihoods]\label{prop:pilots}
+With the code chosen in Proposition~\ref{prop:grid}, the resulting
+error throughout \eqref{eq:interior} is at most
+\begin{equation}\label{eq:trainbound}
+        ar\,2^{-15^s}+\left(\sum_i m_i\right)\exp(1)E_s .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With probability at least $1-ar\,2^{-15^s}$ the following bound
+holds entrywise.
+\begin{equation}\label{eq:learn}
+                   \widehat Q\ge\alpha_{h_e}Q .
+\end{equation}
+Indeed let $p$ be one true entry, $C_p$ its pilot count in
+the row, and $\theta=(2 h_e r)^{-1}$. For a Bernoulli variable $Z$
+of mean $p$, $\EE e^{-\theta Z}\le \exp(-\theta p+\theta^2)$
+by $e^{-\theta}\le1-\theta+\theta^2$. Multiplication and Markov's
+inequality give
+\[
+ \PP\{C_p<m_e(p-2\theta)\}\le
+ \exp(-m_e\theta^2)\le2^{-15^s}.
+\]
+The added uniform mass covers $2\theta\alpha_{h_e}$ in every entry.
+Sum the probabilities over all $ar$ entries.
+
+Fix successful training data. Lemma~\ref{lem:dom} takes the ten bits
+of margin in Proposition~\ref{prop:shape} to at least eight for $\widehat Q$.
+The common code has error at most $E_s$ on that estimated channel
+with its own cell map and rounded decoder. On the true channel keep
+the decoder \emph{unchanged}. For any fixed message and any one
+payload bit, restrict the product laws to the at most $2F_t$ output
+positions read by that decision. By \eqref{eq:learn} the true
+probability of a bit error is at most
+$(1+1/h_e)^{2F_t}\le\exp(1)$ times its probability under $\widehat Q$.
+Average over messages and bound each latter probability by the block
+error under $\widehat Q$. A union bound over the payload bits and the
+probability of unsuccessful training give \eqref{eq:trainbound}.
+\end{proof}
+
+At fixed design and margin, $g_0,B,a,r$ are constant and both
+$g_0^t$ and $15^s$ are bounded by powers of $2^t\le\log_2 N$.
+Thus $N_+=N+B a m_e=N+(\log N)^{O(1)}$ and $m_i/N_+\to V_i$.
+The bound \eqref{eq:trainbound} is $o(N_+^{-p})$ uniformly in
+\eqref{eq:interior} for each fixed $p$. Section~\ref{sec:boundary}
+now gives Corollary~\ref{cor:trained}.

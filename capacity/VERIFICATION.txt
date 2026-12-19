@@ -1,0 +1,369 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Revision mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Revision plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+Revision LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+Revision importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+Revision proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Revision aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Revision Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+Revision batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Revision Cli 50810f72af7618bee62fe9800dc26e806c188703
+Verified Capacity.Local
+Verified Capacity.Cones
+Verified Capacity.Gates
+Verified Capacity.Probability
+Verified Capacity.Shift
+Verified Capacity.Weights
+Verified Capacity.Lookup
+Verified Capacity.Matrices
+Verified Capacity.Product
+Verified Capacity.Program
+Verified Capacity.Ripple
+Verified Capacity.Series
+Verified Capacity.Systematic
+Verified Capacity.Window
+Verified Capacity.Bound
+Verified Capacity.Entropy
+Verified Capacity.Independent
+Verified Capacity.Information
+Verified Capacity.Laws
+Verified Capacity.Channel
+Verified Capacity.Parity
+Verified Capacity.Atomic
+Verified Capacity.Dominance
+Verified Capacity.Projection
+Verified Capacity.Simplex
+Verified Capacity.Subset
+Verified Capacity.Affinity
+Verified Capacity.Cut
+Verified Capacity.Discrepancy
+Verified Capacity.Round
+Verified Capacity.Sharp
+Verified Capacity.Bethe
+Verified Capacity.Check
+Verified Capacity.Compress
+Verified Capacity.Entry
+Verified Capacity.Gate
+Verified Capacity.Memoryless
+Verified Capacity.CheckInfo
+Verified Capacity.CheckZ
+Verified Capacity.ProjectionOrder
+Verified Capacity.Saturation
+Verified Capacity.Row
+Verified Capacity.Layout
+Verified Capacity.Scores
+Verified Capacity.ScoreLaw
+Verified Capacity.Site
+Verified Capacity.Facet
+Verified Capacity.Packing
+Verified Capacity.Simulate
+Verified Capacity.SiteZ
+Verified Capacity.Costs
+Verified Capacity.Design
+Verified Capacity.Conditional
+Verified Capacity.Endpoints
+Verified Capacity.Inactive
+Verified Capacity.LocalData
+Verified Capacity.Quota
+Verified Capacity.Fixed
+Verified Capacity.Shaping
+Verified Capacity.WindowMix
+Verified Capacity.Line
+Verified Capacity.SubsetWitness
+Verified Capacity.Optimum
+Verified Capacity.Propagation
+Verified Capacity.Rigidity
+Verified Capacity.Ring
+Verified Capacity.Decay
+Verified Capacity.Network
+Verified Capacity.Stability
+Verified Capacity.Decoder
+Verified Capacity.Resolution
+Verified Capacity.Walks
+Verified Capacity.Progressive
+Verified Capacity.Tickets
+Verified Capacity.Words
+Verified Capacity.LimitCost
+Verified Capacity.Tree
+Verified Capacity.LimitMask
+Verified Capacity.Route
+Verified Capacity.Complete
+Verified Capacity.Realize
+Verified Capacity.Accounting
+Verified Capacity.Block
+Verified Capacity.Iteration
+Verified Capacity.Example
+Verified Capacity.Flatten
+Verified Capacity.Histogram
+Verified Capacity.Marginal
+Verified Capacity.Profiles
+Verified Capacity.Estimate
+Verified Capacity.Reveals
+Verified Capacity.Counter
+Verified Capacity.Keyed
+Verified Capacity.ObservePins
+Verified Capacity.Select
+Verified Capacity.PinnedTree
+Verified Capacity.Posterior
+Verified Capacity.FullSite
+Verified Capacity.PinRisk
+Verified Capacity.Code
+Verified Capacity.Grid
+Verified Capacity.Shortening
+Verified Capacity.BinaryBP
+Verified Capacity.Tanner
+Verified Capacity.Universal
+Verified Capacity.Integer
+Verified Capacity.Plan
+Verified Capacity.Formula
+Verified Capacity.Reliability
+Verified Capacity.Family
+Verified Capacity.Unroll
+Verified Capacity.Compile
+Verified Capacity.Physical
+Verified Capacity.Achieve
+Verified Capacity.Decision
+Verified Capacity.Fano
+Verified Capacity.Circuit
+Verified Capacity.Converse
+Verified Capacity.Locality
+Verified Capacity.Backoff
+Verified Capacity.Cost
+Verified Capacity.Robust
+Verified Capacity.Encoder
+Verified Capacity.Prefix
+Verified Capacity.Learning
+Verified Capacity.Sparse
+Verified Capacity.LearnCircuit
+Verified Capacity.Overhead
+Verified Capacity.LearnSpeed
+Verified Capacity.Region
+Verified Capacity.DMC
+Verified Capacity.Limit
+Verified Capacity.Compound
+Verified Capacity.Execution
+Verified Capacity.Main
+Verified Capacity
+Verified Audit
+'Capacity.MAC.joint_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.joint_compound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.explicit_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.common_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.learned_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.capacity_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.endpoint_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.cut_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Design.rate_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.capacity_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.compound_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.prefix_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.CoupledSequence.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.entropy_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.strict_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.post_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.view_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.view_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.actual_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.actual_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.parity_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.cut_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Row.total_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.siteCheckEdge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.Fixed.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.point_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.entropy_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.relative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.noiseless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.stalled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Example.stalled_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Resolution.Same.context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.Progressive.value_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.Progressive.entropy_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.Progressive.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.Progressive.Endpoint.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.complete_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.site_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.check_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Profile.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Profile.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.SiteData.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.local_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.Z_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.ring_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Lift.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Lift.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Lift.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Cover.in_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Lift.finite_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Layout.palette_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.reverse_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.forward_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.visible_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.hidden_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.different_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.index_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.row_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.visible_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.hidden_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Binary.exists_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Binary.Generator.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.side_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.BP.binary_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.BP.single_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.factor_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.message_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.belief_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.observe_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.marked_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Cover.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Cover.check_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Cover.site_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.exact_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.mistake_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.full_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.posterior_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.per_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.no_worse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Reveal.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.random_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.tree_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.gain_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.gain_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Freq.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Freq.upward_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Freq.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.count_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.compressed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.rounded_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.mean_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Plan.size_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Plan.size_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Plan.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.cut_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.cut_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.cut_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.choose_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.error_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Training.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Training.estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.trained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.pilot_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learned_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.overhead_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.pilot_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learn_rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.posterior_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.Code.integer_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Net.posterior_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.integer_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.write_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.write_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.total_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Certified.wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learned_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learned_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Family.learn_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Certified.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Certified.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Both.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Both.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Logic.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Certified.programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Coupled.Both.programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.Below.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.finite_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.full_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.MAC.both_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.Ch.has_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.compound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.DMC.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 137 modules. 192 selected axiom reports.
+Shared generated lemma Capacity.FD.unif.congr_simp
+Shared generated lemma Capacity.Ch.truth.eq_1
+Shared generated lemma Capacity.MAC.Design.rate.eq_1
+Shared generated lemma Capacity.MAC.cut.congr_simp
+Shared generated lemma Capacity.Layout.mk.congr_simp
+Nonlogical compiler artifacts omitted 10
+   Capacity.Layout.iterate._unsafe_rec
+   Capacity.Layout.ring._unsafe_rec
+   Capacity.Layout.wall._unsafe_rec
+   Capacity.Logic.Program.ctorIdx._impl
+   Capacity.Logic.Program.run._unsafe_rec
+   Capacity.Logic.Source.ctorIdx._impl
+   Capacity.Logic.digit._unsafe_rec
+   Capacity.Net.Reveal.tree._unsafe_rec
+   Capacity.Net.decode._unsafe_rec
+   Capacity.copies._unsafe_rec
+Logical declarations 3098 including theorem declarations 1974
+Axioms in local declaration closure Classical.choice, Quot.sound, propext
+Export size in bytes 271017168
+Export SHA-256 aca72a48aee15df8e43f06c814d95ed63316d2efb0a368e5730e916b820e5a6a
+PASS. Export contains all 3098 local logical declarations.
+Checking leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker
+Checking lean4lean
+checked 41971 declarations
+PASS lean4lean
+Checking nanoda_bin
+PASS nanoda_bin

@@ -1,0 +1,121 @@
+\subsection{The subset average in Theorem~\ref{thm:exact}}\label{sec:bethe}
+
+\begin{proof}
+\emph{Attainment.}
+Call the prescribed list $y^S$. For $i\notin S$ the other sockets
+of the same bit already reveal it. For $i\in S$ the punctured
+messages are uninformative. Every reply to such a sender includes
+at least one other uninformative punctured input in its parity.
+It follows that $\checkto(\siteto(y^S))=y^S$. The incidence term
+vanishes, the check cost is $\sum_{i\in S}n_i$, and the missing
+site information is
+\[
+          \sum_{i\in S}k_i+H(U_S\mid U_{\scomp},Y).
+\]
+Thus the cost is $H_0+\sigma(S)$ even when the slack is negative.
+
+\emph{Lower bound.}
+Fix an arbitrary list $y$ and suppress it in the notation for the
+site entropies. For every subset $S$,
+\begin{align}
+ G&\le\sum_{i\notin S}n_i v_i+H(U_S\mid U_{\scomp},Y)\notag\\
+  &=\sum_{i\notin S}n_i v_i+\sum_{i\in S}(n_i-k_i)-\sigma(S).
+ \label{eq:subset}
+\end{align}
+Indeed, use the marginal entropies for the complement, condition on
+all of its bits, then discard the check replies for the remaining
+joint entropy. Keeping this last entropy joint preserves the full
+subset constraints.
+
+At a fixed pair, the bit entropy at a full site and the post-parity
+entropy at a check agree for each type. Both are $H(x_\lambda,y_\lambda)$
+because the experiments at the two ends of the socket are conditionally
+independent given the bit. The uniform socket average equals the
+uniform bit average since the degrees within each type are constant.
+Hence $u,v$ in Lemma~\ref{lem:parity} at sender $i$ are $h_i,v_i$.
+Equation~\eqref{eq:tc} gives
+\begin{equation}\label{eq:rowid}
+ \vf(x)-\eid(\checkto(x),x)=\sum_i n_i \mathcal T_i(x)
+\end{equation}
+even away from a fixed pair. Indeed $e-e_{-\ell}$ is exactly the
+gain for input $\ell$ on seeing the parity given its own experiment
+and the other observations. In detail, separating observation $\ell$
+from $(P,J)$ leaves precisely the output of the reply channel to
+$\ell$, independent of the separated observation given $X_\ell$.
+
+This also identifies the conventional Bethe entropy. Write $H_i^{\rm chk}$
+for the joint conditional entropy of the 32 bits given $(P,J)$ at a
+check of sender $i$. For any pair of message lists,
+\begin{align}
+ H_0-\Psi(x,y)
+ &=G+\sum_i k_i h_i+\sum_i n_iH_i^{\rm chk}\notag\\
+ &\quad-\sum_\lambda c_\lambda H(x_\lambda,y_\lambda).\label{eq:bethe}
+\end{align}
+Before the parity is revealed, the joint entropy at the check is
+$16[H(x_{i,\pv})+H(x_{i,\vv})]$ by independence. Revealing the parity
+subtracts $e_i(x)$. Substituting $I(y\mid x)=H(x)-H(x,y)$ in
+\eqref{eq:VU} proves \eqref{eq:bethe}. Thus the formula adds
+the site and check entropies and subtracts one entropy for each
+matched socket. The optimization here is over the fixed pairs of
+the uncoupled message recursion. No identification with a limiting
+maximum a posteriori entropy on a random graph is needed.
+
+Let $\sigma_*=\min_S\sigma(S)$. In \eqref{eq:subset} replace
+$\sigma(S)$ by $\sigma_*$ and average over independent inclusion of
+sender $i$ with probability $h_i$. We obtain
+\begin{align}
+ G+\sigma_*&\le\sum_i\big[(1-h_i)n_i v_i+h_i(n_i-k_i)\big]\notag\\
+ &=\sum_i(n_i \mathcal T_i-k_i h_i)-\sum_i n_i\Delta_i.\label{eq:mix}
+\end{align}
+Together with \eqref{eq:R} and \eqref{eq:rowid} this proves
+\begin{equation}\label{eq:excess}
+      \Psi(x,y)\ge H_0+\sigma_*+\sum_i n_i\Delta_i .
+\end{equation}
+At equality in \eqref{eq:exact} every $\Delta_i$ vanishes. By
+\eqref{eq:stable} the replies form some $y^S$. In the finite case
+entropy one is equivalent to an uninformative experiment, and entropy
+zero to a disjoint pair of output supports. The site messages are
+then fixed up to mutual postprocessing. The attainment calculation
+forces $\sigma(S)=\sigma_*$.
+\end{proof}
+
+When every nonempty set has margin $\delta>0$, use
+$\delta\ind_{\{S\ne\varnothing\}}$ in place of $\sigma_*$ in the
+same average. This replaces $\sigma_*$ on the left of \eqref{eq:mix} by
+\begin{equation}\label{eq:positive}
+                  \delta\left(1-\prod_i(1-h_i)\right).
+\end{equation}
+This term is strictly positive whenever any $h_i>0$. It will drive
+the finite-time argument.
+
+\subsection{A two-sender example}\label{sec:example}
+
+Take $k_1=k_2=1$, $d=3$. The channel forms the three-bit vector
+$Z=U_1\oplus U_2$ and passes it through a finite channel $W_0$.
+Let $I_{\oplus}=I(Z;Y)$ for a uniform $Z$.
+
+\begin{proposition}[A stalled recursion]\label{prop:stall}
+If $I_{\oplus}>2$, the perfect pair uniquely minimizes the Bethe potential
+up to mutual postprocessing. Nevertheless the uncoupled updates from
+$\nullch$ stay at $\nullch$ in every round.
+\end{proposition}
+
+\begin{proof}
+Given either input triple, $Z$ is still uniform, so each nonempty cut
+has information $I_{\oplus}$. The four costs furnished by
+Theorem~\ref{thm:exact}, relative to $H_0=8$, are
+\[
+             0,\qquad I_{\oplus}-1,\qquad I_{\oplus}-1,\qquad I_{\oplus}-2 .
+\]
+Only the empty subset minimizes. With uninformative input messages,
+however, each parity reply is uninformative and $Y$ alone is
+independent of either triple. The site update thus returns the same
+messages. This is the fixed pair for the full set of senders.
+\end{proof}
+
+For the example in Figure~\ref{fig:wave}, $W_0$ erases each of the
+three bits independently with probability $1/10$. Then $I_{\oplus}=27/10$
+and the smallest nonempty slack is $7/10$ bit per batch. These
+parameters concern the binary label channel itself. They require
+none of the rounding allowances used later to treat a whole compound
+class.

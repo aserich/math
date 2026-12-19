@@ -1,0 +1,1379 @@
+structure Capacity.FD (A : Type) [Fintype A] : Type
+number of parameters: 2
+fields:
+  Capacity.FD.mass : A → ℝ
+  Capacity.FD.nn : ∀ (a : A), 0 ≤ self.mass a
+  Capacity.FD.total : ∑ a, self.mass a = 1
+constructor:
+  Capacity.FD.mk {A : Type} [Fintype A] (mass : A → ℝ) (nn : ∀ (a : A), 0 ≤ mass a) (total : ∑ a, mass a = 1) :
+    Capacity.FD A
+def Capacity.FD.E : {A : Type} → [inst : Fintype A] → Capacity.FD A → (A → ℝ) → ℝ :=
+fun {A} [Fintype A] p f => ∑ a, p.mass a * f a
+def Capacity.FD.ent : {A : Type} → [inst : Fintype A] → Capacity.FD A → ℝ :=
+fun {A} [Fintype A] p => -p.E fun a => Capacity.lb (p.mass a)
+def Capacity.FD.pay : {A B : Type} →
+  [inst : Fintype A] → [inst_1 : Fintype B] → Capacity.FD A → (A → Capacity.FD B) → ℝ :=
+fun {A B} [Fintype A] [Fintype B] p k => (p.bind k).ent - p.E fun a => (k a).ent
+structure Capacity.Ch (A : Type) : Type 1
+number of parameters: 1
+fields:
+  Capacity.Ch.Y : Type
+  Capacity.Ch.out : Fintype self.Y
+  Capacity.Ch.law : A → Capacity.FD self.Y
+constructor:
+  Capacity.Ch.mk {A : Type} (Y : Type) [out : Fintype Y] (law : A → Capacity.FD Y) : Capacity.Ch A
+def Capacity.Ch.pair : {A : Type} → Capacity.Ch A → Capacity.Ch A → Capacity.Ch A :=
+fun {A} x y => { Y := x.Y × y.Y, out := instFintypeProd x.Y y.Y, law := fun a => (x.law a).tensor (y.law a) }
+def Capacity.Ch.info : {A : Type} → [inst : Fintype A] → Capacity.FD A → Capacity.Ch A → ℝ :=
+fun {A} [Fintype A] p x => p.pay x.law
+def Capacity.Ch.residual : {A : Type} → [inst : Fintype A] → Capacity.FD A → Capacity.Ch A → ℝ :=
+fun {A} [Fintype A] p x => p.ent - Capacity.Ch.info p x
+def Capacity.Ch.gain : {A : Type} → [inst : Fintype A] → Capacity.FD A → Capacity.Ch A → Capacity.Ch A → ℝ :=
+fun {A} [Fintype A] p y x => Capacity.Ch.info p (x.pair y) - Capacity.Ch.info p x
+def Capacity.Ch.capacity : {A : Type} → [Fintype A] → Capacity.Ch A → ℝ :=
+fun {A} [Fintype A] W => sSup (Set.range fun p => Capacity.Ch.info p W)
+@[reducible] def Capacity.Net.Payload : {ι : Type} → (ι → ℕ) → Type :=
+fun {ι} M => (i : ι) → Capacity.Bits (M i)
+@[reducible] def Capacity.MAC.Input : {ι : Type} → (ι → Type) → Type :=
+fun {ι} X => (i : ι) → X i
+@[reducible] def Capacity.MAC.Encoder : {ι : Type} → (ι → Type) → Type → (ι → ℕ) → Type :=
+fun {ι} X J m => (i : ι) → Capacity.Bits (m i) → J → X i
+def Capacity.MAC.input : {ι J : Type} →
+  {X : ι → Type} → {m : ι → ℕ} → Capacity.MAC.Encoder X J m → Capacity.Net.Payload m → J → Capacity.MAC.Input X :=
+fun {ι J} {X} {m} E b j i => E i (b i) j
+def Capacity.MAC.physical : {ι J : Type} →
+  [inst : Fintype J] →
+    [inst_1 : DecidableEq J] →
+      {X : ι → Type} →
+        {m : ι → ℕ} →
+          (W : Capacity.Ch (Capacity.MAC.Input X)) →
+            Capacity.MAC.Encoder X J m → Capacity.Net.Payload m → Capacity.FD (J → W.Y) :=
+fun {ι J} [Fintype J] [DecidableEq J] {X} {m} W E b => Capacity.FD.pi fun j => W.law (Capacity.MAC.input E b j)
+def Capacity.MAC.error : {ι J : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      [Fintype J] →
+        [DecidableEq J] →
+          {X : ι → Type} →
+            {m : ι → ℕ} →
+              (W : Capacity.Ch (Capacity.MAC.Input X)) →
+                Capacity.MAC.Encoder X J m → ((J → W.Y) → Capacity.Net.Payload m) → ℝ :=
+fun {ι J} [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J] {X} {m} W E read =>
+  (Capacity.FD.unif (Capacity.Net.Payload m)).E fun b =>
+    (Capacity.MAC.physical W E b).E fun y => Capacity.flag (read y ≠ b)
+structure Capacity.MAC.Transmission {ι : Type} (X : ι → Type) : Type 1
+number of parameters: 2
+fields:
+  Capacity.MAC.Transmission.T : Type
+  Capacity.MAC.Transmission.ft : Fintype self.T
+  Capacity.MAC.Transmission.dt : DecidableEq self.T
+  Capacity.MAC.Transmission.nt : Nonempty self.T
+  Capacity.MAC.Transmission.bits : ι → ℕ
+  Capacity.MAC.Transmission.send : Capacity.MAC.Encoder X self.T self.bits
+constructor:
+  Capacity.MAC.Transmission.mk {ι : Type} {X : ι → Type} (T : Type) [ft : Fintype T] [dt : DecidableEq T]
+    [nt : Nonempty T] (bits : ι → ℕ) (send : Capacity.MAC.Encoder X T bits) : Capacity.MAC.Transmission X
+def Capacity.MAC.Transmission.size : {ι : Type} → {X : ι → Type} → Capacity.MAC.Transmission X → ℕ :=
+fun {ι} {X} A => Fintype.card A.T
+def Capacity.MAC.Transmission.rate : {ι : Type} → {X : ι → Type} → Capacity.MAC.Transmission X → ι → ℝ :=
+fun {ι} {X} A => Capacity.MAC.achieved A.size A.bits
+structure Capacity.MAC.Design {ι : Type} (X : ι → Type) [(i : ι) → Fintype (X i)] : Type 1
+number of parameters: 3
+fields:
+  Capacity.MAC.Design.J : Type
+  Capacity.MAC.Design.finite : Fintype self.J
+  Capacity.MAC.Design.law : Capacity.FD self.J
+  Capacity.MAC.Design.use : self.J → Capacity.MAC.Product X
+constructor:
+  Capacity.MAC.Design.mk {ι : Type} {X : ι → Type} [(i : ι) → Fintype (X i)] (J : Type) [finite : Fintype J]
+    (law : Capacity.FD J) (use : J → Capacity.MAC.Product X) : Capacity.MAC.Design X
+def Capacity.MAC.givenOther : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        [inst : (i : ι) → Fintype (X i)] → Capacity.Ch (Capacity.MAC.Input X) → Capacity.MAC.Product X → Finset ι → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} [(i : ι) → Fintype (X i)] W p S =>
+  ((Capacity.FD.pi p).map (Capacity.MAC.other S)).E fun r =>
+    (((Capacity.FD.pi p).fibre (Capacity.MAC.other S) r).bind W.law).ent
+def Capacity.MAC.givenAll : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        [inst : (i : ι) → Fintype (X i)] → Capacity.Ch (Capacity.MAC.Input X) → Capacity.MAC.Product X → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} [(i : ι) → Fintype (X i)] W p => (Capacity.FD.pi p).E fun x => (W.law x).ent
+def Capacity.MAC.cut : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        [inst : (i : ι) → Fintype (X i)] → Capacity.Ch (Capacity.MAC.Input X) → Capacity.MAC.Product X → Finset ι → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} [(i : ι) → Fintype (X i)] W p S =>
+  Capacity.Ch.gain (Capacity.FD.pi p) W (Capacity.Ch.see (Capacity.MAC.other S))
+def Capacity.MAC.Design.rate : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        [inst : (i : ι) → Fintype (X i)] → Capacity.MAC.Design X → Capacity.Ch (Capacity.MAC.Input X) → Finset ι → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} [(i : ι) → Fintype (X i)] D W S =>
+  D.law.E fun j => Capacity.MAC.cut W (D.use j) S
+def Capacity.MAC.Shannon : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → {X : ι → Type} → [(i : ι) → Fintype (X i)] → Capacity.MAC.Class X → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} [(i : ι) → Fintype (X i)] F R =>
+  (∀ (i : ι), 0 ≤ R i) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ D, ∀ (W : Capacity.Ch (Capacity.MAC.Input X)), F W → ∀ (S : Finset ι), Capacity.MAC.total R S ≤ D.rate W S + ε
+def Capacity.MAC.Approachable : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → {X : ι → Type} → Capacity.MAC.Class X → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} F R =>
+  ∃ E,
+    Filter.Tendsto (fun n => (E n).size) Filter.atTop Filter.atTop ∧
+      (∀ (i : ι), Filter.Tendsto (fun n => (E n).rate i) Filter.atTop (nhds (R i))) ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (W : Capacity.Ch (Capacity.MAC.Input X)), F W → ∃ f, Capacity.MAC.error W (E n).send f ≤ ε
+def Capacity.MAC.CommonSequence : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} → {Y : Type} → [inst : Fintype Y] → (Capacity.MAC.Table X Y → Prop) → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} {Y} [Fintype Y] G R =>
+  ∃ E f,
+    Filter.Tendsto (fun n => (E n).size) Filter.atTop Filter.atTop ∧
+      (∀ (i : ι), Filter.Tendsto (fun n => (E n).rate i) Filter.atTop (nhds (R i))) ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (w : Capacity.MAC.Table X Y), G w → Capacity.MAC.error (Capacity.Ch.table w) (E n).send (f n) ≤ ε
+@[reducible] def Capacity.MAC.Table : {ι : Type} → (ι → Type) → (Y : Type) → [Fintype Y] → Type :=
+fun {ι} X Y [Fintype Y] => Capacity.MAC.Input X → Capacity.FD Y
+def Capacity.MAC.tables : {ι : Type} →
+  {X : ι → Type} → {Y : Type} → [inst : Fintype Y] → (Capacity.MAC.Table X Y → Prop) → Capacity.MAC.Class X :=
+fun {ι} {X} {Y} [Fintype Y] G W => ∃ w, G w ∧ W = Capacity.Ch.table w
+structure Capacity.MAC.Coupled {ι : Type} [Fintype ι] (X : ι → Type) : Type
+number of parameters: 3
+fields:
+  Capacity.MAC.Coupled.A : Capacity.MAC.Family X
+  Capacity.MAC.Coupled.V : ι → ℝ
+  Capacity.MAC.Coupled.s : ℕ
+  Capacity.MAC.Coupled.C : self.A.Book self.V self.s
+constructor:
+  Capacity.MAC.Coupled.mk {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) (V : ι → ℝ) (s : ℕ)
+    (C : A.Book V s) : Capacity.MAC.Coupled X
+def Capacity.MAC.Coupled.tx : {ι : Type} →
+  [inst : Fintype ι] → {X : ι → Type} → Capacity.MAC.Coupled X → Capacity.MAC.Transmission X :=
+fun {ι} [Fintype ι] {X} D =>
+  { T := D.A.Time D.s, ft := instFintypeProd (Fin D.A.U.B) (D.A.net D.s).Loc, dt := fun a b => instDecidableEqProd a b,
+    nt := ⋯, bits := D.A.bits D.V D.s, send := D.A.encode D.V D.s D.C }
+def Capacity.MAC.Coupled.trained : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} → Capacity.MAC.Coupled X → (Y : Type) → [Fintype Y] → Capacity.MAC.Transmission X :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} D Y [Fintype Y] =>
+  { T := D.A.Entire D.V D.s Y, ft := instFintypeSum (D.A.TrainingTime D.V D.s Y) (D.A.Time D.s),
+    dt := fun a b => instDecidableEqSum a b, nt := ⋯, bits := D.A.bits D.V D.s, send := D.A.write D.V D.s Y D.C }
+def Capacity.MAC.Coupled.size : {ι : Type} → [inst : Fintype ι] → {X : ι → Type} → Capacity.MAC.Coupled X → ℕ :=
+fun {ι} [Fintype ι] {X} D => D.A.uses D.s
+def Capacity.MAC.Coupled.read : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        (D : Capacity.MAC.Coupled X) → (W : Capacity.Ch (Capacity.MAC.Input X)) → D.A.Data D.s W.Y → D.A.Msg D.V D.s :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} D W => D.A.read D.V D.s D.C W
+def Capacity.MAC.Coupled.learn : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      {X : ι → Type} →
+        (D : Capacity.MAC.Coupled X) →
+          (Y : Type) → [inst_2 : Fintype Y] → [Nonempty Y] → (D.A.Entire D.V D.s Y → Y) → D.A.Msg D.V D.s :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} D Y [Fintype Y] [Nonempty Y] => D.A.learn D.V D.s Y D.C
+def Capacity.MAC.Coupled.failure : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] → {X : ι → Type} → Capacity.MAC.Coupled X → Capacity.Ch (Capacity.MAC.Input X) → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} D W => Capacity.MAC.error W D.tx.send (D.read W)
+structure Capacity.MAC.Coupled.Bounds {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (D : Capacity.MAC.Coupled X)
+  (Y : Type) [Fintype Y] [Nonempty Y] (R : ι → ℝ) (d n : ℕ) : Prop
+number of parameters: 11
+fields:
+  Capacity.MAC.Coupled.Bounds.degree : D.A.U.P.d = d
+  Capacity.MAC.Coupled.Bounds.graph : ∀ (w : (D.A.net D.s).Sheet),
+      Capacity.Net.Code.accepts D.C w ↔ ∃! b, Capacity.Net.Code.input D.C b = w
+  Capacity.MAC.Coupled.Bounds.matrix : (D.A.net D.s).Regular D.C.K d
+  Capacity.MAC.Coupled.Bounds.parity : D.A.edges D.s = D.A.rows D.s * 32
+  Capacity.MAC.Coupled.Bounds.wires : ↑(D.A.wireBudget D.s) ≤
+      ↑D.tx.size * (35 * ↑d * ∑ i, (Capacity.MAC.positive R i + 2))
+  Capacity.MAC.Coupled.Bounds.rounds : 2 ^ 2 ^ D.A.rounds D.s ≤ D.tx.size
+  Capacity.MAC.Coupled.Bounds.trainingLength : ((D.trained Y).size - D.tx.size) ^ (n + 1) ≤ D.tx.size
+  Capacity.MAC.Coupled.Bounds.encode : ∀ (i : ι), D.tx.Sends i (D.tx.size ^ 3)
+  Capacity.MAC.Coupled.Bounds.withPrefix : ∀ (i : ι), (D.trained Y).Sends i (D.tx.size ^ 3)
+  Capacity.MAC.Coupled.Bounds.supplied : ∀ (W : Capacity.Ch (Capacity.MAC.Input X)),
+      Fintype.card W.Y ≤ n → D.tx.Receives n (D.read W)
+  Capacity.MAC.Coupled.Bounds.common : (D.trained Y).Receives n (D.learn Y)
+constructor:
+  Capacity.MAC.Coupled.Bounds.mk {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} {D : Capacity.MAC.Coupled X}
+    {Y : Type} [Fintype Y] [Nonempty Y] {R : ι → ℝ} {d n : ℕ} (degree : D.A.U.P.d = d)
+    (graph : ∀ (w : (D.A.net D.s).Sheet), Capacity.Net.Code.accepts D.C w ↔ ∃! b, Capacity.Net.Code.input D.C b = w)
+    (matrix : (D.A.net D.s).Regular D.C.K d) (parity : D.A.edges D.s = D.A.rows D.s * 32)
+    (wires : ↑(D.A.wireBudget D.s) ≤ ↑D.tx.size * (35 * ↑d * ∑ i, (Capacity.MAC.positive R i + 2)))
+    (rounds : 2 ^ 2 ^ D.A.rounds D.s ≤ D.tx.size)
+    (trainingLength : ((D.trained Y).size - D.tx.size) ^ (n + 1) ≤ D.tx.size)
+    (encode : ∀ (i : ι), D.tx.Sends i (D.tx.size ^ 3)) (withPrefix : ∀ (i : ι), (D.trained Y).Sends i (D.tx.size ^ 3))
+    (supplied : ∀ (W : Capacity.Ch (Capacity.MAC.Input X)), Fintype.card W.Y ≤ n → D.tx.Receives n (D.read W))
+    (common : (D.trained Y).Receives n (D.learn Y)) : D.Bounds Y R d n
+def Capacity.MAC.Uniform : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        Capacity.MAC.Class X → (Y : Type) → [Fintype Y] → [Nonempty Y] → (ℕ → Capacity.MAC.Coupled X) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} F Y [Fintype Y] [Nonempty Y] D =>
+  ∀ (p : ℕ) (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (∀ (W : Capacity.Ch (Capacity.MAC.Input X)), F W → ↑(D n).size ^ p * (D n).failure W ≤ ε) ∧
+          ∀ (w : Capacity.MAC.Table X Y),
+            F (Capacity.Ch.table w) →
+              ↑((D n).trained Y).size ^ p *
+                  Capacity.MAC.error (Capacity.Ch.table w) ((D n).trained Y).send ((D n).learn Y) ≤
+                ε
+def Capacity.MAC.CoupledSequence : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} → Capacity.MAC.Class X → (ι → ℝ) → (Y : Type) → [Fintype Y] → [Nonempty Y] → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} F R Y [Fintype Y] [Nonempty Y] =>
+  ∃ d D,
+    0 < d ∧
+      (∀ (n : ℕ), (D n).Bounds Y R d n) ∧
+        Filter.Tendsto (fun n => (D n).tx.size) Filter.atTop Filter.atTop ∧
+          Filter.Tendsto (fun n => ((D n).trained Y).size) Filter.atTop Filter.atTop ∧
+            (∀ (i : ι), Filter.Tendsto (fun n => (D n).tx.rate i) Filter.atTop (nhds (R i))) ∧
+              (∀ (i : ι), Filter.Tendsto (fun n => ((D n).trained Y).rate i) Filter.atTop (nhds (R i))) ∧
+                Capacity.MAC.Uniform F Y D
+def Capacity.MAC.Transmission.Sends : {ι : Type} → {X : ι → Type} → Capacity.MAC.Transmission X → ι → ℕ → Prop :=
+fun {ι} {X} E i n =>
+  ∃ c,
+    c.length ≤ n ∧
+      ∀ (u : Capacity.Bits (E.bits i)) (j : E.T × X i),
+        c.eval (fun v => Capacity.binary (u v)) j = Capacity.truthBit (E.send i u j.1 = j.2)
+def Capacity.MAC.Transmission.Receives : {ι : Type} →
+  {X : ι → Type} →
+    {Y : Type} → (E : Capacity.MAC.Transmission X) → ℕ → ((E.T → Y) → Capacity.Net.Payload E.bits) → Prop :=
+fun {ι} {X} {Y} E p f =>
+  ∃ c,
+    c.length ^ (p + 1) ≤ E.size ^ (p + 2) ∧
+      ∀ (u : E.T → Y) (j : Capacity.Index E.bits),
+        c.eval (fun v => Capacity.truthBit (u v.1 = v.2)) j = Capacity.binary (f u j.fst j.snd)
+inductive Capacity.Logic.Source : Type → ℕ → Type
+number of parameters: 2
+constructors:
+Capacity.Logic.Source.input : {I : Type} → {n : ℕ} → I → Capacity.Logic.Source I n
+Capacity.Logic.Source.bit : {I : Type} → {n : ℕ} → Bool → Capacity.Logic.Source I n
+Capacity.Logic.Source.reg : {I : Type} → {n : ℕ} → Fin n → Capacity.Logic.Source I n
+inductive Capacity.Logic.Program : Type → ℕ → Type
+number of parameters: 1
+constructors:
+Capacity.Logic.Program.start : {I : Type} → Capacity.Logic.Program I 0
+Capacity.Logic.Program.step : {I : Type} →
+  {n : ℕ} →
+    Capacity.Logic.Program I n →
+      Capacity.Logic.Source I n →
+        Capacity.Logic.Source I n →
+          Capacity.Logic.Source I n → (Bool → Bool → Bool → Bool) → Capacity.Logic.Program I (n + 1)
+def Capacity.Logic.Program.run : {I : Type} → (I → Bool) → {n : ℕ} → Capacity.Logic.Program I n → Fin n → Bool :=
+fun {I} x x_1 x_2 =>
+  Capacity.Logic.Program.brecOn (motive := fun x x_3 => Fin x → Bool) x_2 (Capacity.Logic.Program.run._f x)
+structure Capacity.Logic.Circuit (I O : Type) : Type
+number of parameters: 2
+fields:
+  Capacity.Logic.Circuit.length : ℕ
+  Capacity.Logic.Circuit.code : Capacity.Logic.Program I self.length
+  Capacity.Logic.Circuit.output : O → Capacity.Logic.Source I self.length
+constructor:
+  Capacity.Logic.Circuit.mk {I O : Type} (length : ℕ) (code : Capacity.Logic.Program I length)
+    (output : O → Capacity.Logic.Source I length) : Capacity.Logic.Circuit I O
+def Capacity.Logic.Circuit.eval : {I O : Type} → Capacity.Logic.Circuit I O → (I → Bool) → O → Bool :=
+fun {I O} c v =>
+  have r := Capacity.Logic.Program.run v c.code;
+  fun i => Capacity.Logic.Source.read v r (c.output i)
+def Capacity.DMC.alone : {A : Type} → Capacity.Ch A → Capacity.Ch (Capacity.MAC.Input (Capacity.DMC.Single A)) :=
+fun {A} W => Capacity.Ch.pull (fun x => x ()) W
+def Capacity.DMC.family : {A : Type} → (Capacity.Ch A → Prop) → Capacity.MAC.Class (Capacity.DMC.Single A) :=
+fun {A} F U => ∃ W, F W ∧ U = Capacity.DMC.alone W
+def Capacity.DMC.oneSender : {A Y : Type} →
+  [inst : Fintype Y] → ((A → Capacity.FD Y) → Prop) → Capacity.MAC.Table (Capacity.DMC.Single A) Y → Prop :=
+fun {A Y} [Fintype Y] G w => ∃ v, G v ∧ w = fun x => v (x ())
+structure Capacity.Layout (ι : Type) : Type
+number of parameters: 1
+fields:
+  Capacity.Layout.d : ℕ
+  Capacity.Layout.hd : 0 < self.d
+  Capacity.Layout.k : ι → ℕ
+  Capacity.Layout.hk : ∀ (i : ι), 0 < self.k i
+constructor:
+  Capacity.Layout.mk {ι : Type} (d : ℕ) (hd : 0 < d) (k : ι → ℕ) (hk : ∀ (i : ι), 0 < k i) : Capacity.Layout ι
+def Capacity.Layout.n : {ι : Type} → Capacity.Layout ι → ι → ℕ :=
+fun {ι} P i => P.k i * P.d
+@[reducible] def Capacity.Layout.D : {ι : Type} → Capacity.Layout ι → ℕ :=
+fun {ι} P => 16 * P.d
+def Capacity.Layout.C : {ι : Type} → Capacity.Layout ι → [Fintype ι] → ℝ :=
+fun {ι} P [Fintype ι] => ∑ i, 32 * ↑(P.n i)
+def Capacity.Layout.H₀ : {ι : Type} → Capacity.Layout ι → [Fintype ι] → ℝ :=
+fun {ι} P [Fintype ι] => ∑ i, (↑(P.n i) + ↑(P.k i))
+@[reducible] def Capacity.Layout.Visible : {ι : Type} → Capacity.Layout ι → Type :=
+fun {ι} P => P.Coord → Capacity.B₂
+@[reducible] def Capacity.Layout.Other : {ι : Type} → Capacity.Layout ι → Finset ι → Type :=
+fun {ι} P S => { j // j.fst ∉ S }
+def Capacity.Layout.I : {ι : Type} →
+  (P : Capacity.Layout ι) → [Fintype ι] → [DecidableEq ι] → Capacity.Ch P.Visible → Finset ι → ℝ :=
+fun {ι} P [Fintype ι] [DecidableEq ι] Q S => Capacity.Ch.gain P.prior Q (Capacity.Ch.see (P.other S))
+def Capacity.Layout.slack : {ι : Type} →
+  (P : Capacity.Layout ι) → [Fintype ι] → [DecidableEq ι] → Capacity.Ch P.Visible → Finset ι → ℝ :=
+fun {ι} P [Fintype ι] [DecidableEq ι] Q S => P.I Q S - ∑ i ∈ S, ↑(P.k i)
+def Capacity.Layout.Meets : {ι : Type} →
+  (P : Capacity.Layout ι) → [Fintype ι] → [DecidableEq ι] → Capacity.Ch P.Visible → ℝ → Prop :=
+fun {ι} P [Fintype ι] [DecidableEq ι] Q δ => ∀ (S : Finset ι), S ≠ ∅ → δ ≤ P.slack Q S
+def Capacity.Layout.send : {ι : Type} →
+  (P : Capacity.Layout ι) →
+    [Fintype ι] → [DecidableEq ι] → Capacity.Ch P.Visible → Capacity.Messages ι → Capacity.Messages ι :=
+fun {ι} P [Fintype ι] [DecidableEq ι] Q y i b =>
+  if b = true then Capacity.Ch.mix (Capacity.FD.unif (P.Label i)) fun a => P.leave Q y (P.socket i a)
+  else P.hide (y i false)
+def Capacity.Layout.receive : {ι : Type} → Capacity.Messages ι → Capacity.Messages ι :=
+fun {ι} x i => Capacity.Row.out (x i)
+structure Capacity.Layout.Fixed {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι)
+  (Q : Capacity.Ch P.Visible) : Type 1
+number of parameters: 5
+fields:
+  Capacity.Layout.Fixed.x : Capacity.Messages ι
+  Capacity.Layout.Fixed.y : Capacity.Messages ι
+  Capacity.Layout.Fixed.B : Capacity.similar self.x (P.send Q self.y)
+  Capacity.Layout.Fixed.D : Capacity.similar self.y (Capacity.Layout.receive self.x)
+constructor:
+  Capacity.Layout.Fixed.mk {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι} {Q : Capacity.Ch P.Visible}
+    (x y : Capacity.Messages ι) (B : Capacity.similar x (P.send Q y))
+    (D : Capacity.similar y (Capacity.Layout.receive x)) : P.Fixed Q
+def Capacity.Layout.Ψ : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] → (P : Capacity.Layout ι) → (Q : Capacity.Ch P.Visible) → P.Fixed Q → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] P Q t => P.R Q t.y + P.V t.x - P.U t.y t.x
+def Capacity.Layout.siteCheckEdge : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] → (P : Capacity.Layout ι) → Capacity.Ch P.Visible → Capacity.Messages ι → Capacity.Messages ι → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] P Q x y =>
+  P.G Q y + ∑ i, ↑(P.k i) * P.h y i + ∑ i, ↑(P.n i) * Capacity.Ch.joint (Capacity.Row.incoming (x i)) -
+    P.weigh fun i b => Capacity.Ch.residual Capacity.fair (Capacity.Ch.pair (x i b) (y i b))
+def Capacity.Layout.Fixed.betheEntropy : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] → {P : Capacity.Layout ι} → {Q : Capacity.Ch P.Visible} → P.Fixed Q → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {P} {Q} t => P.siteCheckEdge Q t.x t.y
+structure Capacity.Layout.Progressive {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι)
+  (Q : Capacity.Ch P.Visible) : Type 1
+number of parameters: 5
+fields:
+  Capacity.Layout.Progressive.x : ℕ → Capacity.Messages ι
+  Capacity.Layout.Progressive.y : ℕ → Capacity.Messages ι
+  Capacity.Layout.Progressive.incX : Monotone self.x
+  Capacity.Layout.Progressive.incY : Monotone self.y
+  Capacity.Layout.Progressive.B : ∀ (i : ι) (b : Bool),
+      Capacity.Resolution.Same (fun n => self.x n i b) fun n => P.send Q (self.y n) i b
+  Capacity.Layout.Progressive.D : ∀ (i : ι) (b : Bool),
+      Capacity.Resolution.Same (fun n => self.y n i b) fun n => Capacity.Layout.receive (self.x n) i b
+constructor:
+  Capacity.Layout.Progressive.mk {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+    {Q : Capacity.Ch P.Visible} (x y : ℕ → Capacity.Messages ι) (incX : Monotone x) (incY : Monotone y)
+    (B : ∀ (i : ι) (b : Bool), Capacity.Resolution.Same (fun n => x n i b) fun n => P.send Q (y n) i b)
+    (D : ∀ (i : ι) (b : Bool), Capacity.Resolution.Same (fun n => y n i b) fun n => Capacity.Layout.receive (x n) i b) :
+    P.Progressive Q
+def Capacity.Layout.Progressive.cost : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] → {P : Capacity.Layout ι} → {Q : Capacity.Ch P.Visible} → P.Progressive Q → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {P} {Q} A =>
+  P.H₀ - A.missing + ∑ i, (↑(P.n i) * A.corr i - ↑(P.k i) * A.post i false)
+def Capacity.Layout.Progressive.Endpoint : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      {P : Capacity.Layout ι} → {Q : Capacity.Ch P.Visible} → P.Progressive Q → Finset ι → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {P} {Q} A S => ∀ (i : ι) (b : Bool), A.res i b = if i ∈ S then 1 else 0
+structure Capacity.Layout.Steps {ι : Type} [Fintype ι] (P : Capacity.Layout ι) (δ : ℝ) (w L J T : ℕ) : Prop
+number of parameters: 8
+fields:
+  Capacity.Layout.Steps.slack : 0 < δ
+  Capacity.Layout.Steps.length : 0 < L
+  Capacity.Layout.Steps.span_pos : 0 < J
+  Capacity.Layout.Steps.time_pos : 0 < T
+  Capacity.Layout.Steps.width : P.C / ↑w ≤ δ * P.η / 4
+  Capacity.Layout.Steps.span : 4 * P.C * ↑w ≤ ↑J * (δ * P.η) / 4
+  Capacity.Layout.Steps.time : ↑(L + J) * P.C ≤ ↑T * (↑w * (δ * P.η / 4))
+constructor:
+  Capacity.Layout.Steps.mk {ι : Type} [Fintype ι] {P : Capacity.Layout ι} {δ : ℝ} {w L J T : ℕ} (slack : 0 < δ)
+    (length : 0 < L) (span_pos : 0 < J) (time_pos : 0 < T) (width : P.C / ↑w ≤ δ * P.η / 4)
+    (span : 4 * P.C * ↑w ≤ ↑J * (δ * P.η) / 4) (time : ↑(L + J) * P.C ≤ ↑T * (↑w * (δ * P.η / 4))) : P.Steps δ w L J T
+def Capacity.Layout.η : {ι : Type} → Capacity.Layout ι → ℝ :=
+fun {ι} P => 31⁻¹ ^ (4 * P.D) / 2
+def Capacity.Layout.wall : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      (P : Capacity.Layout ι) → Capacity.Ch P.Visible → (w : ℕ) → [NeZero w] → ℕ → ℕ → Capacity.Messages ι :=
+fun {ι} [Fintype ι] [DecidableEq ι] P Q w [NeZero w] x =>
+  Nat.brecOn (motive := fun x => ℕ → Capacity.Messages ι) x (Capacity.Layout.wall._f P Q w)
+def Capacity.Layout.line : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      (P : Capacity.Layout ι) →
+        (Q : Capacity.Ch P.Visible) → (w : ℕ) → [NeZero w] → ℕ → Capacity.Profile (P.system Q) w :=
+fun {ι} [Fintype ι] [DecidableEq ι] P Q w [NeZero w] t =>
+  { μ := P.wall Q w t, x := P.lefts Q w t, y := P.replies Q w t, decμ := ⋯, decx := ⋯, decy := ⋯, τ := P.tick Q w t,
+    advance := ⋯, avgx := ⋯, avgy := ⋯ }
+def Capacity.Layout.ring : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      (P : Capacity.Layout ι) → Capacity.Ch P.Visible → (F : Capacity.Band) → ℕ → F.Z → Capacity.Messages ι :=
+fun {ι} [Fintype ι] [DecidableEq ι] P Q F x =>
+  Nat.brecOn (motive := fun x => F.Z → Capacity.Messages ι) x (Capacity.Layout.ring._f P Q F)
+def Capacity.tailZ : ℕ → ℝ :=
+fun s => 1 / 128 * (1 / 2) ^ 15 ^ s
+structure Capacity.Cover (C : Type) (n : ℕ) : Type 1
+number of parameters: 2
+fields:
+  Capacity.Cover.G : Type
+  Capacity.Cover.fg : Fintype self.G
+  Capacity.Cover.dg : DecidableEq self.G
+  Capacity.Cover.ng : Nonempty self.G
+  Capacity.Cover.go : C → self.G → self.G
+  Capacity.Cover.turn : ∀ (c : C), Function.Involutive (self.go c)
+  Capacity.Cover.branch : ℕ → self.G → C → Set self.G
+  Capacity.Cover.tip : ∀ (r : ℕ) (g : self.G) (c : C), self.go c g ∈ self.branch (r + 1) g c
+  Capacity.Cover.inside : ∀ (r : ℕ) (g : self.G) (c d : C),
+      c ≠ d → self.branch r (self.go c g) d ⊆ self.branch (r + 1) g c
+  Capacity.Cover.away : ∀ {r : ℕ}, r ≤ n → ∀ (g : self.G) (c : C), g ∉ self.branch r g c
+  Capacity.Cover.apart : ∀ {r : ℕ},
+      r ≤ n → ∀ (g : self.G) (c d : C), c ≠ d → Disjoint (self.branch r g c) (self.branch r g d)
+constructor:
+  Capacity.Cover.mk {C : Type} {n : ℕ} (G : Type) [fg : Fintype G] [dg : DecidableEq G] [ng : Nonempty G]
+    (go : C → G → G) (turn : ∀ (c : C), Function.Involutive (go c)) (branch : ℕ → G → C → Set G)
+    (tip : ∀ (r : ℕ) (g : G) (c : C), go c g ∈ branch (r + 1) g c)
+    (inside : ∀ (r : ℕ) (g : G) (c d : C), c ≠ d → branch r (go c g) d ⊆ branch (r + 1) g c)
+    (away : ∀ {r : ℕ}, r ≤ n → ∀ (g : G) (c : C), g ∉ branch r g c)
+    (apart : ∀ {r : ℕ}, r ≤ n → ∀ (g : G) (c d : C), c ≠ d → Disjoint (branch r g c) (branch r g d)) :
+    Capacity.Cover C n
+def Capacity.Lift.cover : (C : Type) → [Fintype C] → (n R : ℕ) → [NeZero R] → Capacity.Cover C n :=
+fun C [Fintype C] n R [NeZero R] =>
+  { G := Capacity.Lift.Space (Capacity.Lift.modulus C n) × Fin R,
+    fg := instFintypeProd (Capacity.Lift.Space (Capacity.Lift.modulus C n)) (Fin R),
+    dg := Classical.typeDecidableEq (Capacity.Lift.Space (Capacity.Lift.modulus C n) × Fin R), ng := ⋯,
+    go := fun c g => (Capacity.Lift.walk (↑(Capacity.Lift.slope c)) g.1, g.2), turn := ⋯,
+    branch := fun r g c => {h | h.1 ∈ Capacity.Lift.cone r g.1 c}, tip := ⋯, inside := ⋯, away := ⋯, apart := ⋯ }
+structure Capacity.Net (ι : Type) : Type 1
+number of parameters: 1
+fields:
+  Capacity.Net.P : Capacity.Layout ι
+  Capacity.Net.F : Capacity.Band
+  Capacity.Net.depth : ℕ
+  Capacity.Net.H : Capacity.Cover self.P.Palette self.depth
+constructor:
+  Capacity.Net.mk {ι : Type} (P : Capacity.Layout ι) (F : Capacity.Band) (depth : ℕ)
+    (H : Capacity.Cover P.Palette depth) : Capacity.Net ι
+@[reducible] def Capacity.Net.Keys : {ι : Type} → Capacity.Net ι → Type :=
+fun {ι} N => N.H.G → N.Key
+def Capacity.Net.forward : {ι : Type} → (N : Capacity.Net ι) → N.Keys → (i : ι) → Bool → N.Slot i → N.Slot i :=
+fun {ι} N K i q u =>
+  have g := N.H.go (N.P.start i q u.2) u.1.2;
+  N.next i q u.1.1 g u.2 (K g)
+def Capacity.Net.reverse : {ι : Type} → (N : Capacity.Net ι) → N.Keys → (i : ι) → Bool → N.Slot i → N.Slot i :=
+fun {ι} N K i q u =>
+  have g := N.H.go (N.P.finish i q u.2) u.1.2;
+  N.prev i q u.1.1 g u.2 (K g)
+structure Capacity.Net.Regular {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (d : ℕ) : Prop
+number of parameters: 4
+fields:
+  Capacity.Net.Regular.rows : ∀ (i : ι) (r : N.Check i), Nat.card { x // N.hits K i r x } = 32
+  Capacity.Net.Regular.visible : ∀ (i : ι) (l : N.Loc) (j : Fin (N.P.n i)),
+      Nat.card { r // N.hits K i r (l, Sum.inl j) } = 16
+  Capacity.Net.Regular.punctured : ∀ (i : ι) (l : N.Loc) (j : Fin (N.P.k i)),
+      Nat.card { r // N.hits K i r (l, Sum.inr j) } = 16 * d
+constructor:
+  Capacity.Net.Regular.mk {ι : Type} {N : Capacity.Net ι} {K : N.Keys} {d : ℕ}
+    (rows : ∀ (i : ι) (r : N.Check i), Nat.card { x // N.hits K i r x } = 32)
+    (visible : ∀ (i : ι) (l : N.Loc) (j : Fin (N.P.n i)), Nat.card { r // N.hits K i r (l, Sum.inl j) } = 16)
+    (punctured : ∀ (i : ι) (l : N.Loc) (j : Fin (N.P.k i)), Nat.card { r // N.hits K i r (l, Sum.inr j) } = 16 * d) :
+    N.Regular K d
+def Capacity.Net.hits : {ι : Type} → (N : Capacity.Net ι) → N.Keys → (i : ι) → N.Check i → N.Domain i → Prop :=
+fun {ι} N K i r x => ∃ p, N.index K i r.1 r.2 p = x
+structure Capacity.Net.Code {ι : Type} (N : Capacity.Net ι) (M : ι → ℕ) : Type
+number of parameters: 3
+fields:
+  Capacity.Net.Code.K : N.Keys
+  Capacity.Net.Code.d : N.Sheet
+  Capacity.Net.Code.gen : N.Matrices self.K M
+constructor:
+  Capacity.Net.Code.mk {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (K : N.Keys) (d : N.Sheet) (gen : N.Matrices K M) :
+    N.Code M
+def Capacity.Net.Code.input : {ι : Type} →
+  {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → Capacity.Net.Payload M → N.Sheet :=
+fun {ι} {N} {M} C b => C.d + C.linear b
+def Capacity.Net.Code.sender : {ι : Type} →
+  {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → (i : ι) → Capacity.Bits (M i) → N.Loc → Capacity.Bits (N.P.n i) :=
+fun {ι} {N} {M} C i b l j => (C.d l).1 ⟨i, j⟩ + (C.gen i).encode b (l, Sum.inl j)
+def Capacity.Net.Code.accepts : {ι : Type} → {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → N.Sheet → Prop :=
+fun {ι} {N} {M} C w =>
+  N.syndrome C.K w = N.syndrome C.K C.d ∧
+    N.pin w = N.pin C.d ∧
+      (∀ (l : N.Loc), C.side.visible l (w l).1 = true) ∧
+        ∀ (l : N.Loc) (j : N.P.Punct), C.side.hidden l j ((w l).2 j) = true
+def Capacity.Net.Code.short : {ι : Type} → {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → N.Sheet → Prop :=
+fun {ι} {N} {M} C w => ∀ (i : ι), ∀ a ∈ (C.gen i).pins, N.select w i a = N.select C.d i a
+def Capacity.Net.Code.side : {ι : Type} → {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → N.Screen :=
+fun {ι} {N} {M} C => C.reveal.allow C.d
+def Capacity.BP.normalize : Capacity.Weight → Capacity.Weight :=
+fun v b => v b / (|v 0| + |v 1|)
+def Capacity.BP.rawRow : {R I : Type} →
+  [CommSemiring R] → [Fintype I] → [DecidableEq I] → Capacity.B₂ → (I → Capacity.B₂ → R) → Capacity.B₂ → R :=
+fun {R I} [CommSemiring R] [Fintype I] [DecidableEq I] u m b =>
+  ∑ a, if b + Capacity.Ch.par a = u then ∏ i, m i (a i) else 0
+def Capacity.BP.rawSite : {R A I : Type} →
+  [CommSemiring R] →
+    [Fintype A] →
+      [Fintype I] → (A → Capacity.B₂) → (I → A → Capacity.B₂) → (A → R) → (I → Capacity.B₂ → R) → Capacity.B₂ → R :=
+fun {R A I} [CommSemiring R] [Fintype A] [Fintype I] t s l m b => ∑ a, if t a = b then l a * ∏ i, m i (s i a) else 0
+def Capacity.Net.startMsg : {ι : Type} →
+  (N : Capacity.Net ι) → {R : Type} → [CommSemiring R] → ((Capacity.B₂ → R) → Capacity.B₂ → R) → N.Sheet → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm p l i q a =>
+  norm fun b => if N.F.free l.1 then 1 else if b = N.tapped p l i q a then 1 else 0
+def Capacity.Net.checkMsg : {ι : Type} →
+  (N : Capacity.Net ι) →
+    {R : Type} → [CommSemiring R] → ((Capacity.B₂ → R) → Capacity.B₂ → R) → N.Keys → N.Rows → N.Mail R → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm K σ x =>
+  have v := N.toChecks K x;
+  fun l i q a => norm (Capacity.BP.rawRow (σ l ⟨i, a.1⟩) fun j => N.readRow v l ⟨i, a.1⟩ ↑j)
+def Capacity.Net.siteMsg : {ι : Type} →
+  (N : Capacity.Net ι) →
+    {R : Type} →
+      [CommSemiring R] →
+        ((Capacity.B₂ → R) → Capacity.B₂ → R) →
+          [Fintype ι] → [DecidableEq ι] → N.Screen → N.Sheet → N.Inputs R → N.Mail R → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm [Fintype ι] [DecidableEq ι] e p L y l i q a =>
+  if N.F.free l.1 then
+    if q = true then N.visibleMsg norm (N.screen e L) y l (N.P.socket i a)
+    else N.hiddenMsg norm e y l i ((N.P.split i) a).1 ((N.P.split i) a).2
+  else N.startMsg norm p l i q a
+def Capacity.Net.finalSite : {ι : Type} →
+  (N : Capacity.Net ι) →
+    {R : Type} →
+      [CommSemiring R] →
+        ((Capacity.B₂ → R) → Capacity.B₂ → R) →
+          [Fintype ι] → [DecidableEq ι] → N.Screen → N.Sheet → N.Inputs R → N.Mail R → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm [Fintype ι] [DecidableEq ι] e p L y l i q a =>
+  if N.F.free l.1 then
+    if q = true then N.fullVisible norm (N.screen e L) y l (N.P.socket i a)
+    else N.fullHidden norm e y l i ((N.P.split i) a).1
+  else N.startMsg norm p l i q a
+def Capacity.Net.decode : {ι : Type} →
+  (N : Capacity.Net ι) →
+    {R : Type} →
+      [CommSemiring R] →
+        ((Capacity.B₂ → R) → Capacity.B₂ → R) →
+          [Fintype ι] → [DecidableEq ι] → N.Screen → N.Keys → N.Rows → N.Sheet → N.Inputs R → ℕ → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm [Fintype ι] [DecidableEq ι] e K σ p L x =>
+  Nat.brecOn x (Capacity.Net.decode._f N norm e K σ p L)
+def Capacity.Net.posterior : {ι : Type} →
+  (N : Capacity.Net ι) →
+    {R : Type} →
+      [CommSemiring R] →
+        ((Capacity.B₂ → R) → Capacity.B₂ → R) →
+          [Fintype ι] → [DecidableEq ι] → N.Screen → N.Keys → N.Rows → N.Sheet → N.Inputs R → ℕ → N.Mail R :=
+fun {ι} N {R} [CommSemiring R] norm [Fintype ι] [DecidableEq ι] e K σ p L x =>
+  match x with
+  | 0 => N.startMsg norm p
+  | t.succ => N.finalSite norm e p L (N.toSites K (N.checkMsg norm K σ (N.decode norm e K σ p L t)))
+def Capacity.Net.decide : {ι : Type} → (N : Capacity.Net ι) → N.Mail ℝ → N.Sheet :=
+fun {ι} N x => N.view fun l i q a => Capacity.Ch.decideBit (x l i q a)
+def Capacity.Net.output : {ι : Type} →
+  (N : Capacity.Net ι) →
+    [Fintype ι] →
+      [DecidableEq ι] → N.Screen → N.Keys → N.Sheet → ℕ → (Q : Capacity.Ch N.P.Visible) → (N.Loc → Q.Y) → N.Sheet :=
+fun {ι} N [Fintype ι] [DecidableEq ι] e K d t Q Y =>
+  N.decide (N.posterior Capacity.BP.normalize e K (N.syndrome K d) (N.pin d) (N.weights Q Y) t)
+def Capacity.Net.Code.receiver : {ι : Type} →
+  {N : Capacity.Net ι} →
+    {M : ι → ℕ} →
+      N.Code M →
+        [Fintype ι] → [DecidableEq ι] → (Q : Capacity.Ch N.P.Visible) → ℕ → (N.Loc → Q.Y) → Capacity.Net.Payload M :=
+fun {ι} {N} {M} C [Fintype ι] [DecidableEq ι] Q t Y => C.recover (N.output C.side C.K C.d t Q Y)
+def Capacity.Net.Code.failure : {ι : Type} →
+  {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → [Fintype ι] → [DecidableEq ι] → Capacity.Ch N.P.Visible → ℕ → ℝ :=
+fun {ι} {N} {M} C [Fintype ι] [DecidableEq ι] Q t =>
+  (Capacity.FD.unif (Capacity.Net.Payload M)).E fun b =>
+    (N.channel Q (C.input b)).E fun y => Capacity.flag (C.receiver Q t y ≠ b)
+def Capacity.Net.rounded : {ι : Type} →
+  [inst : Fintype ι] → [inst_1 : DecidableEq ι] → (N : Capacity.Net ι) → Capacity.Ch N.P.Visible → N.Grid :=
+fun {ι} [Fintype ι] [DecidableEq ι] N Q a => Capacity.Freq.upward ((Q.law a).map (Q.quant N.P.resolution)) ⋯ 0
+def Capacity.Net.errBound : {ι : Type} → [Fintype ι] → [DecidableEq ι] → Capacity.Net ι → ℕ → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] N s => Real.exp 1 * N.targetBound s
+def Capacity.Net.Code.Protected : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → {N : Capacity.Net ι} → {M : ι → ℕ} → N.Code M → ℕ → ℕ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {N} {M} C t s =>
+  ∀ (Q : Capacity.Ch N.P.Visible), N.P.Meets Q 8 → C.block Q (C.matched Q (N.rounded Q) t) ≤ N.errBound s
+structure Capacity.Plan (ι : Type) [Fintype ι] : Type
+number of parameters: 2
+fields:
+  Capacity.Plan.P : Capacity.Layout ι
+  Capacity.Plan.F : Capacity.Band
+  Capacity.Plan.J : ℕ
+  Capacity.Plan.T : ℕ
+  Capacity.Plan.steps : self.P.Steps 4 self.F.w self.F.L self.J self.T
+constructor:
+  Capacity.Plan.mk {ι : Type} [Fintype ι] (P : Capacity.Layout ι) (F : Capacity.Band) (J T : ℕ)
+    (steps : P.Steps 4 F.w F.L J T) : Capacity.Plan ι
+def Capacity.Plan.net : {ι : Type} → [inst : Fintype ι] → Capacity.Plan ι → ℕ → Capacity.Net ι :=
+fun {ι} [Fintype ι] A s =>
+  { P := A.P, F := A.F, depth := 4 * A.rounds s, H := Capacity.Lift.cover A.P.Palette (4 * A.rounds s) (A.copies s) }
+def Capacity.Plan.rounds : {ι : Type} → [inst : Fintype ι] → Capacity.Plan ι → ℕ → ℕ :=
+fun {ι} [Fintype ι] A s => A.T + s
+structure Capacity.MAC.Shape {ι : Type} (X : ι → Type) : Type
+number of parameters: 2
+fields:
+  Capacity.MAC.Shape.B : ℕ
+  Capacity.MAC.Shape.hB : 0 < self.B
+  Capacity.MAC.Shape.P : Capacity.Layout ι
+  Capacity.MAC.Shape.map : (i : ι) → self.P.Words i → Capacity.MAC.Track X (Fin self.B) i
+constructor:
+  Capacity.MAC.Shape.mk {ι : Type} {X : ι → Type} (B : ℕ) (hB : 0 < B) (P : Capacity.Layout ι)
+    (map : (i : ι) → P.Words i → Capacity.MAC.Track X (Fin B) i) : Capacity.MAC.Shape X
+def Capacity.MAC.Shape.joint : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        (U : Capacity.MAC.Shape X) → (ι → ℝ) → Capacity.Ch (Capacity.MAC.Input X) → Capacity.Ch U.P.Visible :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} U R W =>
+  U.P.augment (U.P.shaped (Capacity.MAC.block W (Fin U.B)) U.map) (Capacity.MAC.active R)
+structure Capacity.MAC.Family {ι : Type} [Fintype ι] (X : ι → Type) : Type
+number of parameters: 3
+fields:
+  Capacity.MAC.Family.U : Capacity.MAC.Shape X
+  Capacity.MAC.Family.F : Capacity.Band
+  Capacity.MAC.Family.J : ℕ
+  Capacity.MAC.Family.T : ℕ
+  Capacity.MAC.Family.step : self.U.P.Steps 4 self.F.w self.F.L self.J self.T
+  Capacity.MAC.Family.boundary : ∀ (i : ι), self.F.w * (self.U.P.n i + self.U.P.k i) ≤ self.F.L
+constructor:
+  Capacity.MAC.Family.mk {ι : Type} [Fintype ι] {X : ι → Type} (U : Capacity.MAC.Shape X) (F : Capacity.Band) (J T : ℕ)
+    (step : U.P.Steps 4 F.w F.L J T) (boundary : ∀ (i : ι), F.w * (U.P.n i + U.P.k i) ≤ F.L) : Capacity.MAC.Family X
+@[reducible] def Capacity.MAC.Family.bits : {ι : Type} →
+  [inst : Fintype ι] → {X : ι → Type} → Capacity.MAC.Family X → (ι → ℝ) → ℕ → ι → ℕ :=
+fun {ι} [Fintype ι] {X} A R s => Capacity.MAC.lengths R (A.uses s)
+def Capacity.MAC.Family.uses : {ι : Type} → [inst : Fintype ι] → {X : ι → Type} → Capacity.MAC.Family X → ℕ → ℕ :=
+fun {ι} [Fintype ι] {X} A s => A.plan.size s * A.U.B
+def Capacity.MAC.Family.wireBudget : {ι : Type} → [inst : Fintype ι] → {X : ι → Type} → Capacity.MAC.Family X → ℕ → ℕ :=
+fun {ι} [Fintype ι] {X} A s => A.edges s + A.rows s + Fintype.card ((A.net s).Loc × (A.U.P.Coord ⊕ A.U.P.Punct))
+def Capacity.MAC.Family.encode : {ι : Type} →
+  [inst : Fintype ι] →
+    {X : ι → Type} →
+      (A : Capacity.MAC.Family X) →
+        (R : ι → ℝ) → (s : ℕ) → A.Book R s → Capacity.MAC.Encoder X (A.Time s) (A.bits R s) :=
+fun {ι} [Fintype ι] {X} A R s C i b j => A.U.map i (Capacity.Net.Code.sender C i b j.2) j.1
+def Capacity.MAC.Family.receive : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      {X : ι → Type} →
+        (A : Capacity.MAC.Family X) →
+          (R : ι → ℝ) →
+            (s : ℕ) →
+              A.Book R s → (W : Capacity.Ch (Capacity.MAC.Input X)) → (A.net s).Grid → A.Data s W.Y → A.Msg R s :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} A R s C W r y =>
+  Capacity.Net.Code.matched C (A.U.joint R W) r (A.rounds s) (A.addKnown R s C W y)
+def Capacity.MAC.Family.read : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type} →
+        (A : Capacity.MAC.Family X) →
+          (R : ι → ℝ) → (s : ℕ) → A.Book R s → (W : Capacity.Ch (Capacity.MAC.Input X)) → A.Data s W.Y → A.Msg R s :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} A R s C W => A.receive R s C W ((A.net s).rounded (A.U.joint R W))
+def Capacity.MAC.Family.write : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      {X : ι → Type} →
+        (A : Capacity.MAC.Family X) →
+          (R : ι → ℝ) →
+            (s : ℕ) →
+              (Z : Type) → [inst_2 : Fintype Z] → A.Book R s → Capacity.MAC.Encoder X (A.Entire R s Z) (A.bits R s) :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} A R s Z [Fintype Z] C i b => Sum.elim (A.pilot R s Z i) (A.encode R s C i b)
+def Capacity.MAC.Family.learn : {ι : Type} →
+  [inst : Fintype ι] →
+    [inst_1 : DecidableEq ι] →
+      {X : ι → Type} →
+        (A : Capacity.MAC.Family X) →
+          (R : ι → ℝ) →
+            (s : ℕ) →
+              (Z : Type) → [inst_2 : Fintype Z] → A.Book R s → [Nonempty Z] → (A.Entire R s Z → Z) → A.Msg R s :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} A R s Z [Fintype Z] C [Nonempty Z] y =>
+  Capacity.Net.Code.train C (A.rounds s) s (A.record R s Z (y ∘ Sum.inl)) (A.data R s Z C (y ∘ Sum.inr))
+def Capacity.MAC.Family.bound : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] → {X : ι → Type} → Capacity.MAC.Family X → (ι → ℝ) → ℕ → (Z : Type) → [Fintype Z] → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {X} A R s Z [Fintype Z] => (A.net s).trainedBound (A.bits R s) s (A.Obs R Z)
+Capacity.MAC.joint_coding {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] [Nonempty ι]
+  (F : Capacity.MAC.Class X) (R : ι → ℝ) (Y : Type) [Fintype Y] [Nonempty Y] :
+  (Capacity.MAC.Approachable F R ↔ Capacity.MAC.Shannon F R) ∧
+    (Capacity.MAC.CoupledSequence F R Y ↔ Capacity.MAC.Shannon F R)
+Capacity.MAC.joint_compound {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {Y : Type}
+  [Fintype Y] [Nonempty Y] [Nonempty ι] (G : Capacity.MAC.Table X Y → Prop) (R : ι → ℝ) :
+  (Capacity.MAC.CommonSequence G R ↔ Capacity.MAC.Shannon (Capacity.MAC.tables G) R) ∧
+    (Capacity.MAC.CoupledSequence (Capacity.MAC.tables G) R Y ↔ Capacity.MAC.CommonSequence G R)
+Capacity.MAC.explicit_region {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  [Nonempty ι] (F : Capacity.MAC.Class X) (R : ι → ℝ) (Y : Type) [Fintype Y] [Nonempty Y] :
+  Capacity.MAC.CoupledSequence F R Y ↔
+    (∀ (i : ι), 0 ≤ R i) ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ D,
+            ∀ (W : Capacity.Ch (Capacity.MAC.Input X)),
+              F W →
+                ∀ (S : Finset ι),
+                  ∑ i ∈ S, R i ≤
+                    ((D.law.E fun j => Capacity.MAC.givenOther W (D.use j) S) -
+                        D.law.E fun j => Capacity.MAC.givenAll W (D.use j)) +
+                      ε
+Capacity.DMC.common_sequence {A : Type} [Fintype A] (Y : Type) [Fintype Y] [Nonempty Y] (F : Capacity.Ch A → Prop)
+  (r : ℝ) :
+  Capacity.MAC.CoupledSequence (Capacity.DMC.family F) (fun x => r) Y ↔
+    0 ≤ r ∧ ∃ p, ∀ (W : Capacity.Ch A), F W → r ≤ Capacity.Ch.info p W
+Capacity.DMC.learned_sequence {A : Type} [Fintype A] {Y : Type} [Fintype Y] [Nonempty Y]
+  (G : (A → Capacity.FD Y) → Prop) (r : ℝ) :
+  (Capacity.MAC.CoupledSequence (Capacity.MAC.tables (Capacity.DMC.oneSender G)) (fun x => r) Y ↔
+      Capacity.MAC.CommonSequence (Capacity.DMC.oneSender G) fun x => r) ∧
+    ((Capacity.MAC.CommonSequence (Capacity.DMC.oneSender G) fun x => r) ↔
+      0 ≤ r ∧ ∃ p, ∀ (v : A → Capacity.FD Y), G v → r ≤ Capacity.Ch.info p (Capacity.Ch.table v))
+Capacity.DMC.capacity_sequence {A : Type} [Fintype A] [Nonempty A] (Y : Type) [Fintype Y] [Nonempty Y]
+  (W : Capacity.Ch A) (r : ℝ) :
+  Capacity.MAC.CoupledSequence (Capacity.DMC.family fun x => x = W) (fun x => r) Y ↔ 0 ≤ r ∧ r ≤ W.capacity
+Capacity.DMC.endpoint_sequence {A : Type} [Fintype A] [Nonempty A] (Y : Type) [Fintype Y] [Nonempty Y]
+  (W : Capacity.Ch A) : Capacity.MAC.CoupledSequence (Capacity.DMC.family fun x => x = W) (fun x => W.capacity) Y
+Capacity.MAC.cut_entropy {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  (W : Capacity.Ch (Capacity.MAC.Input X)) (p : Capacity.MAC.Product X) (S : Finset ι) :
+  Capacity.MAC.cut W p S = Capacity.MAC.givenOther W p S - Capacity.MAC.givenAll W p
+Capacity.MAC.Design.rate_entropy {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  (W : Capacity.Ch (Capacity.MAC.Input X)) (S : Finset ι) (D : Capacity.MAC.Design X) :
+  D.rate W S =
+    (D.law.E fun j => Capacity.MAC.givenOther W (D.use j) S) - D.law.E fun j => Capacity.MAC.givenAll W (D.use j)
+Capacity.MAC.Coupled.bounds {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {F : Capacity.MAC.Class X} {R : ι → ℝ} (D : Capacity.MAC.Coupled X) (Y : Type) [Fintype Y] [Nonempty Y] {d n : ℕ}
+  {ε : ℝ} (h : D.Both Y F R d n n ε) : D.Bounds Y R d n
+Capacity.MAC.capacity_sequence {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {F : Capacity.MAC.Class X} {R : ι → ℝ} [Nonempty ι] (Y : Type) [Fintype Y] [Nonempty Y]
+  (h : Capacity.MAC.Shannon F R) :
+  ∃ d D,
+    (∀ (n : ℕ), (D n).Both Y F R d n n (1 / (↑n + 1))) ∧
+      Filter.Tendsto (fun n => (D n).size) Filter.atTop Filter.atTop ∧
+        Filter.Tendsto (fun n => ((D n).trained Y).size) Filter.atTop Filter.atTop ∧
+          (∀ (i : ι), Filter.Tendsto (fun n => (D n).tx.rate i) Filter.atTop (nhds (R i))) ∧
+            (∀ (i : ι), Filter.Tendsto (fun n => ((D n).trained Y).rate i) Filter.atTop (nhds (R i))) ∧
+              Capacity.MAC.Uniform F Y D
+Capacity.MAC.compound_region {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {Y : Type}
+  [Fintype Y] [Nonempty ι] [Nonempty Y] (G : Capacity.MAC.Table X Y → Prop) (R : ι → ℝ) :
+  (Capacity.MAC.Unknown G R ↔ Capacity.MAC.Shannon (Capacity.MAC.tables G) R) ∧
+    (Capacity.MAC.Universal (Capacity.MAC.tables G) R ↔ Capacity.MAC.Unknown G R)
+Capacity.MAC.Coupled.prefix_size {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (D : Capacity.MAC.Coupled X)
+  (Y : Type) [Fintype Y] : (D.trained Y).size = D.A.overhead D.V Y D.s + D.tx.size
+Capacity.MAC.Family.wires {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) (s : ℕ) :
+  A.wireBudget s ≤ A.rows s * 35
+Capacity.MAC.CoupledSequence.common {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} {R : ι → ℝ} {Y : Type}
+  [Fintype Y] [Nonempty Y] {G : Capacity.MAC.Table X Y → Prop}
+  (h : Capacity.MAC.CoupledSequence (Capacity.MAC.tables G) R Y) : Capacity.MAC.CommonSequence G R
+Capacity.entropy_series {z : ℝ} (hz : z ∈ Set.Icc (-1) 1) :
+  HasSum (fun n => Capacity.coeff n * (1 - (z ^ 2) ^ (n + 1))) (Capacity.bits z)
+Capacity.parity (μ ν : Capacity.Law) {h : ℝ} (hh : 0 ≤ h) (hu : h ≤ 17 / 16 * Capacity.uAfter μ ν)
+  (hc : 16 / 17 * (1 - Capacity.uAfter μ ν) ≤ 1 - h) : h + (1 - h) * Capacity.vAfter μ ν ≤ Capacity.totalCorrelation μ ν
+Capacity.strict_parity (μ ν : Capacity.Law) {h : ℝ} (hh : 0 ≤ h) (hu : h ≤ 17 / 16 * Capacity.uAfter μ ν)
+  (hc : 16 / 17 * (1 - Capacity.uAfter μ ν) ≤ 1 - h)
+  (hdeg : 0 < Capacity.uAfter μ ν → h < 17 / 16 * Capacity.uAfter μ ν)
+  (h0 : 0 < Capacity.moment μ 0 * Capacity.moment ν 0) (h1 : Capacity.moment μ 0 * Capacity.moment ν 0 < 1) :
+  h + (1 - h) * Capacity.vAfter μ ν < Capacity.totalCorrelation μ ν
+Capacity.Row.post_sq (x : Capacity.PairList) (b : Bool) :
+  Capacity.Ch.residual Capacity.fair (x b) ^ 2 ≤ Capacity.Row.post x b
+Capacity.Row.stable (x : Capacity.PairList) (q b : Bool) :
+  Capacity.Ch.info Capacity.fair (Capacity.Row.out x q) *
+      Capacity.Ch.residual Capacity.fair (Capacity.Row.out x b) ^ 2 ≤
+    8192 * Capacity.Row.excess x
+Capacity.Ch.view_law {I : Type} [Fintype I] [DecidableEq I] (x : I → Capacity.BC) (i : I) (b : Capacity.B₂) :
+  ((Capacity.Ch.rowView x i).law b).map ⇑(Capacity.Ch.unfoldView x i) =
+    (Capacity.Ch.pair (x i) (Capacity.Ch.reply x i)).law b
+Capacity.Ch.view_entropy {I : Type} [Fintype I] [DecidableEq I] (x : I → Capacity.BC) (i : I) :
+  Capacity.Ch.residual Capacity.fair (Capacity.Ch.rowView x i) =
+    Capacity.Ch.residual Capacity.fair (Capacity.Ch.pair (x i) (Capacity.Ch.reply x i))
+Capacity.Row.actual_marginal (x : Capacity.PairList) (q : Bool) (a : Fin 16) :
+  Capacity.Ch.residual Capacity.fair (Capacity.Ch.rowView (Capacity.Row.incoming x) (q, a)) = Capacity.Row.post x q
+Capacity.Row.actual_correlation (x : Capacity.PairList) :
+  Capacity.Row.corr x =
+    ∑ j, Capacity.Ch.residual Capacity.fair (Capacity.Ch.rowView (Capacity.Row.incoming x) j) -
+      Capacity.Ch.joint (Capacity.Row.incoming x)
+Capacity.Row.parity_check (x : Capacity.PairList) :
+  have u := Capacity.Ch.residual Capacity.fair (Capacity.Ch.rowView (Capacity.Row.incoming x) (false, 0));
+  have v := Capacity.Ch.residual Capacity.fair (Capacity.Ch.rowView (Capacity.Row.incoming x) (true, 0));
+  have T := 16 * u + 16 * v - Capacity.Ch.joint (Capacity.Row.incoming x);
+  have Δ := T - (u + (1 - u) * v);
+  0 ≤ Δ ∧
+    (∀ (q b : Bool),
+        (1 - Capacity.Ch.residual Capacity.fair (Capacity.Row.out x q)) *
+            Capacity.Ch.residual Capacity.fair (Capacity.Row.out x b) ^ 2 ≤
+          8192 * Δ) ∧
+      (Δ = 0 →
+        (∀ (b : Bool), Capacity.Row.out x b ≤ Capacity.Ch.null Capacity.B₂) ∨
+          ∀ (b : Bool), Capacity.Ch.full Capacity.B₂ ≤ Capacity.Row.out x b)
+Capacity.Row.equality_case (x : Capacity.PairList) (he : Capacity.Row.excess x = 0) :
+  (∀ (b : Bool), Capacity.Row.out x b ≤ Capacity.Ch.null Capacity.B₂) ∨
+    ∀ (b : Bool), Capacity.Ch.full Capacity.B₂ ≤ Capacity.Row.out x b
+Capacity.Layout.cut_entropy {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (S : Finset ι) :
+  P.I Q S =
+    ((P.prior.map (P.other S)).E fun v => ((P.prior.fibre (P.other S) v).bind Q.law).ent) -
+      P.prior.E fun u => (Q.law u).ent
+Capacity.Layout.subset {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (y : Capacity.Messages ι) (S : Finset ι) :
+  P.G Q y + P.slack Q S ≤ ∑ i, if i ∈ S then ↑(P.n i) - ↑(P.k i) else ↑(P.n i) * P.v Q y i
+Capacity.Ch.joint_identity {I : Type} [Fintype I] [DecidableEq I] (x : I → Capacity.BC) :
+  Capacity.Ch.joint x =
+    ∑ i, Capacity.Ch.residual Capacity.fair (x i) - Capacity.Ch.residual Capacity.fair (Capacity.Ch.check x)
+Capacity.Row.total_correlation (x : Capacity.PairList) :
+  Capacity.Row.corr x =
+    16 * Capacity.Row.post x false + 16 * Capacity.Row.post x true - Capacity.Ch.joint (Capacity.Row.incoming x)
+Capacity.Layout.siteCheckEdge_eq {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι)
+  (Q : Capacity.Ch P.Visible) (x y : Capacity.Messages ι) : P.siteCheckEdge Q x y = P.H₀ - (P.R Q y + P.V x - P.U y x)
+Capacity.Layout.Fixed.accounting {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+  {Q : Capacity.Ch P.Visible} (t : P.Fixed Q) : t.betheEntropy = P.H₀ - P.Ψ Q t
+Capacity.Layout.point_cost {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (S : Finset ι) : P.Ψ Q (P.point Q S) = P.H₀ + P.slack Q S
+Capacity.Layout.optimum {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible) :
+  ∃ S₀,
+    (∀ (S : Finset ι), P.slack Q S₀ ≤ P.slack Q S) ∧
+      IsLeast (Set.range (P.Ψ Q)) (P.H₀ + P.slack Q S₀) ∧
+        ∀ (t : P.Fixed Q),
+          P.Ψ Q t = P.H₀ + P.slack Q S₀ ↔
+            ∃ S,
+              P.slack Q S = P.slack Q S₀ ∧
+                Capacity.similar t.y (Capacity.Layout.mask S) ∧ Capacity.similar t.x (P.send Q (Capacity.Layout.mask S))
+Capacity.Layout.entropy_maximum {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι)
+  (Q : Capacity.Ch P.Visible) :
+  ∃ S₀, (∀ (S : Finset ι), P.slack Q S₀ ≤ P.slack Q S) ∧ IsGreatest (Set.range fun t => t.betheEntropy) (-P.slack Q S₀)
+Capacity.Example.cuts (W : Capacity.Ch Capacity.Example.Triple) (S : Finset Bool) (hS : S ≠ ∅) :
+  Capacity.Example.P.I (Capacity.Example.Q W) S = Capacity.Ch.info (Capacity.FD.unif Capacity.Example.Triple) W
+Capacity.Example.relative_cost (W : Capacity.Ch Capacity.Example.Triple) (S : Finset Bool) (hS : S ≠ ∅) :
+  Capacity.Example.P.Ψ (Capacity.Example.Q W) (Capacity.Example.P.point (Capacity.Example.Q W) S) -
+      Capacity.Example.P.H₀ =
+    Capacity.Ch.info (Capacity.FD.unif Capacity.Example.Triple) W - ↑S.card
+Capacity.Example.margin (W : Capacity.Ch Capacity.Example.Triple) :
+  Capacity.Example.P.Meets (Capacity.Example.Q W) (Capacity.Ch.info (Capacity.FD.unif Capacity.Example.Triple) W - 2)
+Capacity.Example.noiseless :
+  Capacity.Ch.info (Capacity.FD.unif Capacity.Example.Triple) (Capacity.Ch.full Capacity.Example.Triple) = 3
+Capacity.Example.invisible (W : Capacity.Ch Capacity.Example.Triple) (j : Capacity.Example.P.VPort) :
+  Capacity.Ch.focus Capacity.Example.P.prior (Capacity.Example.P.read j) (Capacity.Example.Q W) ≤
+    Capacity.Ch.null Capacity.B₂
+Capacity.Example.stalled (W : Capacity.Ch Capacity.Example.Triple) (n : ℕ) :
+  Capacity.Example.P.iterate (Capacity.Example.Q W) n ≤ Capacity.Layout.Hbot Bool
+Capacity.Example.stalled_replies (W : Capacity.Ch Capacity.Example.Triple) (n : ℕ) :
+  Capacity.Layout.receive (Capacity.Example.P.iterate (Capacity.Example.Q W) n) ≤ Capacity.Layout.Hbot Bool
+Capacity.Resolution.Same.context {x y z : Capacity.Resolution.Stream} (h : Capacity.Resolution.Same x y)
+  (hx : Monotone x) (hy : Monotone y) (hz : Monotone z) :
+  Capacity.Resolution.H (Capacity.Resolution.pair x z) = Capacity.Resolution.H (Capacity.Resolution.pair y z)
+Capacity.Layout.Progressive.value_lim {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+  {Q : Capacity.Ch P.Visible} (A : P.Progressive Q) :
+  Filter.Tendsto (fun n => P.R Q (A.y n) + P.V (A.x n) - P.U (A.y n) (A.x n)) Filter.atTop (nhds A.cost)
+Capacity.Layout.Progressive.entropy_lim {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+  {Q : Capacity.Ch P.Visible} (A : P.Progressive Q) :
+  Filter.Tendsto (fun n => P.siteCheckEdge Q (A.x n) (A.y n)) Filter.atTop (nhds (P.H₀ - A.cost))
+Capacity.Layout.Progressive.lower {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+  {Q : Capacity.Ch P.Visible} (A : P.Progressive Q) (S₀ : Finset ι)
+  (hmin : ∀ (S : Finset ι), P.slack Q S₀ ≤ P.slack Q S) : P.H₀ + P.slack Q S₀ + ∑ i, ↑(P.n i) * A.excess i ≤ A.cost
+Capacity.Layout.Progressive.Endpoint.value {ι : Type} [Fintype ι] [DecidableEq ι] {P : Capacity.Layout ι}
+  {Q : Capacity.Ch P.Visible} {A : P.Progressive Q} {S : Finset ι} (h : A.Endpoint S) : A.cost = P.H₀ + P.slack Q S
+Capacity.Layout.complete_optimum {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι)
+  (Q : Capacity.Ch P.Visible) :
+  ∃ S₀,
+    (∀ (S : Finset ι), P.slack Q S₀ ≤ P.slack Q S) ∧
+      IsLeast (Set.range fun A => A.cost) (P.H₀ + P.slack Q S₀) ∧
+        ∀ (A : P.Progressive Q), A.cost = P.H₀ + P.slack Q S₀ ↔ ∃ S, P.slack Q S = P.slack Q S₀ ∧ A.Endpoint S
+Capacity.Ch.mixed {A : Type} {x x' y y' : Capacity.Ch A} [Fintype A] (p : Capacity.FD A) (h : y ≤ y') (g : x ≤ x') :
+  Capacity.Ch.gain p y' x' - Capacity.Ch.gain p y x' ≤ Capacity.Ch.gain p y' x - Capacity.Ch.gain p y x
+Capacity.Layout.site_change {ι : Type} [Fintype ι] (P : Capacity.Layout ι) [DecidableEq ι] (Q : Capacity.Ch P.Visible)
+  {x y : Capacity.Messages ι} (h : x ≤ y) : P.U y (P.send Q y) - P.U x (P.send Q y) ≤ P.R Q y - P.R Q x
+Capacity.Layout.check_change {ι : Type} [Fintype ι] (P : Capacity.Layout ι) {x x' : Capacity.Messages ι} (h : x ≤ x') :
+  P.U (Capacity.Layout.receive x') x' - P.U (Capacity.Layout.receive x') x ≤ P.V x' - P.V x
+Capacity.Layout.budget {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (w : ℕ) [NeZero w] (t L J : ℕ) : ∑ j ∈ Finset.range J, (P.a Q w t (L + j) + P.b Q w t (L + j)) ≤ 2 * P.C * ↑w
+Capacity.Profile.shift.{u_1} {E : Type u_1} [Preorder E] {c : Capacity.Comparison E} {w : ℕ} (p : Capacity.Profile c w)
+  (n : ℕ) : ↑w * (p.cost n - p.cost 0) ≤ p.value 0 - p.value n + ∑ i ∈ Finset.range n, p.τ i
+Capacity.Profile.prefix_bound.{u_1} {E : Type u_1} [Preorder E] {c : Capacity.Comparison E} {w : ℕ}
+  (p : Capacity.Profile c w) (hw : 0 < w) {H₀ C : ℝ} (n : ℕ) (left : p.cost 0 ≤ H₀)
+  (bound : p.value 0 - p.value n ≤ C) : p.cost n - H₀ ≤ C / ↑w + (∑ i ∈ Finset.range n, p.τ i) / ↑w
+Capacity.Layout.discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  {μ x y : Capacity.Messages ι} (hx : μ ≤ x) (hy : y ≤ Capacity.Layout.receive x) (hu : μ ≤ P.send Q y) (i : ι)
+  (b : Bool) :
+  Capacity.Ch.residual Capacity.fair (Capacity.Ch.pair (P.send Q y i b) (y i b)) ≤
+    Capacity.Ch.residual Capacity.fair (Capacity.Ch.pair (x i b) (Capacity.Layout.receive x i b)) +
+      Capacity.Layout.shortfall μ x y i b
+Capacity.Layout.potential {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  {μ x y : Capacity.Messages ι} (hx : μ ≤ x) (hy : y ≤ Capacity.Layout.receive x) :
+  ∑ i,
+          (↑(P.n i) * Capacity.totalCorrelation (Capacity.Ch.spectrum (x i false)) (Capacity.Ch.spectrum (x i true)) -
+            ↑(P.k i) * P.h y i) -
+        P.G Q y -
+      (P.E μ - P.E x) ≤
+    P.energy Q μ x y - P.H₀
+Capacity.SiteData.bound.{u_1} {ι : Type u_1} [DecidableEq ι] {I : Finset ι} {δ A B cost : ℝ}
+  (s : Capacity.SiteData I δ A B cost) (hδ : 0 < δ) {i : ι} (hi : i ∈ I) : δ * s.h i - 2 * (A + B) ≤ cost
+Capacity.saturation.{u_1, u_2} {ι : Type u_1} [DecidableEq ι] {E : Type u_2} [Preorder E] {c : Capacity.Comparison E}
+  {w L J T D : ℕ} (hw : 0 < w) (hJ : 0 < J) (hT : 0 < T) (p : ℕ → Capacity.Profile c w) (a b : ℕ → ℕ → ℝ) {C δ γ H₀ : ℝ}
+  (hδ : 0 < δ) (hg : γ = δ * (31⁻¹ ^ (4 * D) / 2)) (width : C / ↑w ≤ γ / 4) (span : 4 * C * ↑w ≤ ↑J * γ / 4)
+  (rounds : ↑(L + J) * C ≤ ↑T * (↑w * (γ / 4))) (top : ∀ (t : ℕ), (p t).cost 0 ≤ H₀)
+  (bound : ∀ (t i : ℕ), (p t).value 0 - (p t).value i ≤ C) (hn : ∀ (t i : ℕ), 0 ≤ (p t).τ i)
+  (hb : ∀ (i : ℕ), c.entropy ((p 0).μ i) ≤ C) (he : ∀ (i : ℕ), 0 ≤ c.entropy ((p T).μ i))
+  (tick : ∀ (t i : ℕ), (p t).τ i = c.entropy ((p t).μ i) - c.entropy ((p (t + 1)).μ i))
+  (space : ∀ (t : ℕ), ∑ j ∈ Finset.range J, (a t (L + j) + b t (L + j)) ≤ 2 * C * ↑w) {I : Finset ι} (i : ι)
+  (hi : i ∈ I) (s : (t z : ℕ) → L ≤ z → Capacity.SiteData I δ (a t z) (b t z) ((p t).cost z - H₀)) (Z reply : ℕ → ℕ → ℝ)
+  (hz : ∀ (t z : ℕ), 0 ≤ Z t z) (hzsp : ∀ (t : ℕ), Monotone (Z t)) (hzt : ∀ (z : ℕ), Antitone fun t => Z t z)
+  (hcheck : ∀ (t z j : ℕ), j ∈ Finset.range w → ∑ k ∈ Finset.range w, Z t (z + j - k) ≤ ↑w * reply t (z + j))
+  (hsite : ∀ (t z : ℕ) (hl : L ≤ z), (((∑ j ∈ Finset.range w, reply t (z + j)) / ↑w) ^ D) ^ 2 / 2 ≤ (s t z hl).h i) :
+  Z T L ≤ 2 * 31⁻¹ ^ 2
+Capacity.Layout.propagate {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (w : ℕ) [NeZero w] {δ : ℝ} {L J T : ℕ} (hs : P.Steps δ w L J T) (hm : P.Meets Q δ) (i : ι) (q : Bool) :
+  Capacity.Ch.Z (P.wall Q w T L i q) ≤ 2 * 31⁻¹ ^ 2
+Capacity.Layout.decay {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (F : Capacity.Band) {δ : ℝ} {J T : ℕ} (hs : P.Steps δ F.w F.L J T) (hm : P.Meets Q δ) (s : ℕ) (z : F.Z) (i : ι)
+  (q : Bool) : Capacity.Ch.Z (P.ring Q F (T + s) z i q) ≤ Capacity.tailZ s
+Capacity.Layout.tree_bound {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (S : Finset ι) (hs : ∀ (S' : Finset ι), P.slack Q S ≤ P.slack Q S') : P.H₀ + P.slack Q S ≤ (P.infiniteTree Q).cost
+Capacity.Layout.shift_bound {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (w : ℕ) [NeZero w] (t n : ℕ) : (P.line Q w t).cost n - P.H₀ ≤ P.C / ↑w + (∑ z ∈ Finset.range n, P.tick Q w t z) / ↑w
+Capacity.Layout.local_bound {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (w : ℕ) [NeZero w] {δ : ℝ} (hm : P.Meets Q δ) (t z : ℕ) (hz : 0 < z) :
+  δ * (1 - ∏ i, (1 - P.h (P.replies Q w t z) i)) - 2 * (P.a Q w t z + P.b Q w t z) ≤ (P.line Q w t).cost z - P.H₀
+Capacity.local_mac.{u_1} {ι : Type u_1} [DecidableEq ι] (I : Finset ι) (μ ν : ι → Capacity.Law) (n k h u v d e : ι → ℝ)
+  (hn : ∀ (i : ι), 0 ≤ n i) (hh : ∀ (i : ι), h i ∈ Set.Icc 0 1) (hu : ∀ (i : ι), h i ≤ 17 / 16 * u i)
+  (hc : ∀ (i : ι), 16 / 17 * (1 - u i) ≤ 1 - h i) (hv : ∀ (i : ι), 0 ≤ v i) (hd : ∀ (i : ι), 0 ≤ d i)
+  (he : ∀ (i : ι), 0 ≤ e i) (hdu : ∀ (i : ι), u i ≤ Capacity.uAfter (μ i) (ν i) + d i)
+  (hev : ∀ (i : ι), v i ≤ Capacity.vAfter (μ i) (ν i) + e i) {G δ A B cost : ℝ}
+  (constraints : ∀ S ⊆ I, (G + if S = ∅ then 0 else δ) ≤ ∑ i ∈ I, if i ∈ S then n i - k i else n i * v i)
+  (discrepancy : ∑ i ∈ I, 16 * n i * (d i + e i) = A + B) (hA : 0 ≤ A) (hB : 0 ≤ B)
+  (potential : ∑ i ∈ I, (n i * Capacity.totalCorrelation (μ i) (ν i) - k i * h i) - G - A ≤ cost) :
+  δ * (1 - ∏ i ∈ I, (1 - h i)) - 2 * (A + B) ≤ cost
+Capacity.Ch.Z_entropy (x : Capacity.BC) : Capacity.Ch.Z x ^ 2 ≤ Capacity.Ch.residual Capacity.fair x
+Capacity.Layout.ring_entry {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible)
+  (F : Capacity.Band) {δ : ℝ} {J T : ℕ} (hs : P.Steps δ F.w F.L J T) (hm : P.Meets Q δ) (z : F.Z) (i : ι) (q : Bool) :
+  Capacity.Ch.Z (P.ring Q F T z i q) ≤ 2 * 31⁻¹ ^ 2
+Capacity.Layout.improve {ι : Type} [Fintype ι] [DecidableEq ι] (P : Capacity.Layout ι) (Q : Capacity.Ch P.Visible) :
+  Monotone (P.iterate Q)
+Capacity.Lift.away {N : ℕ} [NeZero N] {C : Type} [Fintype C] {r : ℕ} (hr : 2 * Capacity.Lift.base C ^ r < N)
+  (g : Capacity.Lift.Space N) (c : C) : g ∉ Capacity.Lift.cone r g c
+Capacity.Lift.apart {N : ℕ} [NeZero N] {C : Type} [Fintype C] {r : ℕ} (hr : 2 * Capacity.Lift.base C ^ r < N)
+  (g : Capacity.Lift.Space N) (c d : C) (h : c ≠ d) : Disjoint (Capacity.Lift.cone r g c) (Capacity.Lift.cone r g d)
+Capacity.Lift.size (C : Type) [Fintype C] (n R : ℕ) [NeZero R] :
+  R ≤ Fintype.card (Capacity.Lift.cover C n R).G ∧
+    Fintype.card (Capacity.Lift.cover C n R).G ≤ Capacity.Lift.modulus C n ^ 4 * R
+Capacity.Cover.in_branch {C : Type} {n : ℕ} (H : Capacity.Cover C n) (g : H.G) {c : C} {w : List C}
+  (hw : List.IsChain (fun x1 x2 => x1 ≠ x2) (c :: w)) {r : ℕ} (hr : w.length < r) : H.follow g (c :: w) ∈ H.branch r g c
+Capacity.Lift.finite_lift (C : Type) [Fintype C] (n R : ℕ) [NeZero R] :
+  have H := Capacity.Lift.cover C n R;
+  R ≤ Fintype.card H.G ∧
+    Fintype.card H.G ≤ Capacity.Lift.modulus C n ^ 4 * R ∧
+      (∀ (c : C), Function.Involutive (H.go c)) ∧
+        ∀ (g : H.G) (c : C) (w : List C),
+          List.IsChain (fun x1 x2 => x1 ≠ x2) (c :: w) →
+            w.length < n →
+              H.follow g (c :: w) ≠ g ∧
+                ∀ (d : C) (v : List C),
+                  c ≠ d →
+                    List.IsChain (fun x1 x2 => x1 ≠ x2) (d :: v) →
+                      v.length < n → H.follow g (c :: w) ≠ H.follow g (d :: v)
+Capacity.Layout.palette_count {ι : Type} [Fintype ι] (P : Capacity.Layout ι) : ↑(Fintype.card P.Palette) = 2 * P.C
+Capacity.Net.reverse_forward {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (q : Bool) (u : N.Slot i) :
+  N.reverse K i q (N.forward K i q u) = u
+Capacity.Net.forward_reverse {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (q : Bool) (u : N.Slot i) :
+  N.forward K i q (N.reverse K i q u) = u
+Capacity.Net.visible_slots {ι : Type} (N : Capacity.Net ι) (i : ι) (j : Fin (N.P.n i)) :
+  Fintype.card { a // N.pick i true a = Sum.inl j } = 16
+Capacity.Net.hidden_slots {ι : Type} (N : Capacity.Net ι) (i : ι) (j : Fin (N.P.k i)) :
+  Fintype.card { a // N.pick i false a = Sum.inr j } = 16 * N.P.d
+Capacity.Net.different_sites {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (hd : 2 ≤ N.depth) (l : N.Loc)
+  (j : Fin (N.P.n i)) : Function.Injective fun p => (N.index K i l j p).1.2
+Capacity.Net.index_inj {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (hd : 2 ≤ N.depth) (l : N.Loc)
+  (j : Fin (N.P.n i)) : Function.Injective (N.index K i l j)
+Capacity.Net.row_weight {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (hd : 2 ≤ N.depth) (r : N.Check i) :
+  Nat.card { x // N.hits K i r x } = 32
+Capacity.Net.visible_weight {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (hd : 2 ≤ N.depth) (l : N.Loc)
+  (j : Fin (N.P.n i)) : Nat.card { r // N.hits K i r (l, Sum.inl j) } = 16
+Capacity.Net.hidden_weight {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (i : ι) (hd : 2 ≤ N.depth) (l : N.Loc)
+  (j : Fin (N.P.k i)) : Nat.card { r // N.hits K i r (l, Sum.inr j) } = 16 * N.P.d
+Capacity.Net.regular {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (hd : 2 ≤ N.depth) : N.Regular K N.P.d
+Capacity.Binary.exists_generator {D S : Type} [Fintype D] [DecidableEq D] [Fintype S] [AddCommGroup S]
+  (g : (D → Capacity.B₂) →+ S) {m : ℕ} (hc : 2 ^ m * Fintype.card S ≤ Fintype.card (D → Capacity.B₂)) :
+  Nonempty (Capacity.Binary.Generator g m)
+Capacity.Binary.Generator.exact_range {D S : Type} [AddCommGroup S] {m : ℕ} {g : (D → Capacity.B₂) →+ S}
+  (E : Capacity.Binary.Generator g m) (w : D → Capacity.B₂) : w ∈ Set.range E.encode ↔ g w = 0 ∧ ∀ a ∈ E.pins, w a = 0
+Capacity.Net.Code.short_iff {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) (w : N.Sheet) :
+  C.short w ↔
+    (∀ (l : N.Loc), C.reveal.vis l (w l).1 = C.reveal.vis l (C.d l).1) ∧
+      ∀ (l : N.Loc) (j : N.P.Punct), C.reveal.hid l j ((w l).2 j) = C.reveal.hid l j ((C.d l).2 j)
+Capacity.Net.Code.side_equal {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) (b : Capacity.Net.Payload M) :
+  C.reveal.allow (C.input b) = C.side
+Capacity.Net.Code.exact_range {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) (w : N.Sheet) :
+  w ∈ Set.range C.input ↔ N.Compatible C.K w C.d ∧ C.short w
+Capacity.Net.Code.unique {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) (w : N.Sheet)
+  (h0 : N.Compatible C.K w C.d) (h1 : C.short w) : ∃! b, C.input b = w
+Capacity.Net.Code.graph {ι : Type} {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) (w : N.Sheet) :
+  C.accepts w ↔ ∃! b, C.input b = w
+Capacity.BP.binary_rule {R E I : Type} [CommSemiring R] [Fintype E] [DecidableEq E] [Fintype I] (e : I → E)
+  (L : (E → Capacity.B₂) → R) (u : E → Capacity.B₂ → R) (m : I → Capacity.B₂ → R) (j : E) (b : Capacity.B₂) :
+  Capacity.BP.rawSite (fun a => a j) (fun i a => a (e i)) (fun a => L a * ∏ k, u k (a k)) m b =
+    Capacity.BP.variableWeight e u m j b * Capacity.BP.observe L (Capacity.BP.variableWeight e u m) j b
+Capacity.BP.single_rule {R I : Type} [CommSemiring R] [Fintype I] (L : Capacity.B₂ → R) (m : I → Capacity.B₂ → R)
+  (b : Capacity.B₂) : Capacity.BP.rawSite id (fun x => id) L m b = L b * ∏ i, m i b
+Capacity.Net.Code.factor_unary {ι R : Type} [CommSemiring R] {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) [Fintype ι]
+  (L : N.Inputs R) (l : N.Loc) (v : N.P.Visible) : N.screen C.side L l v = L l v * ∏ j, C.unary l j (v j)
+Capacity.Net.Code.message_rule {ι R : Type} [CommSemiring R] {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) [Fintype ι]
+  [DecidableEq ι] (norm : (Capacity.B₂ → R) → Capacity.B₂ → R) (L : N.Inputs R) (y : N.Mail R) (l : N.Loc)
+  (j : N.P.VPort) : N.visibleMsg norm (N.screen C.side L) y l j = C.localPass norm L y l j fun k => ↑k
+Capacity.Net.Code.belief_rule {ι R : Type} [CommSemiring R] {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M) [Fintype ι]
+  [DecidableEq ι] (norm : (Capacity.B₂ → R) → Capacity.B₂ → R) (L : N.Inputs R) (y : N.Mail R) (l : N.Loc)
+  (j : N.P.VPort) : N.fullVisible norm (N.screen C.side L) y l j = C.localPass norm L y l j id
+Capacity.Net.compatible_iff {ι : Type} (N : Capacity.Net ι) (K : N.Keys) (u v : N.Sheet) :
+  N.Compatible K u v ↔ N.syndrome K u = N.syndrome K v ∧ N.pin u = N.pin v
+Capacity.Net.enough {ι : Type} (N : Capacity.Net ι) (M : ι → ℕ) (h : N.Room M) (i : ι) :
+  M i + Fintype.card (N.Tests i) ≤ Fintype.card (N.Domain i)
+Capacity.Ch.observe_row {I : Type} [Fintype I] [DecidableEq I] (x : I → Capacity.BC) (b : Capacity.B₂)
+  (f : Capacity.Weight → ℝ) :
+  Capacity.Ch.observe (Capacity.Ch.check x) b f =
+    (Capacity.Ch.truth I).E fun a =>
+      (Capacity.Ch.inputData x a).E fun y =>
+        f (Capacity.BP.row (b + Capacity.Ch.par a) fun i => Capacity.Ch.score (x i) (y i))
+Capacity.Ch.marked_site {A I : Type} [Fintype I] [DecidableEq I] (x : I → Capacity.BC) [Fintype A] [Nonempty A]
+  (p : Capacity.FD A) (L : Capacity.Ch A) (t : A → Capacity.B₂) (s : I → A → Capacity.B₂) (hp : p = Capacity.FD.unif A)
+  (ht : p.map t = Capacity.fair) (f : Capacity.Mark → ℝ) :
+  (Capacity.Ch.focus p t (L.held s x)).marked f =
+    p.E fun a =>
+      (L.law a).E fun l =>
+        (Capacity.Ch.inputData x fun i => s i a).E fun y =>
+          f (t a, Capacity.BP.site t s (fun v => (L.law v).mass l) fun i => Capacity.Ch.score (x i) (y i))
+Capacity.Cover.select {C Ω U : Type} {n : ℕ} (H : Capacity.Cover C n) [Fintype Ω] (p : Capacity.FD Ω) {r : ℕ} {g : H.G}
+  {c : C} (hr : r ≤ n) (d : Ω → C) (hcd : ∀ (v : Ω), c ≠ d v) (a : Ω → (H.G → Ω) → U) (q : Ω → (U → ℝ) → ℝ)
+  (h : ∀ (v : Ω), Capacity.Sim p (H.branch r (H.go c g) (d v)) (a v) (q v)) {law : (U → ℝ) → ℝ}
+  (hq : ∀ (f : U → ℝ), (p.E fun v => q v f) = law f) :
+  Capacity.Sim p (H.branch (r + 1) g c) (fun x => a (x (H.go c g)) x) law
+Capacity.Cover.check_sim {C Ω I : Type} {n : ℕ} (H : Capacity.Cover C n) [Fintype Ω] (p : Capacity.FD Ω) {r : ℕ}
+  {g : H.G} {c : C} [Fintype I] [DecidableEq I] (hr : r ≤ n) (d : I → C) (hd : Function.Injective d)
+  (hcd : ∀ (i : I), c ≠ d i) (x : I → Capacity.BC) (a : I → (H.G → Ω) → Capacity.Mark)
+  (ha : ∀ (i : I), Capacity.Sim p (H.branch r g (d i)) (a i) (Capacity.Ch.marked (x i))) (b : Capacity.B₂) :
+  Capacity.Sim p (H.sector r g c) (fun z => Capacity.BP.row (b + Capacity.Ch.par fun i => (a i z).1) fun i => (a i z).2)
+    (Capacity.Ch.observe (Capacity.Ch.check x) b)
+Capacity.Cover.site_sim {C Ω I : Type} {n : ℕ} (H : Capacity.Cover C n) [Fintype Ω] (p : Capacity.FD Ω) {r : ℕ}
+  {g : H.G} {c : C} [Fintype I] [DecidableEq I] {A : Type} [Fintype A] [Nonempty A] (hr : r ≤ n) (d : I → C)
+  (hd : Function.Injective d) (hcd : ∀ (i : I), c ≠ d i) (L : Capacity.Ch A) (t : A → Capacity.B₂)
+  (s : I → A → Capacity.B₂) (x : I → Capacity.BC) (u : Capacity.FD A) (hu : u = Capacity.FD.unif A)
+  (ht : u.map t = Capacity.fair) (w : Ω → A × L.Y)
+  (hw : ∀ (f : A × L.Y → ℝ), (p.E fun v => f (w v)) = (u.join L.law).E f)
+  (a : I → Capacity.B₂ → (H.G → Ω) → Capacity.Weight)
+  (ha : ∀ (i : I) (b : Capacity.B₂), Capacity.Sim p (H.branch r g (d i)) (a i b) (Capacity.Ch.observe (x i) b)) :
+  Capacity.Sim p (H.sector r g c)
+    (fun z =>
+      (t (w (z g)).1, Capacity.BP.site t s (fun v => (L.law v).mass (w (z g)).2) fun i => a i (s i (w (z g)).1) z))
+    (Capacity.Ch.focus u t (L.held s x)).marked
+Capacity.Net.exact_tree {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible)
+  (t : ℕ) (ht : 4 * t ≤ N.depth) : N.SiteOK Q t (4 * t)
+Capacity.Net.exact_edge {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible)
+  (t : ℕ) (ht : 4 * t ≤ N.depth) (l : N.Loc) (i : ι) (q : Bool) :
+  (∑ a, (N.space Q).E fun x => Capacity.BP.loss (N.mark Q t l i q a x)) =
+    16 * ↑(N.P.n i) * Capacity.Ch.mistake (N.P.ring Q N.F t l.1 i q)
+Capacity.Net.block_bound {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible)
+  {δ : ℝ} {J T : ℕ} (hs : N.P.Steps δ N.F.w N.F.L J T) (hm : N.P.Meets Q δ) (s : ℕ) (ht : 4 * (T + s) ≤ N.depth) :
+  (N.space Q).E (N.rawError Q (T + s)) ≤ ↑(Fintype.card N.Loc) * (N.P.C * (Capacity.tailZ s / 2))
+Capacity.Net.total_bound {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible)
+  {δ : ℝ} {J T : ℕ} (hs : N.P.Steps δ N.F.w N.F.L J T) (hm : N.P.Meets Q δ) (s : ℕ) (ht : 4 * (T + s) ≤ N.depth) :
+  ((N.space Q).E fun x => ∑ l, ∑ i, ∑ q, ∑ a, Capacity.BP.loss (N.mark Q (T + s) l i q a x)) ≤
+    ↑(Fintype.card N.Loc) * (N.P.C * (Capacity.tailZ s / 2))
+Capacity.Ch.mistake_anti {x y : Capacity.BC} (h : x ≤ y) : Capacity.Ch.mistake y ≤ Capacity.Ch.mistake x
+Capacity.Net.Reveal.refines {ι : Type} {N : Capacity.Net ι} (S : N.Reveal) (K : N.Keys) [Fintype ι] [DecidableEq ι]
+  (Q : Capacity.Ch N.P.Visible) (t : ℕ) : N.blank.tree K Q t ≤ S.tree K Q t
+Capacity.Net.Reveal.exact_tree {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (S : N.Reveal) (K : N.Keys)
+  (Q : Capacity.Ch N.P.Visible) (t : ℕ) (ht : 4 * t ≤ N.depth) : S.SiteOK K Q t (4 * t)
+Capacity.Ch.full_site {A I : Type} [Fintype I] [DecidableEq I] [Fintype A] (p : Capacity.FD A) (t : A → Capacity.B₂)
+  (L : Capacity.Ch A) (s : I → A → Capacity.B₂) (x : I → Capacity.BC) (j : I) :
+  Capacity.Ch.focus p t (L.rest s x j) ≤ Capacity.Ch.focus p t (L.held s x)
+Capacity.Net.Reveal.restore {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (S : N.Reveal) (K : N.Keys)
+  (Q : Capacity.Ch N.P.Visible) (t : ℕ) : S.tree K Q t ≤ S.completeTree K Q t
+Capacity.Net.Reveal.posterior_law {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (S : N.Reveal)
+  (K : N.Keys) (Q : Capacity.Ch N.P.Visible) (t : ℕ) (ht : 4 * t ≤ N.depth) (l : N.Loc) (i : ι) (q : Bool)
+  (a : N.P.Label i) :
+  ((N.space Q).E fun x => Capacity.BP.loss (S.fullMark K Q t l i q a x)) =
+    Capacity.Ch.mistake (S.completeTree K Q t l i q a)
+Capacity.Net.Reveal.per_edge {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (S : N.Reveal) (K : N.Keys)
+  (Q : Capacity.Ch N.P.Visible) (t : ℕ) (ht : 4 * t ≤ N.depth) (l : N.Loc) (i : ι) (q : Bool) (a : N.P.Label i) :
+  ((N.space Q).E fun x => Capacity.BP.loss (S.fullMark K Q t l i q a x)) ≤
+    (N.space Q).E fun x => Capacity.BP.loss (N.blank.mark K Q t l i q a x)
+Capacity.Net.Reveal.no_worse {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (S : N.Reveal) (K : N.Keys)
+  (Q : Capacity.Ch N.P.Visible) (t : ℕ) (ht : 4 * t ≤ N.depth) :
+  (Capacity.FD.unif N.Sheet).E (S.risk K Q t) ≤ (Capacity.FD.unif N.Sheet).E (Capacity.Net.Reveal.baseline K Q t)
+Capacity.Net.Reveal.full_bound {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} (Q : Capacity.Ch N.P.Visible)
+  (choice : N.Keys → N.Reveal) {δ : ℝ} {J T : ℕ} (hs : N.P.Steps δ N.F.w N.F.L J T) (hm : N.P.Meets Q δ) (s : ℕ)
+  (ht : 4 * (T + s) ≤ N.depth) :
+  ((Capacity.FD.unif N.Keys).E fun k => (Capacity.FD.unif N.Sheet).E ((choice k).risk k Q (T + s))) ≤
+    ↑(Fintype.card N.Loc) * (N.P.C * (Capacity.tailZ s / 2))
+Capacity.Net.random_code {ι : Type} (N : Capacity.Net ι) (M : ι → ℕ) [Fintype ι] [DecidableEq ι]
+  (Q : Capacity.Ch N.P.Visible) (gen : (K : N.Keys) → N.Matrices K M) {δ : ℝ} {J T : ℕ}
+  (hs : N.P.Steps δ N.F.w N.F.L J T) (hm : N.P.Meets Q δ) (s : ℕ) (ht : 4 * (T + s) ≤ N.depth) :
+  ((Capacity.FD.unif N.Keys).E fun K =>
+      (Capacity.FD.unif N.Sheet).E fun d => { K := K, d := d, gen := gen K }.failure Q (T + s)) ≤
+    ↑(Fintype.card N.Loc) * (N.P.C * (Capacity.tailZ s / 2))
+Capacity.Net.tree_law {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible) (t : ℕ)
+  (ht : 4 * t ≤ N.depth) (l : N.Loc) (i : ι) (q : Bool) (f : Capacity.Mark → ℝ) :
+  ((Capacity.FD.unif (N.P.Label i)).E fun a => (N.space Q).E fun x => f (N.mark Q t l i q a x)) =
+    Capacity.Ch.marked (N.P.ring Q N.F t l.1 i q) f
+Capacity.Ch.gain_input {A : Type} [Fintype A] (x y : Capacity.Ch A) (p q : Capacity.FD A) {a : ℝ} (ha : a ∈ Set.Ico 0 1)
+  (h : ∀ (u : A), a * p.mass u ≤ q.mass u) : a * Capacity.Ch.gain p y x ≤ Capacity.Ch.gain q y x
+Capacity.Ch.gain_dominated {A B : Type} [Fintype A] [Fintype B] (p : Capacity.FD A) (x : Capacity.Ch A)
+  (k l : A → Capacity.FD B) {a : ℝ} (ha : a ∈ Set.Ico 0 1) (h : ∀ (u : A) (v : B), a * (k u).mass v ≤ (l u).mass v) :
+  a * Capacity.Ch.gain p (Capacity.Ch.table k) x - 1 ≤ Capacity.Ch.gain p (Capacity.Ch.table l) x
+Capacity.Freq.ceiling {A : Type} [Fintype A] {D : ℕ} (p : Capacity.FD A) {h : ℕ} (hs : (h + 1) * Fintype.card A ≤ D) :
+  ∑ x, (⌊↑D * Capacity.share h * p.mass x⌋₊ + 1) ≤ D
+Capacity.Freq.upward_le {A : Type} [Fintype A] {D : ℕ} [NeZero D] [DecidableEq A] (p : Capacity.FD A) {h : ℕ}
+  (hs : (h + 1) * Fintype.card A ≤ D) (x₀ x : A) :
+  Capacity.share h * p.mass x ≤ (Capacity.Freq.upward p hs x₀).law.mass x
+Capacity.Freq.induced {A J : Type} [Fintype A] [Fintype J] {D : ℕ} [NeZero D] [Nonempty J] (p : Capacity.Freq A D)
+  (hc : Fintype.card J = D) : (Capacity.FD.unif J).map (p.shape hc) = p.law
+Capacity.Net.count_grid {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) :
+  Fintype.card N.Grid ≤ (N.denominator + 1) ^ N.P.dimension
+Capacity.Ch.compressed_gain {A : Type} [Fintype A] [Nonempty A] (Q : Capacity.Ch A) [DecidableEq A] (h : ℕ)
+  (p : Capacity.FD A) (x : Capacity.Ch A) :
+  Capacity.share h * Capacity.Ch.gain p Q x - 1 ≤ Capacity.Ch.gain p (Q.compressed h) x
+Capacity.Net.rounded_meets {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) (Q : Capacity.Ch N.P.Visible)
+  (hs : N.P.Meets Q 8) : N.P.Meets (N.testCh (N.rounded Q)) 4
+Capacity.Net.mean_risk {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) {M : ι → ℕ}
+  (gen : (K : N.Keys) → N.Matrices K M) {J T : ℕ} (hs : N.P.Steps 4 N.F.w N.F.L J T) (s : ℕ)
+  (ht : 4 * (T + s) ≤ N.depth) : (N.roll.E fun z => (N.draw gen z).risk (T + s)) ≤ N.targetBound s
+Capacity.Net.universal {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) {M : ι → ℕ} (hm : N.Room M) {J T : ℕ}
+  (hs : N.P.Steps 4 N.F.w N.F.L J T) (s : ℕ) (ht : 4 * (T + s) ≤ N.depth) : ∃ C, C.Protected (T + s) s
+Capacity.Net.ensemble {ι : Type} [Fintype ι] [DecidableEq ι] (N : Capacity.Net ι) {M : ι → ℕ}
+  (gen : (K : N.Keys) → N.Matrices K M) {J T : ℕ} (hs : N.P.Steps 4 N.F.w N.F.L J T) (s : ℕ)
+  (ht : 4 * (T + s) ≤ N.depth) (u : ℝ) :
+  (u * N.roll.E fun z => Capacity.flag ((N.draw gen z).poor (T + s) u)) ≤ N.errBound s
+Capacity.Plan.size_low {ι : Type} [Fintype ι] (A : Capacity.Plan ι) (s : ℕ) : 2 ^ 2 ^ A.rounds s ≤ A.size s
+Capacity.Plan.size_high {ι : Type} [Fintype ι] (A : Capacity.Plan ι) (s : ℕ) : A.size s ≤ 2 ^ (A.overhead * 2 ^ s)
+Capacity.Plan.reliable {ι : Type} [Fintype ι] [DecidableEq ι] (A : Capacity.Plan ι) (p : ℕ) :
+  Filter.Tendsto (fun s => ↑(A.size s) ^ p * A.error s) Filter.atTop (nhds 0)
+Capacity.MAC.cut_map {ι : Type} [Fintype ι] [DecidableEq ι] {X V : ι → Type} [(i : ι) → Fintype (X i)]
+  [(i : ι) → Fintype (V i)] (W : Capacity.Ch (Capacity.MAC.Input X)) (S : Finset ι) (q : Capacity.MAC.Product V)
+  (f : (i : ι) → V i → X i) :
+  Capacity.MAC.cut (Capacity.Ch.pull (Capacity.MAC.applyEach f) W) q S = Capacity.MAC.cut W (fun i => (q i).map (f i)) S
+Capacity.MAC.cut_block {ι J : Type} [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J] {X : ι → Type}
+  [(i : ι) → Fintype (X i)] (W : Capacity.Ch (Capacity.MAC.Input X)) (p : J → Capacity.MAC.Product X) (S : Finset ι) :
+  Capacity.MAC.cut (Capacity.MAC.block W J) (Capacity.MAC.independent p) S = ∑ j, Capacity.MAC.cut W (p j) S
+Capacity.MAC.cut_many {ι J : Type} [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J] {X : ι → Type}
+  [(i : ι) → Fintype (X i)] (W : Capacity.Ch (Capacity.MAC.Input X)) (p : Capacity.MAC.Product (Capacity.MAC.Track X J))
+  (S : Finset ι) :
+  Capacity.MAC.cut (Capacity.MAC.block W J) p S ≤ ∑ j, Capacity.MAC.cut W (fun i => (p i).map fun v => v j) S
+Capacity.MAC.choose_shape {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] [Nonempty ι]
+  (D : Capacity.MAC.Design X) (R : ι → ℝ) {ρ : ℝ} (hρ : 0 < ρ) (d : ℕ) (hd : 11 ≤ d)
+  (hg : Capacity.MAC.Degree X (Capacity.MAC.positive R) d) :
+  ∃ U, U.P.d = d ∧ (∀ (i : ι), U.P.k i = ⌊↑U.B * Capacity.MAC.positive R i⌋₊ + 2) ∧ U.thin R ∧ U.fits R ∧ U.works R D ρ
+Capacity.MAC.Family.channel {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (W : Capacity.Ch (Capacity.MAC.Input X)) (b : A.Msg R s) :
+  (A.net s).channel (A.U.joint R W) (Capacity.Net.Code.input C b) =
+    (Capacity.MAC.physical W (A.encode R s C) b).map (A.addKnown R s C W)
+Capacity.MAC.Family.error_eq {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (W : Capacity.Ch (Capacity.MAC.Input X)) (r : (A.net s).Grid) :
+  Capacity.MAC.error W (A.encode R s C) (A.receive R s C W r) =
+    Capacity.Net.Code.block C (A.U.joint R W) (Capacity.Net.Code.matched C (A.U.joint R W) r (A.rounds s))
+Capacity.MAC.Family.finite {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  (A : Capacity.MAC.Family X) {R : ι → ℝ} (hR : ∀ (i : ι), 0 ≤ R i) {D : Capacity.MAC.Design X} {ρ : ℝ}
+  (hA : A.Supports R D ρ) (s : ℕ) :
+  ∃ C,
+    ∀ (W : Capacity.Ch (Capacity.MAC.Input X)),
+      D.Interior W R ρ → Capacity.MAC.error W (A.encode R s C) (A.read R s C W) ≤ A.plan.error s
+Capacity.MAC.Family.typical {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (p q : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (s : ℕ) in Filter.atTop,
+    ∀ (gen : (K : (A.net s).Keys) → (A.net s).Matrices K (A.bits R s)), ↑(A.uses s) ^ p * A.risk R s q gen ≤ ε
+Capacity.MAC.achieve {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] [Nonempty ι]
+  (D : Capacity.MAC.Design X) (R : ι → ℝ) (hR : ∀ (i : ι), 0 ≤ R i) :
+  ∃ d,
+    ∀ (ρ : ℝ),
+      0 < ρ →
+        ∃ A,
+          A.U.P.d = d ∧
+            Filter.Tendsto A.uses Filter.atTop Filter.atTop ∧
+              (∀ (s : ℕ), 2 ^ 2 ^ A.rounds s ≤ A.uses s) ∧
+                (∀ (i : ι), Filter.Tendsto (fun s => A.rate R s i) Filter.atTop (nhds (R i))) ∧
+                  (∀ (p : ℕ), Filter.Tendsto (fun s => ↑(A.uses s) ^ p * A.plan.error s) Filter.atTop (nhds 0)) ∧
+                    ∃ C,
+                      ∀ (s : ℕ) (W : Capacity.Ch (Capacity.MAC.Input X)),
+                        D.Interior W R ρ →
+                          Capacity.MAC.error W (A.encode R s (C s)) (A.read R s (C s) W) ≤ A.plan.error s
+Capacity.MAC.Family.grows {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) :
+  Filter.Tendsto A.uses Filter.atTop Filter.atTop
+Capacity.MAC.Family.rapid {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) [DecidableEq ι] (p : ℕ) :
+  Filter.Tendsto (fun s => ↑(A.uses s) ^ p * A.plan.error s) Filter.atTop (nhds 0)
+Capacity.MAC.Family.rates {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) {R : ι → ℝ}
+  (hR : ∀ (i : ι), 0 ≤ R i) (i : ι) : Filter.Tendsto (fun s => A.rate R s i) Filter.atTop (nhds (R i))
+Capacity.Training.tail {Y : Type} [Fintype Y] (q : Capacity.FD Y) (z : Y) (t : ℝ) (ht : 0 < t) (m : ℕ) :
+  ((Capacity.FD.pi fun x => q).E fun u => Capacity.flag (↑(Capacity.Training.count u z) < ↑m * (q.mass z - 2 * t))) ≤
+    Real.exp (-↑m * t ^ 2)
+Capacity.Training.estimation {Y : Type} [Fintype Y] [Nonempty Y] {h : ℕ} {A : Type} [Fintype A] [DecidableEq A]
+  (q : A → Capacity.FD Y) (hh : 0 < h) (s : ℕ) [NeZero (Capacity.Training.reps h (Fintype.card Y) s)] :
+  ((Capacity.Training.law q (Capacity.Training.reps h (Fintype.card Y) s)).E fun u =>
+      Capacity.flag ¬Capacity.Training.Good q h u) ≤
+    ↑(Fintype.card A) * (↑(Fintype.card Y) * (1 / 2) ^ 15 ^ s)
+Capacity.Net.Code.locality {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} {M : ι → ℕ} (C : N.Code M)
+  (Q : Capacity.Ch N.P.Visible) (r : N.Grid) (t : ℕ) (i : ι) (k : Fin (M i)) :
+  ∃ s, s.card ≤ 2 * N.P.growth ^ t ∧ Capacity.Reads s fun y => C.matched Q r t y i k
+Capacity.Net.Code.mismatch {ι : Type} [Fintype ι] [DecidableEq ι] {Y : Type} [Fintype Y] {N : Capacity.Net ι}
+  {M : ι → ℕ} (C : N.Code M) (p q : N.P.Visible → Capacity.FD Y) (t : ℕ)
+  (h : ∀ (a : N.P.Visible) (z : Y), Capacity.share (N.accuracy t) * (p a).mass z ≤ (q a).mass z) :
+  C.block (Capacity.Ch.table p) (C.useTable q t) ≤
+    ↑(Fintype.card (Capacity.Index M)) * (Real.exp 1 * C.block (Capacity.Ch.table q) (C.useTable q t))
+Capacity.Net.Code.trained {ι : Type} [Fintype ι] [DecidableEq ι] {Y : Type} [Fintype Y] {N : Capacity.Net ι} {M : ι → ℕ}
+  (C : N.Code M) (p : N.P.Visible → Capacity.FD Y) [Nonempty Y] {t s : ℕ} (hC : C.Protected t s)
+  (hp : N.P.Meets (Capacity.Ch.table p) 10) :
+  ((Capacity.Training.law p (N.repeats t s Y)).E fun u => C.block (Capacity.Ch.table p) (C.train t s u)) ≤
+    N.trainedBound M s Y
+Capacity.MAC.Family.pilot_law {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} {Y : Type} [Fintype Y]
+  (A : Capacity.MAC.Family X) (R : ι → ℝ) (s : ℕ) (w : Capacity.MAC.Table X Y) :
+  (Capacity.FD.pi fun v => w fun i => A.pilot R s Y i v).map (A.record R s Y) =
+    Capacity.Training.law (A.trueLaw R w) (A.pilots R s Y)
+Capacity.MAC.Family.learned_error {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} {Y : Type} [Fintype Y]
+  [Nonempty Y] (A : Capacity.MAC.Family X) (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (w : Capacity.MAC.Table X Y) :
+  Capacity.MAC.error (Capacity.Ch.table w) (A.write R s Y C) (A.learn R s Y C) =
+    (Capacity.Training.law (A.trueLaw R w) (A.pilots R s Y)).E fun u =>
+      Capacity.Net.Code.block C (A.U.joint R (Capacity.Ch.table w)) (Capacity.Net.Code.train C (A.rounds s) s u)
+Capacity.MAC.Family.learning {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} {Y : Type} [Fintype Y] [Nonempty Y]
+  (A : Capacity.MAC.Family X) (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (w : Capacity.MAC.Table X Y)
+  (hC : Capacity.Net.Code.Protected C (A.rounds s) s) (hq : A.U.P.Meets (A.U.joint R (Capacity.Ch.table w)) 10) :
+  Capacity.MAC.error (Capacity.Ch.table w) (A.write R s Y C) (A.learn R s Y C) ≤ A.bound R s Y
+Capacity.MAC.Family.simultaneous {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  [(i : ι) → Fintype (X i)] {R : ι → ℝ} (hR : ∀ (i : ι), 0 ≤ R i) {D : Capacity.MAC.Design X} {ρ : ℝ}
+  (hA : A.Supports R D ρ) (s : ℕ) :
+  ∃ C,
+    (∀ (W : Capacity.Ch (Capacity.MAC.Input X)),
+        D.Interior W R ρ → Capacity.MAC.error W (A.encode R s C) (A.read R s C W) ≤ A.plan.error s) ∧
+      ∀ (Z : Type) [inst : Fintype Z] [inst_1 : Nonempty Z] (w : Capacity.MAC.Table X Z),
+        D.Interior (Capacity.Ch.table w) R ρ →
+          Capacity.MAC.error (Capacity.Ch.table w) (A.write R s Z C) (A.learn R s Z C) ≤ A.bound R s Z
+Capacity.MAC.Family.overhead_poly {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (Y : Type) [Fintype Y] : Capacity.Poly A.scale (A.overhead R Y)
+Capacity.MAC.Family.fraction {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (Y : Type) [Fintype Y] : Filter.Tendsto (fun s => ↑(A.overhead R Y s) / ↑(A.uses s)) Filter.atTop (nhds 0)
+Capacity.MAC.Family.pilot_rates {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (Y : Type) [Fintype Y] (hR : ∀ (i : ι), 0 ≤ R i) (i : ι) :
+  Filter.Tendsto (fun s => ↑(A.bits R s i) / ↑(A.symbolsSent R s Y)) Filter.atTop (nhds (R i))
+Capacity.MAC.Family.learn_rapid {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (Y : Type) [Fintype Y] (p : ℕ) :
+  Filter.Tendsto (fun s => ↑(A.symbolsSent R s Y) ^ p * A.bound R s Y) Filter.atTop (nhds 0)
+Capacity.Net.posterior_int {ι : Type} (N : Capacity.Net ι) (e : N.Screen) [Fintype ι] [DecidableEq ι] (K : N.Keys)
+  (σ : N.Rows) (p : N.Sheet) (L : N.Inputs ℕ) {d : ℝ} (hd : 0 < d) (t : ℕ) :
+  N.posterior Capacity.BP.normalize e K σ p (N.scale d L) t = N.lift (N.posterior id e K σ p L t)
+Capacity.Net.Code.integer_receiver {ι : Type} [Fintype ι] [DecidableEq ι] {N : Capacity.Net ι} {M : ι → ℕ}
+  (C : N.Code M) (t : ℕ) (r : N.Grid) (z : N.Loc → N.P.Alphabet) :
+  C.receiver (N.testCh r) t z = C.arithmetic t (N.entries r z)
+Capacity.Net.unroll {ι U : Type} (N : Capacity.Net ι) (src : Set (U → ℕ)) (K : N.Keys) (σ : N.Rows) (p : N.Sheet)
+  (e : N.Screen) [Fintype ι] [DecidableEq ι] (L : U → N.Inputs ℕ)
+  (hl : ∀ (l : N.Loc) (a : N.P.Visible), Capacity.Formula src 1 fun u => L u l a) (t : ℕ) :
+  N.Computed src (N.P.growth ^ t) fun u => N.decode id e K σ p (L u) t
+Capacity.Net.posterior_cost {ι U : Type} (N : Capacity.Net ι) (src : Set (U → ℕ)) (K : N.Keys) (σ : N.Rows)
+  (p : N.Sheet) (e : N.Screen) [Fintype ι] [DecidableEq ι] (L : U → N.Inputs ℕ)
+  (hl : ∀ (l : N.Loc) (a : N.P.Visible), Capacity.Formula src 1 fun u => L u l a) (t : ℕ) :
+  N.Computed src (N.P.growth ^ t) fun u => N.posterior id e K σ p (L u) t
+Capacity.MAC.Family.integer_read {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (W : Capacity.Ch (Capacity.MAC.Input X)) :
+  A.read R s C W = fun y => Capacity.Net.Code.arithmetic C (A.rounds s) (A.feed R s C W y)
+Capacity.MAC.Family.circuit {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (W : Capacity.Ch (Capacity.MAC.Input X)) :
+  Capacity.Gates (Capacity.symbols (A.Time s) W.Y) (A.readCost R s W.Y) (Capacity.bitsOut (A.read R s C W))
+Capacity.MAC.Family.near {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X) (R : ι → ℝ)
+  (Y : Type) [Fintype Y] : ∃ c d, ∀ (s : ℕ), A.readCost R s Y ≤ A.uses s * (c * A.scale s ^ d)
+Capacity.MAC.Family.write_circuit {ι : Type} [Fintype ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  (A : Capacity.MAC.Family X) (R : ι → ℝ) (s : ℕ) (C : A.Book R s) (i : ι) :
+  Capacity.Gates (Capacity.payloadWires (A.bits R s i)) (A.writeCost R s i)
+    (Set.range fun z x => Capacity.truthBit (A.encode R s C i x z.1 = z.2))
+Capacity.MAC.Family.write_quadratic {ι : Type} [Fintype ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  (A : Capacity.MAC.Family X) (R : ι → ℝ) (s : ℕ) (i : ι) :
+  A.writeCost R s i ≤
+    A.uses s ^ 2 * (Fintype.card (X i) * (A.U.P.n i * 2 * (⌈R i⌉₊ + 1) + 2 ^ A.U.P.n i * (A.U.P.n i + 1)))
+Capacity.MAC.Family.row_degree {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) (s : ℕ) :
+  A.edges s = A.rows s * 32
+Capacity.MAC.Family.total_edges {ι : Type} [Fintype ι] {X : ι → Type} (A : Capacity.MAC.Family X) (R : ι → ℝ)
+  {V : ι → ℝ} (hh : A.U.thin V) (hu : ∀ (i : ι), Capacity.MAC.positive V i ≤ Capacity.MAC.positive R i) (s : ℕ) :
+  ↑(A.edges s) ≤ ↑(A.uses s) * Capacity.MAC.density R A.U.P.d
+Capacity.MAC.Coupled.Certified.wires {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {F : Capacity.MAC.Class X} {R : ι → ℝ} {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ}
+  (h : D.Certified F R d k p ε) : ↑(D.A.wireBudget D.s) ≤ ↑D.size * (35 * ↑d * ∑ i, (Capacity.MAC.positive R i + 2))
+Capacity.MAC.Family.learned_integer {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (Y : Type) [Fintype Y] (C : A.Book R s) [Nonempty Y] :
+  A.learn R s Y C = fun y => Capacity.Net.Code.arithmetic C (A.rounds s) (A.load R s Y C y)
+Capacity.MAC.Family.learned_circuit {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (s : ℕ) (Y : Type) [Fintype Y] (C : A.Book R s) [Nonempty Y] :
+  Capacity.Gates (Capacity.symbols (A.Entire R s Y) Y) (A.learnCost R s Y) (Capacity.bitsOut (A.learn R s Y C))
+Capacity.MAC.Family.learn_near {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} (A : Capacity.MAC.Family X)
+  (R : ι → ℝ) (Y : Type) [Fintype Y] : ∃ c d, ∀ (s : ℕ), A.learnCost R s Y ≤ A.uses s * (c * A.scale s ^ d)
+Capacity.MAC.Coupled.Certified.encoder {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {R : ι → ℝ} {F : Capacity.MAC.Class X} {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} (h : D.Certified F R d k p ε)
+  (i : ι) :
+  Capacity.Gates (Capacity.payloadWires (D.tx.bits i)) (D.size ^ 3)
+    (Set.range fun z x => Capacity.truthBit (D.tx.send i x z.1 = z.2))
+Capacity.MAC.Coupled.Certified.decoder {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {R : ι → ℝ} {F : Capacity.MAC.Class X} {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} (h : D.Certified F R d k p ε)
+  (W : Capacity.Ch (Capacity.MAC.Input X)) (hk : Fintype.card W.Y ≤ k) :
+  ∃ c, c ^ (p + 1) ≤ D.size ^ (p + 2) ∧ Capacity.Gates (Capacity.symbols D.tx.T W.Y) c (Capacity.bitsOut (D.read W))
+Capacity.MAC.Coupled.Both.encoder {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {R : ι → ℝ} {F : Capacity.MAC.Class X} {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} {Y : Type} [Fintype Y]
+  [Nonempty Y] (h : D.Both Y F R d k p ε) (i : ι) :
+  Capacity.Gates (Capacity.payloadWires ((D.trained Y).bits i)) (D.size ^ 3)
+    (Set.range fun z x => Capacity.truthBit ((D.trained Y).send i x z.1 = z.2))
+Capacity.MAC.Coupled.Both.decoder {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {R : ι → ℝ} {F : Capacity.MAC.Class X} {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} {Y : Type} [Fintype Y]
+  [Nonempty Y] (h : D.Both Y F R d k p ε) :
+  ∃ c,
+    c ^ (p + 1) ≤ (D.trained Y).size ^ (p + 2) ∧
+      Capacity.Gates (Capacity.symbols (D.trained Y).T Y) c (Capacity.bitsOut (D.learn Y))
+Capacity.Logic.realize {I U O : Type} {n : ℕ} (x : I → U → Bool) (y : O → U → Bool)
+  (h : Capacity.Gates (Set.range x) n (Set.range y)) :
+  ∃ c, c.length ≤ n ∧ ∀ (u : U) (i : O), c.eval (fun j => x j u) i = y i u
+Capacity.MAC.Coupled.Certified.programs {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} {F : Capacity.MAC.Class X} {R : ι → ℝ}
+  (h : D.Certified F R d k p ε) :
+  (∀ (i : ι), D.tx.Sends i (D.size ^ 3)) ∧
+    ∀ (W : Capacity.Ch (Capacity.MAC.Input X)), Fintype.card W.Y ≤ k → D.tx.Receives p (D.read W)
+Capacity.MAC.Coupled.Both.programs {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {Y : Type} [Fintype Y] {D : Capacity.MAC.Coupled X} {d k p : ℕ} {ε : ℝ} {F : Capacity.MAC.Class X} {R : ι → ℝ}
+  [Nonempty Y] (h : D.Both Y F R d k p ε) :
+  (∀ (i : ι), (D.trained Y).Sends i (D.size ^ 3)) ∧ (D.trained Y).Receives p (D.learn Y)
+Capacity.MAC.shrink {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {F : Capacity.MAC.Class X} {R : ι → ℝ} (h : Capacity.MAC.Shannon F R) {ε : ℝ} (he : 0 < ε) :
+  ∃ V, Capacity.MAC.Below R V ε ∧ ∃ D ρ, 0 < ρ ∧ ∀ (W : Capacity.Ch (Capacity.MAC.Input X)), F W → D.Interior W V ρ
+Capacity.MAC.Below.degree {ι : Type} {X : ι → Type} [(i : ι) → Fintype (X i)] {R V : ι → ℝ} {ε : ℝ}
+  (h : Capacity.MAC.Below R V ε) {d : ℕ} (hg : Capacity.MAC.Degree X (Capacity.MAC.positive R) d) :
+  Capacity.MAC.Degree X (Capacity.MAC.positive V) (2 * d)
+Capacity.MAC.finite_converse {ι J : Type} [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J] {X : ι → Type}
+  [(i : ι) → Fintype (X i)] {m : ι → ℕ} [Nonempty J] (E : Capacity.MAC.Encoder X J m)
+  (W : Capacity.Ch (Capacity.MAC.Input X)) (read : (J → W.Y) → Capacity.Net.Payload m) (S : Finset ι) :
+  ∑ i ∈ S, ↑(m i) ≤
+    ↑(Fintype.card J) * (Capacity.MAC.realized E).rate W S + (1 + Capacity.MAC.error W E read * ∑ i, ↑(m i))
+Capacity.MAC.converse {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)]
+  {F : Capacity.MAC.Class X} {R : ι → ℝ} (h : Capacity.MAC.Operational F R) : Capacity.MAC.Shannon F R
+Capacity.MAC.attain {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {R : ι → ℝ}
+  {F : Capacity.MAC.Class X} [Nonempty ι] (h : Capacity.MAC.Shannon F R) : Capacity.MAC.BPregion F R
+Capacity.MAC.region {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] [Nonempty ι]
+  (F : Capacity.MAC.Class X) (R : ι → ℝ) :
+  (Capacity.MAC.BPregion F R ↔ Capacity.MAC.Shannon F R) ∧ (Capacity.MAC.Operational F R ↔ Capacity.MAC.Shannon F R)
+Capacity.MAC.diagonal {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {R : ι → ℝ}
+  {F : Capacity.MAC.Class X} [Nonempty ι] (h : Capacity.MAC.Shannon F R) :
+  ∃ d D, ∀ (n : ℕ), (D n).Certified F R d n n (1 / (↑n + 1))
+Capacity.MAC.universal {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {R : ι → ℝ}
+  {F : Capacity.MAC.Class X} [Nonempty ι] (h : Capacity.MAC.Shannon F R) : Capacity.MAC.Universal F R
+Capacity.MAC.full_region {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] [Nonempty ι]
+  (F : Capacity.MAC.Class X) (R : ι → ℝ) : Capacity.MAC.Universal F R ↔ Capacity.MAC.Shannon F R
+Capacity.MAC.both_sequence {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type} [(i : ι) → Fintype (X i)] {R : ι → ℝ}
+  {F : Capacity.MAC.Class X} [Nonempty ι] (Y : Type) [Fintype Y] [Nonempty Y] (h : Capacity.MAC.Shannon F R) :
+  ∃ d D, ∀ (n : ℕ), (D n).Both Y F R d n n (1 / (↑n + 1))
+Capacity.Ch.has_max {A : Type} [Fintype A] (W : Capacity.Ch A) [Nonempty A] :
+  ∃ p, W.capacity = Capacity.Ch.info p W ∧ ∀ (q : Capacity.FD A), Capacity.Ch.info q W ≤ Capacity.Ch.info p W
+Capacity.DMC.compound {A : Type} [Fintype A] (F : Capacity.Ch A → Prop) (r : ℝ) :
+  (Capacity.MAC.Universal (Capacity.DMC.family F) fun x => r) ↔
+    0 ≤ r ∧ ∃ p, ∀ (W : Capacity.Ch A), F W → r ≤ Capacity.Ch.info p W
+Capacity.DMC.capacity {A : Type} [Fintype A] [Nonempty A] (W : Capacity.Ch A) (r : ℝ) :
+  (Capacity.MAC.Universal (Capacity.DMC.family fun x => x = W) fun x => r) ↔ 0 ≤ r ∧ r ≤ W.capacity
+Capacity.DMC.endpoint {A : Type} [Fintype A] [Nonempty A] (W : Capacity.Ch A) :
+  Capacity.MAC.Universal (Capacity.DMC.family fun x => x = W) fun x => W.capacity

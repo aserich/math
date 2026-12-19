@@ -1,0 +1,69 @@
+\subsection{Propagation for the two-sender channel}\label{sec:plot}
+
+Return to Proposition~\ref{prop:stall} with erasure probability $1/10$.
+The messages are either exact or uninformative. By symmetry, write
+$p_z,v_z$ for the probabilities of erasure of a punctured and a visible
+site message, respectively, for either sender. Initialize both at one
+on private sections and at zero elsewhere. With cyclic indices let
+\[
+  (A_\pm f)_z=\frac1w\sum_{j=0}^{w-1}f_{z\pm j},\qquad
+  a=1-A_-p,\quad b=1-A_-v .
+\]
+A check can determine an omitted input exactly when all the other
+inputs are known. Thus the incoming erasure probabilities at a site are
+\[
+ u=A_+(1-a^{15}b^{16}),\qquad r=A_+(1-a^{16}b^{15}),
+\]
+with powers taken pointwise. One round on a private section gives
+\begin{equation}\label{eq:example-DE}
+ p_z^+=u_z^{47},\qquad
+ v_z^+=r_z^{15}\left(\frac1{10}+\frac9{10}r_z^{16}\right).
+\end{equation}
+Indeed, an outgoing punctured message omits one of $48$ replies. A
+visible bit still missing after its other $15$ replies can be recovered
+from the exclusive or precisely when that observation survives and
+the other sender's corresponding bit is available from its $16$
+replies. Public messages remain perfect.
+
+\begin{figure}[htbp]
+\centering
+\input{wave-data}
+\begin{tikzpicture}[x=.076cm,y=3.0cm,font=\footnotesize,
+  first/.style={fill=blueink!12,draw=blueink!66},
+  second/.style={fill=blueink!32,draw=blueink!86},
+  third/.style={fill=pine!57,draw=pine!92!black},
+  fourth/.style={fill=blueink!95,draw=blueink}]
+  \fill[black!6] (-15.5,0) rectangle (.5,1);
+  \fill[black!6] (128.5,0) rectangle (144.5,1);
+  \foreach \x in {.5,128.5} {\draw[black!55,dashed] (\x,0)--(\x,1.04);}
+  \draw[black!30] (-15.5,1)--(144.5,1);
+  \path[first,thick] (1,0) -- plot coordinates {\waveFirst} -- (128,0);
+  \path[second,thick] (1,0) -- plot coordinates {\waveSecond} -- (128,0);
+  \path[third,thick] (1,0) -- plot coordinates {\waveThird} -- (128,0);
+  \path[fourth,thick] (1,0) -- plot coordinates {\waveFourth} -- (128,0);
+  \draw[black!47,densely dashed] (-15.5,.5)--(144.5,.5);
+  \draw[black!80] (-15.5,1.03)--(-15.5,0)--(144.5,0);
+  \foreach \x in {1,32,64,96,128} {
+      \draw (\x,0)--++(0,-.035) node[below] {$\x$};}
+  \foreach \y/\tick in {0/0,.5/0.5,1/1} {
+      \draw (-15.5,\y)--++(-1.3,0) node[left] {$\tick$};}
+  \node[rotate=90] at (-30,.5) {Erasure probability $p_z$};
+  \node at (64.5,-.285) {Private section $z$};
+  \foreach \x in {-7.5,136.5} {\node[rotate=90,fill=black!6] at (\x,.5) {Public};}
+  \node[anchor=east] at (16,1.17) {Round};
+  \foreach \x/\r/\sty in {24/100/first,54/250/second,84/400/third,114/500/fourth} {
+    \draw[\sty] (\x,1.14) rectangle ++(5,.06);
+    \node[anchor=west] at (\x+6,1.17) {$\r$};}
+\end{tikzpicture}
+\caption{Density evolution on a ring with $L=144$, $w=16$. The
+same public interval is shown on both sides. The fronts move inward
+as the erasure probabilities decrease. The four curves come from
+\eqref{eq:example-DE}, independently of the formal proof.}
+\label{fig:wave}
+\end{figure}
+
+In Figure~\ref{fig:wave} the numbers of private sections with
+$p_z>1/2$ at rounds $100,250,400,500$ are $104,72,38,16$.
+At round $580$ there are none. This is a numerical check of the
+recursion at one width. It neither simulates a finite code nor
+uses the sufficient width in \eqref{eq:width}.
